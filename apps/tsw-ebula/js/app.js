@@ -133,6 +133,12 @@
       fn.renderTswEbula(state.data && state.data.games && state.data.games.tsw);
     };
 
+    const doToggleSwapTacho = () => {
+      state.config.ebulaSwapTacho = !Boolean(state.config.ebulaSwapTacho);
+      apiPost("/api/config", { ebulaSwapTacho: state.config.ebulaSwapTacho });
+      fn.renderTswEbula(state.data && state.data.games && state.data.games.tsw);
+    };
+
     const doToggleDir = () => {
       const tswCfg = state.game.tsw;
       const cur = tswCfg.manualDirection || tswCfg.direction || "asc";
@@ -236,6 +242,12 @@
 
     if ($("btn-menu-fis")) {
       $("btn-menu-fis").addEventListener("click", () => openLeftPage("fis"));
+    }
+    if ($("btn-ebula-swap-tacho")) {
+      $("btn-ebula-swap-tacho").addEventListener("click", doToggleSwapTacho);
+    }
+    if ($("btn-menu-swap")) {
+      $("btn-menu-swap").addEventListener("click", doToggleSwapTacho);
     }
 
     $("btn-mfd-sup-mode").addEventListener("click", doCycleSupMode);
@@ -490,6 +502,13 @@
       });
     });
 
+    document.querySelectorAll("#seg-ebula-swap-tacho .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#seg-ebula-swap-tacho .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
     const pakBrowseBtn = $("btn-tsw-pak-browse");
     const pakResetBtn = $("btn-tsw-pak-reset");
     const pakDirInp = $("inp-tsw-pak-dir");
@@ -632,16 +651,22 @@
       document.querySelectorAll("#seg-ebula-autopak .seg-btn").forEach((b) => {
         b.classList.toggle("active", (b.dataset.autopak === "1") === autoPakOn);
       });
+      const swapTachoOn = Boolean(cfg.ebulaSwapTacho);
+      document.querySelectorAll("#seg-ebula-swap-tacho .seg-btn").forEach((b) => {
+        b.classList.toggle("active", (b.dataset.swaptacho === "1") === swapTachoOn);
+      });
       if ($("inp-tsw-pak-dir")) $("inp-tsw-pak-dir").value = cfg.tswPakDir || "";
       if ($("tsw-pak-dir-hint")) $("tsw-pak-dir-hint").textContent = H.t("tsw.settings.pakDirHint");
     },
     collectSettings() {
       const activeGameBtn = document.querySelector("#seg-game-mode .seg-btn.active");
       const activeAutoPakBtn = document.querySelector("#seg-ebula-autopak .seg-btn.active");
+      const activeSwapTachoBtn = document.querySelector("#seg-ebula-swap-tacho .seg-btn.active");
       const out = {
         gameMode: activeGameBtn ? activeGameBtn.dataset.gmode : "auto",
         tswPort: Number($("inp-tsw-port") ? $("inp-tsw-port").value : 31270) || 31270,
         ebulaAutoPak: activeAutoPakBtn ? (activeAutoPakBtn.dataset.autopak === "1") : true,
+        ebulaSwapTacho: activeSwapTachoBtn ? (activeSwapTachoBtn.dataset.swaptacho === "1") : Boolean(state.config.ebulaSwapTacho),
         tswPakDir: $("inp-tsw-pak-dir") ? $("inp-tsw-pak-dir").value.trim() : "",
       };
       const k = $("inp-tsw-key") ? $("inp-tsw-key").value.trim() : "";

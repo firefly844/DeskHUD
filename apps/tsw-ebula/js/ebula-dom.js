@@ -410,7 +410,14 @@
     const wantsMapAuto = Boolean(activeRoute && (isRouteDemo || curPage === "route"));
     const showRouteMap = Boolean(activeRoute && (tswCfg.mapModePref === "map" || (tswCfg.mapModePref !== "tacho" && wantsMapAuto)));
     tswCfg._hasActiveRoute = Boolean(activeRoute);
+    const swapTacho = Boolean(state.config.ebulaSwapTacho);
     shell.classList.toggle("no-tacho", !showTacho && !showRouteMap);
+    shell.classList.toggle("ebula-swapped", swapTacho);
+    const swapHeadBtn = $("btn-ebula-swap-tacho");
+    if (swapHeadBtn) {
+      swapHeadBtn.classList.toggle("active", swapTacho);
+      swapHeadBtn.classList.toggle("hidden", !showTacho && !showRouteMap);
+    }
     const spdCardEl = $("ebula-speed-card");
     const msgCardEl = $("ebula-mfd-msg-card");
     const mapCardEl = $("ebula-map-card");
@@ -486,6 +493,11 @@
     if (mFis) {
       mFis.textContent = fisPlaying ? H.t("tsw.menu.fisSpeaking") : (fisAutoOn ? H.t("tsw.common.auto") : (fisOn ? H.t("tsw.common.manual") : H.t("tsw.common.off")));
       mFis.className = `menu-val ${fisPlaying ? "is-on" : (fisOn ? "is-accent" : "")}`;
+    }
+    const mSwap = $("menu-val-swap");
+    if (mSwap) {
+      mSwap.textContent = swapTacho ? H.t("tsw.menu.swapLeft") : H.t("tsw.menu.swapRight");
+      mSwap.className = `menu-val ${swapTacho ? "is-accent" : ""}`;
     }
 
     // Sync context-aware 10-Key DB MFD Softkey Bar (1-9, 0)

@@ -10,6 +10,7 @@
               <span id="ebula-route-name" class="ebula-route-name" data-i18n="tsw.header.detectingRoute">Strecke wird erkannt...</span>
             </div>
             <div class="ebula-head-right">
+              <button id="btn-ebula-swap-tacho" class="ebula-head-btn" type="button" title="Tacho und eBuLa tauschen (Links &harr; Rechts)" data-i18n-title="tsw.header.swapTachoTitle" aria-label="Tacho und eBuLa tauschen">&#8644;</button>
               <span id="ebula-vmax-badge" class="ebula-vmax-badge">Vmax --</span>
               <span id="ebula-sim-clock" class="ebula-sim-clock">--:--:--</span>
               <span id="ebula-delay-pill" class="ebula-delay-pill on-time">+0,0 min</span>
@@ -108,6 +109,11 @@
                     <span class="menu-key">F</span>
                     <span class="menu-info"><strong data-i18n="tsw.menu.rowF.title">FIS &middot; Zugansagen</strong><span data-i18n="tsw.menu.rowF.desc">Auto-Ansagen, Soundpacks, Gong &amp; Endhalt-Schutz</span></span>
                     <span id="menu-val-fis" class="menu-val" data-i18n="tsw.common.auto">Auto</span>
+                  </button>
+                  <button id="btn-menu-swap" class="ebula-menu-row" type="button" data-menu-key="S">
+                    <span class="menu-key">&#8644;</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.rowSwap.title">Tacho / eBuLa tauschen</strong><span data-i18n="tsw.menu.rowSwap.desc">Tacho links oder rechts anzeigen</span></span>
+                    <span id="menu-val-swap" class="menu-val" data-i18n="tsw.menu.swapRight">Tacho rechts</span>
                   </button>
                 </div>
               </div>

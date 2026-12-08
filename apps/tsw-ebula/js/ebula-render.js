@@ -30,9 +30,11 @@
 
     const shell = $("module-tsw-ebula");
     const showTacho = state.config.ebulaShowTacho !== false;
+    const swapTacho = Boolean(state.config.ebulaSwapTacho);
     shell.classList.toggle("ebula-night", nightMode);
     shell.classList.toggle("ebula-day", !nightMode);
     shell.classList.toggle("no-tacho", !showTacho);
+    shell.classList.toggle("ebula-swapped", swapTacho);
 
     // Choose data source: Strecken-Demo OR Tacho-Demo OR Live TSW
     const routeDemoTarget = tswCfg.routeDemoActive
