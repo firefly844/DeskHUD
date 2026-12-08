@@ -657,6 +657,50 @@ html, body {
   display: none;
 }
 
+.hud-root:not(.no-apps-enabled) #core-empty-state {
+  display: none !important;
+}
+
+.hud-root.no-apps-enabled #btn-demo {
+  display: none !important;
+}
+
+.core-empty-state {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+.core-empty-inner {
+  max-width: 520px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.core-empty-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.core-empty-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+.core-empty-btn {
+  margin-top: 6px;
+  padding: 11px 22px;
+}
+
 /* Settings: Installed Lego Apps Toggle List */
 .apps-toggle-list {
   display: flex;

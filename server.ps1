@@ -1,4 +1,4 @@
-param(
+﻿param(
     [int]$Port = 18765,
     [string]$BindHost = ""
 )
@@ -437,12 +437,22 @@ function Build-AssembledIndexHtml {
         }
     }
 
-    $appsJson = (@(Get-AppsMetadata) | ConvertTo-Json -Depth 4 -Compress)
-    if (-not $appsJson.StartsWith("[")) { $appsJson = "[$appsJson]" }
-    $bootScript = "<script>window.__XENEON_APPS__ = $appsJson;</script>"
+    $metaList = @(Get-AppsMetadata)
+    if ($metaList.Count -eq 0) {
+        $appsJson = "[]"
+    } else {
+        $appsJson = ($metaList | ConvertTo-Json -Depth 4 -Compress)
+        if ([string]::IsNullOrWhiteSpace($appsJson)) {
+            $appsJson = "[]"
+        } elseif (-not $appsJson.StartsWith("[")) {
+            $appsJson = "[$appsJson]"
+        }
+    }
+    $bootScript = "<script>window.__DESKHUD_APPS__ = $appsJson; window.__XENEON_APPS__ = window.__DESKHUD_APPS__;</script>"
 
     $rootClasses = @("hud-root", "main-count-$mainAppCount")
     foreach ($eid in $enabledIds) { $rootClasses += ("app-" + $eid) }
+    if ($enabledIds.Count -eq 0) { $rootClasses += "no-apps-enabled" }
     if ($enabledIds.Count -eq 1) { $rootClasses += "single-app-mode" }
     if ($mainAppCount -ge 2) { $rootClasses += "has-multi-main" }
     if ($stageViewCount -ge 1) { $rootClasses += "has-stage-apps" }
@@ -599,7 +609,7 @@ if ($BindHost -eq "0.0.0.0") {
 } else {
     Write-Host "  LAN / Tablet Mode          : Off (toggle in Settings to enable)" -ForegroundColor DarkGray
 }
-Write-Host ("  Active Lego Apps           : " + ($activeAppNames -join ", ")) -ForegroundColor Yellow
+Write-Host ("  Active Lego Apps           : " + $(if ($activeAppNames.Count -gt 0) { $activeAppNames -join ", " } else { "(none - Core-Only)" })) -ForegroundColor Yellow
 Write-Host "  Press Ctrl+C to stop" -ForegroundColor DarkGray
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host ""

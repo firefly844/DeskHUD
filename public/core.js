@@ -976,6 +976,17 @@
     if ($("btn-catalog-refresh")) {
       $("btn-catalog-refresh").addEventListener("click", () => loadAppCatalog(true));
     }
+    if ($("btn-core-open-store")) {
+      $("btn-core-open-store").addEventListener("click", () => {
+        openSettings();
+        setTimeout(() => {
+          const catSec = $("app-catalog-section");
+          if (catSec && typeof catSec.scrollIntoView === "function") {
+            catSec.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 60);
+      });
+    }
     if ($("btn-restart-server")) $("btn-restart-server").addEventListener("click", triggerServerRestart);
     if ($("btn-restart-server-drawer")) $("btn-restart-server-drawer").addEventListener("click", triggerServerRestart);
 
