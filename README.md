@@ -38,13 +38,17 @@ Includes the following modules:
   - `6` **Out / Return** — switch driving direction (`Hin` / `Rück`)
   - `7` **Route** — manually pick a route or start demo mode
   - `8` **ZDE** — train data calculator (`BRA`, `BRH`, `ZL`, `VMZ`)
-  - `9` **Menu** — additional settings (**Auto-Sifa** is located here under key `2`)
+  - `9` **Menu** — additional settings (**Auto-Sifa** under key `2`, **Swap Speedo / eBuLa (`⇄`)**, and **Warning Sounds (`♪`)** toggle)
   - `0` **Close** — returns to the normal HUD view
 - **Custom Train Announcements (FIS, optional):**
   - **Auto-FIS is disabled by default** and built-in synthesized chimes are not included in this export.
   - Tap **`5` (`FIS`)** → **Open Folder** → place station clips into a pack's `stations\` subfolder (e.g. `_default\stations\`) and optionally your own chime (`gong.mp3`/`gong.wav`) under `phrases\` → click **Rescan** and enable **Auto-FIS** if desired.
   - Audio plays directly on your Windows PC (works even when controlling the HUD from a tablet).
-- **Local PAK Scanner (optional):** This export does not include pre-extracted TSW route `.pak` files. Via the eBuLa Menu (**API → Pak Scan**), you can scan your own locally installed TSW routes.
+- **Route Import & Auto-PAK Scanner (no manual import needed):**
+  - Prebuilt routes load automatically via GPS. For installed DLC routes not yet in the bundle, **Auto-PAK** automatically reads your local TSW `.pak` files (Steam / Epic / Xbox) when TSW starts and generates track timetables & corridors under `apps/tsw-ebula/pak-routes/` and `segments/`.
+  - If your game is in a custom library folder, set the path once in **Settings (⚙) → PAK Folder** (or via **📁 PAK Folder** in the **Editor**), or trigger a scan anytime via eBuLa **Menu → API → Pak Scan**.
+- **Optional Warning Sounds (Web Audio, default OFF):**
+  - Enable in **Settings (⚙)** or eBuLa **Menu (`♪`)** with individual toggles & volume slider for **Overspeed**, **Next Signal Aspect (Red / Yellow)**, **Doors (Open / Close)**, **Train Protection (`PZB` / `LZB` / manual `Sifa`)**, and **Upcoming Speed Drops**.
 
 #### Media & YouTube
 
@@ -110,13 +114,17 @@ Enthält folgende Module:
   - `6` **Hin / Rück** — Fahrtrichtung wechseln
   - `7` **Strecke** — Strecke manuell wählen oder Demo starten
   - `8` **ZDE** — Zugdaten-Rechner (`BRA`, `BRH`, `ZL`, `VMZ`)
-  - `9` **Menü** — weitere Einstellungen (hier liegt unter Taste `2` auch **Auto-Sifa**)
+  - `9` **Menü** — weitere Einstellungen (inkl. **Auto-Sifa** unter Taste `2`, **Swap Tacho / eBuLa (`⇄`)** und **Warnsounds (`♪`)**)
   - `0` **Schließen** — zurück zur normalen HUD-Ansicht
 - **Eigene Zugansagen (FIS, optional):**
   - **Auto-FIS ist standardmäßig deaktiviert** und eingebaute Gongs sind im Export nicht enthalten.
   - Unten auf **`5` (`FIS`)** tippen → **Ordner öffnen** → Stationsansagen in den Unterordner `stations\` eines Pakets (z. B. `_default\stations\`) und optional einen eigenen Gong (`gong.mp3`/`gong.wav`) unter `phrases\` ablegen → **Neu scannen** und bei Bedarf **Auto-FIS** einschalten.
   - Der Ton läuft direkt über deinen Windows-PC (funktioniert auch bei Steuerung per Tablet).
-- **Lokaler PAK-Scanner (optional):** Im Export sind keine vorab extrahierten TSW-Strecken-`.pak`-Dateien enthalten. Über das eBuLa-Menü (**API → Pak-Scan**) kannst du deine eigenen installierten TSW-Strecken lokal auslesen lassen.
+- **Streckenimport & Auto-PAK-Scanner (kein manueller Import nötig):**
+  - Vorgefertigte Strecken laden automatisch per GPS. Für alle weiteren installierten DLCs liest **Auto-PAK** beim TSW-Start automatisch deine lokalen `.pak`-Dateien (Steam / Epic / Xbox) und erzeugt Buchfahrpläne & Korridore in `apps/tsw-ebula/pak-routes/` und `segments/`.
+  - Bei einem eigenen Installationspfad einfach einmalig unter **Einstellungen (⚙) → PAK-Speicherort** (oder im **Editor** über **📁 PAK-Ordner**) hinterlegen bzw. über das eBuLa-Menü (**API → Pak-Scan**) direkt anstoßen.
+- **Optionale Warnsounds (Web Audio, standardmäßig AUS):**
+  - Einschaltbar über **Einstellungen (⚙)** oder das eBuLa-Menü (**`♪`**) mit separaten Schaltern & Lautstärkeregler für **Vmax-Überschreitung**, **Nächstes Signal (Halt/Warn)**, **Türen (Auf/Zu)**, **Zugsicherung (`PZB` / `LZB` / manuelle `Sifa`)** und **Geschwindigkeitsabfall (Lf 6)**.
 
 #### Media & YouTube
 

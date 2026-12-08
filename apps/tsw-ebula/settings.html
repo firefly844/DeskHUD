@@ -27,6 +27,42 @@
               <button type="button" data-swaptacho="1" class="seg-btn" data-i18n="tsw.settings.swapTachoLeft">Tacho links</button>
             </div>
           </div>
+          <div class="input-row" style="margin-top:8px;align-items:center;">
+            <span class="setting-label" style="margin:0;" data-i18n="tsw.settings.alarmsLabel">Warnsounds (optional)</span>
+            <div class="seg-control" id="seg-ebula-alarms" style="grid-template-columns:repeat(2,1fr);">
+              <button type="button" data-alarms="0" class="seg-btn active" data-i18n="tsw.common.off">Aus</button>
+              <button type="button" data-alarms="1" class="seg-btn" data-i18n="tsw.common.on">An</button>
+            </div>
+          </div>
+          <div id="ebula-alarm-options" class="alarm-settings-box is-muted">
+            <div class="alarm-vol-row">
+              <span class="alarm-vol-lbl" data-i18n="tsw.settings.alarmVolLabel">Lautstärke</span>
+              <input id="inp-ebula-alarm-vol" class="alarm-vol-range" type="range" min="0" max="100" step="5" value="70" />
+              <span id="ebula-alarm-vol-val" class="alarm-vol-val">70%</span>
+            </div>
+            <div class="alarm-chip-grid">
+              <div class="alarm-chip-row">
+                <label class="alarm-chk-lbl"><input id="chk-alarm-overspeed" type="checkbox" checked /> <span data-i18n="tsw.settings.alarmOverspeed">Vmax überschritten</span></label>
+                <button type="button" class="alarm-test-btn" data-alarm-test="overspeed" title="Test">&#9834;</button>
+              </div>
+              <div class="alarm-chip-row">
+                <label class="alarm-chk-lbl"><input id="chk-alarm-signal" type="checkbox" checked /> <span data-i18n="tsw.settings.alarmSignal">Nächstes Signal (Halt/Warn)</span></label>
+                <button type="button" class="alarm-test-btn" data-alarm-test="signal-red" title="Test">&#9834;</button>
+              </div>
+              <div class="alarm-chip-row">
+                <label class="alarm-chk-lbl"><input id="chk-alarm-doors" type="checkbox" checked /> <span data-i18n="tsw.settings.alarmDoors">Türen (Auf / Zu)</span></label>
+                <button type="button" class="alarm-test-btn" data-alarm-test="doors-open" title="Test">&#9834;</button>
+              </div>
+              <div class="alarm-chip-row">
+                <label class="alarm-chk-lbl"><input id="chk-alarm-protection" type="checkbox" checked /> <span data-i18n="tsw.settings.alarmProtection">PZB / LZB / Sifa</span></label>
+                <button type="button" class="alarm-test-btn" data-alarm-test="protection-info" title="Test">&#9834;</button>
+              </div>
+              <div class="alarm-chip-row">
+                <label class="alarm-chk-lbl"><input id="chk-alarm-speeddrop" type="checkbox" checked /> <span data-i18n="tsw.settings.alarmSpeedDrop">Geschwindigkeitsabfall (Lf 6)</span></label>
+                <button type="button" class="alarm-test-btn" data-alarm-test="speed-drop" title="Test">&#9834;</button>
+              </div>
+            </div>
+          </div>
           <div class="input-stack" style="margin-top:8px;">
             <span class="setting-label" style="margin:0;" data-i18n="tsw.settings.pakDirLabel">PAK-Speicherort (TSW / DLC)</span>
             <div class="input-with-btn">

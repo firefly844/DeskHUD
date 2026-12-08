@@ -118,7 +118,14 @@ function Initialize-App_tsw_ebula([string]$appDir) {
     if (-not $script:Config.Contains("ebulaNightMode")) { $script:Config["ebulaNightMode"] = $true }
     if (-not $script:Config.Contains("ebulaUseMph"))    { $script:Config["ebulaUseMph"]    = $false }
     if (-not $script:Config.Contains("ebulaShowTacho")) { $script:Config["ebulaShowTacho"] = $true }
-    if (-not $script:Config.Contains("ebulaSwapTacho")) { $script:Config["ebulaSwapTacho"] = $false }
+    if (-not $script:Config.Contains("ebulaSwapTacho"))       { $script:Config["ebulaSwapTacho"]       = $false }
+    if (-not $script:Config.Contains("ebulaAlarmsEnabled"))   { $script:Config["ebulaAlarmsEnabled"]   = $false }
+    if (-not $script:Config.Contains("ebulaAlarmVolume"))     { $script:Config["ebulaAlarmVolume"]     = 70 }
+    if (-not $script:Config.Contains("ebulaAlarmOverspeed"))  { $script:Config["ebulaAlarmOverspeed"]  = $true }
+    if (-not $script:Config.Contains("ebulaAlarmSignal"))     { $script:Config["ebulaAlarmSignal"]     = $true }
+    if (-not $script:Config.Contains("ebulaAlarmDoors"))      { $script:Config["ebulaAlarmDoors"]      = $true }
+    if (-not $script:Config.Contains("ebulaAlarmProtection")) { $script:Config["ebulaAlarmProtection"] = $true }
+    if (-not $script:Config.Contains("ebulaAlarmSpeedDrop"))  { $script:Config["ebulaAlarmSpeedDrop"]  = $true }
     if (-not $script:Config.Contains("ebulaRouteId"))   { $script:Config["ebulaRouteId"]   = "" }
     if (-not $script:Config.Contains("ebulaAutoSifa"))  { $script:Config["ebulaAutoSifa"]  = $false }
     if (-not $script:Config.Contains("ebulaAutoPak"))   { $script:Config["ebulaAutoPak"]   = $true }
@@ -357,6 +364,13 @@ function Apply-AppConfig_tsw_ebula($body) {
     if ($null -ne $body.PSObject.Properties["ebulaUseMph"])    { $script:Config.ebulaUseMph    = [bool]$body.ebulaUseMph }
     if ($null -ne $body.PSObject.Properties["ebulaShowTacho"]) { $script:Config.ebulaShowTacho = [bool]$body.ebulaShowTacho }
     if ($null -ne $body.PSObject.Properties["ebulaSwapTacho"]) { $script:Config.ebulaSwapTacho = [bool]$body.ebulaSwapTacho }
+    if ($null -ne $body.PSObject.Properties["ebulaAlarmsEnabled"])   { $script:Config.ebulaAlarmsEnabled   = [bool]$body.ebulaAlarmsEnabled }
+    if ($null -ne $body.PSObject.Properties["ebulaAlarmVolume"])     { $script:Config.ebulaAlarmVolume     = [Math]::Max(0, [Math]::Min(100, [int]$body.ebulaAlarmVolume)) }
+    if ($null -ne $body.PSObject.Properties["ebulaAlarmOverspeed"])  { $script:Config.ebulaAlarmOverspeed  = [bool]$body.ebulaAlarmOverspeed }
+    if ($null -ne $body.PSObject.Properties["ebulaAlarmSignal"])     { $script:Config.ebulaAlarmSignal     = [bool]$body.ebulaAlarmSignal }
+    if ($null -ne $body.PSObject.Properties["ebulaAlarmDoors"])      { $script:Config.ebulaAlarmDoors      = [bool]$body.ebulaAlarmDoors }
+    if ($null -ne $body.PSObject.Properties["ebulaAlarmProtection"]) { $script:Config.ebulaAlarmProtection = [bool]$body.ebulaAlarmProtection }
+    if ($null -ne $body.PSObject.Properties["ebulaAlarmSpeedDrop"])  { $script:Config.ebulaAlarmSpeedDrop  = [bool]$body.ebulaAlarmSpeedDrop }
     if ($null -ne $body.PSObject.Properties["ebulaRouteId"])   { $script:Config.ebulaRouteId   = [string]$body.ebulaRouteId }
     if ($null -ne $body.PSObject.Properties["ebulaAutoSifa"]) {
         $script:Config.ebulaAutoSifa = [bool]$body.ebulaAutoSifa
@@ -424,7 +438,14 @@ function Get-AppPublicConfig_tsw_ebula($pubCfg) {
     $pubCfg["ebulaNightMode"] = [bool]$script:Config.ebulaNightMode
     $pubCfg["ebulaUseMph"]    = [bool]$script:Config.ebulaUseMph
     $pubCfg["ebulaShowTacho"] = [bool]$script:Config.ebulaShowTacho
-    $pubCfg["ebulaSwapTacho"] = [bool]$script:Config.ebulaSwapTacho
+    $pubCfg["ebulaSwapTacho"]       = [bool]$script:Config.ebulaSwapTacho
+    $pubCfg["ebulaAlarmsEnabled"]   = [bool]$script:Config.ebulaAlarmsEnabled
+    $pubCfg["ebulaAlarmVolume"]     = [int]$script:Config.ebulaAlarmVolume
+    $pubCfg["ebulaAlarmOverspeed"]  = [bool]$script:Config.ebulaAlarmOverspeed
+    $pubCfg["ebulaAlarmSignal"]     = [bool]$script:Config.ebulaAlarmSignal
+    $pubCfg["ebulaAlarmDoors"]      = [bool]$script:Config.ebulaAlarmDoors
+    $pubCfg["ebulaAlarmProtection"] = [bool]$script:Config.ebulaAlarmProtection
+    $pubCfg["ebulaAlarmSpeedDrop"]  = [bool]$script:Config.ebulaAlarmSpeedDrop
     $pubCfg["ebulaRouteId"]   = [string]$script:Config.ebulaRouteId
     $pubCfg["ebulaAutoSifa"]  = [bool]$script:Config.ebulaAutoSifa
     $pubCfg["ebulaAutoPak"]   = [bool]$script:Config.ebulaAutoPak

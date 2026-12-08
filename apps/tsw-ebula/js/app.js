@@ -139,6 +139,16 @@
       fn.renderTswEbula(state.data && state.data.games && state.data.games.tsw);
     };
 
+    const doToggleAlarms = () => {
+      if (typeof fn.unlockAlarmAudio === "function") fn.unlockAlarmAudio();
+      state.config.ebulaAlarmsEnabled = !Boolean(state.config.ebulaAlarmsEnabled);
+      apiPost("/api/config", { ebulaAlarmsEnabled: state.config.ebulaAlarmsEnabled });
+      if (state.config.ebulaAlarmsEnabled && typeof fn.playAlarmTone === "function") {
+        fn.playAlarmTone("confirm");
+      }
+      fn.renderTswEbula(state.data && state.data.games && state.data.games.tsw);
+    };
+
     const doToggleDir = () => {
       const tswCfg = state.game.tsw;
       const cur = tswCfg.manualDirection || tswCfg.direction || "asc";
@@ -248,6 +258,9 @@
     }
     if ($("btn-menu-swap")) {
       $("btn-menu-swap").addEventListener("click", doToggleSwapTacho);
+    }
+    if ($("btn-menu-alarms")) {
+      $("btn-menu-alarms").addEventListener("click", doToggleAlarms);
     }
 
     $("btn-mfd-sup-mode").addEventListener("click", doCycleSupMode);
@@ -509,6 +522,34 @@
       });
     });
 
+    document.querySelectorAll("#seg-ebula-alarms .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#seg-ebula-alarms .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const isOn = btn.dataset.alarms === "1";
+        if ($("ebula-alarm-options")) $("ebula-alarm-options").classList.toggle("is-muted", !isOn);
+        if (isOn && typeof fn.unlockAlarmAudio === "function") fn.unlockAlarmAudio();
+      });
+    });
+
+    if ($("inp-ebula-alarm-vol")) {
+      $("inp-ebula-alarm-vol").addEventListener("input", () => {
+        const vol = Math.max(0, Math.min(100, Number($("inp-ebula-alarm-vol").value || 70)));
+        if ($("ebula-alarm-vol-val")) $("ebula-alarm-vol-val").textContent = `${vol}%`;
+      });
+    }
+
+    document.querySelectorAll("#ebula-alarm-options [data-alarm-test]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (typeof fn.unlockAlarmAudio === "function") fn.unlockAlarmAudio();
+        const prevVol = state.config.ebulaAlarmVolume;
+        const sliderVol = $("inp-ebula-alarm-vol") ? Number($("inp-ebula-alarm-vol").value || 70) : 70;
+        state.config.ebulaAlarmVolume = sliderVol;
+        if (typeof fn.playAlarmTone === "function") fn.playAlarmTone(btn.dataset.alarmTest);
+        state.config.ebulaAlarmVolume = prevVol;
+      });
+    });
+
     const pakBrowseBtn = $("btn-tsw-pak-browse");
     const pakResetBtn = $("btn-tsw-pak-reset");
     const pakDirInp = $("inp-tsw-pak-dir");
@@ -655,6 +696,19 @@
       document.querySelectorAll("#seg-ebula-swap-tacho .seg-btn").forEach((b) => {
         b.classList.toggle("active", (b.dataset.swaptacho === "1") === swapTachoOn);
       });
+      const alarmsOn = Boolean(cfg.ebulaAlarmsEnabled);
+      document.querySelectorAll("#seg-ebula-alarms .seg-btn").forEach((b) => {
+        b.classList.toggle("active", (b.dataset.alarms === "1") === alarmsOn);
+      });
+      if ($("ebula-alarm-options")) $("ebula-alarm-options").classList.toggle("is-muted", !alarmsOn);
+      const alarmVol = Math.max(0, Math.min(100, Number(cfg.ebulaAlarmVolume != null ? cfg.ebulaAlarmVolume : 70)));
+      if ($("inp-ebula-alarm-vol")) $("inp-ebula-alarm-vol").value = String(alarmVol);
+      if ($("ebula-alarm-vol-val")) $("ebula-alarm-vol-val").textContent = `${alarmVol}%`;
+      if ($("chk-alarm-overspeed")) $("chk-alarm-overspeed").checked = cfg.ebulaAlarmOverspeed !== false;
+      if ($("chk-alarm-signal")) $("chk-alarm-signal").checked = cfg.ebulaAlarmSignal !== false;
+      if ($("chk-alarm-doors")) $("chk-alarm-doors").checked = cfg.ebulaAlarmDoors !== false;
+      if ($("chk-alarm-protection")) $("chk-alarm-protection").checked = cfg.ebulaAlarmProtection !== false;
+      if ($("chk-alarm-speeddrop")) $("chk-alarm-speeddrop").checked = cfg.ebulaAlarmSpeedDrop !== false;
       if ($("inp-tsw-pak-dir")) $("inp-tsw-pak-dir").value = cfg.tswPakDir || "";
       if ($("tsw-pak-dir-hint")) $("tsw-pak-dir-hint").textContent = H.t("tsw.settings.pakDirHint");
     },
@@ -662,11 +716,19 @@
       const activeGameBtn = document.querySelector("#seg-game-mode .seg-btn.active");
       const activeAutoPakBtn = document.querySelector("#seg-ebula-autopak .seg-btn.active");
       const activeSwapTachoBtn = document.querySelector("#seg-ebula-swap-tacho .seg-btn.active");
+      const activeAlarmsBtn = document.querySelector("#seg-ebula-alarms .seg-btn.active");
       const out = {
         gameMode: activeGameBtn ? activeGameBtn.dataset.gmode : "auto",
         tswPort: Number($("inp-tsw-port") ? $("inp-tsw-port").value : 31270) || 31270,
         ebulaAutoPak: activeAutoPakBtn ? (activeAutoPakBtn.dataset.autopak === "1") : true,
         ebulaSwapTacho: activeSwapTachoBtn ? (activeSwapTachoBtn.dataset.swaptacho === "1") : Boolean(state.config.ebulaSwapTacho),
+        ebulaAlarmsEnabled: activeAlarmsBtn ? (activeAlarmsBtn.dataset.alarms === "1") : Boolean(state.config.ebulaAlarmsEnabled),
+        ebulaAlarmVolume: $("inp-ebula-alarm-vol") ? Math.max(0, Math.min(100, Number($("inp-ebula-alarm-vol").value || 70))) : 70,
+        ebulaAlarmOverspeed: $("chk-alarm-overspeed") ? Boolean($("chk-alarm-overspeed").checked) : true,
+        ebulaAlarmSignal: $("chk-alarm-signal") ? Boolean($("chk-alarm-signal").checked) : true,
+        ebulaAlarmDoors: $("chk-alarm-doors") ? Boolean($("chk-alarm-doors").checked) : true,
+        ebulaAlarmProtection: $("chk-alarm-protection") ? Boolean($("chk-alarm-protection").checked) : true,
+        ebulaAlarmSpeedDrop: $("chk-alarm-speeddrop") ? Boolean($("chk-alarm-speeddrop").checked) : true,
         tswPakDir: $("inp-tsw-pak-dir") ? $("inp-tsw-pak-dir").value.trim() : "",
       };
       const k = $("inp-tsw-key") ? $("inp-tsw-key").value.trim() : "";

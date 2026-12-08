@@ -281,6 +281,19 @@
       });
     }
 
+    if (typeof fn.onAlarmTelemetryTick === "function") {
+      fn.onAlarmTelemetryTick({
+        tsw,
+        rawTsw,
+        activeRoute,
+        curLimit,
+        upcoming,
+        isDemo: isDemoMode,
+        effectiveInCab,
+        autoSifaOn,
+      });
+    }
+
     if (curPage === "api") {
       fn.renderEbulaDiagnostics({ rawTsw, tswCfg, activeDir, autoSifaOn });
     }

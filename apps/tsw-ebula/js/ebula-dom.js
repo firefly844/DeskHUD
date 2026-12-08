@@ -499,6 +499,12 @@
       mSwap.textContent = swapTacho ? H.t("tsw.menu.swapLeft") : H.t("tsw.menu.swapRight");
       mSwap.className = `menu-val ${swapTacho ? "is-accent" : ""}`;
     }
+    const alarmsOn = Boolean(state.config.ebulaAlarmsEnabled);
+    const mAlarms = $("menu-val-alarms");
+    if (mAlarms) {
+      mAlarms.textContent = alarmsOn ? H.t("tsw.common.on") : H.t("tsw.common.off");
+      mAlarms.className = `menu-val ${alarmsOn ? "is-on" : ""}`;
+    }
 
     // Sync context-aware 10-Key DB MFD Softkey Bar (1-9, 0)
     const setSk = (num, label, cls = "") => {
