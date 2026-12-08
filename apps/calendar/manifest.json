@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "id": "calendar",
+  "name": "Kalender & Agenda",
+  "description": "Termine über iCal (.ics)-Abos & lokale Einträge mit Mini-Monat und Countdown",
+  "version": "1.0.0",
+  "order": 40,
+  "slot": "main",
+  "layoutWeight": 1.15,
+  "railFlex": "1 1 0",
+  "capabilities": [],
+  "backends": ["backend.ps1"],
+  "topbar": "",
+  "view": "view.html",
+  "settings": "settings.html",
+  "styles": ["styles.css"],
+  "scripts": ["app.js"],
+  "defaultEnabled": true
+}

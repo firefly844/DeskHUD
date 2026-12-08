@@ -1,0 +1,124 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "niddertalbahn",
+    "serviceKey":  "niddertalbahn",
+    "group":  "NTB",
+    "folder":  "niddertalbahn",
+    "folderLabel":  "Niddertalbahn: Bad Vilbel – Stockheim (Oberhess)",
+    "nodes":  [
+                  {
+                      "id":  "bad-vilbel",
+                      "label":  "Bad Vilbel",
+                      "lat":  50.188741,
+                      "lon":  8.740056,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "nidderau",
+                      "label":  "Nidderau",
+                      "lat":  50.230547,
+                      "lon":  8.88079,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "glauburg-stockheim",
+                      "label":  "Glauburg-Stockheim",
+                      "lat":  50.327178,
+                      "lon":  9.009997,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "BadVilbel",
+                      "label":  "BadVilbel",
+                      "lat":  50.18997,
+                      "lon":  8.74019,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Stockheim",
+                      "label":  "Stockheim",
+                      "lat":  50.32622,
+                      "lon":  9.01082,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "HeldenbergenWindecken",
+                      "label":  "HeldenbergenWindecken",
+                      "lat":  50.23092,
+                      "lon":  8.88044,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Altenstadt",
+                      "label":  "Altenstadt",
+                      "lat":  50.28329,
+                      "lon":  8.94309,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Altenstadt--Hess",
+                      "label":  "Altenstadt (Hess)",
+                      "lat":  50.28327,
+                      "lon":  8.94396,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Heldenbergern-Windecken",
+                      "label":  "Heldenbergern-Windecken",
+                      "lat":  50.25672,
+                      "lon":  8.91841,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Eichen--Nidder",
+                      "label":  "Eichen (Nidder)",
+                      "lat":  50.25662,
+                      "lon":  8.9184,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Budesheim",
+                      "label":  "Budesheim",
+                      "lat":  50.19316,
+                      "lon":  8.80933,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Niederdorfelden",
+                      "label":  "Niederdorfelden",
+                      "lat":  50.19338,
+                      "lon":  8.81066,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-niddertalbahn-bad-vilbel-nidderau",
+                     "seg-niddertalbahn-nidderau-glauburg-stock"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-niddertalbahn",
+                      "serviceKey":  "niddertalbahn",
+                      "group":  "NTB",
+                      "folderLabel":  "Niddertalbahn: Bad Vilbel – Stockheim (Oberhess)",
+                      "name":  "Niddertalbahn: Bad Vilbel – Stockheim (Oberhess)",
+                      "route":  "Bad Vilbel – Stockheim (Oberhess)",
+                      "trainNumber":  "RB34",
+                      "br":  "PZB",
+                      "vmax":  80,
+                      "serviceCount":  47,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-niddertalbahn-bad-vilbel-nidderau",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-niddertalbahn-nidderau-glauburg-stock",
+                                           "dir":  "asc"
+                                       }
+                                   ],
+                      "era":  "historical",
+                      "year":  1992
+                  }
+              ]
+}

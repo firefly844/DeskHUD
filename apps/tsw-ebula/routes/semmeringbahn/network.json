@@ -1,0 +1,132 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "semmeringbahn",
+    "serviceKey":  "semmeringbahn",
+    "group":  "SEM",
+    "folder":  "semmeringbahn",
+    "folderLabel":  "Semmeringbahn: Wiener Neustadt – Mürzzuschlag",
+    "nodes":  [
+                  {
+                      "id":  "eichberg",
+                      "label":  "Eichberg",
+                      "lat":  47.665,
+                      "lon":  15.8825,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "muerzzuschlag",
+                      "label":  "Mürzzuschlag",
+                      "lat":  47.6054,
+                      "lon":  15.6762,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "ternitz",
+                      "label":  "Ternitz",
+                      "lat":  47.7175,
+                      "lon":  16.0345,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "wiener-neustadt-hbf",
+                      "label":  "Wiener Neustadt Hbf",
+                      "lat":  47.8112,
+                      "lon":  16.2337,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "semmering",
+                      "label":  "Semmering",
+                      "lat":  47.6388,
+                      "lon":  15.83,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "WienerNeustadt",
+                      "label":  "WienerNeustadt",
+                      "lat":  47.80871,
+                      "lon":  16.23293,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Murzzuschlag",
+                      "label":  "Murzzuschlag",
+                      "lat":  47.61633,
+                      "lon":  15.74806,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Wiener-Neustadt",
+                      "label":  "Wiener Neustadt",
+                      "lat":  47.80944,
+                      "lon":  16.23277,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Payerbach-Reichenau",
+                      "label":  "Payerbach-Reichenau",
+                      "lat":  47.69612,
+                      "lon":  15.86314,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Gloggnitz",
+                      "label":  "Gloggnitz",
+                      "lat":  47.67778,
+                      "lon":  15.94319,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Neunkirchen-N",
+                      "label":  "Neunkirchen NÖ",
+                      "lat":  47.73174,
+                      "lon":  16.08614,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Neunkirchen-NO",
+                      "label":  "Neunkirchen NO",
+                      "lat":  47.73217,
+                      "lon":  16.08738,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-semmeringbahn-wiener-neustad-ternitz",
+                     "seg-semmeringbahn-ternitz-eichberg",
+                     "seg-semmeringbahn-eichberg-semmering",
+                     "seg-semmeringbahn-semmering-muerzzuschlag"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-semmeringbahn",
+                      "serviceKey":  "semmeringbahn",
+                      "group":  "SEM",
+                      "folderLabel":  "Semmeringbahn: Wiener Neustadt – Mürzzuschlag",
+                      "name":  "Semmeringbahn: Wiener Neustadt – Mürzzuschlag",
+                      "route":  "Wiener Neustadt Hbf – Mürzzuschlag",
+                      "trainNumber":  "SEM",
+                      "br":  "PZB",
+                      "vmax":  160,
+                      "serviceCount":  91,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-semmeringbahn-wiener-neustad-ternitz",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-semmeringbahn-ternitz-eichberg",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-semmeringbahn-eichberg-semmering",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-semmeringbahn-semmering-muerzzuschlag",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

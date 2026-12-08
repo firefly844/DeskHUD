@@ -1,0 +1,12 @@
+{
+  "id": "_default",
+  "name": "Standard-Ansagepaket (Fallback)",
+  "description": "Globale Standard-Gongs und Phrasen (Fallback für alle Strecken-Pakete)",
+  "dlcIds": [],
+  "routeIds": [],
+  "defaultGong": "",
+  "stationMap": {},
+  "phrases": {},
+  "trueTermini": [],
+  "notTermini": []
+}

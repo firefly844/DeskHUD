@@ -1,0 +1,141 @@
+{
+    "segmentId":  "seg-bahnstrecke-leip-dahlen-oschatz",
+    "fromNode":  "Dahlen",
+    "toNode":  "Oschatz",
+    "lengthKm":  9.3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.35037,
+                        "lon":  13.006,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Dahlen",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.35037,
+                        "ormLon":  13.006,
+                        "stationType":  "Bf",
+                        "ds100":  "LDA",
+                        "bfNegM":  872,
+                        "bfPosM":  1586,
+                        "platformLenM":  140,
+                        "sidingLenM":  590
+                    },
+                    {
+                        "km":  6.5,
+                        "lat":  51.31683,
+                        "lon":  13.08379,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig 5A1/5A2",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.31683,
+                        "ormLon":  13.08379,
+                        "ref":  "5A1/5A2"
+                    },
+                    {
+                        "km":  7.8,
+                        "lat":  51.31176,
+                        "lon":  13.10581,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Oschatz",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.31176,
+                        "ormLon":  13.10581,
+                        "ref":  "5N1–P"
+                    },
+                    {
+                        "km":  8.2,
+                        "lat":  51.31402,
+                        "lon":  13.10869,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Oschatz",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.31402,
+                        "ormLon":  13.10869
+                    },
+                    {
+                        "km":  8.9,
+                        "lat":  51.31054,
+                        "lon":  13.1177,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Oschatz",
+                        "detail":  "Einfahrsignal (5F1/5F2)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.31054,
+                        "ormLon":  13.1177,
+                        "ref":  "5F1/5F2"
+                    },
+                    {
+                        "km":  9.3,
+                        "lat":  51.30914,
+                        "lon":  13.12247,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Oschatz",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.30914,
+                        "ormLon":  13.12247,
+                        "stationType":  "Bf",
+                        "ds100":  "DOT L",
+                        "bfNegM":  1574,
+                        "bfPosM":  810,
+                        "sidingLenM":  780
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  9.3,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  44.639
+                                            },
+                                            {
+                                                "t":  0.82,
+                                                "v":  45.4
+                                            },
+                                            {
+                                                "t":  3.03,
+                                                "v":  47.6
+                                            },
+                                            {
+                                                "t":  5.22,
+                                                "v":  49.8
+                                            },
+                                            {
+                                                "t":  8,
+                                                "v":  52.6
+                                            },
+                                            {
+                                                "t":  9.3,
+                                                "v":  54.015
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  9.3,
+                          "system":  "LZB"
+                      }
+                  ]
+}

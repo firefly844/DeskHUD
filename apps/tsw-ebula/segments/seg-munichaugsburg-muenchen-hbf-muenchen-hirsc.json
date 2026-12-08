@@ -1,0 +1,137 @@
+{
+    "segmentId":  "seg-munichaugsburg-muenchen-hbf-muenchen-hirsc",
+    "fromNode":  "München Hbf",
+    "toNode":  "München-Hirschgarten",
+    "lengthKm":  3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  48.14023,
+                        "lon":  11.55999,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "München Hbf",
+                        "detail":  "Bf · Fernbahn",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.14023,
+                        "ormLon":  11.55999,
+                        "stationType":  "Bf",
+                        "ds100":  "MH",
+                        "bfNegM":  1161,
+                        "bfPosM":  868,
+                        "platformLenM":  420,
+                        "sidingLenM":  310,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  0,
+                        "lat":  48.1417,
+                        "lon":  11.55828,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig München Hbf",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  48.1417,
+                        "ormLon":  11.55828,
+                        "ref":  "31/32/33"
+                    },
+                    {
+                        "km":  0.3,
+                        "lat":  48.14097,
+                        "lon":  11.56112,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk",
+                        "detail":  "Selbstblocksignal-Standort",
+                        "tag":  "Sbk",
+                        "grad":  0,
+                        "ormLat":  48.14097,
+                        "ormLon":  11.56112,
+                        "ref":  "621–672"
+                    },
+                    {
+                        "km":  0.8,
+                        "lat":  48.1425,
+                        "lon":  11.5638,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig München Hbf",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  48.1425,
+                        "ormLon":  11.5638
+                    },
+                    {
+                        "km":  1.6,
+                        "lat":  48.14475,
+                        "lon":  11.56777,
+                        "vmax":  130,
+                        "kind":  "station",
+                        "label":  "München Donnersbergerbrücke",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.14475,
+                        "ormLon":  11.56777,
+                        "stationType":  "Bf",
+                        "ds100":  "MH",
+                        "bfNegM":  1070,
+                        "bfPosM":  928,
+                        "platformLenM":  210
+                    },
+                    {
+                        "km":  2.6,
+                        "lat":  48.14472,
+                        "lon":  11.55576,
+                        "vmax":  110,
+                        "kind":  "speed",
+                        "label":  "Vmax 110 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  48.14472,
+                        "ormLon":  11.55576
+                    },
+                    {
+                        "km":  3,
+                        "lat":  48.14524,
+                        "lon":  11.54955,
+                        "vmax":  130,
+                        "kind":  "station",
+                        "label":  "München-Hirschgarten",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  48.14524,
+                        "ormLon":  11.54955,
+                        "stationType":  "Hp",
+                        "ds100":  "MH",
+                        "platformLenM":  210
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0.08,
+                            "tMax":  3,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0.08,
+                                                "v":  0
+                                            },
+                                            {
+                                                "t":  3,
+                                                "v":  1.788
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

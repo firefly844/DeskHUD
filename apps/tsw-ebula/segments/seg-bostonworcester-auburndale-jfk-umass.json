@@ -1,0 +1,263 @@
+{
+    "segmentId":  "seg-bostonworcester-auburndale-jfk-umass",
+    "fromNode":  "Auburndale",
+    "toNode":  "JFK/UMASS",
+    "lengthKm":  21.3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  42.34949,
+                        "lon":  -71.25059,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Auburndale",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.34949,
+                        "ormLon":  -71.25059
+                    },
+                    {
+                        "km":  1.6,
+                        "lat":  42.3511,
+                        "lon":  -71.23126,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "West Newton",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.3511,
+                        "ormLon":  -71.23126
+                    },
+                    {
+                        "km":  3.7,
+                        "lat":  42.35438,
+                        "lon":  -71.20612,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Newtonville",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.35438,
+                        "ormLon":  -71.20612
+                    },
+                    {
+                        "km":  9.1,
+                        "lat":  42.3589,
+                        "lon":  -71.14013,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Boston Landing",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.3589,
+                        "ormLon":  -71.14013
+                    },
+                    {
+                        "km":  11.5,
+                        "lat":  42.35253,
+                        "lon":  -71.11327,
+                        "vmax":  70,
+                        "kind":  "speed",
+                        "label":  "Vmax 70 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  42.35253,
+                        "ormLon":  -71.11327
+                    },
+                    {
+                        "km":  12.6,
+                        "lat":  42.3484,
+                        "lon":  -71.09953,
+                        "vmax":  65,
+                        "kind":  "station",
+                        "label":  "Lansdowne",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.3484,
+                        "ormLon":  -71.09953
+                    },
+                    {
+                        "km":  13,
+                        "lat":  42.3484,
+                        "lon":  -71.09636,
+                        "vmax":  50,
+                        "kind":  "speed",
+                        "label":  "Vmax 50 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  42.3484,
+                        "ormLon":  -71.09636
+                    },
+                    {
+                        "km":  14.1,
+                        "lat":  42.33769,
+                        "lon":  -71.08923,
+                        "vmax":  127,
+                        "kind":  "station",
+                        "label":  "Ruggles",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.33769,
+                        "ormLon":  -71.08923
+                    },
+                    {
+                        "km":  15.3,
+                        "lat":  42.34693,
+                        "lon":  -71.07726,
+                        "vmax":  95,
+                        "kind":  "speed",
+                        "label":  "Vmax 95 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  42.34693,
+                        "ormLon":  -71.07726
+                    },
+                    {
+                        "km":  15.7,
+                        "lat":  42.34782,
+                        "lon":  -71.07473,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Boston Back Bay",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.34782,
+                        "ormLon":  -71.07473
+                    },
+                    {
+                        "km":  16.1,
+                        "lat":  42.34801,
+                        "lon":  -71.07281,
+                        "vmax":  50,
+                        "kind":  "speed",
+                        "label":  "Vmax 50 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  42.34801,
+                        "ormLon":  -71.07281
+                    },
+                    {
+                        "km":  17.3,
+                        "lat":  42.35022,
+                        "lon":  -71.05567,
+                        "vmax":  50,
+                        "kind":  "station",
+                        "label":  "Boston South Station",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.35022,
+                        "ormLon":  -71.05567
+                    },
+                    {
+                        "km":  17.7,
+                        "lat":  42.3462,
+                        "lon":  -71.06159,
+                        "vmax":  50,
+                        "kind":  "speed",
+                        "label":  "Vmax 50 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  42.3462,
+                        "ormLon":  -71.06159
+                    },
+                    {
+                        "km":  18.6,
+                        "lat":  42.33505,
+                        "lon":  -71.06025,
+                        "vmax":  65,
+                        "kind":  "speed",
+                        "label":  "Vmax 65 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  42.33505,
+                        "ormLon":  -71.06025
+                    },
+                    {
+                        "km":  19.5,
+                        "lat":  42.33319,
+                        "lon":  -71.05999,
+                        "vmax":  80,
+                        "kind":  "speed",
+                        "label":  "Vmax 80 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  42.33319,
+                        "ormLon":  -71.05999
+                    },
+                    {
+                        "km":  19.9,
+                        "lat":  42.32815,
+                        "lon":  -71.06614,
+                        "vmax":  65,
+                        "kind":  "station",
+                        "label":  "Newmarket",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.32815,
+                        "ormLon":  -71.06614
+                    },
+                    {
+                        "km":  20.3,
+                        "lat":  42.32664,
+                        "lon":  -71.05772,
+                        "vmax":  80,
+                        "kind":  "speed",
+                        "label":  "Vmax 80 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  42.32664,
+                        "ormLon":  -71.05772
+                    },
+                    {
+                        "km":  21.3,
+                        "lat":  42.32062,
+                        "lon":  -71.05318,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "JFK/UMASS",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.32062,
+                        "ormLon":  -71.05318
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  21.3,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  49.5
+                                            },
+                                            {
+                                                "t":  21.3,
+                                                "v":  70.8
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

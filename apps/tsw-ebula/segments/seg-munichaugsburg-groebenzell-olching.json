@@ -1,0 +1,82 @@
+{
+    "segmentId":  "seg-munichaugsburg-groebenzell-olching",
+    "fromNode":  "Gröbenzell",
+    "toNode":  "Olching",
+    "lengthKm":  3.4,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  48.19284,
+                        "lon":  11.40115,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Gröbenzell",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.19284,
+                        "ormLon":  11.40115,
+                        "stationType":  "Bf",
+                        "ds100":  "MGRZ"
+                    },
+                    {
+                        "km":  2.5,
+                        "lat":  48.2037,
+                        "lon":  11.37186,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Üst Olching",
+                        "detail":  "Überleitstelle · Fernbahn",
+                        "tag":  "Üst",
+                        "grad":  0,
+                        "ormLat":  48.2037,
+                        "ormLon":  11.37186
+                    },
+                    {
+                        "km":  3.4,
+                        "lat":  48.20761,
+                        "lon":  11.36131,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Olching",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.20761,
+                        "ormLon":  11.36131,
+                        "stationType":  "Bf",
+                        "ds100":  "MOL",
+                        "bfNegM":  1408,
+                        "bfPosM":  1247
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  3.4,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  13.773
+                                            },
+                                            {
+                                                "t":  1.26,
+                                                "v":  15
+                                            },
+                                            {
+                                                "t":  3.4,
+                                                "v":  16.953
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  3.4,
+                          "system":  "LZB"
+                      }
+                  ]
+}

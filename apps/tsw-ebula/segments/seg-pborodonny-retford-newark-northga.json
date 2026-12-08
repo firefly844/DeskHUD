@@ -1,0 +1,40 @@
+{
+    "segmentId":  "seg-pborodonny-retford-newark-northga",
+    "fromNode":  "Retford",
+    "toNode":  "Newark Northgate",
+    "lengthKm":  27.6,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  53.31132,
+                        "lon":  -1.02924,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Retford",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.31132,
+                        "ormLon":  -1.02924
+                    },
+                    {
+                        "km":  27.6,
+                        "lat":  53.08069,
+                        "lon":  -0.87587,
+                        "vmax":  65,
+                        "kind":  "station",
+                        "label":  "Newark Northgate",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.08069,
+                        "ormLon":  -0.87587
+                    }
+                ],
+    "vzgSegments":  [
+
+                    ],
+    "protZones":  [
+
+                  ]
+}

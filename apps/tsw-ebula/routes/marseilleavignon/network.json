@@ -1,0 +1,73 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "marseilleavignon",
+    "serviceKey":  "marseilleavignon",
+    "group":  "LGV",
+    "folder":  "marseilleavignon",
+    "folderLabel":  "LGV Méditerranée: Marseille-Saint-Charles – Avignon TGV",
+    "nodes":  [
+                  {
+                      "id":  "marseille-saint-charles",
+                      "label":  "Marseille-Saint-Charles",
+                      "lat":  43.303206,
+                      "lon":  5.381042,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "aix-en-provence-tgv",
+                      "label":  "Aix-en-Provence TGV",
+                      "lat":  43.455108,
+                      "lon":  5.317324,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Marseille-Saint-Charles-D",
+                      "label":  "Marseille Saint-Charles D",
+                      "lat":  43.30488,
+                      "lon":  5.38404,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Avignon",
+                      "label":  "Avignon",
+                      "lat":  43.92158,
+                      "lon":  4.78711,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Avignon-TGV",
+                      "label":  "Avignon TGV",
+                      "lat":  43.9215,
+                      "lon":  4.7867,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-marseilleavignon-marseille-sain-aix-en-provenc",
+                     "seg-marseilleavignon-aix-en-provenc-avignon-tgv"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-marseilleavignon",
+                      "serviceKey":  "marseilleavignon",
+                      "group":  "LGV",
+                      "folderLabel":  "LGV Méditerranée: Marseille-Saint-Charles – Avignon TGV",
+                      "name":  "LGV Méditerranée: Marseille-Saint-Charles – Avignon TGV",
+                      "route":  "Marseille-Saint-Charles – Avignon TGV",
+                      "trainNumber":  "TGV",
+                      "br":  "TVM430 / KVB",
+                      "vmax":  300,
+                      "serviceCount":  44,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-marseilleavignon-marseille-sain-aix-en-provenc",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-marseilleavignon-aix-en-provenc-avignon-tgv",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

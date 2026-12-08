@@ -1,0 +1,73 @@
+{
+    "segmentId":  "seg-hamburglubeck-ahrendsburg-ga-ahrensburg",
+    "fromNode":  "Ahrendsburg-Gartenholz",
+    "toNode":  "Ahrensburg",
+    "lengthKm":  2.4,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  53.6853,
+                        "lon":  10.23014,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Ahrendsburg-Gartenholz",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.6853,
+                        "ormLon":  10.23014
+                    },
+                    {
+                        "km":  2,
+                        "lat":  53.66728,
+                        "lon":  10.21852,
+                        "vmax":  140,
+                        "kind":  "speed",
+                        "label":  "Vmax 140 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  53.66728,
+                        "ormLon":  10.21852
+                    },
+                    {
+                        "km":  2.4,
+                        "lat":  53.66579,
+                        "lon":  10.21493,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Ahrensburg",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.66579,
+                        "ormLon":  10.21493,
+                        "stationType":  "Bf",
+                        "ds100":  "AAHR",
+                        "bfNegM":  790,
+                        "bfPosM":  713,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  2.4,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  41.111
+                                            },
+                                            {
+                                                "t":  2.4,
+                                                "v":  43.504
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

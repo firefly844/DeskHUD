@@ -1,0 +1,71 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "sfsnurnbergingolstadt",
+    "serviceKey":  "sfsnurnbergingolstadt",
+    "group":  "NIM",
+    "folder":  "sfs-nurnbergingolstadt",
+    "folderLabel":  "Schnellfahrstrecke: Nürnberg Hbf – Ingolstadt Hbf",
+    "nodes":  [
+                  {
+                      "id":  "nuernberg-hbf",
+                      "label":  "Nürnberg Hbf",
+                      "lat":  49.445253,
+                      "lon":  11.082294,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "allersberg",
+                      "label":  "Allersberg (Rothsee)",
+                      "lat":  49.261824,
+                      "lon":  11.212626,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "ingolstadt-hbf",
+                      "label":  "Ingolstadt Hbf",
+                      "lat":  48.74443,
+                      "lon":  11.437353,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "kinding",
+                      "label":  "Kinding (Altmühltal)",
+                      "lat":  48.991434,
+                      "lon":  11.378241,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-sfsnurnbergingol-nuernberg-hbf-allersberg",
+                     "seg-sfsnurnbergingol-allersberg-kinding",
+                     "seg-sfsnurnbergingol-kinding-ingolstadt-hbf"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-sfs-nurnbergingolstadt",
+                      "serviceKey":  "sfsnurnbergingolstadt",
+                      "group":  "NIM",
+                      "folderLabel":  "Schnellfahrstrecke: Nürnberg Hbf – Ingolstadt Hbf",
+                      "name":  "Schnellfahrstrecke: Nürnberg Hbf – Ingolstadt Hbf",
+                      "route":  "Nürnberg Hbf – Ingolstadt Hbf",
+                      "trainNumber":  "ICE",
+                      "br":  "LZB / ETCS / PZB",
+                      "vmax":  300,
+                      "serviceCount":  0,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-sfsnurnbergingol-nuernberg-hbf-allersberg",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-sfsnurnbergingol-allersberg-kinding",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-sfsnurnbergingol-kinding-ingolstadt-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

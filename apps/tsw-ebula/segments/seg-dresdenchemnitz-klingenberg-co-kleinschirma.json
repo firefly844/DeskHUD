@@ -1,0 +1,194 @@
+{
+    "segmentId":  "seg-dresdenchemnitz-klingenberg-co-kleinschirma",
+    "fromNode":  "Klingenberg-Colmnitz",
+    "toNode":  "Kleinschirma",
+    "lengthKm":  16.3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.91721,
+                        "lon":  13.50454,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Klingenberg-Colmnitz",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.91721,
+                        "ormLon":  13.50454,
+                        "stationType":  "Bf",
+                        "ds100":  "DKC",
+                        "bfNegM":  966,
+                        "bfPosM":  806,
+                        "platformLenM":  115,
+                        "sidingLenM":  770
+                    },
+                    {
+                        "km":  5,
+                        "lat":  50.89342,
+                        "lon":  13.44344,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Niederbobritzsch",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.89342,
+                        "ormLon":  13.44344,
+                        "stationType":  "Hp",
+                        "ds100":  "DNBO"
+                    },
+                    {
+                        "km":  7.6,
+                        "lat":  50.90017,
+                        "lon":  13.40354,
+                        "vmax":  90,
+                        "kind":  "speed",
+                        "label":  "Vmax 90 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.90017,
+                        "ormLon":  13.40354
+                    },
+                    {
+                        "km":  8.7,
+                        "lat":  50.8985,
+                        "lon":  13.39178,
+                        "vmax":  70,
+                        "kind":  "station",
+                        "label":  "Muldenhütten",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.8985,
+                        "ormLon":  13.39178,
+                        "stationType":  "Hp",
+                        "ds100":  "DMH",
+                        "platformLenM":  120
+                    },
+                    {
+                        "km":  9,
+                        "lat":  50.89919,
+                        "lon":  13.38633,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 5426/5428",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  50.89919,
+                        "ormLon":  13.38633,
+                        "ref":  "5426/5428"
+                    },
+                    {
+                        "km":  9.9,
+                        "lat":  50.89936,
+                        "lon":  13.37109,
+                        "vmax":  100,
+                        "kind":  "speed",
+                        "label":  "Vmax 100 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.89936,
+                        "ormLon":  13.37109
+                    },
+                    {
+                        "km":  11.9,
+                        "lat":  50.90204,
+                        "lon":  13.34706,
+                        "vmax":  100,
+                        "kind":  "station",
+                        "label":  "Freiberg (Sachs)",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.90204,
+                        "ormLon":  13.34706,
+                        "stationType":  "Bf",
+                        "ds100":  "DFR",
+                        "bfNegM":  1650,
+                        "bfPosM":  1082,
+                        "sidingLenM":  820
+                    },
+                    {
+                        "km":  15.2,
+                        "lat":  50.8968,
+                        "lon":  13.30073,
+                        "vmax":  120,
+                        "kind":  "speed",
+                        "label":  "Vmax 120 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.8968,
+                        "ormLon":  13.30073
+                    },
+                    {
+                        "km":  16.3,
+                        "lat":  50.89701,
+                        "lon":  13.28491,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Kleinschirma",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.89701,
+                        "ormLon":  13.28491,
+                        "stationType":  "Hp",
+                        "ds100":  "DKMA",
+                        "platformLenM":  150
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  16.3,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  25.652
+                                            },
+                                            {
+                                                "t":  1.07,
+                                                "v":  26.8
+                                            },
+                                            {
+                                                "t":  3.12,
+                                                "v":  29
+                                            },
+                                            {
+                                                "t":  5.31,
+                                                "v":  30.8
+                                            },
+                                            {
+                                                "t":  9.14,
+                                                "v":  36.8
+                                            },
+                                            {
+                                                "t":  11.34,
+                                                "v":  39.2
+                                            },
+                                            {
+                                                "t":  12.7,
+                                                "v":  40.8
+                                            },
+                                            {
+                                                "t":  16.3,
+                                                "v":  43.458
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  16.3,
+                          "system":  "GNT"
+                      }
+                  ]
+}

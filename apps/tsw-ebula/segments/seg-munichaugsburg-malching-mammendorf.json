@@ -1,0 +1,72 @@
+{
+    "segmentId":  "seg-munichaugsburg-malching-mammendorf",
+    "fromNode":  "Malching (Oberbayern)",
+    "toNode":  "Mammendorf",
+    "lengthKm":  3.1,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  48.21092,
+                        "lon":  11.24133,
+                        "vmax":  230,
+                        "kind":  "station",
+                        "label":  "Malching (Oberbayern)",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  48.21092,
+                        "ormLon":  11.24133,
+                        "stationType":  "Hp",
+                        "ds100":  "MMAG",
+                        "platformLenM":  210
+                    },
+                    {
+                        "km":  3.1,
+                        "lat":  48.21152,
+                        "lon":  11.19907,
+                        "vmax":  230,
+                        "kind":  "station",
+                        "label":  "Mammendorf",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.21152,
+                        "ormLon":  11.19907,
+                        "stationType":  "Bf",
+                        "ds100":  "MMAM",
+                        "bfNegM":  1214,
+                        "bfPosM":  744,
+                        "platformLenM":  260,
+                        "sidingLenM":  690
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  3.1,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  25.96
+                                            },
+                                            {
+                                                "t":  1.41,
+                                                "v":  27.4
+                                            },
+                                            {
+                                                "t":  3.1,
+                                                "v":  29.09
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  3.1,
+                          "system":  "LZB"
+                      }
+                  ]
+}

@@ -1,0 +1,241 @@
+{
+    "segmentId":  "seg-duisburgbochum-muelheim-hbf-essen-hbf",
+    "fromNode":  "Mülheim (Ruhr) Hbf",
+    "toNode":  "Essen Hbf",
+    "lengthKm":  9.6,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.43691,
+                        "lon":  6.88446,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Mülheim (Ruhr) Hbf",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.43691,
+                        "ormLon":  6.88446,
+                        "ds100":  "EMLR",
+                        "bfNegM":  651,
+                        "bfPosM":  859,
+                        "platformLenM":  370,
+                        "sidingLenM":  750
+                    },
+                    {
+                        "km":  0.2,
+                        "lat":  51.43875,
+                        "lon":  6.88796,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Mülheim Hbf",
+                        "detail":  "Zwischensignal (Aks E2)",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  51.43875,
+                        "ormLon":  6.88796,
+                        "ref":  "Aks E2"
+                    },
+                    {
+                        "km":  0.2,
+                        "lat":  51.43694,
+                        "lon":  6.88836,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Mülheim Hbf",
+                        "detail":  "Ausfahrsignal (Aks A1)",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.43694,
+                        "ormLon":  6.88836,
+                        "ref":  "Aks A1"
+                    },
+                    {
+                        "km":  0.4,
+                        "lat":  51.43812,
+                        "lon":  6.89362,
+                        "vmax":  130,
+                        "kind":  "speed",
+                        "label":  "Vmax 130 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.43812,
+                        "ormLon":  6.89362
+                    },
+                    {
+                        "km":  1.9,
+                        "lat":  51.44644,
+                        "lon":  6.91239,
+                        "vmax":  140,
+                        "kind":  "speed",
+                        "label":  "Vmax 160 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.44644,
+                        "ormLon":  6.91239
+                    },
+                    {
+                        "km":  3,
+                        "lat":  51.44798,
+                        "lon":  6.92388,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Üst Mülheim-Heißen",
+                        "detail":  "Überleitstelle · VzG 2158",
+                        "tag":  "Üst",
+                        "grad":  0,
+                        "ormLat":  51.44798,
+                        "ormLon":  6.92388
+                    },
+                    {
+                        "km":  6.1,
+                        "lat":  51.45941,
+                        "lon":  6.96462,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Essen-Frohnhausen",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.45941,
+                        "ormLon":  6.96462,
+                        "stationType":  "Hp",
+                        "ds100":  "EEFO",
+                        "platformLenM":  215
+                    },
+                    {
+                        "km":  7.1,
+                        "lat":  51.45833,
+                        "lon":  6.97863,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Essen West",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.45833,
+                        "ormLon":  6.97863,
+                        "stationType":  "Bf",
+                        "ds100":  "EENW",
+                        "bfNegM":  857,
+                        "bfPosM":  1357,
+                        "sidingLenM":  730
+                    },
+                    {
+                        "km":  8.4,
+                        "lat":  51.45854,
+                        "lon":  6.99925,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.45854,
+                        "ormLon":  6.99925
+                    },
+                    {
+                        "km":  8.6,
+                        "lat":  51.45627,
+                        "lon":  6.99984,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Essen Hbf",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.45627,
+                        "ormLon":  6.99984
+                    },
+                    {
+                        "km":  9.2,
+                        "lat":  51.4542,
+                        "lon":  7.00374,
+                        "vmax":  130,
+                        "kind":  "speed",
+                        "label":  "Vmax 130 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.4542,
+                        "ormLon":  7.00374
+                    },
+                    {
+                        "km":  9.5,
+                        "lat":  51.45458,
+                        "lon":  7.00938,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.45458,
+                        "ormLon":  7.00938,
+                        "ref":  "Wip A1–Wip R2"
+                    },
+                    {
+                        "km":  9.6,
+                        "lat":  51.4549,
+                        "lon":  7.01398,
+                        "vmax":  130,
+                        "kind":  "station",
+                        "label":  "Essen Hbf",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.4549,
+                        "ormLon":  7.01398,
+                        "stationType":  "Bf",
+                        "ds100":  "EE",
+                        "bfNegM":  1369,
+                        "bfPosM":  901,
+                        "platformLenM":  415,
+                        "sidingLenM":  260,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  9.6,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  119.761
+                                            },
+                                            {
+                                                "t":  0.71,
+                                                "v":  120.8
+                                            },
+                                            {
+                                                "t":  2.22,
+                                                "v":  122.2
+                                            },
+                                            {
+                                                "t":  4.19,
+                                                "v":  124.2
+                                            },
+                                            {
+                                                "t":  7.1,
+                                                "v":  127
+                                            },
+                                            {
+                                                "t":  9.2,
+                                                "v":  128.6
+                                            },
+                                            {
+                                                "t":  9.6,
+                                                "v":  129.129
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

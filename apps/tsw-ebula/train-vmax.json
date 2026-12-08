@@ -1,0 +1,57 @@
+{
+  "_info": "Manuelle Zug-Vmax-Bibliothek fuer Xeneon Edge HUD. Aenderungen greifen sofort beim naechsten HUD-Reload (kein Server-Neustart noetig). 'overrides' haben immer Vorrang.",
+  "overrides": {
+    "BR430": 140
+  },
+  "freightRules": [
+    {
+      "name": "Schneller Kombiverkehr (KT / PIC)",
+      "match": "(?:^|[\\s_\\-])(KT|PIC)(?:[\\s_\\-\\d]|$)|intermodal|container",
+      "vmax": 120
+    },
+    {
+      "name": "Regulaerer Gueterzug (DGS / EZ / FZ / GM / GA / Freight)",
+      "match": "(?:^|[\\s_\\-])(DGS|EZ|FZ|GM|GA|GC|CSQ|FIR|GUE|GUET|FRT)(?:[\\s_\\-\\d]|$)|freight|gueter|güter|cargo|coal|tanker|mixed\\s*freight|shunt|rangier",
+      "vmax": 100
+    }
+  ],
+  "trains": [
+    { "id": "br430",    "name": "DB BR 430 (S-Bahn)",                   "match": "(?:BR|DB|ET)[_\\-\\s]*430(?![0-9])|(?<![0-9])430[_\\-](?:A|B|C|M|E|DT)", "vmax": 140, "eraTacho": false, "note": "TSW meldet teils faelschlich 160" },
+    { "id": "br423",    "name": "DB BR 422 / 423 / 424",                "match": "(?:BR|DB|ET)[_\\-\\s]*(422|423|424)(?![0-9])", "vmax": 140, "eraTacho": false },
+    { "id": "br420",    "name": "DB BR 420 (S-Bahn)",                   "match": "(?:BR|DB|ET)[_\\-\\s]*420(?![0-9])", "vmax": 120, "eraTacho": false },
+    { "id": "br425",    "name": "DB BR 425 / 426",                      "match": "(?:BR|DB|ET)[_\\-\\s]*(425|426)(?![0-9])", "vmax": 160, "eraTacho": false },
+    { "id": "br442",    "name": "DB BR 442 (Talent 2)",                 "match": "(?:BR|DB)[_\\-\\s]*(442|1442)(?![0-9])|talent[\\s_\\-]*2", "vmax": 160, "eraTacho": false },
+    { "id": "br462",    "name": "DB BR 462 / 463 (Desiro HC/Mireo)",    "match": "(?:BR|DB)[_\\-\\s]*(462|463)(?![0-9])|desiro[_\\-\\s]*hc|mireo", "vmax": 160, "eraTacho": true, "eraDialMax": 180 },
+    { "id": "br474",    "name": "DB BR 474 / 481",                      "match": "(?:BR|DB)[_\\-\\s]*(474|481)(?![0-9])", "vmax": 100, "eraTacho": false },
+
+    { "id": "br363",    "name": "DB BR 363 / 365 (V60)",                "match": "(?:BR|DB)[_\\-\\s]*(363|365)(?![0-9])|\\bV60\\b", "vmax": 60, "eraTacho": false },
+    { "id": "g6",       "name": "Vossloh G6",                           "match": "vossloh[_\\-\\s]*g6|\\bG6[_\\-\\s]", "vmax": 80, "eraTacho": false },
+    { "id": "br194",    "name": "DB BR 194 / E94",                      "match": "(?:BR|DB|DR)[_\\-\\s]*(194|E94)(?![0-9])|\\bE94(?![0-9])", "vmax": 90, "eraTacho": false },
+    { "id": "br204",    "name": "DB BR 204 / 294",                      "match": "(?:BR|DB|DR)[_\\-\\s]*(204|294)(?![0-9])", "vmax": 100, "eraTacho": false },
+    { "id": "br155",    "name": "DB BR 155",                            "match": "(?:BR|DB|DR)[_\\-\\s]*155(?![0-9])", "vmax": 100, "eraTacho": false },
+    { "id": "br140",    "name": "DB BR 139 / 140",                      "match": "(?:BR|DB)[_\\-\\s]*(139|140)(?![0-9])", "vmax": 110, "eraTacho": false },
+    { "id": "br143",    "name": "DB BR 143",                            "match": "(?:BR|DB|DR)[_\\-\\s]*143(?![0-9])", "vmax": 120, "eraTacho": false },
+    { "id": "br151",    "name": "DB BR 151",                            "match": "(?:BR|DB)[_\\-\\s]*151(?![0-9])", "vmax": 120, "eraTacho": false },
+    { "id": "br232",    "name": "DB BR 232 (Ludmilla)",                 "match": "(?:BR|DB|DR)[_\\-\\s]*232(?![0-9])", "vmax": 120, "eraTacho": false },
+    { "id": "br628",    "name": "DB BR 628 / 642 / 648",                "match": "(?:BR|DB)[_\\-\\s]*(628|642|648)(?![0-9])", "vmax": 120, "eraTacho": false },
+    { "id": "br110",    "name": "DB BR 110 / 115",                      "match": "(?:BR|DB)[_\\-\\s]*(110|115)(?![0-9])", "vmax": 140, "eraTacho": false },
+    { "id": "br187",    "name": "DB BR 186 / 187 (TRAXX 3)",            "match": "(?:BR|DB)[_\\-\\s]*(186|187)(?![0-9])|traxx[_\\-\\s]*3", "vmax": 140, "eraTacho": true, "eraDialMax": 180 },
+    { "id": "br185",    "name": "DB BR 145 / 185 / 189",                "match": "(?:BR|DB)[_\\-\\s]*(145|185|189)(?![0-9])", "vmax": 140, "eraTacho": false },
+    { "id": "br218",    "name": "DB BR 218",                            "match": "(?:BR|DB)[_\\-\\s]*218(?![0-9])", "vmax": 140, "eraTacho": false },
+    { "id": "br146",    "name": "DB BR 111 / 112 / 114 / 146",          "match": "(?:BR|DB)[_\\-\\s]*(111|112|114|146)(?![0-9])", "vmax": 160, "eraTacho": false },
+    { "id": "br612",    "name": "DB BR 612 (RegioSwinger)",             "match": "(?:BR|DB)[_\\-\\s]*612(?![0-9])", "vmax": 160, "eraTacho": false },
+    { "id": "br193",    "name": "Vectron (BR 193)",                     "match": "(?:BR|DB|OEBB|OBB|MRCE|RP)[_\\-\\s]*193(?![0-9])|vectron", "vmax": 200, "eraTacho": true, "eraDialMax": 300 },
+    { "id": "br101",    "name": "DB BR 101 / 120",                      "match": "(?:BR|DB)[_\\-\\s]*(101|120)(?![0-9])", "vmax": 200, "eraTacho": false },
+    { "id": "oebb1216", "name": "OeBB 1216 (Taurus 3 ETCS)",            "match": "(?:BR|DB|OEBB|OBB)[_\\-\\s]*1216(?![0-9])", "vmax": 230, "eraTacho": true, "eraDialMax": 300 },
+    { "id": "br182",    "name": "Taurus (BR 182 / OeBB 1116)",          "match": "(?:BR|DB|OEBB|OBB)[_\\-\\s]*(182|1116)(?![0-9])|taurus", "vmax": 230, "eraTacho": false },
+    { "id": "br411",    "name": "ICE-T (BR 411 / 415)",                 "match": "(?:BR|DB)[_\\-\\s]*(411|415)(?![0-9])|ice[_\\-\\s]*t(?![0-9a-z])", "vmax": 230, "eraTacho": true, "eraDialMax": 300 },
+    { "id": "br412",    "name": "ICE 4 (BR 412)",                       "match": "(?:BR|DB)[_\\-\\s]*412(?![0-9])|ice[_\\-\\s]*4(?![0-9])", "vmax": 265, "eraTacho": true, "eraDialMax": 400 },
+    { "id": "br401",    "name": "ICE 1 (BR 401 LDV/ETCS)",              "match": "(?:BR|DB)[_\\-\\s]*401(?![0-9])|ice[_\\-\\s]*1(?![0-9])", "vmax": 280, "eraTacho": true, "eraDialMax": 400 },
+    { "id": "br403",    "name": "ICE 3 (BR 403 / 406 / 407 / 408)",     "match": "(?:BR|DB)[_\\-\\s]*(403|406|407|408)(?![0-9])|ice[_\\-\\s]*3(?![0-9])", "vmax": 320, "eraTacho": true, "eraDialMax": 400 },
+    { "id": "tgv",      "name": "TGV Duplex",                           "match": "\\btgv\\b|duplex", "vmax": 320, "eraTacho": true, "eraDialMax": 400 },
+
+    { "id": "oebb4024", "name": "OeBB 4024 (Talent 1)",                 "match": "(?:OEBB|OBB)[_\\-\\s]*4024(?![0-9])|(?<![0-9])4024(?![0-9])", "vmax": 140, "eraTacho": false },
+    { "id": "flirt",    "name": "SBB RABe 523 (FLIRT)",                 "match": "rabe[_\\-\\s]*523|(?<![0-9])523(?![0-9])|flirt", "vmax": 160, "eraTacho": true, "eraDialMax": 180 },
+    { "id": "rhb",      "name": "RhB Ge 4/4 / ABe 8/12",                "match": "ge[_\\-\\s]*4|allegra|abe[_\\-\\s]*8", "vmax": 90, "eraTacho": false }
+  ]
+}

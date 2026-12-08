@@ -1,0 +1,100 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "mainspessartbahn",
+    "serviceKey":  "mainspessartbahn",
+    "group":  "MSB",
+    "folder":  "main-spessart-bahn",
+    "folderLabel":  "Main-Spessart Bahn: Aschaffenburg – Gemünden",
+    "nodes":  [
+                  {
+                      "id":  "aschaffenburg-hafen",
+                      "label":  "Aschaffenburg Hafen",
+                      "lat":  49.96965,
+                      "lon":  9.10029,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "aschaffenburg-hbf",
+                      "label":  "Aschaffenburg Hbf",
+                      "lat":  49.98056,
+                      "lon":  9.14599,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "gemuenden",
+                      "label":  "Gemünden",
+                      "lat":  50.04889,
+                      "lon":  9.70131,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "heigenbruecken",
+                      "label":  "Heigenbrücken",
+                      "lat":  50.02714,
+                      "lon":  9.36592,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "partenstein",
+                      "label":  "Partenstein",
+                      "lat":  50.03798,
+                      "lon":  9.52517,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-mainspessartbahn-aschaffenburg-heigenbruecken",
+                     "seg-mainspessartbahn-heigenbruecken-partenstein",
+                     "seg-mainspessartbahn-partenstein-gemuenden",
+                     "seg-mainspessartbahn-aschaffenburg-aschaffenburg"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-mainspessartbahn",
+                      "serviceKey":  "mainspessartbahn",
+                      "group":  "MSB",
+                      "folderLabel":  "Main-Spessart Bahn: Aschaffenburg – Gemünden",
+                      "name":  "Hauptstrecke: Aschaffenburg Hbf – Gemünden (Main)",
+                      "route":  "Aschaffenburg Hbf – Gemünden",
+                      "trainNumber":  "MSB",
+                      "br":  "PZB",
+                      "vmax":  150,
+                      "serviceCount":  96,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-mainspessartbahn-aschaffenburg-heigenbruecken",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mainspessartbahn-heigenbruecken-partenstein",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mainspessartbahn-partenstein-gemuenden",
+                                           "dir":  "asc"
+                                       }
+                                   ],
+                      "era":  "historical",
+                      "year":  2016
+                  },
+                  {
+                      "id":  "tsw-mainspessartbahn-hafen",
+                      "serviceKey":  "mainspessartbahn",
+                      "group":  "MSB",
+                      "folderLabel":  "Main-Spessart Bahn: Aschaffenburg – Gemünden",
+                      "name":  "Abzweig Hafenbahn: Aschaffenburg Hbf – Aschaffenburg Hafen",
+                      "route":  "Aschaffenburg Hbf – Aschaffenburg Süd – Aschaffenburg Hafen",
+                      "trainNumber":  "GÜT",
+                      "br":  "PZB",
+                      "vmax":  110,
+                      "serviceCount":  40,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-mainspessartbahn-aschaffenburg-aschaffenburg",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ],
+    "era":  "historical"
+}

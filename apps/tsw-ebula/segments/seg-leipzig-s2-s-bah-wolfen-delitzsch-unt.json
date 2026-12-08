@@ -1,0 +1,361 @@
+{
+    "segmentId":  "seg-leipzig-s2-s-bah-wolfen-delitzsch-unt",
+    "fromNode":  "Wolfen (Bitterfeld)",
+    "toNode":  "Delitzsch unt Bf",
+    "lengthKm":  17.7,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.66356,
+                        "lon":  12.29004,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Wolfen (Bitterfeld)",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.66356,
+                        "ormLon":  12.29004,
+                        "stationType":  "Bf",
+                        "ds100":  "LWO",
+                        "bfNegM":  553,
+                        "bfPosM":  1650,
+                        "sidingLenM":  900
+                    },
+                    {
+                        "km":  1.8,
+                        "lat":  51.64971,
+                        "lon":  12.30381,
+                        "vmax":  120,
+                        "kind":  "speed",
+                        "label":  "Vmax 120 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.64971,
+                        "ormLon":  12.30381
+                    },
+                    {
+                        "km":  2.2,
+                        "lat":  51.64724,
+                        "lon":  12.3071,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Greppin",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.64724,
+                        "ormLon":  12.3071,
+                        "stationType":  "Hp",
+                        "ds100":  "LGPN"
+                    },
+                    {
+                        "km":  4.2,
+                        "lat":  51.63102,
+                        "lon":  12.31943,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Bitterfeld",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.63102,
+                        "ormLon":  12.31943,
+                        "ref":  "Vwp6704–Vwt6742"
+                    },
+                    {
+                        "km":  4.7,
+                        "lat":  51.62916,
+                        "lon":  12.32644,
+                        "vmax":  160,
+                        "kind":  "speed",
+                        "label":  "Vmax 255 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.62916,
+                        "ormLon":  12.32644
+                    },
+                    {
+                        "km":  5.1,
+                        "lat":  51.62372,
+                        "lon":  12.32498,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Bitterfeld",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.62372,
+                        "ormLon":  12.32498,
+                        "stationType":  "Bf",
+                        "ds100":  "LBT",
+                        "bfNegM":  1650,
+                        "bfPosM":  1152,
+                        "sidingLenM":  900
+                    },
+                    {
+                        "km":  5.5,
+                        "lat":  51.61754,
+                        "lon":  12.32342,
+                        "vmax":  160,
+                        "kind":  "speed",
+                        "label":  "Vmax 160 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.61754,
+                        "ormLon":  12.32342
+                    },
+                    {
+                        "km":  6.1,
+                        "lat":  51.61548,
+                        "lon":  12.31937,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Bitterfeld Süd",
+                        "detail":  "Abzweigstelle · Halle/Lzg",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  51.61548,
+                        "ormLon":  12.31937
+                    },
+                    {
+                        "km":  6.5,
+                        "lat":  51.61324,
+                        "lon":  12.31443,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Bitterfeld",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  51.61324,
+                        "ormLon":  12.31443,
+                        "ref":  "U6701/U6703/U6785"
+                    },
+                    {
+                        "km":  7.1,
+                        "lat":  51.60897,
+                        "lon":  12.31089,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig N6703",
+                        "detail":  "Ausfahrsignal",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.60897,
+                        "ormLon":  12.31089,
+                        "ref":  "N6703/N6785"
+                    },
+                    {
+                        "km":  8.2,
+                        "lat":  51.60149,
+                        "lon":  12.30396,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig F6702",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  51.60149,
+                        "ormLon":  12.30396,
+                        "ref":  "F6702"
+                    },
+                    {
+                        "km":  8.7,
+                        "lat":  51.59827,
+                        "lon":  12.30052,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 7013",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.59827,
+                        "ormLon":  12.30052,
+                        "ref":  "7011/7013/7021"
+                    },
+                    {
+                        "km":  9.4,
+                        "lat":  51.59274,
+                        "lon":  12.2987,
+                        "vmax":  160,
+                        "kind":  "speed",
+                        "label":  "Vmax 255 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.59274,
+                        "ormLon":  12.2987
+                    },
+                    {
+                        "km":  9.4,
+                        "lat":  51.59401,
+                        "lon":  12.29565,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Roitzsch Abzw",
+                        "detail":  "Abzweigstelle",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  51.59401,
+                        "ormLon":  12.29565
+                    },
+                    {
+                        "km":  9.7,
+                        "lat":  51.58958,
+                        "lon":  12.29528,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 7001/7003",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.58958,
+                        "ormLon":  12.29528,
+                        "ref":  "7001–7014"
+                    },
+                    {
+                        "km":  9.9,
+                        "lat":  51.58675,
+                        "lon":  12.29218,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Üst Holzweißig",
+                        "detail":  "Überleitstelle",
+                        "tag":  "Üst",
+                        "grad":  0,
+                        "ormLat":  51.58675,
+                        "ormLon":  12.29218
+                    },
+                    {
+                        "km":  10.1,
+                        "lat":  51.58394,
+                        "lon":  12.29332,
+                        "vmax":  160,
+                        "kind":  "speed",
+                        "label":  "Vmax 160 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.58394,
+                        "ormLon":  12.29332
+                    },
+                    {
+                        "km":  11.3,
+                        "lat":  51.57263,
+                        "lon":  12.29022,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Petersroda",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.57263,
+                        "ormLon":  12.29022,
+                        "stationType":  "Hp",
+                        "ds100":  "LPRO"
+                    },
+                    {
+                        "km":  13.3,
+                        "lat":  51.55665,
+                        "lon":  12.30533,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 7819",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.55665,
+                        "ormLon":  12.30533,
+                        "ref":  "7819"
+                    },
+                    {
+                        "km":  16.7,
+                        "lat":  51.53397,
+                        "lon":  12.33824,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Delitzsch unt Bf",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.53397,
+                        "ormLon":  12.33824,
+                        "ref":  "A 7686"
+                    },
+                    {
+                        "km":  17.7,
+                        "lat":  51.52681,
+                        "lon":  12.34713,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Delitzsch unt Bf",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.52681,
+                        "ormLon":  12.34713,
+                        "stationType":  "Bf",
+                        "ds100":  "LDL",
+                        "bfNegM":  1650,
+                        "bfPosM":  1650,
+                        "sidingLenM":  900
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  17.7,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  43.102
+                                            },
+                                            {
+                                                "t":  1.65,
+                                                "v":  45.2
+                                            },
+                                            {
+                                                "t":  3.75,
+                                                "v":  47.2
+                                            },
+                                            {
+                                                "t":  6.35,
+                                                "v":  49.4
+                                            },
+                                            {
+                                                "t":  7.65,
+                                                "v":  50.6
+                                            },
+                                            {
+                                                "t":  9.72,
+                                                "v":  52.6
+                                            },
+                                            {
+                                                "t":  11.6,
+                                                "v":  55.2
+                                            },
+                                            {
+                                                "t":  13.75,
+                                                "v":  57.6
+                                            },
+                                            {
+                                                "t":  17.09,
+                                                "v":  59.6
+                                            },
+                                            {
+                                                "t":  17.7,
+                                                "v":  60.193
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

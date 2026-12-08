@@ -1,0 +1,92 @@
+{
+    "segmentId":  "seg-munichaugsburg-muenchen-lochh-groebenzell",
+    "fromNode":  "München-Lochhausen",
+    "toNode":  "Gröbenzell",
+    "lengthKm":  3.3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  48.17487,
+                        "lon":  11.43669,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "München-Lochhausen",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.17487,
+                        "ormLon":  11.43669,
+                        "stationType":  "Bf",
+                        "ds100":  "MLO",
+                        "bfNegM":  903,
+                        "bfPosM":  966,
+                        "platformLenM":  210
+                    },
+                    {
+                        "km":  1.7,
+                        "lat":  48.18413,
+                        "lon":  11.41838,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 211",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  48.18413,
+                        "ormLon":  11.41838
+                    },
+                    {
+                        "km":  2.1,
+                        "lat":  48.18761,
+                        "lon":  11.41174,
+                        "vmax":  200,
+                        "kind":  "speed",
+                        "label":  "Vmax 200 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  48.18761,
+                        "ormLon":  11.41174
+                    },
+                    {
+                        "km":  3.3,
+                        "lat":  48.19284,
+                        "lon":  11.40115,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Gröbenzell",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.19284,
+                        "ormLon":  11.40115,
+                        "stationType":  "Bf",
+                        "ds100":  "MGRZ"
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  3.3,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  10.559
+                                            },
+                                            {
+                                                "t":  3.3,
+                                                "v":  13.773
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  3.3,
+                          "system":  "LZB"
+                      }
+                  ]
+}

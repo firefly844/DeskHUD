@@ -1,0 +1,142 @@
+{
+    "segmentId":  "seg-bahnstrecke-leip-radebeul-ost-dresden-neusta-2",
+    "fromNode":  "Radebeul Ost",
+    "toNode":  "Dresden-Neustadt",
+    "lengthKm":  6.2,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.08745,
+                        "lon":  13.68878,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Radebeul Ost",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.08745,
+                        "ormLon":  13.68878,
+                        "stationType":  "Bf",
+                        "ds100":  "DRB B",
+                        "bfNegM":  665,
+                        "bfPosM":  1650,
+                        "platformLenM":  150
+                    },
+                    {
+                        "km":  1.9,
+                        "lat":  51.07905,
+                        "lon":  13.71171,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Dresden-Trachau",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.07905,
+                        "ormLon":  13.71171,
+                        "stationType":  "Hp",
+                        "ds100":  "DTR"
+                    },
+                    {
+                        "km":  3.6,
+                        "lat":  51.07086,
+                        "lon":  13.73297,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Dresden-Pieschen",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.07086,
+                        "ormLon":  13.73297,
+                        "stationType":  "Hp",
+                        "ds100":  "DPS"
+                    },
+                    {
+                        "km":  3.7,
+                        "lat":  51.07176,
+                        "lon":  13.73497,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig 21ZV801",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  51.07176,
+                        "ormLon":  13.73497,
+                        "ref":  "21ZV801"
+                    },
+                    {
+                        "km":  4.3,
+                        "lat":  51.0665,
+                        "lon":  13.74181,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.0665,
+                        "ormLon":  13.74181,
+                        "ref":  "20L705X–20ZV705"
+                    },
+                    {
+                        "km":  5.4,
+                        "lat":  51.06069,
+                        "lon":  13.75388,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Dresden-Bischofsplatz",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.06069,
+                        "ormLon":  13.75388,
+                        "stationType":  "Hp",
+                        "ds100":  "DBPL"
+                    },
+                    {
+                        "km":  6.2,
+                        "lat":  51.05462,
+                        "lon":  13.74801,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Dresden-Neustadt",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.05462,
+                        "ormLon":  13.74801,
+                        "stationType":  "Bf",
+                        "ds100":  "DN",
+                        "bfNegM":  1465,
+                        "bfPosM":  1000,
+                        "sidingLenM":  610
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  3.24,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  110.528
+                                            },
+                                            {
+                                                "t":  1.31,
+                                                "v":  112
+                                            },
+                                            {
+                                                "t":  3.24,
+                                                "v":  114
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

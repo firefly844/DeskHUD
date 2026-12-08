@@ -1,0 +1,225 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "hamburglubeck",
+    "serviceKey":  "hamburglubeck",
+    "group":  "HBK",
+    "folder":  "hamburg-lubeck",
+    "folderLabel":  "Hauptstrecke Hamburg – Lübeck",
+    "nodes":  [
+                  {
+                      "id":  "luebeck-hgbf",
+                      "label":  "Lübeck Hgbf",
+                      "lat":  53.85559,
+                      "lon":  10.65505,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "hamburg-rothenburgsort",
+                      "label":  "Hamburg-Rothenburgsort",
+                      "lat":  53.53841,
+                      "lon":  10.04401,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "kupfermuehle",
+                      "label":  "Kupfermühle",
+                      "lat":  53.7597,
+                      "lon":  10.3007,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "ahrensburg",
+                      "label":  "Ahrensburg",
+                      "lat":  53.66579,
+                      "lon":  10.21493,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "bargteheide",
+                      "label":  "Bargteheide",
+                      "lat":  53.72541,
+                      "lon":  10.24625,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "reinfeld",
+                      "label":  "Reinfeld (Holst)",
+                      "lat":  53.83058,
+                      "lon":  10.46453,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "ahrendsburg-gartenholz",
+                      "label":  "Ahrendsburg-Gartenholz",
+                      "lat":  53.6853,
+                      "lon":  10.23014,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "luebeck-hbf",
+                      "label":  "Lübeck Hbf",
+                      "lat":  53.86678,
+                      "lon":  10.65103,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "hamburg-tonndorf",
+                      "label":  "Hamburg-Tonndorf",
+                      "lat":  53.58181,
+                      "lon":  10.10555,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "hamburg-wandsbek",
+                      "label":  "Hamburg-Wandsbek",
+                      "lat":  53.56526,
+                      "lon":  10.06148,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "bad-oldesloe",
+                      "label":  "Bad Oldesloe",
+                      "lat":  53.80351,
+                      "lon":  10.35488,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "hamburg-hbf",
+                      "label":  "Hamburg Hbf",
+                      "lat":  53.54709,
+                      "lon":  9.9923,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "hamburg-rahlstedt",
+                      "label":  "Hamburg-Rahlstedt",
+                      "lat":  53.6006,
+                      "lon":  10.13628,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-hamburglubeck-luebeck-hbf-reinfeld",
+                     "seg-hamburglubeck-reinfeld-bad-oldesloe",
+                     "seg-hamburglubeck-bad-oldesloe-kupfermuehle",
+                     "seg-hamburglubeck-kupfermuehle-bargteheide",
+                     "seg-hamburglubeck-bargteheide-ahrendsburg-ga",
+                     "seg-hamburglubeck-ahrendsburg-ga-ahrensburg",
+                     "seg-hamburglubeck-ahrensburg-hamburg-rahlst",
+                     "seg-hamburglubeck-hamburg-rahlst-hamburg-tonndo",
+                     "seg-hamburglubeck-hamburg-tonndo-hamburg-wandsb",
+                     "seg-hamburglubeck-hamburg-wandsb-hamburg-hbf",
+                     "seg-hamburglubeck-luebeck-hgbf-reinfeld",
+                     "seg-hamburglubeck-hamburg-wandsb-hamburg-rothen"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-hamburglubeck",
+                      "serviceKey":  "hamburglubeck",
+                      "group":  "HBK",
+                      "folderLabel":  "Hauptstrecke Hamburg – Lübeck",
+                      "name":  "Personenverkehr (RE8 / RE80 / RB81): Lübeck Hbf – Bad Oldesloe – Hamburg Hbf",
+                      "route":  "Lübeck Hbf – Hamburg Hbf",
+                      "trainNumber":  "HBK",
+                      "br":  "PZB",
+                      "vmax":  160,
+                      "serviceCount":  201,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-luebeck-hbf-reinfeld",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-reinfeld-bad-oldesloe",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-bad-oldesloe-kupfermuehle",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-kupfermuehle-bargteheide",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-bargteheide-ahrendsburg-ga",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-ahrendsburg-ga-ahrensburg",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-ahrensburg-hamburg-rahlst",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-hamburg-rahlst-hamburg-tonndo",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-hamburg-tonndo-hamburg-wandsb",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-hamburg-wandsb-hamburg-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "tsw-hamburglubeck-rothenburgsort",
+                      "serviceKey":  "hamburglubeck",
+                      "group":  "HBK",
+                      "folderLabel":  "Hauptstrecke Hamburg – Lübeck",
+                      "name":  "Güterbahn: Lübeck Hgbf – Bad Oldesloe – Wandsbek Gbf – Hamburg-Rothenburgsort",
+                      "route":  "Lübeck Hgbf – Hamburg-Rothenburgsort",
+                      "trainNumber":  "GÜT",
+                      "br":  "PZB",
+                      "vmax":  160,
+                      "serviceCount":  65,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-luebeck-hgbf-reinfeld",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-reinfeld-bad-oldesloe",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-bad-oldesloe-kupfermuehle",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-kupfermuehle-bargteheide",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-bargteheide-ahrendsburg-ga",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-ahrendsburg-ga-ahrensburg",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-ahrensburg-hamburg-rahlst",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-hamburg-rahlst-hamburg-tonndo",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-hamburg-tonndo-hamburg-wandsb",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-hamburglubeck-hamburg-wandsb-hamburg-rothen",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

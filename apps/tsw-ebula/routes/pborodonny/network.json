@@ -1,0 +1,71 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "pborodonny",
+    "serviceKey":  "pborodonny",
+    "group":  "UK",
+    "folder":  "pborodonny",
+    "folderLabel":  "East Coast Main Line: Peterborough - Doncaster",
+    "nodes":  [
+                  {
+                      "id":  "grantham",
+                      "label":  "Grantham",
+                      "lat":  52.90844,
+                      "lon":  -0.71566,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "newark-northgate",
+                      "label":  "Newark Northgate",
+                      "lat":  53.08069,
+                      "lon":  -0.87587,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "retford",
+                      "label":  "Retford",
+                      "lat":  53.31132,
+                      "lon":  -1.02924,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "peterborough",
+                      "label":  "Peterborough",
+                      "lat":  52.58467,
+                      "lon":  -0.31389,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-pborodonny-retford-newark-northga",
+                     "seg-pborodonny-newark-northga-grantham",
+                     "seg-pborodonny-grantham-peterborough"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-pborodonny",
+                      "serviceKey":  "pborodonny",
+                      "group":  "UK",
+                      "folderLabel":  "East Coast Main Line: Peterborough - Doncaster",
+                      "name":  "East Coast Main Line: Peterborough - Doncaster",
+                      "route":  "Retford – Peterborough",
+                      "trainNumber":  "UK",
+                      "br":  "AWS / TPWS",
+                      "vmax":  200,
+                      "serviceCount":  88,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-pborodonny-retford-newark-northga",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-pborodonny-newark-northga-grantham",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-pborodonny-grantham-peterborough",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

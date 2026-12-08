@@ -1,0 +1,133 @@
+{
+    "segmentId":  "seg-bostonworcester-framingham-auburndale",
+    "fromNode":  "Framingham",
+    "toNode":  "Auburndale",
+    "lengthKm":  17.3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  42.28328,
+                        "lon":  -71.4234,
+                        "vmax":  50,
+                        "kind":  "station",
+                        "label":  "Framingham",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.28328,
+                        "ormLon":  -71.4234
+                    },
+                    {
+                        "km":  1.2,
+                        "lat":  42.28553,
+                        "lon":  -71.41262,
+                        "vmax":  95,
+                        "kind":  "speed",
+                        "label":  "Vmax 95 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  42.28553,
+                        "ormLon":  -71.41262
+                    },
+                    {
+                        "km":  2.3,
+                        "lat":  42.28948,
+                        "lon":  -71.39677,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "West Natick",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.28948,
+                        "ormLon":  -71.39677
+                    },
+                    {
+                        "km":  6.1,
+                        "lat":  42.2913,
+                        "lon":  -71.35071,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Natick Center",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.2913,
+                        "ormLon":  -71.35071
+                    },
+                    {
+                        "km":  10.6,
+                        "lat":  42.30153,
+                        "lon":  -71.29795,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Wellesley Square",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.30153,
+                        "ormLon":  -71.29795
+                    },
+                    {
+                        "km":  12.8,
+                        "lat":  42.3149,
+                        "lon":  -71.27878,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Wellesley Hills",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.3149,
+                        "ormLon":  -71.27878
+                    },
+                    {
+                        "km":  14.1,
+                        "lat":  42.32629,
+                        "lon":  -71.27381,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Wellesley Farms",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.32629,
+                        "ormLon":  -71.27381
+                    },
+                    {
+                        "km":  17.3,
+                        "lat":  42.34949,
+                        "lon":  -71.25059,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Auburndale",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.34949,
+                        "ormLon":  -71.25059
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  17.3,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  32.2
+                                            },
+                                            {
+                                                "t":  17.3,
+                                                "v":  49.5
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

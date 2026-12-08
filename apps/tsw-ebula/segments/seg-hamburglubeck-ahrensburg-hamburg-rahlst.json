@@ -1,0 +1,202 @@
+{
+    "segmentId":  "seg-hamburglubeck-ahrensburg-hamburg-rahlst",
+    "fromNode":  "Ahrensburg",
+    "toNode":  "Hamburg-Rahlstedt",
+    "lengthKm":  8.9,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  53.66579,
+                        "lon":  10.21493,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Ahrensburg",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.66579,
+                        "ormLon":  10.21493,
+                        "stationType":  "Bf",
+                        "ds100":  "AAHR",
+                        "bfNegM":  790,
+                        "bfPosM":  713,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  0.4,
+                        "lat":  53.66192,
+                        "lon":  10.20531,
+                        "vmax":  80,
+                        "kind":  "speed",
+                        "label":  "Vmax 80 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  53.66192,
+                        "ormLon":  10.20531
+                    },
+                    {
+                        "km":  1.1,
+                        "lat":  53.66062,
+                        "lon":  10.20224,
+                        "vmax":  140,
+                        "kind":  "speed",
+                        "label":  "Vmax 140 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  53.66062,
+                        "ormLon":  10.20224
+                    },
+                    {
+                        "km":  1.8,
+                        "lat":  53.65002,
+                        "lon":  10.20862,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 61",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  53.65002,
+                        "ormLon":  10.20862,
+                        "ref":  "61"
+                    },
+                    {
+                        "km":  5.8,
+                        "lat":  53.62033,
+                        "lon":  10.17213,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 66",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  53.62033,
+                        "ormLon":  10.17213,
+                        "ref":  "66"
+                    },
+                    {
+                        "km":  6.3,
+                        "lat":  53.61649,
+                        "lon":  10.16793,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig A/B",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  53.61649,
+                        "ormLon":  10.16793,
+                        "ref":  "A/B"
+                    },
+                    {
+                        "km":  6.8,
+                        "lat":  53.61298,
+                        "lon":  10.16409,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig P11/P13",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  53.61298,
+                        "ormLon":  10.16409,
+                        "ref":  "P11/P13"
+                    },
+                    {
+                        "km":  7.7,
+                        "lat":  53.60599,
+                        "lon":  10.15602,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Hamburg-Rahlstedt",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  53.60599,
+                        "ormLon":  10.15602,
+                        "ref":  "R13/S1/S2"
+                    },
+                    {
+                        "km":  8.1,
+                        "lat":  53.60361,
+                        "lon":  10.15243,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Hamburg-Rahlstedt",
+                        "detail":  "Ausfahrsignal (N1/N2)",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  53.60361,
+                        "ormLon":  10.15243,
+                        "ref":  "N1/N2"
+                    },
+                    {
+                        "km":  8.7,
+                        "lat":  53.59948,
+                        "lon":  10.14539,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Hamburg-Rahlstedt",
+                        "detail":  "Einfahrsignal (F/G)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  53.59948,
+                        "ormLon":  10.14539,
+                        "ref":  "F/G"
+                    },
+                    {
+                        "km":  8.9,
+                        "lat":  53.6006,
+                        "lon":  10.13628,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Hamburg-Rahlstedt",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.6006,
+                        "ormLon":  10.13628,
+                        "stationType":  "Bf",
+                        "ds100":  "ARAL",
+                        "bfNegM":  623,
+                        "bfPosM":  711,
+                        "sidingLenM":  750,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  8.9,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  43.504
+                                            },
+                                            {
+                                                "t":  1.5,
+                                                "v":  45
+                                            },
+                                            {
+                                                "t":  5.48,
+                                                "v":  50.2
+                                            },
+                                            {
+                                                "t":  8.21,
+                                                "v":  52
+                                            },
+                                            {
+                                                "t":  8.9,
+                                                "v":  52.729
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

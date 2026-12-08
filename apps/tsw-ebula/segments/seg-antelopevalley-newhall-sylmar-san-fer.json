@@ -1,0 +1,81 @@
+{
+    "segmentId":  "seg-antelopevalley-newhall-sylmar-san-fer",
+    "fromNode":  "Newhall",
+    "toNode":  "Sylmar/San Fernando",
+    "lengthKm":  12.1,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  34.38922,
+                        "lon":  -118.53069,
+                        "vmax":  115,
+                        "kind":  "station",
+                        "label":  "Newhall",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.38922,
+                        "ormLon":  -118.53069
+                    },
+                    {
+                        "km":  0.5,
+                        "lat":  34.38138,
+                        "lon":  -118.52526,
+                        "vmax":  70,
+                        "kind":  "speed",
+                        "label":  "Vmax 70 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  34.38138,
+                        "ormLon":  -118.52526
+                    },
+                    {
+                        "km":  10.6,
+                        "lat":  34.30826,
+                        "lon":  -118.46447,
+                        "vmax":  95,
+                        "kind":  "speed",
+                        "label":  "Vmax 95 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  34.30826,
+                        "ormLon":  -118.46447
+                    },
+                    {
+                        "km":  12.1,
+                        "lat":  34.30069,
+                        "lon":  -118.4549,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Sylmar/San Fernando",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.30069,
+                        "ormLon":  -118.4549
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  12.1,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  52.8
+                                            },
+                                            {
+                                                "t":  12.1,
+                                                "v":  64.9
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

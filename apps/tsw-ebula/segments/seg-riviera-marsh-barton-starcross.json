@@ -1,0 +1,55 @@
+{
+    "segmentId":  "seg-riviera-marsh-barton-starcross",
+    "fromNode":  "Marsh Barton",
+    "toNode":  "Starcross",
+    "lengthKm":  10.1,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.68255,
+                        "lon":  -3.5358,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Marsh Barton",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.68255,
+                        "ormLon":  -3.5358
+                    },
+                    {
+                        "km":  10.1,
+                        "lat":  50.60511,
+                        "lon":  -3.46081,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Starcross",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.60511,
+                        "ormLon":  -3.46081
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  10.1,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  1.8
+                                            },
+                                            {
+                                                "t":  10.1,
+                                                "v":  11.9
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

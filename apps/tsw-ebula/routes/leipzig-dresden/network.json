@@ -1,0 +1,304 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "bahnstrecke-leipzigdresden",
+    "serviceKey":  "bahnstrecke-leipzigdresden",
+    "group":  "LD",
+    "folder":  "leipzig-dresden",
+    "folderLabel":  "Leipzig – Dresden \u0026 Nahverkehr Dresden",
+    "nodes":  [
+                  {
+                      "id":  "priestewitz",
+                      "label":  "Priestewitz",
+                      "lat":  51.24163,
+                      "lon":  13.52391,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "roederau",
+                      "label":  "Röderau",
+                      "lat":  51.323688,
+                      "lon":  13.318467,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "dresden-flughafen",
+                      "label":  "Dresden Flughafen",
+                      "lat":  51.124887,
+                      "lon":  13.76635,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "oschatz",
+                      "label":  "Oschatz",
+                      "lat":  51.30914,
+                      "lon":  13.12247,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "riesa",
+                      "label":  "Riesa",
+                      "lat":  51.30426,
+                      "lon":  13.30647,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "wurzen",
+                      "label":  "Wurzen",
+                      "lat":  51.36813,
+                      "lon":  12.76522,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "dresden-hbf",
+                      "label":  "Dresden Hbf",
+                      "lat":  51.02893,
+                      "lon":  13.73848,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "dresden-neustadt",
+                      "label":  "Dresden-Neustadt",
+                      "lat":  51.05462,
+                      "lon":  13.74801,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "weinboehla",
+                      "label":  "Weinböhla",
+                      "lat":  51.159059,
+                      "lon":  13.561484,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "dahlen",
+                      "label":  "Dahlen",
+                      "lat":  51.35037,
+                      "lon":  13.006,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "meissen-triebischtal",
+                      "label":  "Meißen-Triebischtal",
+                      "lat":  51.14447,
+                      "lon":  13.47365,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "leipzig-hbf",
+                      "label":  "Leipzig Hbf",
+                      "lat":  51.3455,
+                      "lon":  12.3821,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "coswig",
+                      "label":  "Coswig",
+                      "lat":  51.11278,
+                      "lon":  13.59029,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "altenbach",
+                      "label":  "Altenbach",
+                      "lat":  51.3592,
+                      "lon":  12.6565,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "radebeul-ost",
+                      "label":  "Radebeul Ost",
+                      "lat":  51.08745,
+                      "lon":  13.68878,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "dresden-mitte",
+                      "label":  "Dresden Mitte",
+                      "lat":  51.055332,
+                      "lon":  13.723253,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "niederau",
+                      "label":  "Niederau",
+                      "lat":  51.16596,
+                      "lon":  13.57154,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-bahnstrecke-leip-leipzig-hbf-altenbach",
+                     "seg-bahnstrecke-leip-altenbach-wurzen",
+                     "seg-bahnstrecke-leip-wurzen-dahlen",
+                     "seg-bahnstrecke-leip-dahlen-oschatz",
+                     "seg-bahnstrecke-leip-oschatz-riesa",
+                     "seg-bahnstrecke-leip-riesa-priestewitz",
+                     "seg-bahnstrecke-leip-priestewitz-niederau",
+                     "seg-bahnstrecke-leip-niederau-coswig",
+                     "seg-bahnstrecke-leip-coswig-radebeul-ost",
+                     "seg-bahnstrecke-leip-radebeul-ost-dresden-neusta",
+                     "seg-bahnstrecke-leip-dresden-neusta-dresden-hbf",
+                     "seg-bahnstrecke-leip-dresden-hbf-dresden-mitte",
+                     "seg-bahnstrecke-leip-dresden-mitte-dresden-flugha",
+                     "seg-bahnstrecke-leip-dresden-hbf-dresden-neusta",
+                     "seg-bahnstrecke-leip-dresden-neusta-coswig",
+                     "seg-bahnstrecke-leip-coswig-weinboehla",
+                     "seg-bahnstrecke-leip-weinboehla-niederau",
+                     "seg-bahnstrecke-leip-niederau-priestewitz",
+                     "seg-bahnstrecke-leip-priestewitz-roederau",
+                     "seg-bahnstrecke-leip-meissen-triebi-coswig",
+                     "seg-bahnstrecke-leip-coswig-radebeul-ost-2",
+                     "seg-bahnstrecke-leip-radebeul-ost-dresden-neusta-2",
+                     "seg-bahnstrecke-leip-dresden-neusta-dresden-hbf-2"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-bahnstrecke-leipzigdresden",
+                      "serviceKey":  "bahnstrecke-leipzigdresden",
+                      "group":  "LD",
+                      "folderLabel":  "Leipzig – Dresden \u0026 Nahverkehr Dresden",
+                      "name":  "Fernbahn / RE50: Leipzig Hbf – Riesa – Dresden Hbf",
+                      "route":  "Leipzig Hbf – Dresden Hbf",
+                      "trainNumber":  "LD",
+                      "br":  "LZB / PZB",
+                      "vmax":  200,
+                      "serviceCount":  540,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-leipzig-hbf-altenbach",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-altenbach-wurzen",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-wurzen-dahlen",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-dahlen-oschatz",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-oschatz-riesa",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-riesa-priestewitz",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-priestewitz-niederau",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-niederau-coswig",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-coswig-radebeul-ost",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-radebeul-ost-dresden-neusta",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-dresden-neusta-dresden-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "tsw-dresden-flughafen",
+                      "serviceKey":  "dresdenriesa",
+                      "group":  "LD",
+                      "folderLabel":  "Leipzig – Dresden \u0026 Nahverkehr Dresden",
+                      "name":  "S-Bahn (S2): Dresden Hbf – Dresden-Klotzsche – Dresden Flughafen",
+                      "route":  "Dresden Hbf – Dresden Flughafen",
+                      "trainNumber":  "S2",
+                      "br":  "PZB",
+                      "vmax":  120,
+                      "serviceCount":  930,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-dresden-hbf-dresden-mitte",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-dresden-mitte-dresden-flugha",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "tsw-dresden-grossenhain",
+                      "serviceKey":  "dresdenriesa",
+                      "group":  "DRA",
+                      "folderLabel":  "Leipzig – Dresden \u0026 Nahverkehr Dresden",
+                      "name":  "Abzweig (RB31 / Güter): Dresden Hbf – Priestewitz – Großenhain – Röderau",
+                      "route":  "Dresden Hbf – Großenhain Cottb Bf – Röderau",
+                      "trainNumber":  "RB31",
+                      "br":  "PZB",
+                      "vmax":  160,
+                      "serviceCount":  140,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-dresden-hbf-dresden-neusta",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-dresden-neusta-coswig",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-coswig-weinboehla",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-weinboehla-niederau",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-niederau-priestewitz",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-priestewitz-roederau",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "tsw-dresdenriesa",
+                      "serviceKey":  "dresdenriesa",
+                      "group":  "DRA",
+                      "folderLabel":  "Leipzig – Dresden \u0026 Nahverkehr Dresden",
+                      "name":  "S-Bahn (S1): Meißen-Triebischtal – Coswig – Dresden Hbf",
+                      "route":  "Meißen-Triebischtal – Dresden Hbf",
+                      "trainNumber":  "DRA",
+                      "br":  "PZB",
+                      "vmax":  120,
+                      "serviceCount":  304,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-meissen-triebi-coswig",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-coswig-radebeul-ost-2",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-radebeul-ost-dresden-neusta-2",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bahnstrecke-leip-dresden-neusta-dresden-hbf-2",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

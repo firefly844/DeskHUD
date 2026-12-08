@@ -1,0 +1,173 @@
+{
+    "segmentId":  "seg-bahnstrecke-leip-coswig-radebeul-ost",
+    "fromNode":  "Coswig",
+    "toNode":  "Radebeul Ost",
+    "lengthKm":  7.4,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.11278,
+                        "lon":  13.59029,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Coswig",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.11278,
+                        "ormLon":  13.59029,
+                        "stationType":  "Bf",
+                        "ds100":  "DCW",
+                        "bfNegM":  1196,
+                        "bfPosM":  1650,
+                        "sidingLenM":  900
+                    },
+                    {
+                        "km":  0.4,
+                        "lat":  51.10971,
+                        "lon":  13.59886,
+                        "vmax":  60,
+                        "kind":  "speed",
+                        "label":  "Vmax 60 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.10971,
+                        "ormLon":  13.59886
+                    },
+                    {
+                        "km":  0.55,
+                        "lat":  51.11086,
+                        "lon":  13.59875,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "BÜ Coswig",
+                        "detail":  "Bahnübergang · Halbschranke (4-fach)",
+                        "tag":  "BÜ",
+                        "grad":  0,
+                        "ormLat":  51.11086,
+                        "ormLon":  13.59875
+                    },
+                    {
+                        "km":  0.6,
+                        "lat":  51.11125,
+                        "lon":  13.59871,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Radebeul-Naundorf (Abzw)",
+                        "detail":  "Abzweigstelle",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  51.11125,
+                        "ormLon":  13.59871
+                    },
+                    {
+                        "km":  1.1,
+                        "lat":  51.11231,
+                        "lon":  13.60387,
+                        "vmax":  160,
+                        "kind":  "speed",
+                        "label":  "Vmax 160 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.11231,
+                        "ormLon":  13.60387
+                    },
+                    {
+                        "km":  1.7,
+                        "lat":  51.1121,
+                        "lon":  13.61423,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Radebeul Nord",
+                        "detail":  "Abzweigstelle",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  51.1121,
+                        "ormLon":  13.61423
+                    },
+                    {
+                        "km":  1.7,
+                        "lat":  51.11084,
+                        "lon":  13.61837,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.11084,
+                        "ormLon":  13.61837,
+                        "ref":  "1732/1742"
+                    },
+                    {
+                        "km":  3.9,
+                        "lat":  51.09943,
+                        "lon":  13.6422,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 108",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.09943,
+                        "ormLon":  13.6422
+                    },
+                    {
+                        "km":  7.4,
+                        "lat":  51.08745,
+                        "lon":  13.68878,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Radebeul Ost",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.08745,
+                        "ormLon":  13.68878,
+                        "stationType":  "Bf",
+                        "ds100":  "DRB B",
+                        "bfNegM":  667,
+                        "bfPosM":  1650,
+                        "platformLenM":  150
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  7.4,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  103.084
+                                            },
+                                            {
+                                                "t":  1.1,
+                                                "v":  103.8
+                                            },
+                                            {
+                                                "t":  2.6,
+                                                "v":  105.6
+                                            },
+                                            {
+                                                "t":  5.08,
+                                                "v":  108.2
+                                            },
+                                            {
+                                                "t":  6.62,
+                                                "v":  109.8
+                                            },
+                                            {
+                                                "t":  7.4,
+                                                "v":  110.731
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

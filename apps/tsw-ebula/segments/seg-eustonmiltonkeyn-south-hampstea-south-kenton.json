@@ -1,0 +1,183 @@
+{
+    "segmentId":  "seg-eustonmiltonkeyn-south-hampstea-south-kenton",
+    "fromNode":  "South Hampstead",
+    "toNode":  "South Kenton",
+    "lengthKm":  10.9,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.55035,
+                        "lon":  -0.16953,
+                        "vmax":  130,
+                        "kind":  "station",
+                        "label":  "South Hampstead",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.55035,
+                        "ormLon":  -0.16953
+                    },
+                    {
+                        "km":  1,
+                        "lat":  51.54681,
+                        "lon":  -0.18247,
+                        "vmax":  130,
+                        "kind":  "station",
+                        "label":  "Kilburn High Road",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.54681,
+                        "ormLon":  -0.18247
+                    },
+                    {
+                        "km":  2,
+                        "lat":  51.5437,
+                        "lon":  -0.19607,
+                        "vmax":  135,
+                        "kind":  "station",
+                        "label":  "Queen\u0027s Park",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.5437,
+                        "ormLon":  -0.19607
+                    },
+                    {
+                        "km":  3.3,
+                        "lat":  51.54087,
+                        "lon":  -0.21483,
+                        "vmax":  135,
+                        "kind":  "station",
+                        "label":  "Kensal Green",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.54087,
+                        "ormLon":  -0.21483
+                    },
+                    {
+                        "km":  4.7,
+                        "lat":  51.54319,
+                        "lon":  -0.23473,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Willesden Junction",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.54319,
+                        "ormLon":  -0.23473
+                    },
+                    {
+                        "km":  5.7,
+                        "lat":  51.54754,
+                        "lon":  -0.24819,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Harlesden",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.54754,
+                        "ormLon":  -0.24819
+                    },
+                    {
+                        "km":  6.1,
+                        "lat":  51.55021,
+                        "lon":  -0.25344,
+                        "vmax":  70,
+                        "kind":  "speed",
+                        "label":  "Vmax 70 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.55021,
+                        "ormLon":  -0.25344
+                    },
+                    {
+                        "km":  6.8,
+                        "lat":  51.55298,
+                        "lon":  -0.26491,
+                        "vmax":  200,
+                        "kind":  "speed",
+                        "label":  "Vmax 175 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.55298,
+                        "ormLon":  -0.26491
+                    },
+                    {
+                        "km":  7.2,
+                        "lat":  51.55569,
+                        "lon":  -0.26569,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Stonebridge Park",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.55569,
+                        "ormLon":  -0.26569
+                    },
+                    {
+                        "km":  8.8,
+                        "lat":  51.56382,
+                        "lon":  -0.28501,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Wembley Central",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.56382,
+                        "ormLon":  -0.28501
+                    },
+                    {
+                        "km":  10,
+                        "lat":  51.57414,
+                        "lon":  -0.29185,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "North Wembley",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.57414,
+                        "ormLon":  -0.29185
+                    },
+                    {
+                        "km":  10.2,
+                        "lat":  51.57735,
+                        "lon":  -0.29325,
+                        "vmax":  200,
+                        "kind":  "speed",
+                        "label":  "Vmax 175 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.57735,
+                        "ormLon":  -0.29325
+                    },
+                    {
+                        "km":  10.9,
+                        "lat":  51.58221,
+                        "lon":  -0.29591,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "South Kenton",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.58221,
+                        "ormLon":  -0.29591
+                    }
+                ],
+    "vzgSegments":  [
+
+                    ],
+    "protZones":  [
+
+                  ]
+}

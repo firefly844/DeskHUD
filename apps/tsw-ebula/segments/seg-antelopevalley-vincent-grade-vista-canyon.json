@@ -1,0 +1,94 @@
+{
+    "segmentId":  "seg-antelopevalley-vincent-grade-vista-canyon",
+    "fromNode":  "Vincent Grade Acton",
+    "toNode":  "Vista Canyon",
+    "lengthKm":  30.5,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  34.50206,
+                        "lon":  -118.11833,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Vincent Grade Acton",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.50206,
+                        "ormLon":  -118.11833
+                    },
+                    {
+                        "km":  24.1,
+                        "lat":  34.43781,
+                        "lon":  -118.38052,
+                        "vmax":  65,
+                        "kind":  "speed",
+                        "label":  "Vmax 65 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  34.43781,
+                        "ormLon":  -118.38052
+                    },
+                    {
+                        "km":  26.7,
+                        "lat":  34.43102,
+                        "lon":  -118.406,
+                        "vmax":  90,
+                        "kind":  "speed",
+                        "label":  "Vmax 90 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  34.43102,
+                        "ormLon":  -118.406
+                    },
+                    {
+                        "km":  29.2,
+                        "lat":  34.43,
+                        "lon":  -118.41093,
+                        "vmax":  30,
+                        "kind":  "speed",
+                        "label":  "Vmax 30 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  34.43,
+                        "ormLon":  -118.41093
+                    },
+                    {
+                        "km":  30.5,
+                        "lat":  34.4203,
+                        "lon":  -118.4361,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Vista Canyon",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.4203,
+                        "ormLon":  -118.4361
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  30.5,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  10.3
+                                            },
+                                            {
+                                                "t":  30.5,
+                                                "v":  40.8
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

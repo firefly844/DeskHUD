@@ -1,0 +1,156 @@
+{
+    "segmentId":  "seg-zwollegroningen-haren-groningen",
+    "fromNode":  "Haren",
+    "toNode":  "Groningen",
+    "lengthKm":  5.4,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  53.1699,
+                        "lon":  6.63736,
+                        "vmax":  130,
+                        "kind":  "station",
+                        "label":  "Haren",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.1699,
+                        "ormLon":  6.63736,
+                        "stationType":  "Bf",
+                        "ds100":  "Hrn",
+                        "bfNegM":  550,
+                        "bfPosM":  600,
+                        "platformLenM":  355
+                    },
+                    {
+                        "km":  1.6,
+                        "lat":  53.18462,
+                        "lon":  6.62745,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 374",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  53.18462,
+                        "ormLon":  6.62745,
+                        "ref":  "374"
+                    },
+                    {
+                        "km":  2.5,
+                        "lat":  53.19219,
+                        "lon":  6.61996,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  53.19219,
+                        "ormLon":  6.61996,
+                        "ref":  "2336–738"
+                    },
+                    {
+                        "km":  2.8,
+                        "lat":  53.19545,
+                        "lon":  6.61657,
+                        "vmax":  100,
+                        "kind":  "speed",
+                        "label":  "Vmax 100 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  53.19545,
+                        "ormLon":  6.61657
+                    },
+                    {
+                        "km":  4,
+                        "lat":  53.20088,
+                        "lon":  6.60548,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Groningen Europapark",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.20088,
+                        "ormLon":  6.60548,
+                        "stationType":  "Bf",
+                        "ds100":  "Gerp",
+                        "bfNegM":  1415,
+                        "bfPosM":  600,
+                        "platformLenM":  340,
+                        "sidingLenM":  250
+                    },
+                    {
+                        "km":  5.2,
+                        "lat":  53.20608,
+                        "lon":  6.58306,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  53.20608,
+                        "ormLon":  6.58306,
+                        "ref":  "2100–VL2106"
+                    },
+                    {
+                        "km":  5.4,
+                        "lat":  53.20666,
+                        "lon":  6.58624,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Groningen",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.20666,
+                        "ormLon":  6.58624,
+                        "stationType":  "Bf",
+                        "ds100":  "Gerp",
+                        "bfNegM":  916,
+                        "bfPosM":  600,
+                        "platformLenM":  340,
+                        "sidingLenM":  250
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  0.75,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  70.385
+                                            },
+                                            {
+                                                "t":  0.75,
+                                                "v":  70.9
+                                            }
+                                        ]
+                        },
+                        {
+                            "tMin":  2.27,
+                            "tMax":  4.56,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  2.27,
+                                                "v":  85.2
+                                            },
+                                            {
+                                                "t":  4.56,
+                                                "v":  82.9
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

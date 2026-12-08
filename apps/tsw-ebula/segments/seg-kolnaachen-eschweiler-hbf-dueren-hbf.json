@@ -1,0 +1,111 @@
+{
+    "segmentId":  "seg-kolnaachen-eschweiler-hbf-dueren-hbf",
+    "fromNode":  "Eschweiler Hbf",
+    "toNode":  "Düren Hbf",
+    "lengthKm":  16.2,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.83169,
+                        "lon":  6.25926,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Eschweiler Hbf",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.83169,
+                        "ormLon":  6.25926,
+                        "stationType":  "Bf",
+                        "ds100":  "KEW",
+                        "bfNegM":  600,
+                        "bfPosM":  550
+                    },
+                    {
+                        "km":  3.9,
+                        "lat":  50.83035,
+                        "lon":  6.3204,
+                        "vmax":  160,
+                        "kind":  "speed",
+                        "label":  "Vmax 160 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.83035,
+                        "ormLon":  6.3204
+                    },
+                    {
+                        "km":  5.8,
+                        "lat":  50.835,
+                        "lon":  6.34383,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bbf Frenz (Inden)",
+                        "detail":  "Betriebs-/Überholbahnhof",
+                        "tag":  "Bbf",
+                        "grad":  0,
+                        "ormLat":  50.835,
+                        "ormLon":  6.34383,
+                        "ds100":  "KFR",
+                        "sidingLenM":  250
+                    },
+                    {
+                        "km":  7.1,
+                        "lat":  50.83377,
+                        "lon":  6.36098,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Langerwehe Hbf",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.83377,
+                        "ormLon":  6.36098,
+                        "stationType":  "Bf",
+                        "ds100":  "KLAW",
+                        "bfNegM":  592,
+                        "bfPosM":  817,
+                        "platformLenM":  225
+                    },
+                    {
+                        "km":  16.2,
+                        "lat":  50.82257,
+                        "lon":  6.48899,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Düren Hbf",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.82257,
+                        "ormLon":  6.48899,
+                        "stationType":  "Bf",
+                        "ds100":  "KDN",
+                        "bfNegM":  620,
+                        "bfPosM":  562,
+                        "platformLenM":  280,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  16.2,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  55.754
+                                            },
+                                            {
+                                                "t":  16.2,
+                                                "v":  38.005
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

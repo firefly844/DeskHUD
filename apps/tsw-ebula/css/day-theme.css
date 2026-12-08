@@ -1,0 +1,200 @@
+/* Authentic DB Day Mode (High-Contrast Black on White/Silver Paper) */
+.ebula-shell.ebula-day {
+  --eb-bg: #e7ebf0;
+  --eb-surface: #f4f6f8;
+  --eb-card: #ffffff;
+  --eb-border: rgba(15, 23, 42, 0.24);
+  --eb-text: #0b1220;
+  --eb-dim: rgba(15, 23, 42, 0.66);
+  --eb-accent: #0255b8;
+  --eb-row-alt: rgba(15, 23, 42, 0.045);
+  --eb-cursor-bg: rgba(2, 85, 184, 0.13);
+  --eb-cursor-border: #0255b8;
+  --eb-vmax-bg: #0b1220;
+  --eb-vmax-text: #ffffff;
+  --eb-sk-bg: #d9e0e8;
+  --eb-sk-border: rgba(15, 23, 42, 0.28);
+}
+
+.ebula-shell.ebula-day .ebula-cursor-bar {
+  color: #0b1220;
+}
+
+.ebula-shell.ebula-day .ebula-cursor-bar .cursor-source {
+  color: #0255b8;
+}
+
+/* Full Day-Mode Speedometer / MFD Theme */
+.ebula-shell.ebula-day .etcs-dmi-card {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.24) !important;
+  color: #0b1220;
+}
+.ebula-shell.ebula-day .etcs-area-a-bg { fill: #eef2f7; stroke: #cbd5e1; }
+.ebula-shell.ebula-day .etcs-area-a-sep { stroke: #cbd5e1; }
+.ebula-shell.ebula-day .etcs-dial-bg { fill: #f8fafc; stroke: #94a3b8; }
+.ebula-shell.ebula-day #etcs-csg-bg { stroke: #e2e8f0; }
+.ebula-shell.ebula-day .etcs-tick-num,
+.ebula-shell.ebula-day .etcs-center-speed { fill: #0b1220; }
+.ebula-shell.ebula-day .etcs-dmi-card.etcs-ovs .etcs-center-speed { fill: #d97706; }
+.ebula-shell.ebula-day .etcs-dmi-card.etcs-int .etcs-center-speed { fill: #dc2626; }
+.ebula-shell.ebula-day .etcs-a-lbl,
+.ebula-shell.ebula-day .etcs-dist-num,
+.ebula-shell.ebula-day .etcs-unit-tag { fill: #475569; }
+.ebula-shell.ebula-day .etcs-afb-readout { fill: #0284c7; }
+.ebula-shell.ebula-day #etcs-afb-bug polygon { fill: #0284c7; stroke: #ffffff; }
+.ebula-shell.ebula-day .etcs-afb-pre-bug polygon { fill: #ffffff; stroke: #0284c7; }
+.ebula-shell.ebula-day #etcs-scale-ticks line,
+.ebula-shell.ebula-day #etcs-dist-ticks line { stroke: #334155; }
+.ebula-shell.ebula-day .etcs-advice-strip { background: #eef2f7; border-color: rgba(15, 23, 42, 0.22); }
+.ebula-shell.ebula-day .etcs-sup-badge { background: #dbe4ee; color: #0b1220; border-color: rgba(15, 23, 42, 0.28); }
+
+/* Crisp High-Contrast Day-Mode Badges & Tags */
+.ebula-shell.ebula-day .tag-station { background: rgba(2, 85, 184, 0.14); color: #0255b8; }
+.ebula-shell.ebula-day .tag-halt { background: rgba(5, 150, 105, 0.16); color: #047857; }
+.ebula-shell.ebula-day .tag-end { background: #047857; color: #ffffff; border: 1.5px solid #065f46; }
+.ebula-shell.ebula-day .tag-pass { background: rgba(15, 23, 42, 0.1); color: #334155; }
+.ebula-shell.ebula-day .tag-speed { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+.ebula-shell.ebula-day .tag-lf7,
+.ebula-shell.ebula-day .tag-lf2,
+.ebula-shell.ebula-day .tag-lf3 {
+  background: #ffffff;
+  color: #0b0f17;
+  border: 2px solid #0b0f17;
+  box-shadow: 0 0 0 1px #ffffff, 0 0 0 2px rgba(15, 23, 42, 0.28);
+}
+.ebula-shell.ebula-day .tag-zs3 {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 1px rgba(15, 23, 42, 0.72));
+}
+.ebula-shell.ebula-day .tag-el-sign,
+.ebula-shell.ebula-day .tag-bu-sign {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  filter: none;
+}
+.ebula-shell.ebula-day .tag-sig-ch-vmax {
+  background: #ffffff;
+  color: #0b0f17;
+  border-color: #0b0f17;
+  box-shadow: 0 0 0 1px #ffffff, 0 0 0 2px rgba(15, 23, 42, 0.28);
+}
+.ebula-shell.ebula-day .tag-sig-fr-tiv {
+  background: #0b0f17;
+  color: #ffffff;
+  border-color: #f8fafc;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.55);
+}
+.ebula-shell.ebula-day .tag-sig-at-vmax {
+  background: #ffffff;
+  color: #dc2626;
+  border-color: #dc2626;
+  box-shadow: 0 0 0 1px #ffffff, 0 0 0 2px rgba(220, 38, 38, 0.35);
+}
+.ebula-shell.ebula-day .tag-sig-ch-zs,
+.ebula-shell.ebula-day .tag-sig-at-zs,
+.ebula-shell.ebula-day .tag-sig-nl-cijfer,
+.ebula-shell.ebula-day .tag-sig-uk-ind,
+.ebula-shell.ebula-day .tag-sig-fr-tivd {
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.55);
+}
+.ebula-shell.ebula-day .tag-sig-nl-drop-sq {
+  background: #ffffff;
+  color: #0b0f17;
+  border-color: #0b0f17;
+  box-shadow: 0 0 0 1px #ffffff, 0 0 0 2px rgba(15, 23, 42, 0.28);
+}
+.ebula-shell.ebula-day .tag-sig-nl-raise {
+  box-shadow: 0 0 0 1px #ffffff, 0 0 0 2px rgba(21, 128, 61, 0.35);
+}
+.ebula-shell.ebula-day .tag-sig-uk-psr {
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.25);
+}
+.ebula-shell.ebula-day .tag-sig-us-spd {
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.35);
+}
+.ebula-shell.ebula-day .tag-ust { background: rgba(109, 40, 217, 0.14); color: #5b21b6; border-color: rgba(109, 40, 217, 0.35); }
+.ebula-shell.ebula-day .tag-sig { background: rgba(180, 83, 9, 0.14); color: #92400e; border-color: rgba(180, 83, 9, 0.35); }
+.ebula-shell.ebula-day .tag-sig.tag-sig-green { background: #16a34a; color: #ffffff; border: 1.5px solid #15803d; }
+.ebula-shell.ebula-day .tag-sig.tag-sig-yellow { background: #facc15; color: #0f172a; border: 1.5px solid #ca8a04; }
+.ebula-shell.ebula-day .tag-sig.tag-sig-red { background: #dc2626; color: #ffffff; border: 1.5px solid #991b1b; }
+.ebula-shell.ebula-day .tag-lzb { background: rgba(2, 132, 199, 0.14); color: #0369a1; border-color: rgba(2, 132, 199, 0.35); }
+.ebula-shell.ebula-day .tag-el { background: #fde047; color: #0f172a; border: 1.5px solid #a16207; }
+.ebula-shell.ebula-day .tag-p { background: #ffffff; color: #0f172a; border: 2px solid #0f172a; }
+.ebula-shell.ebula-day .tag-tun,
+.ebula-shell.ebula-day .tag-br { background: rgba(51, 65, 85, 0.16); color: #1e293b; border: 1px solid rgba(51, 65, 85, 0.35); }
+.ebula-shell.ebula-day .tag-tun-end { background: rgba(51, 65, 85, 0.08); color: #475569; border: 1px dashed rgba(51, 65, 85, 0.45); }
+.ebula-shell.ebula-day .tag-bu { background: #fff7ed; color: #c2410c; border: 1.5px solid #ea580c; }
+.ebula-shell.ebula-day .row-vmax.is-raise { background: rgba(2, 132, 199, 0.16); color: #0369a1; border-color: rgba(2, 132, 199, 0.45); }
+.ebula-shell.ebula-day .ebula-row.is-end { border-top-color: #059669; background: rgba(5, 150, 105, 0.1); }
+.ebula-shell.ebula-day .ebula-banner-btn { background: #1e293b; color: #f8fafc; border-color: rgba(148, 163, 184, 0.35); }
+.ebula-shell.ebula-day .ebula-banner-btn.primary { background: #0284c7; color: #ffffff; border-color: transparent; }
+.ebula-shell.ebula-day .ebula-banner-btn.active { background: #0891b2; color: #ffffff; border-color: #67e8f9; }
+
+
+/* Day-mode overrides for interactive route map */
+.ebula-shell.ebula-day .ebula-map-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.22);
+}
+
+.ebula-shell.ebula-day .ebula-map-canvas {
+  background: radial-gradient(circle at 50% 45%, #f8fafc 0%, #e8eff7 100%);
+  border-color: rgba(15, 23, 42, 0.18);
+}
+
+.ebula-shell.ebula-day .map-node-lbl {
+  fill: #0f172a;
+  stroke: #f8fafc;
+}
+
+.ebula-shell.ebula-day .map-node-lbl.is-selected {
+  fill: #0369a1;
+}
+
+.ebula-shell.ebula-day .ebula-map-inspector {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.18);
+  color: #0f172a;
+}
+
+.ebula-shell.ebula-day .ebula-map-mini-btn,
+.ebula-shell.ebula-day .ebula-map-nav-btn {
+  background: #e2e8f0;
+  border-color: rgba(15, 23, 42, 0.24);
+  color: #0f172a;
+}
+
+.ebula-shell.ebula-day .ebula-map-mini-btn.active,
+.ebula-shell.ebula-day .ebula-map-nav-btn.is-center {
+  background: #0284c7;
+  border-color: #0369a1;
+  color: #ffffff;
+}
+
+
+/* Inline Route Picker & API Diagnostics Day-Mode adaptation */
+.ebula-shell.ebula-day .ebula-route-filter-bar { background: #e2e8f0; border-bottom-color: rgba(15, 23, 42, 0.14); }
+.ebula-shell.ebula-day .route-search-inp { background: #ffffff; color: #0f172a; border-color: rgba(15, 23, 42, 0.25); }
+.ebula-shell.ebula-day .route-pick-row { background: #ffffff; border-color: rgba(15, 23, 42, 0.2); }
+.ebula-shell.ebula-day .route-folder-box { background: #f8fafc; border-color: rgba(2, 85, 184, 0.35); }
+.ebula-shell.ebula-day .route-dlc-hdr { background: rgba(2, 85, 184, 0.08); }
+.ebula-shell.ebula-day .route-dlc-pick-btn { color: #0b1220; }
+.ebula-shell.ebula-day .route-dlc-pick-btn:hover { background: rgba(2, 85, 184, 0.14); }
+.ebula-shell.ebula-day .route-dlc-pick-btn.active { background: rgba(2, 132, 199, 0.2); }
+.ebula-shell.ebula-day .route-dlc-expand-btn { background: #ffffff; color: #0255b8; border-color: rgba(2, 85, 184, 0.35); }
+.ebula-shell.ebula-day .route-folder-meta { color: #0255b8; background: rgba(2, 85, 184, 0.1); border-color: rgba(2, 85, 184, 0.3); }
+.ebula-shell.ebula-day .route-folder-body { border-top-color: rgba(15, 23, 42, 0.12); }
+.ebula-shell.ebula-day .route-pick-row.active { background: rgba(2, 85, 184, 0.12); border-color: #0255b8; }
+.ebula-shell.ebula-day .route-pick-btn { background: transparent; color: #0b1220; }
+.ebula-shell.ebula-day .route-empty-state { background: #f8fafc; border-color: rgba(15, 23, 42, 0.25); }
+.ebula-shell.ebula-day .route-empty-title { color: #0f172a; }
+.ebula-shell.ebula-day .route-empty-sub { color: #475569; }
+.ebula-shell.ebula-day .route-act-btn { background: #f1f5f9; color: #1e293b; border-color: rgba(15, 23, 42, 0.22); }
+.ebula-shell.ebula-day .route-act-demo { color: #0255b8; border-color: rgba(2, 85, 184, 0.4); }
+.ebula-shell.ebula-day .route-act-demo.active { background: #0255b8; color: #ffffff; }
+.ebula-shell.ebula-day .route-pick-meta { color: #475569; }
+.ebula-shell.ebula-day .ebula-diag-content { color: #0f172a; background: #f8fafc; }

@@ -1,0 +1,161 @@
+{
+    "segmentId":  "seg-bahnstrecke-leip-niederau-coswig",
+    "fromNode":  "Niederau",
+    "toNode":  "Coswig",
+    "lengthKm":  6.1,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.16596,
+                        "lon":  13.57154,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Niederau",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.16596,
+                        "ormLon":  13.57154,
+                        "stationType":  "Bf",
+                        "ds100":  "DNDR",
+                        "bfNegM":  643,
+                        "bfPosM":  808,
+                        "platformLenM":  180,
+                        "sidingLenM":  770
+                    },
+                    {
+                        "km":  0.4,
+                        "lat":  51.15977,
+                        "lon":  13.57032,
+                        "vmax":  60,
+                        "kind":  "speed",
+                        "label":  "Vmax 60 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.15977,
+                        "ormLon":  13.57032
+                    },
+                    {
+                        "km":  1.8,
+                        "lat":  51.14981,
+                        "lon":  13.57229,
+                        "vmax":  60,
+                        "kind":  "station",
+                        "label":  "Weinböhla",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.14981,
+                        "ormLon":  13.57229,
+                        "stationType":  "Hp",
+                        "ds100":  "DWEW",
+                        "platformLenM":  140
+                    },
+                    {
+                        "km":  4,
+                        "lat":  51.13086,
+                        "lon":  13.5815,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Weinböhla",
+                        "detail":  "Abzweigstelle · VzG 6363",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  51.13086,
+                        "ormLon":  13.5815
+                    },
+                    {
+                        "km":  4.3,
+                        "lat":  51.12572,
+                        "lon":  13.58033,
+                        "vmax":  120,
+                        "kind":  "speed",
+                        "label":  "Vmax 120 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.12572,
+                        "ormLon":  13.58033
+                    },
+                    {
+                        "km":  4.7,
+                        "lat":  51.12132,
+                        "lon":  13.5834,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Coswig",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  51.12132,
+                        "ormLon":  13.5834,
+                        "ref":  "513–524"
+                    },
+                    {
+                        "km":  5.1,
+                        "lat":  51.12142,
+                        "lon":  13.58366,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Coswig",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.12142,
+                        "ormLon":  13.58366,
+                        "ref":  "517/519/521"
+                    },
+                    {
+                        "km":  6.1,
+                        "lat":  51.11278,
+                        "lon":  13.59029,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Coswig",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.11278,
+                        "ormLon":  13.59029,
+                        "stationType":  "Bf",
+                        "ds100":  "DCW",
+                        "bfNegM":  1196,
+                        "bfPosM":  1650,
+                        "sidingLenM":  900
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  6.1,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  97.063
+                                            },
+                                            {
+                                                "t":  1.08,
+                                                "v":  98.2
+                                            },
+                                            {
+                                                "t":  2.75,
+                                                "v":  99.8
+                                            },
+                                            {
+                                                "t":  5.05,
+                                                "v":  102.4
+                                            },
+                                            {
+                                                "t":  6.1,
+                                                "v":  103.084
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

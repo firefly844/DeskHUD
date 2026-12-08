@@ -1,0 +1,55 @@
+{
+    "segmentId":  "seg-riviera-starcross-dawlish-warren",
+    "fromNode":  "Starcross",
+    "toNode":  "Dawlish Warren",
+    "lengthKm":  3.2,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.60511,
+                        "lon":  -3.46081,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Starcross",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.60511,
+                        "ormLon":  -3.46081
+                    },
+                    {
+                        "km":  3.2,
+                        "lat":  50.57674,
+                        "lon":  -3.45702,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Dawlish Warren",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.57674,
+                        "ormLon":  -3.45702
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  3.2,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  11.9
+                                            },
+                                            {
+                                                "t":  3.2,
+                                                "v":  15.1
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

@@ -1,0 +1,68 @@
+{
+    "segmentId":  "seg-bostonprovidence-route-128-hyde-park",
+    "fromNode":  "Route 128",
+    "toNode":  "Hyde Park",
+    "lengthKm":  5.3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  42.21199,
+                        "lon":  -71.15214,
+                        "vmax":  210,
+                        "kind":  "station",
+                        "label":  "Route 128",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.21199,
+                        "ormLon":  -71.15214
+                    },
+                    {
+                        "km":  2.6,
+                        "lat":  42.23635,
+                        "lon":  -71.13942,
+                        "vmax":  195,
+                        "kind":  "speed",
+                        "label":  "Vmax 195 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  42.23635,
+                        "ormLon":  -71.13942
+                    },
+                    {
+                        "km":  5.3,
+                        "lat":  42.25615,
+                        "lon":  -71.12903,
+                        "vmax":  195,
+                        "kind":  "station",
+                        "label":  "Hyde Park",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.25615,
+                        "ormLon":  -71.12903
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  5.3,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  40
+                                            },
+                                            {
+                                                "t":  5.3,
+                                                "v":  45.3
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

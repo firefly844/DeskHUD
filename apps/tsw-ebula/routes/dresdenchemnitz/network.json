@@ -1,0 +1,123 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "dresdenchemnitz",
+    "serviceKey":  "dresdenchemnitz",
+    "group":  "DCZ",
+    "folder":  "dresdenchemnitz",
+    "folderLabel":  "Tharandter Rampe: Dresden - Chemnitz",
+    "nodes":  [
+                  {
+                      "id":  "klingenberg-colmnitz",
+                      "label":  "Klingenberg-Colmnitz",
+                      "lat":  50.91721,
+                      "lon":  13.50454,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "floeha",
+                      "label":  "Flöha",
+                      "lat":  50.85153,
+                      "lon":  13.07667,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "chemnitz",
+                      "label":  "Chemnitz",
+                      "lat":  50.84024,
+                      "lon":  12.93105,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "kleinschirma",
+                      "label":  "Kleinschirma",
+                      "lat":  50.89701,
+                      "lon":  13.28491,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "tharandt",
+                      "label":  "Tharandt",
+                      "lat":  50.97326,
+                      "lon":  13.59782,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "dresden-hbf",
+                      "label":  "Dresden Hbf",
+                      "lat":  51.02708,
+                      "lon":  13.73669,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Freiberg--Sachs",
+                      "label":  "Freiberg (Sachs)",
+                      "lat":  50.9084,
+                      "lon":  13.34336,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Dresden-Altstadt-Yard",
+                      "label":  "Dresden-Altstadt Yard",
+                      "lat":  51.04419,
+                      "lon":  13.72006,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Dresden-Altstadt-Gbf",
+                      "label":  "Dresden-Altstadt Gbf",
+                      "lat":  51.04128,
+                      "lon":  13.71213,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Dresden-Altstadt",
+                      "label":  "Dresden Altstadt",
+                      "lat":  51.04128,
+                      "lon":  13.71213,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-dresdenchemnitz-dresden-hbf-tharandt",
+                     "seg-dresdenchemnitz-tharandt-klingenberg-co",
+                     "seg-dresdenchemnitz-klingenberg-co-kleinschirma",
+                     "seg-dresdenchemnitz-kleinschirma-floeha",
+                     "seg-dresdenchemnitz-floeha-chemnitz"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-dresdenchemnitz",
+                      "serviceKey":  "dresdenchemnitz",
+                      "group":  "DCZ",
+                      "folderLabel":  "Tharandter Rampe: Dresden - Chemnitz",
+                      "name":  "Tharandter Rampe: Dresden - Chemnitz",
+                      "route":  "Dresden Hbf – Chemnitz",
+                      "trainNumber":  "DCZ",
+                      "br":  "GNT / PZB",
+                      "vmax":  160,
+                      "serviceCount":  141,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-dresdenchemnitz-dresden-hbf-tharandt",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-dresdenchemnitz-tharandt-klingenberg-co",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-dresdenchemnitz-klingenberg-co-kleinschirma",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-dresdenchemnitz-kleinschirma-floeha",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-dresdenchemnitz-floeha-chemnitz",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

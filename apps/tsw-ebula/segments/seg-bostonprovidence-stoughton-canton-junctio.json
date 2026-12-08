@@ -1,0 +1,71 @@
+{
+    "segmentId":  "seg-bostonprovidence-stoughton-canton-junctio",
+    "fromNode":  "Stoughton",
+    "toNode":  "Canton Junction",
+    "lengthKm":  6.7,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  42.12391,
+                        "lon":  -71.10319,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Stoughton",
+                        "detail":  "Stoughton Branch Terminus",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.12391,
+                        "ormLon":  -71.10319,
+                        "platformLenM":  200
+                    },
+                    {
+                        "km":  4.5,
+                        "lat":  42.1571,
+                        "lon":  -71.1463,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Canton Center",
+                        "detail":  "Stoughton Branch",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  42.1571,
+                        "ormLon":  -71.1463,
+                        "platformLenM":  180,
+                        "isHp":  true
+                    },
+                    {
+                        "km":  6.7,
+                        "lat":  42.16483,
+                        "lon":  -71.16041,
+                        "vmax":  127,
+                        "kind":  "station",
+                        "label":  "Canton Junction",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.16483,
+                        "ormLon":  -71.16041
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  6.7,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  28
+                                            },
+                                            {
+                                                "t":  6.7,
+                                                "v":  34.7
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

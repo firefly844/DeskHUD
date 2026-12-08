@@ -1,0 +1,68 @@
+{
+    "segmentId":  "seg-munichaugsburg-muenchen-langw-muenchen-lochh",
+    "fromNode":  "München-Langwied",
+    "toNode":  "München-Lochhausen",
+    "lengthKm":  2.2,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  48.16262,
+                        "lon":  11.4608,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "München-Langwied",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.16262,
+                        "ormLon":  11.4608,
+                        "stationType":  "Bf",
+                        "ds100":  "MLW",
+                        "bfNegM":  1546,
+                        "bfPosM":  1250
+                    },
+                    {
+                        "km":  2.2,
+                        "lat":  48.17487,
+                        "lon":  11.43669,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "München-Lochhausen",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.17487,
+                        "ormLon":  11.43669,
+                        "stationType":  "Bf",
+                        "ds100":  "MLO",
+                        "bfNegM":  903,
+                        "bfPosM":  966,
+                        "platformLenM":  210
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  2.2,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  8.417
+                                            },
+                                            {
+                                                "t":  2.2,
+                                                "v":  10.559
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  2.2,
+                          "system":  "LZB"
+                      }
+                  ]
+}

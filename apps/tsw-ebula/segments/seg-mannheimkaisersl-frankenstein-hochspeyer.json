@@ -1,0 +1,228 @@
+{
+    "segmentId":  "seg-mannheimkaisersl-frankenstein-hochspeyer",
+    "fromNode":  "Frankenstein (Pfalz)",
+    "toNode":  "Hochspeyer",
+    "lengthKm":  5,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  49.438994,
+                        "lon":  7.968783,
+                        "vmax":  0,
+                        "kind":  "station",
+                        "label":  "Frankenstein (Pfalz)",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  49.438994,
+                        "ormLon":  7.968783,
+                        "stationType":  "Hp",
+                        "ds100":  "RFST",
+                        "platformLenM":  210
+                    },
+                    {
+                        "km":  3.008,
+                        "lat":  49.4408,
+                        "lon":  7.929153,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Franzosenwoog-Tunnel",
+                        "detail":  "Tunnel · 79 m",
+                        "tag":  "Tun",
+                        "grad":  0,
+                        "ormLat":  49.4408,
+                        "ormLon":  7.929153,
+                        "lengthM":  79,
+                        "isPortal":  true
+                    },
+                    {
+                        "km":  3.119,
+                        "lat":  49.441359,
+                        "lon":  7.927843,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bahnübergang",
+                        "detail":  "BÜ · Bahnübergang · ORM",
+                        "tag":  "BÜ",
+                        "grad":  0,
+                        "ormLat":  49.441359,
+                        "ormLon":  7.927843
+                    },
+                    {
+                        "km":  3.585,
+                        "lat":  49.443096,
+                        "lon":  7.921902,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Hochspeyer 10G",
+                        "detail":  "Einfahrsignal · ORM",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  49.443096,
+                        "ormLon":  7.921902,
+                        "dir":  "desc",
+                        "ref":  "10G"
+                    },
+                    {
+                        "km":  3.893,
+                        "lat":  49.443775,
+                        "lon":  7.917695,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Hochspeyer Ost",
+                        "detail":  "Abzweigstelle · ORM",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  49.443775,
+                        "ormLon":  7.917695
+                    },
+                    {
+                        "km":  4.485,
+                        "lat":  49.44489,
+                        "lon":  7.909505,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Ls",
+                        "detail":  "Lichtsperr-/Rangiersignal · ORM",
+                        "tag":  "Ls",
+                        "grad":  0,
+                        "ormLat":  49.44489,
+                        "ormLon":  7.909505,
+                        "dir":  "desc"
+                    },
+                    {
+                        "km":  4.613,
+                        "lat":  49.444501,
+                        "lon":  7.907761,
+                        "vmax":  130,
+                        "kind":  "speed",
+                        "label":  "Vmax 130 km/h",
+                        "detail":  "Lf 7 · Geschwindigkeitstafel · ORM",
+                        "tag":  "Lf 7",
+                        "grad":  0,
+                        "ormLat":  49.444501,
+                        "ormLon":  7.907761,
+                        "dir":  "desc"
+                    },
+                    {
+                        "km":  4.629,
+                        "lat":  49.44456,
+                        "lon":  7.907527,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Hochspeyer N1",
+                        "detail":  "Zwischensignal · ORM",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  49.44456,
+                        "ormLon":  7.907527,
+                        "dir":  "desc",
+                        "ref":  "N1"
+                    },
+                    {
+                        "km":  4.687,
+                        "lat":  49.444333,
+                        "lon":  7.906755,
+                        "vmax":  130,
+                        "kind":  "speed",
+                        "label":  "Vmax 130 km/h",
+                        "detail":  "Lf 7 · Geschwindigkeitstafel · ORM",
+                        "tag":  "Lf 7",
+                        "grad":  0,
+                        "ormLat":  49.444333,
+                        "ormLon":  7.906755,
+                        "dir":  "asc"
+                    },
+                    {
+                        "km":  4.739,
+                        "lat":  49.444208,
+                        "lon":  7.906044,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Hochspeyer",
+                        "detail":  "Einfahrsignal · ORM",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  49.444208,
+                        "ormLon":  7.906044,
+                        "dir":  "desc"
+                    },
+                    {
+                        "km":  4.788,
+                        "lat":  49.44424,
+                        "lon":  7.905341,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Hochspeyer",
+                        "detail":  "Zwischensignal · ORM",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  49.44424,
+                        "ormLon":  7.905341,
+                        "dir":  "asc"
+                    },
+                    {
+                        "km":  4.823,
+                        "lat":  49.444135,
+                        "lon":  7.904873,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Hochspeyer",
+                        "detail":  "Zwischensignal · ORM",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  49.444135,
+                        "ormLon":  7.904873,
+                        "dir":  "desc"
+                    },
+                    {
+                        "km":  5,
+                        "lat":  49.443875,
+                        "lon":  7.902419,
+                        "vmax":  0,
+                        "kind":  "station",
+                        "label":  "Hochspeyer",
+                        "detail":  "Bf · Betriebsstelle",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  49.443875,
+                        "ormLon":  7.902419,
+                        "stationType":  "Bf",
+                        "ds100":  "SHY",
+                        "bfNegM":  949,
+                        "bfPosM":  550,
+                        "platformLenM":  280,
+                        "sidingLenM":  900,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  5,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  59.209
+                                            },
+                                            {
+                                                "t":  2.28,
+                                                "v":  55.8
+                                            },
+                                            {
+                                                "t":  4.87,
+                                                "v":  53
+                                            },
+                                            {
+                                                "t":  5,
+                                                "v":  52.882
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

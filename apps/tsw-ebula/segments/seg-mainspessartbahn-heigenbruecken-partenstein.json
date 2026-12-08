@@ -1,0 +1,259 @@
+{
+    "segmentId":  "seg-mainspessartbahn-heigenbruecken-partenstein",
+    "fromNode":  "Heigenbrücken",
+    "toNode":  "Partenstein",
+    "lengthKm":  11.9,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.02714,
+                        "lon":  9.36592,
+                        "vmax":  100,
+                        "kind":  "station",
+                        "label":  "Heigenbrücken",
+                        "detail":  "Bf · Spessartrampe (2016)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.02714,
+                        "ormLon":  9.36592,
+                        "bfNegM":  450,
+                        "bfPosM":  550,
+                        "platformLenM":  210
+                    },
+                    {
+                        "km":  0.08,
+                        "lat":  50.02716,
+                        "lon":  9.36697,
+                        "vmax":  90,
+                        "kind":  "speed",
+                        "label":  "Vmax 90 km/h",
+                        "detail":  "Lf 7 · Geschwindigkeitstafel (TSW)",
+                        "tag":  "Lf 7",
+                        "grad":  0,
+                        "ormLat":  50.02716,
+                        "ormLon":  9.36697
+                    },
+                    {
+                        "km":  0.31,
+                        "lat":  50.02696,
+                        "lon":  9.37296,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Heigenbrücken",
+                        "detail":  "Ausfahrsignal",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  50.02696,
+                        "ormLon":  9.37296
+                    },
+                    {
+                        "km":  0.5,
+                        "lat":  50.0258,
+                        "lon":  9.37604,
+                        "vmax":  120,
+                        "kind":  "speed",
+                        "label":  "Vmax 120 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf 7",
+                        "grad":  0,
+                        "ormLat":  50.0258,
+                        "ormLon":  9.37604
+                    },
+                    {
+                        "km":  1.5,
+                        "lat":  50.01594,
+                        "lon":  9.39332,
+                        "vmax":  130,
+                        "kind":  "speed",
+                        "label":  "Vmax 130 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf 7",
+                        "grad":  0,
+                        "ormLat":  50.01594,
+                        "ormLon":  9.39332
+                    },
+                    {
+                        "km":  1.86,
+                        "lat":  50.01335,
+                        "lon":  9.39611,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  50.01335,
+                        "ormLon":  9.39611
+                    },
+                    {
+                        "km":  4.23,
+                        "lat":  50.01466,
+                        "lon":  9.42686,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Wiesthal",
+                        "detail":  "Einfahrsignal",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  50.01466,
+                        "ormLon":  9.42686
+                    },
+                    {
+                        "km":  5.4,
+                        "lat":  50.01714,
+                        "lon":  9.44223,
+                        "vmax":  130,
+                        "kind":  "station",
+                        "label":  "Wiesthal",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.01714,
+                        "ormLon":  9.44223,
+                        "stationType":  "Bf",
+                        "ds100":  "NWI",
+                        "bfNegM":  600,
+                        "bfPosM":  659
+                    },
+                    {
+                        "km":  5.51,
+                        "lat":  50.01733,
+                        "lon":  9.44315,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Wiesthal",
+                        "detail":  "Ausfahrsignal",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  50.01733,
+                        "ormLon":  9.44315
+                    },
+                    {
+                        "km":  5.68,
+                        "lat":  50.01775,
+                        "lon":  9.44502,
+                        "vmax":  110,
+                        "kind":  "speed",
+                        "label":  "Vmax 110 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf 7",
+                        "grad":  0,
+                        "ormLat":  50.01775,
+                        "ormLon":  9.44502
+                    },
+                    {
+                        "km":  7.45,
+                        "lat":  50.03324,
+                        "lon":  9.46152,
+                        "vmax":  100,
+                        "kind":  "speed",
+                        "label":  "Vmax 100 km/h",
+                        "detail":  "Lf 7 · Geschwindigkeitstafel (TSW)",
+                        "tag":  "Lf 7",
+                        "grad":  0,
+                        "ormLat":  50.03324,
+                        "ormLon":  9.46152
+                    },
+                    {
+                        "km":  7.64,
+                        "lat":  50.03908,
+                        "lon":  9.46667,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  50.03908,
+                        "ormLon":  9.46667
+                    },
+                    {
+                        "km":  7.8,
+                        "lat":  50.03949,
+                        "lon":  9.46881,
+                        "vmax":  120,
+                        "kind":  "speed",
+                        "label":  "Vmax 120 km/h",
+                        "detail":  "Lf 7 · Geschwindigkeitstafel (TSW)",
+                        "tag":  "Lf 7",
+                        "grad":  0,
+                        "ormLat":  50.03949,
+                        "ormLon":  9.46881
+                    },
+                    {
+                        "km":  11.09,
+                        "lat":  50.03845,
+                        "lon":  9.51415,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Partenstein",
+                        "detail":  "Einfahrsignal",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  50.03845,
+                        "ormLon":  9.51415
+                    },
+                    {
+                        "km":  11.9,
+                        "lat":  50.03798,
+                        "lon":  9.52517,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Partenstein",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.03798,
+                        "ormLon":  9.52517,
+                        "stationType":  "Bf",
+                        "bfNegM":  845,
+                        "bfPosM":  600,
+                        "platformLenM":  210
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  11.9,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  73.098
+                                            },
+                                            {
+                                                "t":  0.12,
+                                                "v":  73
+                                            },
+                                            {
+                                                "t":  4.12,
+                                                "v":  67
+                                            },
+                                            {
+                                                "t":  5.83,
+                                                "v":  65
+                                            },
+                                            {
+                                                "t":  6.52,
+                                                "v":  64.4
+                                            },
+                                            {
+                                                "t":  10.17,
+                                                "v":  59.8
+                                            },
+                                            {
+                                                "t":  11.72,
+                                                "v":  58.2
+                                            },
+                                            {
+                                                "t":  11.9,
+                                                "v":  58.029
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

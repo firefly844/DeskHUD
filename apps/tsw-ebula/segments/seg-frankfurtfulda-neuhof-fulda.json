@@ -1,0 +1,123 @@
+{
+    "segmentId":  "seg-frankfurtfulda-neuhof-fulda",
+    "fromNode":  "Neuhof (Kr Fulda)",
+    "toNode":  "Fulda",
+    "lengthKm":  13.3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.45602,
+                        "lon":  9.61166,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Neuhof (Kr Fulda)",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.45602,
+                        "ormLon":  9.61166,
+                        "sidingLenM":  900
+                    },
+                    {
+                        "km":  0,
+                        "lat":  50.45412,
+                        "lon":  9.61982,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Neuhof",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  50.45412,
+                        "ormLon":  9.61982,
+                        "ref":  "P 601–P605"
+                    },
+                    {
+                        "km":  0.8,
+                        "lat":  50.45957,
+                        "lon":  9.62458,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Neuhof",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  50.45957,
+                        "ormLon":  9.62458,
+                        "ref":  "R 601–R605"
+                    },
+                    {
+                        "km":  9,
+                        "lat":  50.52712,
+                        "lon":  9.66696,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Fulda Bronnzell",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.52712,
+                        "ormLon":  9.66696,
+                        "sidingLenM":  900
+                    },
+                    {
+                        "km":  13.2,
+                        "lat":  50.55809,
+                        "lon":  9.68043,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Fulda",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  50.55809,
+                        "ormLon":  9.68043,
+                        "ref":  "Z5"
+                    },
+                    {
+                        "km":  13.3,
+                        "lat":  50.55682,
+                        "lon":  9.67976,
+                        "vmax":  100,
+                        "kind":  "station",
+                        "label":  "Fulda",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.55682,
+                        "ormLon":  9.67976,
+                        "stationType":  "Bf",
+                        "ds100":  "FFU",
+                        "bfNegM":  550,
+                        "bfPosM":  550,
+                        "platformLenM":  420,
+                        "sidingLenM":  900,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  13.3,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  97.397
+                                            },
+                                            {
+                                                "t":  1.18,
+                                                "v":  98.2
+                                            },
+                                            {
+                                                "t":  13.3,
+                                                "v":  111.4
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

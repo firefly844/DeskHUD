@@ -1,0 +1,118 @@
+{
+    "segmentId":  "seg-munichaugsburg-olching-gernlinden",
+    "fromNode":  "Olching",
+    "toNode":  "Gernlinden",
+    "lengthKm":  2.7,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  48.20761,
+                        "lon":  11.36131,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Olching",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.20761,
+                        "ormLon":  11.36131,
+                        "stationType":  "Bf",
+                        "ds100":  "MOL",
+                        "bfNegM":  1408,
+                        "bfPosM":  1247
+                    },
+                    {
+                        "km":  1.1,
+                        "lat":  48.20695,
+                        "lon":  11.34613,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Esting",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  48.20695,
+                        "ormLon":  11.34613,
+                        "ref":  "20BB/20C"
+                    },
+                    {
+                        "km":  1.6,
+                        "lat":  48.20965,
+                        "lon":  11.34055,
+                        "vmax":  230,
+                        "kind":  "station",
+                        "label":  "Esting",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  48.20965,
+                        "ormLon":  11.34055,
+                        "stationType":  "Hp",
+                        "ds100":  "MESG",
+                        "platformLenM":  210
+                    },
+                    {
+                        "km":  2.2,
+                        "lat":  48.210209999999996,
+                        "lon":  11.33425,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Gernlinden",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  48.210209999999996,
+                        "ormLon":  11.33425,
+                        "ref":  "19N3–20P2"
+                    },
+                    {
+                        "km":  2.7,
+                        "lat":  48.20983,
+                        "lon":  11.32535,
+                        "vmax":  230,
+                        "kind":  "station",
+                        "label":  "Gernlinden",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  48.20983,
+                        "ormLon":  11.32535,
+                        "stationType":  "Hp",
+                        "ds100":  "MGLD",
+                        "platformLenM":  220
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  2.7,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  16.953
+                                            },
+                                            {
+                                                "t":  0.49,
+                                                "v":  17.4
+                                            },
+                                            {
+                                                "t":  2.43,
+                                                "v":  19.4
+                                            },
+                                            {
+                                                "t":  2.7,
+                                                "v":  19.663
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  2.7,
+                          "system":  "LZB"
+                      }
+                  ]
+}

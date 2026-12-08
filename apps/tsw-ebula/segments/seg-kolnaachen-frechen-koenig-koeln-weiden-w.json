@@ -1,0 +1,68 @@
+{
+    "segmentId":  "seg-kolnaachen-frechen-koenig-koeln-weiden-w",
+    "fromNode":  "Frechen-Königsdorf",
+    "toNode":  "Köln-Weiden West",
+    "lengthKm":  2.7,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.94367,
+                        "lon":  6.79062,
+                        "vmax":  250,
+                        "kind":  "station",
+                        "label":  "Frechen-Königsdorf",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.94367,
+                        "ormLon":  6.79062,
+                        "stationType":  "Hp",
+                        "ds100":  "KFKO",
+                        "platformLenM":  145
+                    },
+                    {
+                        "km":  2.7,
+                        "lat":  50.94736,
+                        "lon":  6.82802,
+                        "vmax":  250,
+                        "kind":  "station",
+                        "label":  "Köln-Weiden West",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.94736,
+                        "ormLon":  6.82802,
+                        "stationType":  "Hp",
+                        "ds100":  "KKWW"
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  2.7,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  12.818
+                                            },
+                                            {
+                                                "t":  1.11,
+                                                "v":  11.8
+                                            },
+                                            {
+                                                "t":  2.7,
+                                                "v":  10.411
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  2.7,
+                          "system":  "LZB"
+                      }
+                  ]
+}

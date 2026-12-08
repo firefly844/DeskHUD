@@ -1,0 +1,132 @@
+{
+    "segmentId":  "seg-kolnaachen-horrem-frechen-koenig",
+    "fromNode":  "Horrem",
+    "toNode":  "Frechen-Königsdorf",
+    "lengthKm":  5,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.92499,
+                        "lon":  6.72576,
+                        "vmax":  250,
+                        "kind":  "station",
+                        "label":  "Horrem",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.92499,
+                        "ormLon":  6.72576,
+                        "stationType":  "Bf",
+                        "ds100":  "KHR",
+                        "bfNegM":  847,
+                        "bfPosM":  1646,
+                        "sidingLenM":  890,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  1.1,
+                        "lat":  50.92653,
+                        "lon":  6.74183,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Horrem",
+                        "detail":  "Einfahrsignal (32B/32BB)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  50.92653,
+                        "ormLon":  6.74183,
+                        "ref":  "32B/32BB"
+                    },
+                    {
+                        "km":  1.7,
+                        "lat":  50.92892,
+                        "lon":  6.74916,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk 32030",
+                        "detail":  "Selbstblocksignal-Standort",
+                        "tag":  "Sbk",
+                        "grad":  0,
+                        "ormLat":  50.92892,
+                        "ormLon":  6.74916,
+                        "ref":  "32030"
+                    },
+                    {
+                        "km":  3,
+                        "lat":  50.93427,
+                        "lon":  6.76605,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 32028/32029",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  50.93427,
+                        "ormLon":  6.76605,
+                        "ref":  "32028/32029"
+                    },
+                    {
+                        "km":  3.8,
+                        "lat":  50.93621,
+                        "lon":  6.77643,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk 57 009/57008",
+                        "detail":  "Selbstblocksignal-Standort",
+                        "tag":  "Sbk",
+                        "grad":  0,
+                        "ormLat":  50.93621,
+                        "ormLon":  6.77643,
+                        "ref":  "57 009/57008"
+                    },
+                    {
+                        "km":  5,
+                        "lat":  50.94367,
+                        "lon":  6.79062,
+                        "vmax":  250,
+                        "kind":  "station",
+                        "label":  "Frechen-Königsdorf",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.94367,
+                        "ormLon":  6.79062,
+                        "stationType":  "Hp",
+                        "ds100":  "KFKO",
+                        "platformLenM":  145
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  5,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  17.529
+                                            },
+                                            {
+                                                "t":  1.96,
+                                                "v":  15.8
+                                            },
+                                            {
+                                                "t":  3.93,
+                                                "v":  13.8
+                                            },
+                                            {
+                                                "t":  5,
+                                                "v":  12.818
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  5,
+                          "system":  "LZB"
+                      }
+                  ]
+}

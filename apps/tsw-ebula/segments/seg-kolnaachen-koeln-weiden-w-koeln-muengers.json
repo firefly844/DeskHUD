@@ -1,0 +1,184 @@
+{
+    "segmentId":  "seg-kolnaachen-koeln-weiden-w-koeln-muengers",
+    "fromNode":  "Köln-Weiden West",
+    "toNode":  "Köln-Müngersdorf/Technologiepark",
+    "lengthKm":  5.1,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.94736,
+                        "lon":  6.82802,
+                        "vmax":  250,
+                        "kind":  "station",
+                        "label":  "Köln-Weiden West",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.94736,
+                        "ormLon":  6.82802,
+                        "stationType":  "Hp",
+                        "ds100":  "KKWW"
+                    },
+                    {
+                        "km":  1.3,
+                        "lat":  50.94902,
+                        "lon":  6.84704,
+                        "vmax":  250,
+                        "kind":  "station",
+                        "label":  "Köln-Lövenich",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.94902,
+                        "ormLon":  6.84704,
+                        "stationType":  "Hp",
+                        "ds100":  "KLO"
+                    },
+                    {
+                        "km":  1.7,
+                        "lat":  50.95008,
+                        "lon":  6.85782,
+                        "vmax":  40,
+                        "kind":  "speed",
+                        "label":  "Vmax 40 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.95008,
+                        "ormLon":  6.85782
+                    },
+                    {
+                        "km":  2.4,
+                        "lat":  50.95061,
+                        "lon":  6.86467,
+                        "vmax":  250,
+                        "kind":  "speed",
+                        "label":  "Vmax 250 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.95061,
+                        "ormLon":  6.86467
+                    },
+                    {
+                        "km":  2.9,
+                        "lat":  50.9508,
+                        "lon":  6.87268,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Köln-Lövenich",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  50.9508,
+                        "ormLon":  6.87268
+                    },
+                    {
+                        "km":  3.1,
+                        "lat":  50.94714,
+                        "lon":  6.87397,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Köln-Lövenich",
+                        "detail":  "Einfahrsignal (36H/36HH)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  50.94714,
+                        "ormLon":  6.87397,
+                        "ref":  "36H–55GG"
+                    },
+                    {
+                        "km":  3.6,
+                        "lat":  50.9479,
+                        "lon":  6.88169,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Köln-Ehrenfeld Gbf Westkopf",
+                        "detail":  "Abzweigstelle",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  50.9479,
+                        "ormLon":  6.88169
+                    },
+                    {
+                        "km":  3.9,
+                        "lat":  50.94823,
+                        "lon":  6.88646,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig 55N1/55N2",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  50.94823,
+                        "ormLon":  6.88646,
+                        "ref":  "55N1/55N2"
+                    },
+                    {
+                        "km":  4.6,
+                        "lat":  50.94953,
+                        "lon":  6.89556,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Sbk",
+                        "grad":  0,
+                        "ormLat":  50.94953,
+                        "ormLon":  6.89556,
+                        "ref":  "36ZU5–36ZU8"
+                    },
+                    {
+                        "km":  5.1,
+                        "lat":  50.95355,
+                        "lon":  6.90137,
+                        "vmax":  250,
+                        "kind":  "station",
+                        "label":  "Köln-Müngersdorf/Technologiepark",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.95355,
+                        "ormLon":  6.90137,
+                        "stationType":  "Hp",
+                        "ds100":  "KKMT"
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  5.1,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  10.411
+                                            },
+                                            {
+                                                "t":  0.47,
+                                                "v":  10
+                                            },
+                                            {
+                                                "t":  1.89,
+                                                "v":  8
+                                            },
+                                            {
+                                                "t":  4.3,
+                                                "v":  5.6
+                                            },
+                                            {
+                                                "t":  5.1,
+                                                "v":  4.743
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  5.1,
+                          "system":  "LZB"
+                      }
+                  ]
+}

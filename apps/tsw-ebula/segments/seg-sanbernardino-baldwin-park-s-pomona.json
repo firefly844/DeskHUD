@@ -1,0 +1,94 @@
+{
+    "segmentId":  "seg-sanbernardino-baldwin-park-s-pomona",
+    "fromNode":  "Baldwin Park Station",
+    "toNode":  "Pomona (North)",
+    "lengthKm":  18.8,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  34.08992,
+                        "lon":  -117.96243,
+                        "vmax":  115,
+                        "kind":  "station",
+                        "label":  "Baldwin Park Station",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.08992,
+                        "ormLon":  -117.96243
+                    },
+                    {
+                        "km":  3.2,
+                        "lat":  34.09527,
+                        "lon":  -117.92728,
+                        "vmax":  95,
+                        "kind":  "speed",
+                        "label":  "Vmax 95 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  34.09527,
+                        "ormLon":  -117.92728
+                    },
+                    {
+                        "km":  6.3,
+                        "lat":  34.09494,
+                        "lon":  -117.89401,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Covina",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.09494,
+                        "ormLon":  -117.89401
+                    },
+                    {
+                        "km":  17.2,
+                        "lat":  34.09842,
+                        "lon":  -117.77604,
+                        "vmax":  125,
+                        "kind":  "speed",
+                        "label":  "Vmax 125 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  34.09842,
+                        "ormLon":  -117.77604
+                    },
+                    {
+                        "km":  18.8,
+                        "lat":  34.09561,
+                        "lon":  -117.75833,
+                        "vmax":  65,
+                        "kind":  "station",
+                        "label":  "Pomona (North)",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.09561,
+                        "ormLon":  -117.75833
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  18.8,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  19.8
+                                            },
+                                            {
+                                                "t":  18.8,
+                                                "v":  38.6
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

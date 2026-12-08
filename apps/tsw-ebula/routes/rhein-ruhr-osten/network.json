@@ -1,0 +1,107 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "wuppertal",
+    "serviceKey":  "wuppertal",
+    "group":  "RRO",
+    "folder":  "rhein-ruhr-osten",
+    "folderLabel":  "Rhein-Ruhr Osten: Wuppertal – Hagen",
+    "nodes":  [
+                  {
+                      "id":  "schwelm",
+                      "label":  "Schwelm",
+                      "lat":  51.2985,
+                      "lon":  7.29301,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "wuppertal-hbf",
+                      "label":  "Wuppertal Hbf",
+                      "lat":  51.26462,
+                      "lon":  7.1525,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "hagen-hbf",
+                      "label":  "Hagen Hbf",
+                      "lat":  51.341815,
+                      "lon":  7.39669,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "hagen",
+                      "label":  "Hagen",
+                      "lat":  51.36849,
+                      "lon":  7.46586,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "wuppertal-barmen",
+                      "label":  "Wuppertal-Barmen",
+                      "lat":  51.27677,
+                      "lon":  7.19872,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-wuppertal-wuppertal-hbf-wuppertal-barm",
+                     "seg-wuppertal-wuppertal-barm-schwelm",
+                     "seg-wuppertal-schwelm-hagen",
+                     "seg-wuppertal-wuppertal-hbf-wuppertal-barm-2",
+                     "seg-wuppertal-wuppertal-barm-schwelm-2",
+                     "seg-wuppertal-schwelm-hagen-hbf"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-wuppertal",
+                      "serviceKey":  "wuppertal",
+                      "group":  "RRO",
+                      "folderLabel":  "Rhein-Ruhr Osten: Wuppertal – Hagen",
+                      "name":  "S-Bahn (S8 / S9): Wuppertal Hbf – Gevelsberg – Hagen Hbf",
+                      "route":  "Wuppertal Hbf – Hagen",
+                      "trainNumber":  "RRO",
+                      "br":  "PZB",
+                      "vmax":  120,
+                      "serviceCount":  164,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-wuppertal-wuppertal-hbf-wuppertal-barm",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-wuppertal-wuppertal-barm-schwelm",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-wuppertal-schwelm-hagen",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "tsw-wuppertal-fernbahn",
+                      "serviceKey":  "wuppertal",
+                      "group":  "RRO",
+                      "folderLabel":  "Rhein-Ruhr Osten: Wuppertal – Hagen",
+                      "name":  "Fernbahn (RE4 / RE7 / RE13): Wuppertal Hbf – Schwelm – Ennepetal – Hagen Hbf",
+                      "route":  "Wuppertal Hbf – Ennepetal – Hagen Hbf",
+                      "trainNumber":  "RE4",
+                      "br":  "PZB",
+                      "vmax":  140,
+                      "serviceCount":  120,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-wuppertal-wuppertal-hbf-wuppertal-barm-2",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-wuppertal-wuppertal-barm-schwelm-2",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-wuppertal-schwelm-hagen-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

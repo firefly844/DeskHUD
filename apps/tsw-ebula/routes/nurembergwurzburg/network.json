@@ -1,0 +1,217 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "nurembergwurzburg",
+    "serviceKey":  "nurembergwurzburg",
+    "group":  "NWU",
+    "folder":  "nurembergwurzburg",
+    "folderLabel":  "Mainfrankenbahn: Nürnberg Hbf – Würzburg Hbf",
+    "nodes":  [
+                  {
+                      "id":  "neustadt-bf",
+                      "label":  "Neustadt (Aisch) Bf",
+                      "lat":  49.573715,
+                      "lon":  10.60315,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "mainbernheim",
+                      "label":  "Mainbernheim",
+                      "lat":  49.701222,
+                      "lon":  10.210092,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "dettelbach-bf",
+                      "label":  "Dettelbach Bf",
+                      "lat":  49.787219,
+                      "lon":  10.091396,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "wuerzburg-hbf",
+                      "label":  "Würzburg Hbf",
+                      "lat":  49.80208,
+                      "lon":  9.936322,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "markt-bibart",
+                      "label":  "Markt Bibart",
+                      "lat":  49.645432,
+                      "lon":  10.426546,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "siegelsdorf",
+                      "label":  "Siegelsdorf",
+                      "lat":  49.506461,
+                      "lon":  10.874442,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "emskirchen",
+                      "label":  "Emskirchen",
+                      "lat":  49.554948,
+                      "lon":  10.712549,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "nuernberg-hbf",
+                      "label":  "Nürnberg Hbf",
+                      "lat":  49.4455,
+                      "lon":  11.082178,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Nuernberg-Durrenhof",
+                      "label":  "Nuernberg Durrenhof",
+                      "lat":  49.4458,
+                      "lon":  11.08197,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Fuerth-Hbf",
+                      "label":  "Fuerth Hbf",
+                      "lat":  49.47002,
+                      "lon":  10.98998,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Fuerth",
+                      "label":  "Fuerth",
+                      "lat":  49.46639,
+                      "lon":  11.0055,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Nuernberg-Duerrenhof",
+                      "label":  "Nuernberg Duerrenhof",
+                      "lat":  49.44782,
+                      "lon":  11.09681,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Nuernberg-Sandreuth",
+                      "label":  "Nuernberg Sandreuth",
+                      "lat":  49.42968,
+                      "lon":  11.05484,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Rottendorf",
+                      "label":  "Rottendorf",
+                      "lat":  49.79251,
+                      "lon":  10.02889,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Neustadt--Aisch",
+                      "label":  "Neustadt (Aisch)",
+                      "lat":  49.57675,
+                      "lon":  10.58992,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Kitzingen",
+                      "label":  "Kitzingen",
+                      "lat":  49.73481,
+                      "lon":  10.15463,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Nuernberg-Rbf",
+                      "label":  "Nuernberg Rbf",
+                      "lat":  49.42097,
+                      "lon":  11.06527,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Fuerth-Gbf",
+                      "label":  "Fuerth Gbf",
+                      "lat":  49.46656,
+                      "lon":  11.00434,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Fuerth-Unterfuerberg",
+                      "label":  "Fuerth-Unterfuerberg",
+                      "lat":  49.47473,
+                      "lon":  10.95824,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Furth-Burgfarrnbach",
+                      "label":  "Furth-Burgfarrnbach",
+                      "lat":  49.46528,
+                      "lon":  11.00901,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Dettelbach",
+                      "label":  "Dettelbach",
+                      "lat":  49.78791,
+                      "lon":  10.09057,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Iphofen",
+                      "label":  "Iphofen",
+                      "lat":  49.69664,
+                      "lon":  10.25557,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-nurembergwurzbur-nuernberg-hbf-siegelsdorf",
+                     "seg-nurembergwurzbur-siegelsdorf-emskirchen",
+                     "seg-nurembergwurzbur-emskirchen-neustadt-bf",
+                     "seg-nurembergwurzbur-neustadt-bf-markt-bibart",
+                     "seg-nurembergwurzbur-markt-bibart-mainbernheim",
+                     "seg-nurembergwurzbur-mainbernheim-dettelbach-bf",
+                     "seg-nurembergwurzbur-dettelbach-bf-wuerzburg-hbf"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-nurembergwurzburg",
+                      "serviceKey":  "nurembergwurzburg",
+                      "group":  "NWU",
+                      "folderLabel":  "Mainfrankenbahn: Nürnberg Hbf – Würzburg Hbf",
+                      "name":  "Mainfrankenbahn: Nürnberg Hbf – Würzburg Hbf",
+                      "route":  "Nürnberg Hbf – Würzburg Hbf",
+                      "trainNumber":  "RE10",
+                      "br":  "PZB",
+                      "vmax":  160,
+                      "serviceCount":  677,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-nurembergwurzbur-nuernberg-hbf-siegelsdorf",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-nurembergwurzbur-siegelsdorf-emskirchen",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-nurembergwurzbur-emskirchen-neustadt-bf",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-nurembergwurzbur-neustadt-bf-markt-bibart",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-nurembergwurzbur-markt-bibart-mainbernheim",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-nurembergwurzbur-mainbernheim-dettelbach-bf",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-nurembergwurzbur-dettelbach-bf-wuerzburg-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

@@ -1,0 +1,138 @@
+{
+    "segmentId":  "seg-leipzig-s2-s-bah-dessau-sued-wolfen",
+    "fromNode":  "Dessau Süd",
+    "toNode":  "Wolfen (Bitterfeld)",
+    "lengthKm":  15.9,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.80476,
+                        "lon":  12.25587,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Dessau Süd",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.80476,
+                        "ormLon":  12.25587,
+                        "ds100":  "LDS"
+                    },
+                    {
+                        "km":  5.4,
+                        "lat":  51.75711,
+                        "lon":  12.27019,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Üst Marke",
+                        "detail":  "Überleitstelle · VzG 6411",
+                        "tag":  "Üst",
+                        "grad":  0,
+                        "ormLat":  51.75711,
+                        "ormLon":  12.27019
+                    },
+                    {
+                        "km":  10.6,
+                        "lat":  51.71123,
+                        "lon":  12.28397,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Raguhn",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.71123,
+                        "ormLon":  12.28397,
+                        "stationType":  "Hp",
+                        "ds100":  "LRH"
+                    },
+                    {
+                        "km":  13.1,
+                        "lat":  51.68868,
+                        "lon":  12.28914,
+                        "vmax":  70,
+                        "kind":  "speed",
+                        "label":  "Vmax 70 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.68868,
+                        "ormLon":  12.28914
+                    },
+                    {
+                        "km":  13.5,
+                        "lat":  51.68504,
+                        "lon":  12.28922,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Jeßnitz (Anh)",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.68504,
+                        "ormLon":  12.28922,
+                        "stationType":  "Hp",
+                        "ds100":  "LJZ"
+                    },
+                    {
+                        "km":  14.7,
+                        "lat":  51.67166,
+                        "lon":  12.28951,
+                        "vmax":  140,
+                        "kind":  "speed",
+                        "label":  "Vmax 140 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.67166,
+                        "ormLon":  12.28951
+                    },
+                    {
+                        "km":  15.9,
+                        "lat":  51.66356,
+                        "lon":  12.29004,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Wolfen (Bitterfeld)",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.66356,
+                        "ormLon":  12.29004,
+                        "stationType":  "Bf",
+                        "ds100":  "LWO",
+                        "bfNegM":  553,
+                        "bfPosM":  1650,
+                        "sidingLenM":  900
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  11.36,
+                            "tMax":  15.9,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  11.36,
+                                                "v":  38.6
+                                            },
+                                            {
+                                                "t":  13.75,
+                                                "v":  41
+                                            },
+                                            {
+                                                "t":  15.82,
+                                                "v":  43
+                                            },
+                                            {
+                                                "t":  15.9,
+                                                "v":  43.102
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

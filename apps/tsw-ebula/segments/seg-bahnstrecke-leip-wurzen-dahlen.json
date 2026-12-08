@@ -1,0 +1,220 @@
+{
+    "segmentId":  "seg-bahnstrecke-leip-wurzen-dahlen",
+    "fromNode":  "Wurzen",
+    "toNode":  "Dahlen",
+    "lengthKm":  17,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.36813,
+                        "lon":  12.76522,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Wurzen",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.36813,
+                        "ormLon":  12.76522,
+                        "stationType":  "Bf",
+                        "ds100":  "LWZ",
+                        "bfNegM":  608,
+                        "bfPosM":  1505,
+                        "platformLenM":  215,
+                        "sidingLenM":  900
+                    },
+                    {
+                        "km":  6.7,
+                        "lat":  51.35144,
+                        "lon":  12.85777,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Kühren",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.35144,
+                        "ormLon":  12.85777,
+                        "stationType":  "Hp",
+                        "ds100":  "LKUH",
+                        "platformLenM":  140
+                    },
+                    {
+                        "km":  6.8,
+                        "lat":  51.35054,
+                        "lon":  12.85911,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig 3A",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.35054,
+                        "ormLon":  12.85911,
+                        "ref":  "3A"
+                    },
+                    {
+                        "km":  7.6,
+                        "lat":  51.35118,
+                        "lon":  12.87009,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig 3P2",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.35118,
+                        "ormLon":  12.87009,
+                        "ref":  "3P2"
+                    },
+                    {
+                        "km":  8.2,
+                        "lat":  51.35145,
+                        "lon":  12.87939,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Kühren",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.35145,
+                        "ormLon":  12.87939,
+                        "ref":  "3N1/3N2/3N3"
+                    },
+                    {
+                        "km":  9.1,
+                        "lat":  51.35203,
+                        "lon":  12.89219,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig 3F2",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.35203,
+                        "ormLon":  12.89219,
+                        "ref":  "3F2"
+                    },
+                    {
+                        "km":  11.6,
+                        "lat":  51.35093,
+                        "lon":  12.92829,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 312",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.35093,
+                        "ormLon":  12.92829
+                    },
+                    {
+                        "km":  14.6,
+                        "lat":  51.35207,
+                        "lon":  12.97105,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig 4A1/4A2",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.35207,
+                        "ormLon":  12.97105,
+                        "ref":  "4A1/4A2"
+                    },
+                    {
+                        "km":  15.2,
+                        "lat":  51.35132,
+                        "lon":  12.98049,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig 4P1/4P2",
+                        "detail":  "Ausfahrsignal",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.35132,
+                        "ormLon":  12.98049,
+                        "ref":  "4P1/4P2"
+                    },
+                    {
+                        "km":  15.8,
+                        "lat":  51.35016,
+                        "lon":  12.98896,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Dahlen",
+                        "detail":  "Zwischensignal (4ZS2)",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  51.35016,
+                        "ormLon":  12.98896,
+                        "ref":  "4ZS2"
+                    },
+                    {
+                        "km":  16.1,
+                        "lat":  51.34893,
+                        "lon":  12.99295,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Dahlen",
+                        "detail":  "Ausfahrsignal (4N1)",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.34893,
+                        "ormLon":  12.99295,
+                        "ref":  "4N1"
+                    },
+                    {
+                        "km":  17,
+                        "lat":  51.35037,
+                        "lon":  13.006,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Dahlen",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.35037,
+                        "ormLon":  13.006,
+                        "stationType":  "Bf",
+                        "ds100":  "LDA",
+                        "bfNegM":  872,
+                        "bfPosM":  1586,
+                        "platformLenM":  140,
+                        "sidingLenM":  590
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  17,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  27.575
+                                            },
+                                            {
+                                                "t":  7.33,
+                                                "v":  35
+                                            },
+                                            {
+                                                "t":  15.45,
+                                                "v":  43.2
+                                            },
+                                            {
+                                                "t":  17,
+                                                "v":  44.639
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  17,
+                          "system":  "LZB"
+                      }
+                  ]
+}

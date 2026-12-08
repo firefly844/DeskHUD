@@ -1,0 +1,103 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "bremenoldenburg",
+    "serviceKey":  "bremenoldenburg",
+    "group":  "BRO",
+    "folder":  "bremenoldenburg",
+    "folderLabel":  "Bahnstrecke Bremen - Oldenburg",
+    "nodes":  [
+                  {
+                      "id":  "oldenburg-hbf",
+                      "label":  "Oldenburg Hbf",
+                      "lat":  53.14377,
+                      "lon":  8.22423,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "bookholzberg",
+                      "label":  "Bookholzberg",
+                      "lat":  53.09904,
+                      "lon":  8.53224,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "bremen-hbf",
+                      "label":  "Bremen Hbf",
+                      "lat":  53.08277,
+                      "lon":  8.81439,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Delmenhorst",
+                      "label":  "Delmenhorst",
+                      "lat":  53.05278,
+                      "lon":  8.63,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Hude",
+                      "label":  "Hude",
+                      "lat":  53.10922,
+                      "lon":  8.46133,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Bremen",
+                      "label":  "Bremen",
+                      "lat":  53.0835,
+                      "lon":  8.81234,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Bremen-Neustadt",
+                      "label":  "Bremen Neustadt",
+                      "lat":  53.07762,
+                      "lon":  8.78698,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Bremen-Harbour-Area",
+                      "label":  "Bremen Harbour Area",
+                      "lat":  53.07756,
+                      "lon":  8.78705,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Oldenburg",
+                      "label":  "Oldenburg",
+                      "lat":  53.09894,
+                      "lon":  8.53421,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-bremenoldenburg-bremen-hbf-bookholzberg",
+                     "seg-bremenoldenburg-bookholzberg-oldenburg-hbf"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-bremenoldenburg",
+                      "serviceKey":  "bremenoldenburg",
+                      "group":  "BRO",
+                      "folderLabel":  "Bahnstrecke Bremen - Oldenburg",
+                      "name":  "Bahnstrecke Bremen - Oldenburg",
+                      "route":  "Bremen Hbf – Oldenburg Hbf",
+                      "trainNumber":  "BRO",
+                      "br":  "PZB",
+                      "vmax":  160,
+                      "serviceCount":  156,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-bremenoldenburg-bremen-hbf-bookholzberg",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bremenoldenburg-bookholzberg-oldenburg-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ],
+                      "era":  "historical",
+                      "year":  2009
+                  }
+              ]
+}

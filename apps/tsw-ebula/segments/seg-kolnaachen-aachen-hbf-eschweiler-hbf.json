@@ -1,0 +1,129 @@
+{
+    "segmentId":  "seg-kolnaachen-aachen-hbf-eschweiler-hbf",
+    "fromNode":  "Aachen Hbf",
+    "toNode":  "Eschweiler Hbf",
+    "lengthKm":  13.4,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.78885,
+                        "lon":  6.09525,
+                        "vmax":  130,
+                        "kind":  "station",
+                        "label":  "Aachen Hbf",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.78885,
+                        "ormLon":  6.09525,
+                        "ds100":  "KARE",
+                        "bfNegM":  1216,
+                        "bfPosM":  863,
+                        "platformLenM":  370,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  2.6,
+                        "lat":  50.79135,
+                        "lon":  6.12035,
+                        "vmax":  130,
+                        "kind":  "station",
+                        "label":  "Aachen-Rothe Erde",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.79135,
+                        "ormLon":  6.12035,
+                        "ds100":  "KARE",
+                        "bfNegM":  679,
+                        "bfPosM":  790,
+                        "platformLenM":  235
+                    },
+                    {
+                        "km":  6,
+                        "lat":  50.7995,
+                        "lon":  6.1656,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Eilendorf",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.7995,
+                        "ormLon":  6.1656,
+                        "stationType":  "Hp",
+                        "ds100":  "KEIL",
+                        "platformLenM":  130
+                    },
+                    {
+                        "km":  7.8,
+                        "lat":  50.80776,
+                        "lon":  6.19067,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Quinx",
+                        "detail":  "Abzweigstelle",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  50.80776,
+                        "ormLon":  6.19067
+                    },
+                    {
+                        "km":  10.2,
+                        "lat":  50.81353,
+                        "lon":  6.22302,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Stolberg (Rheinl) Hbf",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.81353,
+                        "ormLon":  6.22302,
+                        "stationType":  "Bf",
+                        "ds100":  "KST E",
+                        "bfNegM":  922,
+                        "bfPosM":  1650,
+                        "platformLenM":  230,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  13.4,
+                        "lat":  50.83169,
+                        "lon":  6.25926,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Eschweiler Hbf",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.83169,
+                        "ormLon":  6.25926,
+                        "stationType":  "Bf",
+                        "ds100":  "KEW",
+                        "bfNegM":  600,
+                        "bfPosM":  550
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  11.35,
+                            "tMax":  13.4,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  11.35,
+                                                "v":  58
+                                            },
+                                            {
+                                                "t":  13.4,
+                                                "v":  55.754
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

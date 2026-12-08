@@ -1,0 +1,94 @@
+{
+    "segmentId":  "seg-hamburglubeck-bad-oldesloe-kupfermuehle",
+    "fromNode":  "Bad Oldesloe",
+    "toNode":  "Kupfermühle",
+    "lengthKm":  6,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  53.80351,
+                        "lon":  10.35488,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Bad Oldesloe",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.80351,
+                        "ormLon":  10.35488,
+                        "stationType":  "Bf",
+                        "ds100":  "AO",
+                        "bfNegM":  955,
+                        "bfPosM":  930,
+                        "platformLenM":  285,
+                        "sidingLenM":  900,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  0.4,
+                        "lat":  53.79772,
+                        "lon":  10.34954,
+                        "vmax":  60,
+                        "kind":  "speed",
+                        "label":  "Vmax 60 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  53.79772,
+                        "ormLon":  10.34954
+                    },
+                    {
+                        "km":  1.1,
+                        "lat":  53.79326,
+                        "lon":  10.3452,
+                        "vmax":  140,
+                        "kind":  "speed",
+                        "label":  "Vmax 140 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  53.79326,
+                        "ormLon":  10.3452
+                    },
+                    {
+                        "km":  6,
+                        "lat":  53.7597,
+                        "lon":  10.3007,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Kupfermühle",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  53.7597,
+                        "ormLon":  10.3007,
+                        "stationType":  "Hp",
+                        "platformLenM":  65
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  6,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  25.543
+                                            },
+                                            {
+                                                "t":  5.91,
+                                                "v":  31.2
+                                            },
+                                            {
+                                                "t":  6,
+                                                "v":  31.295
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

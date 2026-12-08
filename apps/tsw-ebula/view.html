@@ -1,0 +1,433 @@
+      <!-- GAME-SPECIFIC HUD STAGE (Extensible: TSW eBuLa & future games) -->
+      <section id="game-stage" class="panel game-stage hidden" aria-label="Game HUD" data-i18n-aria="tsw.stage.aria">
+        <!-- Module 1: Train Sim World (TSW 5/6/7) DB eBuLa -->
+        <div id="module-tsw-ebula" class="ebula-shell ebula-night">
+          <!-- DB eBuLa Top Header -->
+          <div class="ebula-header">
+            <div class="ebula-head-left">
+              <span id="ebula-train-id" class="ebula-train-id">TSW LIVE</span>
+              <span class="ebula-head-sep" aria-hidden="true">&middot;</span>
+              <span id="ebula-route-name" class="ebula-route-name" data-i18n="tsw.header.detectingRoute">Strecke wird erkannt...</span>
+            </div>
+            <div class="ebula-head-right">
+              <span id="ebula-vmax-badge" class="ebula-vmax-badge">Vmax --</span>
+              <span id="ebula-sim-clock" class="ebula-sim-clock">--:--:--</span>
+              <span id="ebula-delay-pill" class="ebula-delay-pill on-time">+0,0 min</span>
+              <span id="ebula-conn-badge" class="ebula-conn-dot waiting" title="Wartet auf TSW" aria-label="Status" data-i18n-title="tsw.conn.waiting" data-i18n-aria="tsw.conn.statusAria"></span>
+            </div>
+          </div>
+
+          <!-- Optional Setup / Status Banner when TSW isn't connected yet -->
+          <div id="ebula-setup-banner" class="ebula-setup-banner hidden">
+            <div class="ebula-setup-text">
+              <strong id="ebula-setup-title" data-i18n="tsw.setup.waitingTitle">Train Sim World HTTP API wartet</strong>
+              <span id="ebula-setup-sub" data-i18n-html="tsw.setup.waitingSubHtml">Starte TSW 5/6/7 mit Startoption <code>-HTTPAPI</code> (Steam &rarr; Eigenschaften &rarr; Startoptionen). Port <code>31270</code> &amp; <code>CommAPIKey.txt</code> werden automatisch erkannt.</span>
+            </div>
+            <div class="ebula-setup-actions">
+              <button id="btn-ebula-sim-demo" class="ebula-banner-btn primary" type="button" data-i18n="tsw.setup.demoBtn">Demo-Fahrt testen</button>
+              <button id="btn-ebula-retry" class="ebula-banner-btn" type="button" data-i18n="tsw.setup.retryBtn">Neu prüfen</button>
+            </div>
+          </div>
+
+          <!-- Main Body: Left Buchfahrplan Table + Right Telemetry Rail -->
+          <div class="ebula-body">
+            <!-- Left DB MFD / eBuLa Display Area (switches inline between Fahrplan / Menü / ZDE / Strecke / API while Tacho stays live!) -->
+            <div class="ebula-timetable-col">
+              <!-- Page 1: Buchfahrplan (Default) -->
+              <div id="ebula-page-fahrplan" class="ebula-left-page">
+                <div class="ebula-table-head">
+                  <span class="col-km">km</span>
+                  <span class="col-vmax">Lf / Zs</span>
+                  <span class="col-name" data-i18n="tsw.table.colName">Betriebsstelle / Streckenereignis</span>
+                  <span class="col-time" data-i18n="tsw.table.colPlan">Plan</span>
+                  <span class="col-dist" data-i18n="tsw.table.colDist">Entf.</span>
+                </div>
+                <div id="ebula-rows" class="ebula-rows"></div>
+                <!-- Bottom Active Position Cursor Bar -->
+                <div class="ebula-cursor-bar">
+                  <span class="cursor-arrow">&#9654;</span>
+                  <span id="ebula-cursor-km" class="cursor-km">km 0,00</span>
+                  <span id="ebula-cursor-label" class="cursor-label" data-i18n="tsw.cursor.currentPos">Aktuelle Position</span>
+                  <span id="ebula-cursor-source" class="cursor-source">LIVE TRACKDATA</span>
+                </div>
+              </div>
+
+              <!-- Page 2: DB MFD Hauptmenü (replaces Streckenplan; selectable via row tap OR softkeys 1-0!) -->
+              <div id="ebula-page-menu" class="ebula-left-page hidden">
+                <div class="ebula-page-head">
+                  <strong data-i18n="tsw.menu.title">Hauptmenü &middot; Funktionen (Tasten 1&ndash;0)</strong>
+                  <span class="ebula-page-sub" data-i18n="tsw.menu.sub">Auswahl über Liste oder Softkeys 1&ndash;0</span>
+                </div>
+                <div id="ebula-menu-list" class="ebula-menu-list">
+                  <button class="ebula-menu-row" type="button" data-menu-key="1">
+                    <span class="menu-key">1</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.row1.title">Tag / Nacht-Modus</strong><span data-i18n="tsw.menu.row1.desc">Nacht- und Tagdesign umschalten</span></span>
+                    <span id="menu-val-theme" class="menu-val" data-i18n="tsw.menu.night">Nachtmodus</span>
+                  </button>
+                  <button class="ebula-menu-row" type="button" data-menu-key="2">
+                    <span class="menu-key">2</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.row2.title">Auto-Sifa</strong><span data-i18n="tsw.menu.row2.desc">Automatische Sifa-Quittierung</span></span>
+                    <span id="menu-val-sifa" class="menu-val" data-i18n="tsw.common.off">AUS</span>
+                  </button>
+                  <button class="ebula-menu-row" type="button" data-menu-key="3">
+                    <span class="menu-key">3</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.row3.title">Zugdaten-Rechner (ZDE)</strong><span data-i18n="tsw.menu.row3.desc">BRA, BRH, ZL, VMZ &amp; Zugart</span></span>
+                    <span id="menu-val-zde" class="menu-val">BRA 9 &middot; BRH 189</span>
+                  </button>
+                  <button class="ebula-menu-row" type="button" data-menu-key="4">
+                    <span class="menu-key">4</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.row4.title">Streckenwahl / DLC</strong><span data-i18n="tsw.menu.row4.desc">GPS-Auto, DLC oder Demo-Fahrt</span></span>
+                    <span id="menu-val-route" class="menu-val">GPS-Auto</span>
+                  </button>
+                  <button class="ebula-menu-row" type="button" data-menu-key="5">
+                    <span class="menu-key">5</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.row5.title">Zugsicherung (Tacho-Modus)</strong><span data-i18n="tsw.menu.row5.desc">Auto / PZB / GNT / LZB / ETCS</span></span>
+                    <span id="menu-val-sup" class="menu-val" data-i18n="tsw.common.auto">Auto</span>
+                  </button>
+                  <button class="ebula-menu-row" type="button" data-menu-key="6">
+                    <span class="menu-key">6</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.row6.title">Tacho-Anzeige</strong><span data-i18n="tsw.menu.row6.desc">Rechten MFD-Tacho ein-/ausblenden</span></span>
+                    <span id="menu-val-tacho" class="menu-val" data-i18n="tsw.common.on">AN</span>
+                  </button>
+                  <button class="ebula-menu-row" type="button" data-menu-key="7">
+                    <span class="menu-key">7</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.row7.title">Strecken-Editor &amp; Messfahrten</strong><span data-i18n="tsw.menu.row7.desc">Signale, Elemente &amp; Entwürfe prüfen</span></span>
+                    <span id="menu-val-editor" class="menu-val is-accent" data-i18n="tsw.menu.open">Öffnen</span>
+                  </button>
+                  <button class="ebula-menu-row" type="button" data-menu-key="8">
+                    <span class="menu-key">8</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.row8.title">Geschwindigkeitseinheit</strong><span data-i18n="tsw.menu.row8.desc">km/h oder mph</span></span>
+                    <span id="menu-val-unit" class="menu-val">km/h</span>
+                  </button>
+                  <button class="ebula-menu-row" type="button" data-menu-key="9">
+                    <span class="menu-key">9</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.row9.title">TSW HTTP API &amp; Diagnose</strong><span data-i18n="tsw.menu.row9.desc">Live-Endpoints, Reconnect &amp; Pak-Scan</span></span>
+                    <span id="menu-val-api" class="menu-val">LIVE</span>
+                  </button>
+                  <button id="btn-menu-fis" class="ebula-menu-row" type="button" data-menu-key="F">
+                    <span class="menu-key">F</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.rowF.title">FIS &middot; Zugansagen</strong><span data-i18n="tsw.menu.rowF.desc">Auto-Ansagen, Soundpacks, Gong &amp; Endhalt-Schutz</span></span>
+                    <span id="menu-val-fis" class="menu-val" data-i18n="tsw.common.auto">Auto</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Page 3: Inline Expert Zugdaten-Rechner (ZDE) -->
+              <div id="ebula-page-zde" class="ebula-left-page hidden">
+                <div class="ebula-page-head">
+                  <strong data-i18n="tsw.zde.title">Expert Zugdaten-Rechner (DB PZB 90 / LZB ZDE)</strong>
+                  <span class="ebula-page-sub" data-i18n="tsw.zde.sub">Softkeys 1&ndash;5 Bremsart &middot; 6&ndash;8 Presets &middot; 9 Menü &middot; 0 Fahrplan</span>
+                </div>
+                <div id="ebula-zde-panel" class="ebula-zde-panel">
+                  <div class="zde-result-strip">
+                    <div class="zde-out-card">
+                      <span class="zde-out-lbl">BRA</span>
+                      <span id="zde-out-bra" class="zde-out-val">9</span>
+                      <span id="zde-out-bra-sub" class="zde-out-sub">R+Mg</span>
+                    </div>
+                    <div class="zde-out-card">
+                      <span class="zde-out-lbl">BRH</span>
+                      <span id="zde-out-brh" class="zde-out-val">189</span>
+                      <span id="zde-out-brh-sub" class="zde-out-sub" data-i18n="tsw.zde.roundedDown">abgerundet</span>
+                    </div>
+                    <div class="zde-out-card">
+                      <span class="zde-out-lbl">ZL</span>
+                      <span id="zde-out-zl" class="zde-out-val">210</span>
+                      <span id="zde-out-zl-sub" class="zde-out-sub">021</span>
+                    </div>
+                    <div class="zde-out-card">
+                      <span class="zde-out-lbl">VMZ</span>
+                      <span id="zde-out-vmz" class="zde-out-val">200</span>
+                      <span id="zde-out-vmz-sub" class="zde-out-sub">km/h</span>
+                    </div>
+                    <div class="zde-out-card zde-out-zugart">
+                      <span class="zde-out-lbl" data-i18n="tsw.zde.zugartLbl">ZUGART</span>
+                      <span id="zde-out-zugart" class="zde-zugart-pill is-o">O &middot; 85</span>
+                      <span id="zde-out-hint" class="zde-out-sub" data-i18n="tsw.zde.upperShort">Obere</span>
+                    </div>
+                  </div>
+
+                  <div class="zde-vmax-bar">
+                    <div class="zde-vmax-top">
+                      <div class="zde-vmax-meta">
+                        <span class="zde-vmax-title" data-i18n="tsw.zde.tachoVmax">TACHO-VMAX</span>
+                        <span id="zde-vmax-loco" class="zde-vmax-loco" data-i18n="tsw.zde.trainNone">Zug: &mdash;</span>
+                        <span id="zde-vmax-badge" class="zde-vmax-badge">Auto</span>
+                      </div>
+                      <div class="zde-vmax-step">
+                        <button id="btn-zde-vmax-dec" class="zde-step-btn" type="button">&minus;10</button>
+                        <span id="zde-vmax-val" class="zde-vmax-val">Auto</span>
+                        <button id="btn-zde-vmax-inc" class="zde-step-btn" type="button">+10</button>
+                      </div>
+                    </div>
+                    <div class="zde-vmax-bottom">
+                      <div id="zde-vmax-quick" class="zde-vmax-quick">
+                        <button class="zde-vchip" type="button" data-tvmax="80">80</button>
+                        <button class="zde-vchip" type="button" data-tvmax="90">90</button>
+                        <button class="zde-vchip" type="button" data-tvmax="100">100</button>
+                        <button class="zde-vchip" type="button" data-tvmax="120">120</button>
+                        <button class="zde-vchip" type="button" data-tvmax="140">140</button>
+                        <button class="zde-vchip" type="button" data-tvmax="160">160</button>
+                        <button class="zde-vchip" type="button" data-tvmax="200">200</button>
+                      </div>
+                      <div class="zde-vmax-actions">
+                        <button id="btn-zde-vmax-save-br" class="zde-vact-btn is-save" type="button" title="Dauerhaft f&uuml;r diese Baureihe in train-vmax.json speichern" data-i18n="tsw.zde.saveBr" data-i18n-title="tsw.zde.saveBrTitle">F&uuml;r BR speichern</button>
+                        <button id="btn-zde-vmax-auto" class="zde-vact-btn" type="button" title="Fahrt-Vmax zur&uuml;cksetzen" data-i18n-title="tsw.zde.resetAutoTitle">Auto</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="zde-presets" class="zde-presets">
+                    <button class="zde-preset-btn" type="button" data-preset="ic7">BR 101 + 7 IC</button>
+                    <button class="zde-preset-btn" type="button" data-preset="ic9">BR 101 + 9 IC</button>
+                    <button class="zde-preset-btn" type="button" data-preset="ic11">BR 101 + 11 IC</button>
+                    <button class="zde-preset-btn" type="button" data-preset="dosto5" data-i18n="tsw.zde.preset.dosto5">Lok + 5 Dosto</button>
+                    <button class="zde-preset-btn" type="button" data-preset="freightP" data-i18n="tsw.zde.preset.freightP">Güter P (20)</button>
+                    <button class="zde-preset-btn" type="button" data-preset="freightG" data-i18n="tsw.zde.preset.freightG">G-Zug (24)</button>
+                    <button class="zde-preset-btn" type="button" data-preset="lz101">BR 101 Lz</button>
+                  </div>
+
+                  <div class="zde-grid">
+                    <div class="zde-col">
+                      <div class="zde-col-title" data-i18n="tsw.zde.directInput">Direkt-Eingabe</div>
+                      <div class="zde-brake-row">
+                        <button class="zde-mode-btn active" type="button" data-bmode="R+Mg">R+Mg (9)</button>
+                        <button class="zde-mode-btn" type="button" data-bmode="R">R (8)</button>
+                        <button class="zde-mode-btn" type="button" data-bmode="P">P (6)</button>
+                        <button class="zde-mode-btn" type="button" data-bmode="PG">P-G (4)</button>
+                        <button class="zde-mode-btn" type="button" data-bmode="G">G (2)</button>
+                      </div>
+                      <div class="zde-stepper-row">
+                        <span class="zde-lbl" data-i18n="tsw.zde.mass">Masse (t)</span>
+                        <div class="zde-step-grp">
+                          <button class="zde-step-btn" type="button" data-zde-field="mass" data-delta="-100">&minus;100</button>
+                          <button class="zde-step-btn" type="button" data-zde-field="mass" data-delta="-10">&minus;10</button>
+                          <input id="zde-inp-mass" class="zde-num-inp" type="number" min="20" max="6000" step="1" value="420" />
+                          <button class="zde-step-btn" type="button" data-zde-field="mass" data-delta="10">+10</button>
+                          <button class="zde-step-btn" type="button" data-zde-field="mass" data-delta="100">+100</button>
+                        </div>
+                      </div>
+                      <div class="zde-stepper-row">
+                        <span class="zde-lbl" data-i18n="tsw.zde.brakeMass">Bremsgew. (t)</span>
+                        <div class="zde-step-grp">
+                          <button class="zde-step-btn" type="button" data-zde-field="brakeMass" data-delta="-100">&minus;100</button>
+                          <button class="zde-step-btn" type="button" data-zde-field="brakeMass" data-delta="-10">&minus;10</button>
+                          <input id="zde-inp-brake" class="zde-num-inp" type="number" min="10" max="9000" step="1" value="796" />
+                          <button class="zde-step-btn" type="button" data-zde-field="brakeMass" data-delta="10">+10</button>
+                          <button class="zde-step-btn" type="button" data-zde-field="brakeMass" data-delta="100">+100</button>
+                        </div>
+                      </div>
+                      <div class="zde-stepper-row">
+                        <span class="zde-lbl" data-i18n="tsw.zde.length">Länge (m)</span>
+                        <div class="zde-step-grp">
+                          <button class="zde-step-btn" type="button" data-zde-field="length" data-delta="-50">&minus;50</button>
+                          <button class="zde-step-btn" type="button" data-zde-field="length" data-delta="-10">&minus;10</button>
+                          <input id="zde-inp-length" class="zde-num-inp" type="number" min="15" max="1500" step="1" value="204" />
+                          <button class="zde-step-btn" type="button" data-zde-field="length" data-delta="10">+10</button>
+                          <button class="zde-step-btn" type="button" data-zde-field="length" data-delta="50">+50</button>
+                        </div>
+                      </div>
+                      <div class="zde-stepper-row">
+                        <span class="zde-lbl">Vmax (km/h)</span>
+                        <div class="zde-step-grp">
+                          <button class="zde-step-btn" type="button" data-zde-field="vmax" data-delta="-20">&minus;20</button>
+                          <button class="zde-step-btn" type="button" data-zde-field="vmax" data-delta="-10">&minus;10</button>
+                          <input id="zde-inp-vmax" class="zde-num-inp" type="number" min="40" max="300" step="10" value="200" />
+                          <button class="zde-step-btn" type="button" data-zde-field="vmax" data-delta="10">+10</button>
+                          <button class="zde-step-btn" type="button" data-zde-field="vmax" data-delta="20">+20</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="zde-col">
+                      <div class="zde-col-title" data-i18n="tsw.zde.consistCalc">Wagen-Rechner</div>
+                      <div id="zde-loco-chips" class="zde-chip-row">
+                        <button class="zde-chip active" type="button" data-loco="br101">BR 101</button>
+                        <button class="zde-chip" type="button" data-loco="br193">BR 193</button>
+                        <button class="zde-chip" type="button" data-loco="br146">BR 146/185</button>
+                        <button class="zde-chip" type="button" data-loco="br111">BR 111</button>
+                        <button class="zde-chip" type="button" data-loco="br218">BR 218</button>
+                      </div>
+                      <div id="zde-car-chips" class="zde-chip-row">
+                        <button class="zde-chip active" type="button" data-car="ic" data-i18n="tsw.zde.car.ic">IC-Wagen</button>
+                        <button class="zde-chip" type="button" data-car="dosto" data-i18n="tsw.zde.car.dosto">Dosto</button>
+                        <button class="zde-chip" type="button" data-car="nwagen" data-i18n="tsw.zde.car.nwagen">n-Wagen</button>
+                        <button class="zde-chip" type="button" data-car="g_empty" data-i18n="tsw.zde.car.gEmpty">Güter leer</button>
+                        <button class="zde-chip" type="button" data-car="g_loaded" data-i18n="tsw.zde.car.gLoaded">Güter voll</button>
+                      </div>
+                      <div class="zde-stepper-row">
+                        <span class="zde-lbl" data-i18n="tsw.zde.carsLbl">Wagen</span>
+                        <div class="zde-step-grp">
+                          <button class="zde-step-btn" type="button" data-zde-cars="-5">&minus;5</button>
+                          <button class="zde-step-btn" type="button" data-zde-cars="-1">&minus;1</button>
+                          <span id="zde-car-count" class="zde-car-val">7 Wg</span>
+                          <button class="zde-step-btn" type="button" data-zde-cars="1">+1</button>
+                          <button class="zde-step-btn" type="button" data-zde-cars="5">+5</button>
+                        </div>
+                      </div>
+                      <div class="zde-auto-row">
+                        <button id="btn-zde-sync-tsw" class="zde-vact-btn is-sync" type="button" title="Zugverband live aus Train Sim World in ZDE uebernehmen" data-i18n="tsw.zde.syncLoad" data-i18n-title="tsw.zde.syncTitle">TSW Live-Zug laden</button>
+                        <button id="btn-zde-freight-load" class="zde-vact-btn" type="button" title="Beladung fuer erkannte Gueterwagen umschalten" data-i18n="tsw.zde.freightLoaded" data-i18n-title="tsw.zde.freightTitle">G&uuml;ter: Voll</button>
+                      </div>
+                      <div id="zde-consist-summary" class="zde-consist-summary">
+                        1&times; BR 101 + 7&times; IC-Wagen = 420 t &middot; 203,9 m
+                      </div>
+                      <div class="zde-rule-note" data-i18n="tsw.zde.ruleNote">
+                        Ril 483: BRH abrunden &middot; ZL auf 10 m aufrunden &middot; O &ge; 111 &middot; M 66&ndash;110 &middot; U &le; 65 / G
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Page 4: Inline Buchfahrplan / Streckenwahl -->
+              <div id="ebula-page-route" class="ebula-left-page hidden">
+                <div class="ebula-page-head">
+                  <strong><span data-i18n="tsw.route.headPrefix">Buchfahrplan auswählen (</span><span id="ebula-route-count">0</span><span data-i18n="tsw.route.headSuffix"> Strecken)</span></strong>
+                  <span id="ebula-route-export-status" class="ebula-page-sub" data-i18n="tsw.route.subDefault">1 GPS &middot; 2 Tacho-Demo &middot; 4 Str.-Demo &middot; 6 Export &middot; 7 Editor</span>
+                </div>
+                <div class="ebula-route-filter-bar">
+                  <input id="ebula-route-search" class="route-search-inp" type="text" placeholder="Strecke / Stadt suchen…" data-i18n-placeholder="tsw.route.searchPlaceholder" autocomplete="off" />
+                </div>
+                <div id="ebula-route-list" class="ebula-route-list"></div>
+              </div>
+
+              <!-- Page 5: Inline TSW HTTP API Diagnose -->
+              <div id="ebula-page-api" class="ebula-left-page hidden">
+                <div class="ebula-page-head">
+                  <strong data-i18n="tsw.api.title">TSW HTTP API Diagnose</strong>
+                  <span id="ebula-api-export-status" class="ebula-page-sub" data-i18n="tsw.api.subDefault">1 Exportieren &middot; 2 Neu verb. &middot; 9 Menü &middot; 0 Fahrplan</span>
+                </div>
+                <pre id="ebula-diag-content" class="ebula-diag-content" data-i18n="tsw.api.waiting">Warte auf TSW-Daten...</pre>
+              </div>
+
+              <!-- Page 6: FIS · Custom Zugansagen -->
+              <div id="ebula-page-fis" class="ebula-left-page hidden"></div>
+            </div>
+
+            <!-- Right Führerstand Telemetry: Needle-Free ETCS / ICE 3neo MFD + Next Stop -->
+            <div class="ebula-tele-col">
+              <!-- Needle-Free ETCS MFD: Area A (LZB/ETCS Target Distance) + Area B (Two-Tone Outer Strip + Center Digital Speed) -->
+              <div id="ebula-speed-card" class="ebula-card etcs-dmi-card">
+                <svg id="etcs-dmi-svg" class="etcs-dmi-svg" viewBox="0 0 400 304" preserveAspectRatio="xMidYMid meet" aria-label="ETCS MFD Tachometer" data-i18n-aria="tsw.dmi.aria">
+                  <!-- Area A: Authentic Segmented LZB (4000m) / ETCS-GNT (1000m) Target Distance Bar -->
+                  <g id="etcs-area-a" class="etcs-area-a">
+                    <rect x="6" y="10" width="72" height="284" rx="5" class="etcs-area-a-bg" fill="#041529" stroke="#183252" stroke-width="1.1" />
+                    <g id="etcs-area-a-content">
+                      <text id="etcs-area-a-lbl" x="42" y="25" text-anchor="middle" class="etcs-a-lbl" data-i18n="tsw.dmi.targetLbl">ZIEL (m)</text>
+                      <g id="etcs-target-dist" class="etcs-seg-group"></g>
+                      <line x1="12" y1="57" x2="72" y2="57" class="etcs-area-a-sep" stroke="#1b3759" stroke-width="1" />
+
+                      <!-- Dynamic Scale Ticks (LZB: 4000..0m dual-linear | ETCS/GNT: 1000..0m log) -->
+                      <g id="etcs-dist-ticks" class="etcs-dist-scale"></g>
+
+                      <!-- Segmented LED-Style Distance Bar (x: 49..66, y: 70..282) -->
+                      <g id="etcs-dist-segments"></g>
+                      <line id="etcs-dist-cap" x1="48" y1="282" x2="67" y2="282" stroke="#ffffff" stroke-width="2" class="hidden" />
+                    </g>
+                  </g>
+
+                  <!-- Area B: Large Needle-Free ETCS Speedometer Dial (cx=240, cy=152) -->
+                  <g class="etcs-area-b">
+                    <circle cx="240" cy="152" r="124" class="etcs-dial-bg" fill="#031122" stroke="#183252" stroke-width="1.3" />
+
+                    <!-- Outer Two-Tone Speed / V-Ziel Ring (CSG at r=115, width=13) -->
+                    <path id="etcs-csg-bg" fill="none" stroke="#0d2138" stroke-width="13" stroke-linecap="butt" />
+                    <path id="etcs-csg-base" fill="none" stroke="#64748b" stroke-width="13" stroke-linecap="butt" />
+                    <path id="etcs-csg-speed" fill="none" stroke="#38bdf8" stroke-width="13" stroke-linecap="butt" />
+                    <path id="etcs-csg-target" fill="none" stroke="#dfdf00" stroke-width="13" stroke-linecap="butt" />
+                    <path id="etcs-csg-over" fill="none" stroke="#ea7c00" stroke-width="13" stroke-linecap="butt" />
+                    <g id="etcs-csg-hooks"></g>
+
+                    <!-- Dynamic Scale Ticks & Numbers (Auto 0-180 or 0-300 Dual-Slope) -->
+                    <g id="etcs-scale-ticks"></g>
+
+                    <!-- AFB Preselect Bug (Outer Hollow/Outlined Vorwahl Triangle, e.g. BR 193 Vectron) -->
+                    <g id="etcs-afb-pre-bug" class="etcs-afb-pre-bug hidden" transform="rotate(-144 240 152)">
+                      <polygon points="240,40 233,24 247,24" fill="#031122" stroke="#38bdf8" stroke-width="2.0" stroke-linejoin="round" />
+                    </g>
+
+                    <!-- AFB Target Bug (Outer Solid Cyan V-Soll Triangle) -->
+                    <g id="etcs-afb-bug" class="hidden" transform="rotate(-144 240 152)">
+                      <polygon points="240,39 233,24 247,24" fill="#38bdf8" stroke="#031122" stroke-width="1.2" stroke-linejoin="round" />
+                    </g>
+
+                    <!-- Digital AFB V-Soll Readout (shown only when AFB is active) -->
+                    <text id="etcs-afb-readout" x="240" y="106" text-anchor="middle" class="etcs-afb-readout hidden">AFB 0</text>
+
+                    <!-- Classic DB MFA / Analog Needle Layer (shown when locomotive does not use ERA CSG) -->
+                    <g id="classic-needle-layer" class="hidden"></g>
+
+                    <!-- Central Digital Speed Readout -->
+                    <text id="ebula-speed-val" x="240" y="164" text-anchor="middle" class="etcs-center-speed">0</text>
+                    <text id="etcs-unit-text" x="240" y="186" text-anchor="middle" class="etcs-unit-tag">km/h</text>
+
+                    <!-- LZB-style 7-Segment V-Ziel / PZB-Überwachung Readout in Bottom Opening of Dial -->
+                    <g id="etcs-bottom-vziel" class="etcs-bottom-vziel hidden">
+                      <text id="etcs-bottom-vziel-lbl" x="240" y="225" text-anchor="middle" class="etcs-a-lbl" data-i18n="tsw.dmi.vTargetLbl">V-ZIEL</text>
+                      <g id="etcs-bottom-vziel-val" class="etcs-seg-group"></g>
+                    </g>
+                  </g>
+                </svg>
+
+                <!-- Full-Width Live DB PZB/LZB/GNT/ETCS/Sifa Leuchtmelder Strip -->
+                <div id="ebula-brake-box" class="etcs-advice-strip">
+                  <div id="ebula-lm-strip" class="ebula-lm-strip" aria-label="Zugsicherung Leuchtmelder" data-i18n-aria="tsw.dmi.lmAria"></div>
+                </div>
+              </div>
+
+              <!-- Authentic MFD Text Message & Train Protection Mode Card (replaces redundant Next Stop card) -->
+              <div id="ebula-mfd-msg-card" class="ebula-card ebula-stop-card ebula-mfd-msg-card">
+                <div class="ebula-stop-top">
+                  <span id="ebula-mfd-msg-lbl" class="ebula-mini-lbl" data-i18n="tsw.mfd.msgLbl">ZUGSICHERUNG · MELDUNG</span>
+                  <button id="btn-mfd-sup-mode" class="etcs-sup-badge etcs-sup-btn mfd-mode-pill" type="button" title="Zugsicherung für Tacho umschalten (Auto / PZB / GNT / LZB / ETCS)" data-i18n-title="tsw.mfd.supModeTitle">PZB (Auto)</button>
+                </div>
+                <div id="ebula-mfd-msg-bar" class="ebula-mfd-msg-bar">
+                  <span id="ebula-mfd-msg-text" class="ebula-mfd-msg-text" data-i18n="tsw.mfd.defaultMsg">PZB · Streckenfahrt</span>
+                </div>
+              </div>
+
+              <!-- Interactive Route Map Card (shown automatically instead of Tacho in Fahrplanvorschau / Streckenwahl) -->
+              <div id="ebula-map-card" class="ebula-card ebula-map-card hidden">
+                <div class="ebula-map-head">
+                  <span id="ebula-map-title" class="ebula-map-title" data-i18n="tsw.map.title">Streckenkarte</span>
+                  <div class="ebula-map-head-btns">
+                    <button id="btn-map-filter" class="ebula-map-mini-btn active" type="button" title="Zwischen Bahnhöfen und allen Streckenpunkten (Tunnel, Brücken, Signale) wechseln" data-i18n="tsw.map.stationsBtn" data-i18n-title="tsw.map.filterTitle">Bahnhöfe</button>
+                    <button id="btn-map-to-tacho" class="ebula-map-mini-btn" type="button" title="Zurück zum Tacho wechseln" data-i18n="tsw.map.speedoBtn" data-i18n-title="tsw.map.speedoTitle">Tacho</button>
+                  </div>
+                </div>
+                <div class="ebula-map-canvas">
+                  <svg id="ebula-route-map-svg" class="ebula-route-map-svg" viewBox="0 0 400 286" preserveAspectRatio="xMidYMid meet" aria-label="Interaktive Streckenkarte" data-i18n-aria="tsw.map.aria"></svg>
+                </div>
+                <div class="ebula-map-inspector">
+                  <div class="ebula-map-insp-top">
+                    <span id="ebula-map-pt-tag" class="row-tag tag-station">BF</span>
+                    <strong id="ebula-map-pt-name" class="ebula-map-pt-name">---</strong>
+                    <span id="ebula-map-pt-km" class="ebula-map-pt-km">km 0,0</span>
+                  </div>
+                  <div id="ebula-map-pt-detail" class="ebula-map-pt-detail" data-i18n="tsw.map.hint">Auf einen Standort tippen oder mit ◀ / ▶ durchklicken</div>
+                </div>
+                <div class="ebula-map-nav">
+                  <button id="btn-map-prev" class="ebula-map-nav-btn" type="button" data-i18n="tsw.map.prevBtn">&#9664; Zurück</button>
+                  <button id="btn-map-play" class="ebula-map-nav-btn is-center" type="button" data-i18n="tsw.map.pauseBtn">&#9646;&#9646; Pause</button>
+                  <button id="btn-map-next" class="ebula-map-nav-btn" type="button" data-i18n="tsw.map.nextBtn">Weiter &#9654;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Authentic Context-Aware DB MFD / eBuLa 10-Key Softkey Bar (1-9, 0) -->
+          <div class="ebula-softkeys">
+            <button id="ebula-sk-1" class="ebula-sk active" type="button"><span class="sk-num">1</span><span id="lbl-sk-1" data-i18n="tsw.sk.auto">Auto</span></button>
+            <button id="ebula-sk-2" class="ebula-sk sk-empty" type="button"><span class="sk-num">2</span><span id="lbl-sk-2"></span></button>
+            <button id="ebula-sk-3" class="ebula-sk sk-empty" type="button"><span class="sk-num">3</span><span id="lbl-sk-3"></span></button>
+            <button id="ebula-sk-4" class="ebula-sk sk-empty" type="button"><span class="sk-num">4</span><span id="lbl-sk-4"></span></button>
+            <button id="ebula-sk-5" class="ebula-sk sk-empty" type="button"><span class="sk-num">5</span><span id="lbl-sk-5"></span></button>
+            <button id="ebula-sk-6" class="ebula-sk" type="button"><span class="sk-num">6</span><span id="lbl-sk-6" data-i18n="tsw.sk.dirOut">&#8644; Hin</span></button>
+            <button id="ebula-sk-7" class="ebula-sk" type="button"><span class="sk-num">7</span><span id="lbl-sk-7" data-i18n="tsw.sk.timetable">Fahrplan</span></button>
+            <button id="ebula-sk-8" class="ebula-sk" type="button"><span class="sk-num">8</span><span id="lbl-sk-8">ZDE</span></button>
+            <button id="ebula-sk-9" class="ebula-sk" type="button"><span class="sk-num">9</span><span id="lbl-sk-9" data-i18n="tsw.sk.menu">Menü</span></button>
+            <button id="ebula-sk-0" class="ebula-sk sk-danger" type="button"><span class="sk-num">0</span><span id="lbl-sk-0" data-i18n="tsw.sk.close">Schließen</span></button>
+          </div>
+        </div>
+      </section>

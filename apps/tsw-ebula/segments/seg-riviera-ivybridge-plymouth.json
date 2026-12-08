@@ -1,0 +1,58 @@
+{
+    "segmentId":  "seg-riviera-ivybridge-plymouth",
+    "fromNode":  "Ivybridge",
+    "toNode":  "Plymouth",
+    "lengthKm":  17.8,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.3935,
+                        "lon":  -3.9051,
+                        "vmax":  110,
+                        "kind":  "station",
+                        "label":  "Ivybridge",
+                        "detail":  "Mainline",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.3935,
+                        "ormLon":  -3.9051,
+                        "platformLenM":  150,
+                        "isHp":  true
+                    },
+                    {
+                        "km":  17.8,
+                        "lat":  50.3778,
+                        "lon":  -4.1431,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Plymouth",
+                        "detail":  "Mainline Terminus",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.3778,
+                        "ormLon":  -4.1431,
+                        "platformLenM":  300
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  17.8,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  60.4
+                                            },
+                                            {
+                                                "t":  17.8,
+                                                "v":  78.2
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

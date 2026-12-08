@@ -1,0 +1,134 @@
+{
+    "segmentId":  "seg-bahnstrecke-leip-radebeul-ost-dresden-neusta",
+    "fromNode":  "Radebeul Ost",
+    "toNode":  "Dresden-Neustadt",
+    "lengthKm":  5.5,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.08745,
+                        "lon":  13.68878,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Radebeul Ost",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.08745,
+                        "ormLon":  13.68878,
+                        "stationType":  "Bf",
+                        "ds100":  "DRB B",
+                        "bfNegM":  667,
+                        "bfPosM":  1650,
+                        "platformLenM":  150
+                    },
+                    {
+                        "km":  4.2,
+                        "lat":  51.06101,
+                        "lon":  13.73063,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Dresden-Neustadt",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  51.06101,
+                        "ormLon":  13.73063,
+                        "ref":  "20ZR541–33ZU545"
+                    },
+                    {
+                        "km":  4.2,
+                        "lat":  51.06103,
+                        "lon":  13.7312,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Marienbrücke",
+                        "detail":  "Brücke · 500 m",
+                        "tag":  "Inf",
+                        "grad":  0,
+                        "ormLat":  51.06103,
+                        "ormLon":  13.7312
+                    },
+                    {
+                        "km":  4.3,
+                        "lat":  51.06154,
+                        "lon":  13.7417,
+                        "vmax":  40,
+                        "kind":  "speed",
+                        "label":  "Vmax 40 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.06154,
+                        "ormLon":  13.7417
+                    },
+                    {
+                        "km":  4.5,
+                        "lat":  51.06059,
+                        "lon":  13.73724,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Dresden-Neustadt",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.06059,
+                        "ormLon":  13.73724
+                    },
+                    {
+                        "km":  5.5,
+                        "lat":  51.05462,
+                        "lon":  13.74801,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Dresden-Neustadt",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.05462,
+                        "ormLon":  13.74801,
+                        "stationType":  "Bf",
+                        "ds100":  "DN",
+                        "bfNegM":  550,
+                        "bfPosM":  817,
+                        "sidingLenM":  610
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  0.56,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  110.731
+                                            },
+                                            {
+                                                "t":  0.56,
+                                                "v":  111.4
+                                            }
+                                        ]
+                        },
+                        {
+                            "tMin":  4.5,
+                            "tMax":  5.5,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  4.5,
+                                                "v":  20.4
+                                            },
+                                            {
+                                                "t":  5.5,
+                                                "v":  19.567
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

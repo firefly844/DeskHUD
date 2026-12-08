@@ -1,0 +1,67 @@
+{
+    "segmentId":  "seg-hamburglubeck-hamburg-rahlst-hamburg-tonndo",
+    "fromNode":  "Hamburg-Rahlstedt",
+    "toNode":  "Hamburg-Tonndorf",
+    "lengthKm":  2.9,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  53.6006,
+                        "lon":  10.13628,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Hamburg-Rahlstedt",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.6006,
+                        "ormLon":  10.13628,
+                        "stationType":  "Bf",
+                        "ds100":  "ARAL",
+                        "bfNegM":  623,
+                        "bfPosM":  711,
+                        "sidingLenM":  750,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  2.9,
+                        "lat":  53.58181,
+                        "lon":  10.10555,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Hamburg-Tonndorf",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  53.58181,
+                        "ormLon":  10.10555,
+                        "stationType":  "Hp",
+                        "ds100":  "AOW"
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  2.9,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  52.729
+                                            },
+                                            {
+                                                "t":  1.96,
+                                                "v":  54.8
+                                            },
+                                            {
+                                                "t":  2.9,
+                                                "v":  55.789
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

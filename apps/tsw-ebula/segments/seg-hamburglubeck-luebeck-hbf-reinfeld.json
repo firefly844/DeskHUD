@@ -1,0 +1,116 @@
+{
+    "segmentId":  "seg-hamburglubeck-luebeck-hbf-reinfeld",
+    "fromNode":  "Lübeck Hbf",
+    "toNode":  "Reinfeld (Holst)",
+    "lengthKm":  14.2,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  53.86678,
+                        "lon":  10.65103,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Lübeck Hbf",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.86678,
+                        "ormLon":  10.65103,
+                        "ds100":  "AL",
+                        "bfNegM":  777,
+                        "bfPosM":  1301,
+                        "platformLenM":  330,
+                        "sidingLenM":  760,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  0.1,
+                        "lat":  53.85869,
+                        "lon":  10.65494,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Lübeck Hbf",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  53.85869,
+                        "ormLon":  10.65494,
+                        "ref":  "P401–P480"
+                    },
+                    {
+                        "km":  8.6,
+                        "lat":  53.83483,
+                        "lon":  10.54327,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 22",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  53.83483,
+                        "ormLon":  10.54327,
+                        "ref":  "22"
+                    },
+                    {
+                        "km":  11.2,
+                        "lat":  53.83579,
+                        "lon":  10.50482,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig A",
+                        "detail":  "Einfahrsignal",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  53.83579,
+                        "ormLon":  10.50482,
+                        "ref":  "A/AA"
+                    },
+                    {
+                        "km":  14.2,
+                        "lat":  53.83058,
+                        "lon":  10.46453,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Reinfeld (Holst)",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.83058,
+                        "ormLon":  10.46453,
+                        "stationType":  "Bf",
+                        "ds100":  "ARD",
+                        "bfNegM":  732,
+                        "bfPosM":  550,
+                        "platformLenM":  320
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0.05,
+                            "tMax":  14.2,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0.05,
+                                                "v":  1.4
+                                            },
+                                            {
+                                                "t":  9.96,
+                                                "v":  13.8
+                                            },
+                                            {
+                                                "t":  12.15,
+                                                "v":  16
+                                            },
+                                            {
+                                                "t":  14.2,
+                                                "v":  17.992
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

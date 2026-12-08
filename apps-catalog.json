@@ -1,0 +1,61 @@
+{
+    "schemaVersion":  1,
+    "generatedUtc":  "2026-12-08T17:37:43Z",
+    "defaultRepo":  "firefly844/DeskHUD",
+    "defaultBranch":  "main",
+    "apps":  [
+                 {
+                     "id":  "tsw-ebula",
+                     "name":  "TSW Companion",
+                     "description":  "Train Sim World 5/6/7 Companion — DB eBuLa, ETCS/LZB/GNT/PZB Tacho, Auto-Sifa, ZDE-Rechner \u0026 Strecken-Kalibrator",
+                     "version":  "1.1.0",
+                     "slot":  "stage",
+                     "order":  10,
+                     "defaultEnabled":  true,
+                     "capabilities":  [
+                                          "stage"
+                                      ],
+                     "path":  "apps/tsw-ebula"
+                 },
+                 {
+                     "id":  "media",
+                     "name":  "Media \u0026 YouTube",
+                     "description":  "Windows Media-Player (SMTC), Touch-Mixer \u0026 YouTube-Video auf Knopfdruck",
+                     "version":  "1.1.0",
+                     "slot":  "main",
+                     "order":  20,
+                     "defaultEnabled":  true,
+                     "capabilities":  [
+                                          "audio",
+                                          "stage"
+                                      ],
+                     "path":  "apps/media"
+                 },
+                 {
+                     "id":  "discord",
+                     "name":  "Discord Voice HUD",
+                     "description":  "Discord Voice-Teilnehmer (RPC / StreamKit), Mic-VU-Meter \u0026 Mute/Deafen Touch-Steuerung",
+                     "version":  "1.1.0",
+                     "slot":  "main",
+                     "order":  30,
+                     "defaultEnabled":  true,
+                     "capabilities":  [
+                                          "audio"
+                                      ],
+                     "path":  "apps/discord"
+                 },
+                 {
+                     "id":  "calendar",
+                     "name":  "Kalender \u0026 Agenda",
+                     "description":  "Termine über iCal (.ics)-Abos \u0026 lokale Einträge mit Mini-Monat und Countdown",
+                     "version":  "1.0.0",
+                     "slot":  "main",
+                     "order":  40,
+                     "defaultEnabled":  true,
+                     "capabilities":  [
+
+                                      ],
+                     "path":  "apps/calendar"
+                 }
+             ]
+}

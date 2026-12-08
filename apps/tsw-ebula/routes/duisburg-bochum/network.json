@@ -1,0 +1,100 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "duisburgbochum",
+    "serviceKey":  "duisburgbochum",
+    "group":  "HRR",
+    "folder":  "duisburg-bochum",
+    "folderLabel":  "Hauptstrecke Rhein-Ruhr: Duisburg – Bochum",
+    "nodes":  [
+                  {
+                      "id":  "duisburg-hbf",
+                      "label":  "Duisburg Hbf",
+                      "lat":  51.44319,
+                      "lon":  6.77973,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "essen-hbf",
+                      "label":  "Essen Hbf",
+                      "lat":  51.4549,
+                      "lon":  7.01398,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "bochum-hbf",
+                      "label":  "Bochum Hbf",
+                      "lat":  51.47814,
+                      "lon":  7.22234,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "muelheim-hbf",
+                      "label":  "Mülheim (Ruhr) Hbf",
+                      "lat":  51.43691,
+                      "lon":  6.88446,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-duisburgbochum-duisburg-hbf-muelheim-hbf",
+                     "seg-duisburgbochum-muelheim-hbf-essen-hbf",
+                     "seg-duisburgbochum-essen-hbf-bochum-hbf",
+                     "seg-duisburgbochum-duisburg-hbf-muelheim-hbf-2",
+                     "seg-duisburgbochum-muelheim-hbf-essen-hbf-2",
+                     "seg-duisburgbochum-essen-hbf-bochum-hbf-2"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-duisburgbochum",
+                      "serviceKey":  "duisburgbochum",
+                      "group":  "HRR",
+                      "folderLabel":  "Hauptstrecke Rhein-Ruhr: Duisburg – Bochum",
+                      "name":  "S-Bahn (S1): Duisburg Hbf – Essen-Steele – Bochum Hbf",
+                      "route":  "Duisburg Hbf – Bochum Hbf",
+                      "trainNumber":  "HRR",
+                      "br":  "PZB",
+                      "vmax":  140,
+                      "serviceCount":  354,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-duisburgbochum-duisburg-hbf-muelheim-hbf",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-duisburgbochum-muelheim-hbf-essen-hbf",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-duisburgbochum-essen-hbf-bochum-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "tsw-duisburgbochum-fernbahn",
+                      "serviceKey":  "duisburgbochum",
+                      "group":  "HRR",
+                      "folderLabel":  "Hauptstrecke Rhein-Ruhr: Duisburg – Bochum",
+                      "name":  "Fernbahn (ICE / RE1 / RE6): Duisburg Hbf – Essen Hbf – Wattenscheid – Bochum Hbf",
+                      "route":  "Duisburg Hbf – Essen Hbf – Bochum Hbf",
+                      "trainNumber":  "RE1",
+                      "br":  "PZB",
+                      "vmax":  160,
+                      "serviceCount":  160,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-duisburgbochum-duisburg-hbf-muelheim-hbf-2",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-duisburgbochum-muelheim-hbf-essen-hbf-2",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-duisburgbochum-essen-hbf-bochum-hbf-2",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

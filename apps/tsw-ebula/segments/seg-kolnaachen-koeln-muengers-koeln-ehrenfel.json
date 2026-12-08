@@ -1,0 +1,84 @@
+{
+    "segmentId":  "seg-kolnaachen-koeln-muengers-koeln-ehrenfel",
+    "fromNode":  "Köln-Müngersdorf/Technologiepark",
+    "toNode":  "Köln - Ehrenfeld",
+    "lengthKm":  2,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.95355,
+                        "lon":  6.90137,
+                        "vmax":  250,
+                        "kind":  "station",
+                        "label":  "Köln-Müngersdorf/Technologiepark",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.95355,
+                        "ormLon":  6.90137,
+                        "stationType":  "Hp",
+                        "ds100":  "KKMT"
+                    },
+                    {
+                        "km":  1.5,
+                        "lat":  50.95583,
+                        "lon":  6.92629,
+                        "vmax":  160,
+                        "kind":  "speed",
+                        "label":  "Vmax 160 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.95583,
+                        "ormLon":  6.92629
+                    },
+                    {
+                        "km":  2,
+                        "lat":  50.95613,
+                        "lon":  6.92909,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Köln - Ehrenfeld",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.95613,
+                        "ormLon":  6.92909,
+                        "stationType":  "Bf",
+                        "ds100":  "KKER",
+                        "bfNegM":  600,
+                        "bfPosM":  1424,
+                        "platformLenM":  250,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  2,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  4.743
+                                            },
+                                            {
+                                                "t":  0.88,
+                                                "v":  3.8
+                                            },
+                                            {
+                                                "t":  2,
+                                                "v":  2.818
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  2,
+                          "system":  "LZB"
+                      }
+                  ]
+}

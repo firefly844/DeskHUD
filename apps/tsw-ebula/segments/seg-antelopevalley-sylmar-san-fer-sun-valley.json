@@ -1,0 +1,68 @@
+{
+    "segmentId":  "seg-antelopevalley-sylmar-san-fer-sun-valley",
+    "fromNode":  "Sylmar/San Fernando",
+    "toNode":  "Sun Valley",
+    "lengthKm":  10.6,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  34.30069,
+                        "lon":  -118.4549,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Sylmar/San Fernando",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.30069,
+                        "ormLon":  -118.4549
+                    },
+                    {
+                        "km":  1.3,
+                        "lat":  34.29367,
+                        "lon":  -118.4471,
+                        "vmax":  125,
+                        "kind":  "speed",
+                        "label":  "Vmax 125 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  34.29367,
+                        "ormLon":  -118.4471
+                    },
+                    {
+                        "km":  10.6,
+                        "lat":  34.22937,
+                        "lon":  -118.37851,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Sun Valley",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.22937,
+                        "ormLon":  -118.37851
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  10.6,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  64.9
+                                            },
+                                            {
+                                                "t":  10.6,
+                                                "v":  75.5
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

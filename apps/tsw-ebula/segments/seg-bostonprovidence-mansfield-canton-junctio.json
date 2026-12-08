@@ -1,0 +1,81 @@
+{
+    "segmentId":  "seg-bostonprovidence-mansfield-canton-junctio",
+    "fromNode":  "Mansfield",
+    "toNode":  "Canton Junction",
+    "lengthKm":  15.6,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  42.03581,
+                        "lon":  -71.23155,
+                        "vmax":  240,
+                        "kind":  "station",
+                        "label":  "Mansfield",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.03581,
+                        "ormLon":  -71.23155
+                    },
+                    {
+                        "km":  6.6,
+                        "lat":  42.09502,
+                        "lon":  -71.2035,
+                        "vmax":  210,
+                        "kind":  "speed",
+                        "label":  "Vmax 210 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  42.09502,
+                        "ormLon":  -71.2035
+                    },
+                    {
+                        "km":  10.6,
+                        "lat":  42.12701,
+                        "lon":  -71.19255,
+                        "vmax":  210,
+                        "kind":  "station",
+                        "label":  "Sharon",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.12701,
+                        "ormLon":  -71.19255
+                    },
+                    {
+                        "km":  15.6,
+                        "lat":  42.16483,
+                        "lon":  -71.16041,
+                        "vmax":  210,
+                        "kind":  "station",
+                        "label":  "Canton Junction",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.16483,
+                        "ormLon":  -71.16041
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  15.6,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  19.1
+                                            },
+                                            {
+                                                "t":  15.6,
+                                                "v":  34.7
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

@@ -1,0 +1,149 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "bostonprovidence",
+    "serviceKey":  "bostonprovidence",
+    "group":  "US",
+    "folder":  "boston-providence",
+    "folderLabel":  "Boston Sprinter: Boston – Providence \u0026 Stoughton",
+    "nodes":  [
+                  {
+                      "id":  "canton-junction",
+                      "label":  "Canton Junction",
+                      "lat":  42.16483,
+                      "lon":  -71.16041,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "route-128",
+                      "label":  "Route 128",
+                      "lat":  42.21199,
+                      "lon":  -71.15214,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "boston-south-station",
+                      "label":  "Boston South Station",
+                      "lat":  42.35022,
+                      "lon":  -71.05567,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "hyde-park",
+                      "label":  "Hyde Park",
+                      "lat":  42.25615,
+                      "lon":  -71.12903,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "stoughton",
+                      "label":  "Stoughton",
+                      "lat":  42.12391,
+                      "lon":  -71.10319,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "mansfield",
+                      "label":  "Mansfield",
+                      "lat":  42.03581,
+                      "lon":  -71.23155,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "south-attleboro",
+                      "label":  "South Attleboro",
+                      "lat":  41.90392,
+                      "lon":  -71.37222,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "ruggles",
+                      "label":  "Ruggles",
+                      "lat":  42.33769,
+                      "lon":  -71.08923,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-bostonprovidence-south-attlebor-mansfield",
+                     "seg-bostonprovidence-mansfield-canton-junctio",
+                     "seg-bostonprovidence-canton-junctio-route-128",
+                     "seg-bostonprovidence-route-128-hyde-park",
+                     "seg-bostonprovidence-hyde-park-ruggles",
+                     "seg-bostonprovidence-ruggles-boston-south-s",
+                     "seg-bostonprovidence-stoughton-canton-junctio"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-bostonprovidence",
+                      "serviceKey":  "bostonprovidence",
+                      "group":  "US",
+                      "folderLabel":  "Boston Sprinter: Boston – Providence \u0026 Stoughton",
+                      "name":  "Northeast Corridor: Boston South – Providence",
+                      "route":  "South Attleboro – Boston South Station",
+                      "trainNumber":  "US",
+                      "br":  "ACSES / ATC",
+                      "vmax":  240,
+                      "serviceCount":  128,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-bostonprovidence-south-attlebor-mansfield",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bostonprovidence-mansfield-canton-junctio",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bostonprovidence-canton-junctio-route-128",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bostonprovidence-route-128-hyde-park",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bostonprovidence-hyde-park-ruggles",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bostonprovidence-ruggles-boston-south-s",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "tsw-bostonprovidence-stoughton",
+                      "serviceKey":  "bostonprovidence",
+                      "group":  "US",
+                      "folderLabel":  "Boston Sprinter: Boston – Providence \u0026 Stoughton",
+                      "name":  "Stoughton Branch: Boston South – Canton Junction – Stoughton",
+                      "route":  "Stoughton – Boston South Station",
+                      "trainNumber":  "MBTA",
+                      "br":  "ACSES / ATC",
+                      "vmax":  127,
+                      "serviceCount":  45,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-bostonprovidence-stoughton-canton-junctio",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bostonprovidence-canton-junctio-route-128",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bostonprovidence-route-128-hyde-park",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bostonprovidence-hyde-park-ruggles",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bostonprovidence-ruggles-boston-south-s",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

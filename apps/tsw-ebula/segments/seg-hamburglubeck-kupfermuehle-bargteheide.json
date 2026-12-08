@@ -1,0 +1,84 @@
+{
+    "segmentId":  "seg-hamburglubeck-kupfermuehle-bargteheide",
+    "fromNode":  "Kupfermühle",
+    "toNode":  "Bargteheide",
+    "lengthKm":  5.2,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  53.7597,
+                        "lon":  10.3007,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Kupfermühle",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  53.7597,
+                        "ormLon":  10.3007,
+                        "stationType":  "Hp",
+                        "platformLenM":  65
+                    },
+                    {
+                        "km":  4.8,
+                        "lat":  53.73071,
+                        "lon":  10.25031,
+                        "vmax":  110,
+                        "kind":  "speed",
+                        "label":  "Vmax 110 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  53.73071,
+                        "ormLon":  10.25031
+                    },
+                    {
+                        "km":  5.2,
+                        "lat":  53.72541,
+                        "lon":  10.24625,
+                        "vmax":  110,
+                        "kind":  "station",
+                        "label":  "Bargteheide",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.72541,
+                        "ormLon":  10.24625,
+                        "stationType":  "Bf",
+                        "ds100":  "ABAE",
+                        "bfNegM":  882,
+                        "bfPosM":  557,
+                        "platformLenM":  280,
+                        "sidingLenM":  750
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  5.2,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  31.295
+                                            },
+                                            {
+                                                "t":  1.23,
+                                                "v":  32.6
+                                            },
+                                            {
+                                                "t":  2.87,
+                                                "v":  34.2
+                                            },
+                                            {
+                                                "t":  5.2,
+                                                "v":  36.524
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

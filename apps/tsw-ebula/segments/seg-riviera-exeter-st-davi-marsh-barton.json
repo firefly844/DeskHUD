@@ -1,0 +1,69 @@
+{
+    "segmentId":  "seg-riviera-exeter-st-davi-marsh-barton",
+    "fromNode":  "Exeter St Davids",
+    "toNode":  "Marsh Barton",
+    "lengthKm":  3.4,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.7296,
+                        "lon":  -3.5435,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Exeter St Davids",
+                        "detail":  "Mainline Hub",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.7296,
+                        "ormLon":  -3.5435,
+                        "platformLenM":  280
+                    },
+                    {
+                        "km":  1.6,
+                        "lat":  50.69491,
+                        "lon":  -3.55299,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Exeter St. Thomas",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.69491,
+                        "ormLon":  -3.55299
+                    },
+                    {
+                        "km":  3.4,
+                        "lat":  50.68255,
+                        "lon":  -3.5358,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Marsh Barton",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.68255,
+                        "ormLon":  -3.5358
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  3.4,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  -1.6
+                                            },
+                                            {
+                                                "t":  3.4,
+                                                "v":  1.8
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

@@ -1,0 +1,55 @@
+{
+    "segmentId":  "seg-riviera-teignmouth-newton-abbot",
+    "fromNode":  "Teignmouth",
+    "toNode":  "Newton Abbot",
+    "lengthKm":  7.9,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.52585,
+                        "lon":  -3.50898,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Teignmouth",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.52585,
+                        "ormLon":  -3.50898
+                    },
+                    {
+                        "km":  7.9,
+                        "lat":  50.50779,
+                        "lon":  -3.61668,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Newton Abbot",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.50779,
+                        "ormLon":  -3.61668
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  7.9,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  21.9
+                                            },
+                                            {
+                                                "t":  7.9,
+                                                "v":  29.8
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

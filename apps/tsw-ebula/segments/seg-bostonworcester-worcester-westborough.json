@@ -1,0 +1,66 @@
+{
+    "segmentId":  "seg-bostonworcester-worcester-westborough",
+    "fromNode":  "Worcester",
+    "toNode":  "Westborough",
+    "lengthKm":  13.2,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  42.27685,
+                        "lon":  -71.79906,
+                        "vmax":  50,
+                        "kind":  "station",
+                        "label":  "Worcester",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.27685,
+                        "ormLon":  -71.79906
+                    },
+                    {
+                        "km":  2.7,
+                        "lat":  42.27221,
+                        "lon":  -71.76389,
+                        "vmax":  90,
+                        "kind":  "speed",
+                        "label":  "Vmax 90 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  42.27221,
+                        "ormLon":  -71.76389
+                    },
+                    {
+                        "km":  9.1,
+                        "lat":  42.25977,
+                        "lon":  -71.69061,
+                        "vmax":  90,
+                        "kind":  "station",
+                        "label":  "Grafton",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.25977,
+                        "ormLon":  -71.69061
+                    },
+                    {
+                        "km":  13.2,
+                        "lat":  42.28186,
+                        "lon":  -71.6511,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Westborough",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.28186,
+                        "ormLon":  -71.6511
+                    }
+                ],
+    "vzgSegments":  [
+
+                    ],
+    "protZones":  [
+
+                  ]
+}

@@ -1,0 +1,155 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "frankfurtfulda",
+    "serviceKey":  "frankfurtfulda",
+    "group":  "FTF",
+    "folder":  "frankfurt-fulda",
+    "folderLabel":  "Kinzigtalbahn: Frankfurt – Hanau – Fulda",
+    "nodes":  [
+                  {
+                      "id":  "frankfurt-sued",
+                      "label":  "Frankfurt (Main) Süd",
+                      "lat":  50.09908,
+                      "lon":  8.68607,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "neuhof",
+                      "label":  "Neuhof (Kr Fulda)",
+                      "lat":  50.45602,
+                      "lon":  9.61166,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "hanau-hbf",
+                      "label":  "Hanau Hbf",
+                      "lat":  50.11991,
+                      "lon":  8.92921,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "bad-soden-salmuenster",
+                      "label":  "Bad Soden-Salmünster",
+                      "lat":  50.28042,
+                      "lon":  9.36986,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "schluechtern",
+                      "label":  "Schlüchtern",
+                      "lat":  50.34572,
+                      "lon":  9.51636,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "frankfurt-hbf",
+                      "label":  "Frankfurt (Main) Hbf",
+                      "lat":  50.10678,
+                      "lon":  8.66337,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "fulda",
+                      "label":  "Fulda",
+                      "lat":  50.55682,
+                      "lon":  9.67976,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "flieden",
+                      "label":  "Flieden",
+                      "lat":  50.42412,
+                      "lon":  9.56156,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "hailer-meerholz",
+                      "label":  "Hailer-Meerholz",
+                      "lat":  50.18911,
+                      "lon":  9.15002,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-frankfurtfulda-frankfurt-hbf-frankfurt-sued",
+                     "seg-frankfurtfulda-frankfurt-sued-hanau-hbf",
+                     "seg-frankfurtfulda-hanau-hbf-hailer-meerhol",
+                     "seg-frankfurtfulda-hailer-meerhol-bad-soden-salm",
+                     "seg-frankfurtfulda-bad-soden-salm-schluechtern",
+                     "seg-frankfurtfulda-schluechtern-flieden",
+                     "seg-frankfurtfulda-flieden-neuhof",
+                     "seg-frankfurtfulda-neuhof-fulda",
+                     "seg-frankfurtfulda-frankfurt-hbf-frankfurt-sued-2",
+                     "seg-frankfurtfulda-frankfurt-sued-hanau-hbf-2"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-frankfurtfulda",
+                      "serviceKey":  "frankfurtfulda",
+                      "group":  "FTF",
+                      "folderLabel":  "Kinzigtalbahn: Frankfurt – Hanau – Fulda",
+                      "name":  "Fernbahn / RE50: Frankfurt (Main) Hbf – Hanau – Fulda",
+                      "route":  "Frankfurt (Main) Hbf – Fulda",
+                      "trainNumber":  "FTF",
+                      "br":  "LZB / PZB",
+                      "vmax":  200,
+                      "serviceCount":  241,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-frankfurtfulda-frankfurt-hbf-frankfurt-sued",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-frankfurtfulda-frankfurt-sued-hanau-hbf",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-frankfurtfulda-hanau-hbf-hailer-meerhol",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-frankfurtfulda-hailer-meerhol-bad-soden-salm",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-frankfurtfulda-bad-soden-salm-schluechtern",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-frankfurtfulda-schluechtern-flieden",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-frankfurtfulda-flieden-neuhof",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-frankfurtfulda-neuhof-fulda",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "tsw-frankfurtfulda-sbahn",
+                      "serviceKey":  "frankfurtfulda",
+                      "group":  "FTF",
+                      "folderLabel":  "Kinzigtalbahn: Frankfurt – Hanau – Fulda",
+                      "name":  "S-Bahn (S8 / S9): Frankfurt Süd – Offenbach Ost – Mühlheim – Hanau Hbf",
+                      "route":  "Frankfurt (Main) Hbf – Offenbach Ost – Hanau Hbf",
+                      "trainNumber":  "S8",
+                      "br":  "PZB",
+                      "vmax":  120,
+                      "serviceCount":  180,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-frankfurtfulda-frankfurt-hbf-frankfurt-sued-2",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-frankfurtfulda-frankfurt-sued-hanau-hbf-2",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

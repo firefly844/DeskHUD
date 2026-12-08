@@ -1,0 +1,83 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "leipzig-s2-s-bahn",
+    "serviceKey":  "leipzig-s2-s-bahn",
+    "group":  "RT",
+    "folder":  "leipzig-s2-s-bahn",
+    "folderLabel":  "S-Bahn Mitteldeutschland (S2): Dessau – Leipzig – Markkleeberg",
+    "nodes":  [
+                  {
+                      "id":  "delitzsch-unt-bf",
+                      "label":  "Delitzsch unt Bf",
+                      "lat":  51.52681,
+                      "lon":  12.34713,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "wolfen",
+                      "label":  "Wolfen (Bitterfeld)",
+                      "lat":  51.66356,
+                      "lon":  12.29004,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "markkleeberg-gaschwitz",
+                      "label":  "Markkleeberg-Gaschwitz",
+                      "lat":  51.24928,
+                      "lon":  12.3657,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "dessau-sued",
+                      "label":  "Dessau Süd",
+                      "lat":  51.80476,
+                      "lon":  12.25587,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "leipzig-messe",
+                      "label":  "Leipzig Messe",
+                      "lat":  51.39643,
+                      "lon":  12.38404,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-leipzig-s2-s-bah-dessau-sued-wolfen",
+                     "seg-leipzig-s2-s-bah-wolfen-delitzsch-unt",
+                     "seg-leipzig-s2-s-bah-delitzsch-unt-leipzig-messe",
+                     "seg-leipzig-s2-s-bah-leipzig-messe-markkleeberg-g"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-leipzig-s2-s-bahn",
+                      "serviceKey":  "leipzig-s2-s-bahn",
+                      "group":  "RT",
+                      "folderLabel":  "S-Bahn Mitteldeutschland (S2): Dessau – Leipzig – Markkleeberg",
+                      "name":  "S-Bahn Mitteldeutschland (S2): Dessau – Leipzig – Markkleeberg",
+                      "route":  "Dessau Süd – Markkleeberg-Gaschwitz",
+                      "trainNumber":  "RT",
+                      "br":  "PZB",
+                      "vmax":  160,
+                      "serviceCount":  127,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-leipzig-s2-s-bah-dessau-sued-wolfen",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-leipzig-s2-s-bah-wolfen-delitzsch-unt",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-leipzig-s2-s-bah-delitzsch-unt-leipzig-messe",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-leipzig-s2-s-bah-leipzig-messe-markkleeberg-g",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

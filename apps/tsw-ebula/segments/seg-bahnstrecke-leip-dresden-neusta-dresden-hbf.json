@@ -1,0 +1,112 @@
+{
+    "segmentId":  "seg-bahnstrecke-leip-dresden-neusta-dresden-hbf",
+    "fromNode":  "Dresden-Neustadt",
+    "toNode":  "Dresden Hbf",
+    "lengthKm":  3.4,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.05462,
+                        "lon":  13.74801,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Dresden-Neustadt",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.05462,
+                        "ormLon":  13.74801,
+                        "stationType":  "Bf",
+                        "ds100":  "DN",
+                        "bfNegM":  550,
+                        "bfPosM":  817,
+                        "sidingLenM":  610
+                    },
+                    {
+                        "km":  1.6,
+                        "lat":  51.04486,
+                        "lon":  13.73127,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Dresden-Mitte",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.04486,
+                        "ormLon":  13.73127,
+                        "stationType":  "Bf",
+                        "ds100":  "DH",
+                        "bfNegM":  550,
+                        "bfPosM":  550,
+                        "platformLenM":  160,
+                        "sidingLenM":  740
+                    },
+                    {
+                        "km":  2.3,
+                        "lat":  51.03895,
+                        "lon":  13.73405,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Dresden-Mitte",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.03895,
+                        "ormLon":  13.73405,
+                        "ref":  "30P224–30P293"
+                    },
+                    {
+                        "km":  2.5,
+                        "lat":  51.0369,
+                        "lon":  13.73487,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Dresden Hbf",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.0369,
+                        "ormLon":  13.73487
+                    },
+                    {
+                        "km":  3.4,
+                        "lat":  51.02893,
+                        "lon":  13.73848,
+                        "vmax":  100,
+                        "kind":  "station",
+                        "label":  "Dresden Hbf",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.02893,
+                        "ormLon":  13.73848,
+                        "stationType":  "Bf",
+                        "ds100":  "DH",
+                        "bfNegM":  634,
+                        "bfPosM":  577,
+                        "platformLenM":  405,
+                        "sidingLenM":  740
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  2.36,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  19.567
+                                            },
+                                            {
+                                                "t":  2.36,
+                                                "v":  17.6
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

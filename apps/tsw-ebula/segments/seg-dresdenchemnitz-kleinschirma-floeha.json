@@ -1,0 +1,223 @@
+{
+    "segmentId":  "seg-dresdenchemnitz-kleinschirma-floeha",
+    "fromNode":  "Kleinschirma",
+    "toNode":  "Flöha",
+    "lengthKm":  17.1,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.89701,
+                        "lon":  13.28491,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Kleinschirma",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.89701,
+                        "ormLon":  13.28491,
+                        "stationType":  "Hp",
+                        "ds100":  "DKMA",
+                        "platformLenM":  150
+                    },
+                    {
+                        "km":  3.7,
+                        "lat":  50.89842,
+                        "lon":  13.23161,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Frankenstein (Sachs)",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.89842,
+                        "ormLon":  13.23161,
+                        "stationType":  "Hp",
+                        "ds100":  "DFRS",
+                        "platformLenM":  170
+                    },
+                    {
+                        "km":  4,
+                        "lat":  50.89806,
+                        "lon":  13.22444,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 5640/5642",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  50.89806,
+                        "ormLon":  13.22444,
+                        "ref":  "5640/5642"
+                    },
+                    {
+                        "km":  8.5,
+                        "lat":  50.86499,
+                        "lon":  13.18715,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Oederan",
+                        "detail":  "Einfahrsignal (57A/57AA)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  50.86499,
+                        "ormLon":  13.18715,
+                        "ref":  "57A/57AA"
+                    },
+                    {
+                        "km":  9,
+                        "lat":  50.85898,
+                        "lon":  13.18867,
+                        "vmax":  90,
+                        "kind":  "speed",
+                        "label":  "Vmax 90 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.85898,
+                        "ormLon":  13.18867
+                    },
+                    {
+                        "km":  10.1,
+                        "lat":  50.85305,
+                        "lon":  13.17498,
+                        "vmax":  90,
+                        "kind":  "station",
+                        "label":  "Oederan",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.85305,
+                        "ormLon":  13.17498,
+                        "stationType":  "Bf",
+                        "ds100":  "DOR",
+                        "bfNegM":  1281,
+                        "bfPosM":  550,
+                        "sidingLenM":  580
+                    },
+                    {
+                        "km":  13.3,
+                        "lat":  50.84574,
+                        "lon":  13.1334,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Hetzbach-Viadukt",
+                        "detail":  "Viadukt · 370 m",
+                        "tag":  "Inf",
+                        "grad":  0,
+                        "ormLat":  50.84574,
+                        "ormLon":  13.1334
+                    },
+                    {
+                        "km":  14.1,
+                        "lat":  50.8482,
+                        "lon":  13.12112,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Flöhatal-Viadukt",
+                        "detail":  "Viadukt · 360 m",
+                        "tag":  "Inf",
+                        "grad":  0,
+                        "ormLat":  50.8482,
+                        "ormLon":  13.12112
+                    },
+                    {
+                        "km":  14.3,
+                        "lat":  50.84594,
+                        "lon":  13.11749,
+                        "vmax":  120,
+                        "kind":  "speed",
+                        "label":  "Vmax 120 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.84594,
+                        "ormLon":  13.11749
+                    },
+                    {
+                        "km":  14.7,
+                        "lat":  50.84628,
+                        "lon":  13.11047,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Falkenau (Sachs) Süd",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.84628,
+                        "ormLon":  13.11047,
+                        "stationType":  "Hp",
+                        "ds100":  "DFU",
+                        "platformLenM":  95
+                    },
+                    {
+                        "km":  15.9,
+                        "lat":  50.84706,
+                        "lon":  13.09661,
+                        "vmax":  100,
+                        "kind":  "speed",
+                        "label":  "Vmax 100 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.84706,
+                        "ormLon":  13.09661
+                    },
+                    {
+                        "km":  16.7,
+                        "lat":  50.84983,
+                        "lon":  13.08078,
+                        "vmax":  80,
+                        "kind":  "speed",
+                        "label":  "Vmax 80 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.84983,
+                        "ormLon":  13.08078
+                    },
+                    {
+                        "km":  17.1,
+                        "lat":  50.85153,
+                        "lon":  13.07667,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Flöha",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.85153,
+                        "ormLon":  13.07667,
+                        "stationType":  "Bf",
+                        "ds100":  "DFL",
+                        "bfNegM":  1048,
+                        "bfPosM":  935,
+                        "sidingLenM":  350
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  14.01,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  43.458
+                                            },
+                                            {
+                                                "t":  14.01,
+                                                "v":  53.8
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  17.1,
+                          "system":  "GNT"
+                      }
+                  ]
+}

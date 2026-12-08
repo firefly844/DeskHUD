@@ -1,0 +1,107 @@
+{
+    "segmentId":  "seg-sanbernardino-pomona-rancho-cucumon",
+    "fromNode":  "Pomona (North)",
+    "toNode":  "Rancho Cucumonga",
+    "lengthKm":  18.2,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  34.09561,
+                        "lon":  -117.75833,
+                        "vmax":  65,
+                        "kind":  "station",
+                        "label":  "Pomona (North)",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.09561,
+                        "ormLon":  -117.75833
+                    },
+                    {
+                        "km":  0.4,
+                        "lat":  34.0956,
+                        "lon":  -117.75428,
+                        "vmax":  125,
+                        "kind":  "speed",
+                        "label":  "Vmax 125 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  34.0956,
+                        "ormLon":  -117.75428
+                    },
+                    {
+                        "km":  3.6,
+                        "lat":  34.09567,
+                        "lon":  -117.71952,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Claremont",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.09567,
+                        "ormLon":  -117.71952
+                    },
+                    {
+                        "km":  5.4,
+                        "lat":  34.09557,
+                        "lon":  -117.70038,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Montclair",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.09557,
+                        "ormLon":  -117.70038
+                    },
+                    {
+                        "km":  10,
+                        "lat":  34.09578,
+                        "lon":  -117.65066,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Upland Station",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.09578,
+                        "ormLon":  -117.65066
+                    },
+                    {
+                        "km":  18.2,
+                        "lat":  34.09289,
+                        "lon":  -117.56177,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Rancho Cucumonga",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.09289,
+                        "ormLon":  -117.56177
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  18.2,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  38.6
+                                            },
+                                            {
+                                                "t":  18.2,
+                                                "v":  56.8
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

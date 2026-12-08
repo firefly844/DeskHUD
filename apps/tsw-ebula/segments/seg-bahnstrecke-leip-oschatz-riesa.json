@@ -1,0 +1,204 @@
+{
+    "segmentId":  "seg-bahnstrecke-leip-oschatz-riesa",
+    "fromNode":  "Oschatz",
+    "toNode":  "Riesa",
+    "lengthKm":  12.8,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.30914,
+                        "lon":  13.12247,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Oschatz",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.30914,
+                        "ormLon":  13.12247,
+                        "stationType":  "Bf",
+                        "ds100":  "DOT L",
+                        "bfNegM":  1574,
+                        "bfPosM":  810,
+                        "sidingLenM":  780
+                    },
+                    {
+                        "km":  4,
+                        "lat":  51.30355,
+                        "lon":  13.18231,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 575/578",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.30355,
+                        "ormLon":  13.18231,
+                        "ref":  "578"
+                    },
+                    {
+                        "km":  6.7,
+                        "lat":  51.30659,
+                        "lon":  13.21878,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Üst Bornitz",
+                        "detail":  "Überleitstelle · VzG 6363",
+                        "tag":  "Üst",
+                        "grad":  0,
+                        "ormLat":  51.30659,
+                        "ormLon":  13.21878
+                    },
+                    {
+                        "km":  10.2,
+                        "lat":  51.31061,
+                        "lon":  13.27382,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.31061,
+                        "ormLon":  13.27382,
+                        "ref":  "D3/D6/D7"
+                    },
+                    {
+                        "km":  10.5,
+                        "lat":  51.30963,
+                        "lon":  13.2769,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Riesa Rbf",
+                        "detail":  "Güterbahnhof",
+                        "tag":  "Gbf",
+                        "grad":  0,
+                        "ormLat":  51.30963,
+                        "ormLon":  13.2769,
+                        "ds100":  "DR R",
+                        "sidingLenM":  900
+                    },
+                    {
+                        "km":  10.9,
+                        "lat":  51.30898,
+                        "lon":  13.28155,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.30898,
+                        "ormLon":  13.28155,
+                        "ref":  "E–N7"
+                    },
+                    {
+                        "km":  11.2,
+                        "lat":  51.306,
+                        "lon":  13.289,
+                        "vmax":  80,
+                        "kind":  "speed",
+                        "label":  "Vmax 80 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.306,
+                        "ormLon":  13.289
+                    },
+                    {
+                        "km":  11.7,
+                        "lat":  51.30468,
+                        "lon":  13.29066,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Riesa",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.30468,
+                        "ormLon":  13.29066
+                    },
+                    {
+                        "km":  12.3,
+                        "lat":  51.3054,
+                        "lon":  13.29125,
+                        "vmax":  40,
+                        "kind":  "speed",
+                        "label":  "Vmax 40 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.3054,
+                        "ormLon":  13.29125
+                    },
+                    {
+                        "km":  12.8,
+                        "lat":  51.30426,
+                        "lon":  13.30647,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Riesa",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.30426,
+                        "ormLon":  13.30647,
+                        "stationType":  "Bf",
+                        "ds100":  "DR",
+                        "bfNegM":  1650,
+                        "bfPosM":  1090,
+                        "platformLenM":  125,
+                        "sidingLenM":  900,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  12.8,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  54.015
+                                            },
+                                            {
+                                                "t":  0.17,
+                                                "v":  54.2
+                                            },
+                                            {
+                                                "t":  4.68,
+                                                "v":  58.8
+                                            },
+                                            {
+                                                "t":  5.25,
+                                                "v":  59.4
+                                            },
+                                            {
+                                                "t":  7.65,
+                                                "v":  62
+                                            },
+                                            {
+                                                "t":  10.02,
+                                                "v":  64.6
+                                            },
+                                            {
+                                                "t":  12.42,
+                                                "v":  66.6
+                                            },
+                                            {
+                                                "t":  12.8,
+                                                "v":  67.053
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  4.21,
+                          "system":  "LZB"
+                      }
+                  ]
+}

@@ -1,0 +1,94 @@
+{
+    "segmentId":  "seg-riviera-newton-abbot-paignton",
+    "fromNode":  "Newton Abbot",
+    "toNode":  "Paignton",
+    "lengthKm":  12.1,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.50779,
+                        "lon":  -3.61668,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Newton Abbot",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.50779,
+                        "ormLon":  -3.61668
+                    },
+                    {
+                        "km":  1.1,
+                        "lat":  50.49769,
+                        "lon":  -3.60943,
+                        "vmax":  95,
+                        "kind":  "speed",
+                        "label":  "Vmax 95 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.49769,
+                        "ormLon":  -3.60943
+                    },
+                    {
+                        "km":  7.4,
+                        "lat":  50.45068,
+                        "lon":  -3.56361,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Torre",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.45068,
+                        "ormLon":  -3.56361
+                    },
+                    {
+                        "km":  8.7,
+                        "lat":  50.43882,
+                        "lon":  -3.56046,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Torquay",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.43882,
+                        "ormLon":  -3.56046
+                    },
+                    {
+                        "km":  12.1,
+                        "lat":  50.41185,
+                        "lon":  -3.58305,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Paignton",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.41185,
+                        "ormLon":  -3.58305
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  12.1,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  29.8
+                                            },
+                                            {
+                                                "t":  12.1,
+                                                "v":  41.9
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

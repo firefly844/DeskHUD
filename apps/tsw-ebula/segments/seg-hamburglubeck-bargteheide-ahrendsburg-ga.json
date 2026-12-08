@@ -1,0 +1,74 @@
+{
+    "segmentId":  "seg-hamburglubeck-bargteheide-ahrendsburg-ga",
+    "fromNode":  "Bargteheide",
+    "toNode":  "Ahrendsburg-Gartenholz",
+    "lengthKm":  4.6,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  53.72541,
+                        "lon":  10.24625,
+                        "vmax":  110,
+                        "kind":  "station",
+                        "label":  "Bargteheide",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.72541,
+                        "ormLon":  10.24625,
+                        "stationType":  "Bf",
+                        "ds100":  "ABAE",
+                        "bfNegM":  882,
+                        "bfPosM":  557,
+                        "platformLenM":  280,
+                        "sidingLenM":  750
+                    },
+                    {
+                        "km":  0.4,
+                        "lat":  53.71991,
+                        "lon":  10.2432,
+                        "vmax":  160,
+                        "kind":  "speed",
+                        "label":  "Vmax 160 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  53.71991,
+                        "ormLon":  10.2432
+                    },
+                    {
+                        "km":  4.6,
+                        "lat":  53.6853,
+                        "lon":  10.23014,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Ahrendsburg-Gartenholz",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.6853,
+                        "ormLon":  10.23014
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  4.6,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  36.524
+                                            },
+                                            {
+                                                "t":  4.6,
+                                                "v":  41.111
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

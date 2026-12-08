@@ -1,0 +1,53 @@
+{
+    "segmentId":  "seg-antelopevalley-palmdale-vincent-grade",
+    "fromNode":  "Palmdale",
+    "toNode":  "Vincent Grade Acton",
+    "lengthKm":  10.3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  34.59507,
+                        "lon":  -118.11852,
+                        "vmax":  115,
+                        "kind":  "station",
+                        "label":  "Palmdale",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.59507,
+                        "ormLon":  -118.11852
+                    },
+                    {
+                        "km":  3.9,
+                        "lat":  34.56351,
+                        "lon":  -118.11509,
+                        "vmax":  90,
+                        "kind":  "speed",
+                        "label":  "Vmax 90 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  34.56351,
+                        "ormLon":  -118.11509
+                    },
+                    {
+                        "km":  10.3,
+                        "lat":  34.50206,
+                        "lon":  -118.11833,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Vincent Grade Acton",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.50206,
+                        "ormLon":  -118.11833
+                    }
+                ],
+    "vzgSegments":  [
+
+                    ],
+    "protZones":  [
+
+                  ]
+}

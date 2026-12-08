@@ -1,0 +1,217 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "kolnaachen",
+    "serviceKey":  "kolnaachen",
+    "group":  "SKA",
+    "folder":  "koln-aachen",
+    "folderLabel":  "Schnellfahrstrecke Köln – Aachen",
+    "nodes":  [
+                  {
+                      "id":  "merzenich",
+                      "label":  "Merzenich",
+                      "lat":  50.85198,
+                      "lon":  6.52548,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "buir",
+                      "label":  "Buir",
+                      "lat":  50.87353,
+                      "lon":  6.58348,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "eschweiler-hbf",
+                      "label":  "Eschweiler Hbf",
+                      "lat":  50.83169,
+                      "lon":  6.25926,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "koeln-muengersdorf-techn",
+                      "label":  "Köln-Müngersdorf/Technologiepark",
+                      "lat":  50.95355,
+                      "lon":  6.90137,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "koeln-hbf",
+                      "label":  "Köln Hbf",
+                      "lat":  50.94724,
+                      "lon":  6.97007,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "sindorf",
+                      "label":  "Sindorf",
+                      "lat":  50.91269,
+                      "lon":  6.69194,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "dueren-hbf",
+                      "label":  "Düren Hbf",
+                      "lat":  50.82257,
+                      "lon":  6.48899,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "frechen-koenigsdorf",
+                      "label":  "Frechen-Königsdorf",
+                      "lat":  50.94367,
+                      "lon":  6.79062,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "koeln-ehrenfeld",
+                      "label":  "Köln - Ehrenfeld",
+                      "lat":  50.95613,
+                      "lon":  6.92909,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "aachen-hbf",
+                      "label":  "Aachen Hbf",
+                      "lat":  50.78885,
+                      "lon":  6.09525,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "horrem",
+                      "label":  "Horrem",
+                      "lat":  50.92499,
+                      "lon":  6.72576,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "koeln-weiden-west",
+                      "label":  "Köln-Weiden West",
+                      "lat":  50.94736,
+                      "lon":  6.82802,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-kolnaachen-aachen-hbf-eschweiler-hbf",
+                     "seg-kolnaachen-eschweiler-hbf-dueren-hbf",
+                     "seg-kolnaachen-dueren-hbf-merzenich",
+                     "seg-kolnaachen-merzenich-buir",
+                     "seg-kolnaachen-buir-sindorf",
+                     "seg-kolnaachen-sindorf-horrem",
+                     "seg-kolnaachen-horrem-frechen-koenig",
+                     "seg-kolnaachen-frechen-koenig-koeln-weiden-w",
+                     "seg-kolnaachen-koeln-weiden-w-koeln-muengers",
+                     "seg-kolnaachen-koeln-muengers-koeln-ehrenfel",
+                     "seg-kolnaachen-koeln-ehrenfel-koeln-hbf"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-kolnaachen",
+                      "serviceKey":  "kolnaachen",
+                      "group":  "SKA",
+                      "folderLabel":  "Schnellfahrstrecke Köln – Aachen",
+                      "name":  "Fernbahn (LZB / ICE / RE): Köln Hbf – Düren – Aachen Hbf",
+                      "route":  "Aachen Hbf – Köln Hbf",
+                      "trainNumber":  "SKA",
+                      "br":  "LZB / ETCS",
+                      "vmax":  250,
+                      "serviceCount":  405,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-kolnaachen-aachen-hbf-eschweiler-hbf",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-eschweiler-hbf-dueren-hbf",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-dueren-hbf-merzenich",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-merzenich-buir",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-buir-sindorf",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-sindorf-horrem",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-horrem-frechen-koenig",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-frechen-koenig-koeln-weiden-w",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-koeln-weiden-w-koeln-muengers",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-koeln-muengers-koeln-ehrenfel",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-koeln-ehrenfel-koeln-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "tsw-kolnaachen-sbahn",
+                      "serviceKey":  "kolnaachen",
+                      "group":  "SKA",
+                      "folderLabel":  "Schnellfahrstrecke Köln – Aachen",
+                      "name":  "S-Bahn (S12 / S19): Köln Hbf – Horrem – Sindorf – Düren",
+                      "route":  "Düren – Horrem – Köln Hbf",
+                      "trainNumber":  "S19",
+                      "br":  "PZB",
+                      "vmax":  140,
+                      "serviceCount":  340,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-kolnaachen-dueren-hbf-merzenich",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-merzenich-buir",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-buir-sindorf",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-sindorf-horrem",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-horrem-frechen-koenig",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-frechen-koenig-koeln-weiden-w",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-koeln-weiden-w-koeln-muengers",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-koeln-muengers-koeln-ehrenfel",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kolnaachen-koeln-ehrenfel-koeln-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

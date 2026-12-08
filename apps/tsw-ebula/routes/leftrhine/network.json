@@ -1,0 +1,195 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "leftrhine",
+    "serviceKey":  "leftrhine",
+    "group":  "LFR",
+    "folder":  "leftrhine",
+    "folderLabel":  "Linke Rheinstrecke: Mainz - Koblenz",
+    "nodes":  [
+                  {
+                      "id":  "st-goar",
+                      "label":  "St. Goar",
+                      "lat":  50.150181,
+                      "lon":  7.714047,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "koblenz-hbf",
+                      "label":  "Koblenz Hbf",
+                      "lat":  50.348772,
+                      "lon":  7.588153,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "ingelheim",
+                      "label":  "Ingelheim",
+                      "lat":  49.975631,
+                      "lon":  8.052291,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "trechtlingshausen",
+                      "label":  "Trechtlingshausen",
+                      "lat":  50.00073,
+                      "lon":  7.855839,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "mainz-hbf",
+                      "label":  "Mainz Hbf",
+                      "lat":  50.000906,
+                      "lon":  8.258405,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "boppard-hbf",
+                      "label":  "Boppard Hbf",
+                      "lat":  50.231618,
+                      "lon":  7.585036,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "KoblenzHbf",
+                      "label":  "KoblenzHbf",
+                      "lat":  50.35113,
+                      "lon":  7.58863,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "MainzHbf",
+                      "label":  "MainzHbf",
+                      "lat":  50.00399,
+                      "lon":  8.25617,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Gau-Algesheim",
+                      "label":  "Gau-Algesheim",
+                      "lat":  49.96165,
+                      "lon":  8.01675,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Bingerbr-ck",
+                      "label":  "Bingerbrück",
+                      "lat":  49.96846,
+                      "lon":  7.88388,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Bingen-Rhein-Hbf",
+                      "label":  "Bingen(Rhein)Hbf",
+                      "lat":  50.01051,
+                      "lon":  7.8513,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "BoppardHbf",
+                      "label":  "BoppardHbf",
+                      "lat":  50.23187,
+                      "lon":  7.58389,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Oberwesel",
+                      "label":  "Oberwesel",
+                      "lat":  50.10476,
+                      "lon":  7.73136,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Uhlerborn",
+                      "label":  "Uhlerborn",
+                      "lat":  50.01194,
+                      "lon":  8.14474,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Bingen-Rhein-Stadt",
+                      "label":  "Bingen(Rhein)Stadt",
+                      "lat":  49.96939,
+                      "lon":  7.88231,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Bingen",
+                      "label":  "Bingen",
+                      "lat":  49.96988,
+                      "lon":  7.90627,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Rhens",
+                      "label":  "Rhens",
+                      "lat":  50.28104,
+                      "lon":  7.62118,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Werlau",
+                      "label":  "Werlau",
+                      "lat":  50.16852,
+                      "lon":  7.67672,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "BoppardHirzenach",
+                      "label":  "BoppardHirzenach",
+                      "lat":  50.17515,
+                      "lon":  7.6486,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Bingerbr-ck-Yard",
+                      "label":  "Bingerbrück Yard",
+                      "lat":  49.96904,
+                      "lon":  7.88323,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-leftrhine-mainz-hbf-ingelheim",
+                     "seg-leftrhine-ingelheim-trechtlingshau",
+                     "seg-leftrhine-trechtlingshau-st-goar",
+                     "seg-leftrhine-st-goar-boppard-hbf",
+                     "seg-leftrhine-boppard-hbf-koblenz-hbf"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-leftrhine",
+                      "serviceKey":  "leftrhine",
+                      "group":  "LFR",
+                      "folderLabel":  "Linke Rheinstrecke: Mainz - Koblenz",
+                      "name":  "Linke Rheinstrecke: Mainz - Koblenz",
+                      "route":  "Mainz Hbf – Koblenz Hbf",
+                      "trainNumber":  "LFR",
+                      "br":  "PZB",
+                      "vmax":  160,
+                      "serviceCount":  121,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-leftrhine-mainz-hbf-ingelheim",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-leftrhine-ingelheim-trechtlingshau",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-leftrhine-trechtlingshau-st-goar",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-leftrhine-st-goar-boppard-hbf",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-leftrhine-boppard-hbf-koblenz-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ],
+                      "era":  "historical",
+                      "year":  1997
+                  }
+              ]
+}

@@ -1,0 +1,80 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "berninaline",
+    "serviceKey":  "berninaline",
+    "group":  "BLE",
+    "folder":  "berninaline",
+    "folderLabel":  "RhB Berninalinie: Tirano – Ospizio Bernina",
+    "nodes":  [
+                  {
+                      "id":  "ospizio-bernina",
+                      "label":  "Ospizio Bernina",
+                      "lat":  46.409096,
+                      "lon":  10.019427,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "tirano",
+                      "label":  "Tirano",
+                      "lat":  46.215723,
+                      "lon":  10.166418,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "poschiavo",
+                      "label":  "Poschiavo",
+                      "lat":  46.323643,
+                      "lon":  10.054449,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "OspizioBernina",
+                      "label":  "OspizioBernina",
+                      "lat":  46.40869,
+                      "lon":  10.01978,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Alp-Grum",
+                      "label":  "Alp Grum",
+                      "lat":  46.34568,
+                      "lon":  10.05168,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "AlpGrum",
+                      "label":  "AlpGrum",
+                      "lat":  46.37464,
+                      "lon":  10.03137,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-berninaline-tirano-poschiavo",
+                     "seg-berninaline-poschiavo-ospizio-bernin"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-berninaline",
+                      "serviceKey":  "berninaline",
+                      "group":  "BLE",
+                      "folderLabel":  "RhB Berninalinie: Tirano – Ospizio Bernina",
+                      "name":  "RhB Berninalinie: Tirano – Ospizio Bernina",
+                      "route":  "Tirano – Ospizio Bernina",
+                      "trainNumber":  "R",
+                      "br":  "ZSI 127 / RhB",
+                      "vmax":  65,
+                      "serviceCount":  47,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-berninaline-tirano-poschiavo",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-berninaline-poschiavo-ospizio-bernin",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

@@ -1,0 +1,94 @@
+{
+    "segmentId":  "seg-sanbernardino-fontana-metrol-san-bernardino",
+    "fromNode":  "Fontana Metrolink",
+    "toNode":  "San Bernardino Downtown",
+    "lengthKm":  13.3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  34.09551,
+                        "lon":  -117.44084,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Fontana Metrolink",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.09551,
+                        "ormLon":  -117.44084
+                    },
+                    {
+                        "km":  6.3,
+                        "lat":  34.09698,
+                        "lon":  -117.37257,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Rialto",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.09698,
+                        "ormLon":  -117.37257
+                    },
+                    {
+                        "km":  10.1,
+                        "lat":  34.10467,
+                        "lon":  -117.33265,
+                        "vmax":  70,
+                        "kind":  "speed",
+                        "label":  "Vmax 70 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  34.10467,
+                        "ormLon":  -117.33265
+                    },
+                    {
+                        "km":  11.9,
+                        "lat":  34.10444,
+                        "lon":  -117.31233,
+                        "vmax":  50,
+                        "kind":  "station",
+                        "label":  "San Bernardino Main 3",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.10444,
+                        "ormLon":  -117.31233
+                    },
+                    {
+                        "km":  13.3,
+                        "lat":  34.09978,
+                        "lon":  -117.29821,
+                        "vmax":  40,
+                        "kind":  "station",
+                        "label":  "San Bernardino Downtown",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.09978,
+                        "ormLon":  -117.29821
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  13.3,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  67.9
+                                            },
+                                            {
+                                                "t":  13.3,
+                                                "v":  81.2
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

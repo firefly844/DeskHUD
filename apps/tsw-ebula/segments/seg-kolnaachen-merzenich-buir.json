@@ -1,0 +1,72 @@
+{
+    "segmentId":  "seg-kolnaachen-merzenich-buir",
+    "fromNode":  "Merzenich",
+    "toNode":  "Buir",
+    "lengthKm":  4.7,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.85198,
+                        "lon":  6.52548,
+                        "vmax":  250,
+                        "kind":  "station",
+                        "label":  "Merzenich",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.85198,
+                        "ormLon":  6.52548,
+                        "stationType":  "Hp",
+                        "ds100":  "KMEZ"
+                    },
+                    {
+                        "km":  4.7,
+                        "lat":  50.87353,
+                        "lon":  6.58348,
+                        "vmax":  250,
+                        "kind":  "station",
+                        "label":  "Buir",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.87353,
+                        "ormLon":  6.58348,
+                        "stationType":  "Hp",
+                        "ds100":  "KBUH",
+                        "platformLenM":  145
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  4.7,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  33.77
+                                            },
+                                            {
+                                                "t":  2.39,
+                                                "v":  32
+                                            },
+                                            {
+                                                "t":  4.22,
+                                                "v":  29.6
+                                            },
+                                            {
+                                                "t":  4.7,
+                                                "v":  29.243
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  4.7,
+                          "system":  "LZB"
+                      }
+                  ]
+}

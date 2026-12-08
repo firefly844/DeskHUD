@@ -1,0 +1,413 @@
+{
+    "segmentId":  "seg-leipzig-s2-s-bah-leipzig-messe-markkleeberg-g",
+    "fromNode":  "Leipzig Messe",
+    "toNode":  "Markkleeberg-Gaschwitz",
+    "lengthKm":  17.4,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.39643,
+                        "lon":  12.38404,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Leipzig Messe",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.39643,
+                        "ormLon":  12.38404,
+                        "stationType":  "Bf",
+                        "ds100":  "LNW",
+                        "bfNegM":  1650,
+                        "bfPosM":  550
+                    },
+                    {
+                        "km":  0.4,
+                        "lat":  51.39276,
+                        "lon":  12.3836,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Leipzig Messe",
+                        "detail":  "Einfahrsignal (38 G/38 J)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.39276,
+                        "ormLon":  12.3836,
+                        "ref":  "38 G/38 J"
+                    },
+                    {
+                        "km":  1.9,
+                        "lat":  51.38088,
+                        "lon":  12.38922,
+                        "vmax":  120,
+                        "kind":  "speed",
+                        "label":  "Vmax 120 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.38088,
+                        "ormLon":  12.38922
+                    },
+                    {
+                        "km":  2,
+                        "lat":  51.37855,
+                        "lon":  12.38961,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Leipzig-Mockau",
+                        "detail":  "Abzweigstelle · City-Tun.",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  51.37855,
+                        "ormLon":  12.38961
+                    },
+                    {
+                        "km":  3.7,
+                        "lat":  51.36336,
+                        "lon":  12.39435,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Leipzig Nord",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.36336,
+                        "ormLon":  12.39435,
+                        "stationType":  "Hp",
+                        "ds100":  "LLN"
+                    },
+                    {
+                        "km":  4.1,
+                        "lat":  51.36107,
+                        "lon":  12.39282,
+                        "vmax":  100,
+                        "kind":  "speed",
+                        "label":  "Vmax 100 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.36107,
+                        "ormLon":  12.39282
+                    },
+                    {
+                        "km":  4.7,
+                        "lat":  51.35503,
+                        "lon":  12.38444,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Leipzig Hbf",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.35503,
+                        "ormLon":  12.38444,
+                        "ref":  "88 N495–88N497"
+                    },
+                    {
+                        "km":  5,
+                        "lat":  51.35374,
+                        "lon":  12.37766,
+                        "vmax":  130,
+                        "kind":  "speed",
+                        "label":  "Vmax 130 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.35374,
+                        "ormLon":  12.37766
+                    },
+                    {
+                        "km":  5.3,
+                        "lat":  51.34947,
+                        "lon":  12.38498,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Leipzig Hbf",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  51.34947,
+                        "ormLon":  12.38498,
+                        "ref":  "50ZV24–88ZV199"
+                    },
+                    {
+                        "km":  5.3,
+                        "lat":  51.34949,
+                        "lon":  12.38461,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "City-Tunnel Leipzig",
+                        "detail":  "Tunnel · 440 m",
+                        "tag":  "Tun",
+                        "grad":  0,
+                        "ormLat":  51.34949,
+                        "ormLon":  12.38461
+                    },
+                    {
+                        "km":  5.9,
+                        "lat":  51.34754,
+                        "lon":  12.37547,
+                        "vmax":  80,
+                        "kind":  "speed",
+                        "label":  "Vmax 80 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.34754,
+                        "ormLon":  12.37547
+                    },
+                    {
+                        "km":  6.3,
+                        "lat":  51.34452,
+                        "lon":  12.37172,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Leipzig Hbf (tief)",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.34452,
+                        "ormLon":  12.37172,
+                        "ds100":  "LL T",
+                        "bfNegM":  1650,
+                        "bfPosM":  550,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  6.8,
+                        "lat":  51.34089,
+                        "lon":  12.36669,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Leipzig Markt",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.34089,
+                        "ormLon":  12.36669,
+                        "stationType":  "Bf",
+                        "ds100":  "LLMK"
+                    },
+                    {
+                        "km":  7.4,
+                        "lat":  51.33524,
+                        "lon":  12.36685,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Leipzig Wilhelm-Leuschner-Platz",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.33524,
+                        "ormLon":  12.36685,
+                        "stationType":  "Bf",
+                        "ds100":  "LLWP",
+                        "bfNegM":  550,
+                        "bfPosM":  663
+                    },
+                    {
+                        "km":  8.2,
+                        "lat":  51.32939,
+                        "lon":  12.37253,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Leipzig Bayerischer Bhf.",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.32939,
+                        "ormLon":  12.37253,
+                        "ds100":  "LL",
+                        "bfNegM":  613,
+                        "bfPosM":  798
+                    },
+                    {
+                        "km":  8.8,
+                        "lat":  51.32416,
+                        "lon":  12.37486,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "City-Tunnel Südportal",
+                        "detail":  "Tunnel · 3,2 km",
+                        "tag":  "Tun",
+                        "grad":  0,
+                        "ormLat":  51.32416,
+                        "ormLon":  12.37486
+                    },
+                    {
+                        "km":  9.3,
+                        "lat":  51.3198,
+                        "lon":  12.3768,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Leipzig MDR",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.3198,
+                        "ormLon":  12.3768,
+                        "stationType":  "Hp",
+                        "ds100":  "LMDR"
+                    },
+                    {
+                        "km":  11.4,
+                        "lat":  51.30059,
+                        "lon":  12.37646,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Leipzig-Connewitz",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.30059,
+                        "ormLon":  12.37646,
+                        "stationType":  "Bf",
+                        "ds100":  "LLC",
+                        "bfNegM":  1089,
+                        "bfPosM":  820
+                    },
+                    {
+                        "km":  13.2,
+                        "lat":  51.2876,
+                        "lon":  12.36095,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Markkleeberg Nord",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.2876,
+                        "ormLon":  12.36095,
+                        "stationType":  "Hp",
+                        "ds100":  "LMAN"
+                    },
+                    {
+                        "km":  13.3,
+                        "lat":  51.28854,
+                        "lon":  12.36106,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Sbk",
+                        "grad":  0,
+                        "ormLat":  51.28854,
+                        "ormLon":  12.36106,
+                        "ref":  "24 P1/24 P2"
+                    },
+                    {
+                        "km":  14.2,
+                        "lat":  51.27836,
+                        "lon":  12.36087,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Markkleeberg Nord",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.27836,
+                        "ormLon":  12.36087,
+                        "stationType":  "Hp",
+                        "ds100":  "LMA"
+                    },
+                    {
+                        "km":  16,
+                        "lat":  51.26221,
+                        "lon":  12.36361,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Markkleeberg-Großstädteln",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.26221,
+                        "ormLon":  12.36361,
+                        "stationType":  "Hp",
+                        "ds100":  "LMAG"
+                    },
+                    {
+                        "km":  16.6,
+                        "lat":  51.25667,
+                        "lon":  12.36451,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Markkleeberg-Gaschwitz",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.25667,
+                        "ormLon":  12.36451
+                    },
+                    {
+                        "km":  17.4,
+                        "lat":  51.24928,
+                        "lon":  12.3657,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Markkleeberg-Gaschwitz",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.24928,
+                        "ormLon":  12.3657,
+                        "stationType":  "Bf",
+                        "ds100":  "LGW",
+                        "bfNegM":  1101,
+                        "bfPosM":  626,
+                        "sidingLenM":  810
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  4.49,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  74.93
+                                            },
+                                            {
+                                                "t":  0.07,
+                                                "v":  75
+                                            },
+                                            {
+                                                "t":  1.61,
+                                                "v":  76.4
+                                            },
+                                            {
+                                                "t":  3.18,
+                                                "v":  78.2
+                                            },
+                                            {
+                                                "t":  4.49,
+                                                "v":  80
+                                            }
+                                        ]
+                        },
+                        {
+                            "tMin":  9.48,
+                            "tMax":  13.98,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  9.48,
+                                                "v":  1.4
+                                            },
+                                            {
+                                                "t":  11.35,
+                                                "v":  3.4
+                                            },
+                                            {
+                                                "t":  13.98,
+                                                "v":  6.5
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

@@ -1,0 +1,107 @@
+{
+    "segmentId":  "seg-bostonworcester-westborough-framingham",
+    "fromNode":  "Westborough",
+    "toNode":  "Framingham",
+    "lengthKm":  19,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  42.28186,
+                        "lon":  -71.6511,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Westborough",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.28186,
+                        "ormLon":  -71.6511
+                    },
+                    {
+                        "km":  3.8,
+                        "lat":  42.28066,
+                        "lon":  -71.60506,
+                        "vmax":  115,
+                        "kind":  "speed",
+                        "label":  "Vmax 115 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  42.28066,
+                        "ormLon":  -71.60506
+                    },
+                    {
+                        "km":  8,
+                        "lat":  42.27745,
+                        "lon":  -71.55568,
+                        "vmax":  95,
+                        "kind":  "speed",
+                        "label":  "Vmax 95 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  42.27745,
+                        "ormLon":  -71.55568
+                    },
+                    {
+                        "km":  10.1,
+                        "lat":  42.27654,
+                        "lon":  -71.52802,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Southborough",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.27654,
+                        "ormLon":  -71.52802
+                    },
+                    {
+                        "km":  13.6,
+                        "lat":  42.27008,
+                        "lon":  -71.4868,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Ashland",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.27008,
+                        "ormLon":  -71.4868
+                    },
+                    {
+                        "km":  19,
+                        "lat":  42.28328,
+                        "lon":  -71.4234,
+                        "vmax":  50,
+                        "kind":  "station",
+                        "label":  "Framingham",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.28328,
+                        "ormLon":  -71.4234
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  19,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  13.2
+                                            },
+                                            {
+                                                "t":  19,
+                                                "v":  32.2
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

@@ -1,0 +1,99 @@
+{
+    "segmentId":  "seg-ruhrsiegnord-plettenberg-finnentrop",
+    "fromNode":  "Plettenberg",
+    "toNode":  "Finnentrop",
+    "lengthKm":  9.3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.23268,
+                        "lon":  7.87067,
+                        "vmax":  110,
+                        "kind":  "station",
+                        "label":  "Plettenberg",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.23268,
+                        "ormLon":  7.87067,
+                        "stationType":  "Bf",
+                        "ds100":  "EPLT",
+                        "bfNegM":  838,
+                        "bfPosM":  713,
+                        "platformLenM":  150,
+                        "sidingLenM":  780,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  0.2,
+                        "lat":  51.2316,
+                        "lon":  7.87068,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Plettenberg",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.2316,
+                        "ormLon":  7.87068,
+                        "ref":  "18 N1–18 N4"
+                    },
+                    {
+                        "km":  9.3,
+                        "lat":  51.17289,
+                        "lon":  7.96448,
+                        "vmax":  110,
+                        "kind":  "station",
+                        "label":  "Finnentrop",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.17289,
+                        "ormLon":  7.96448,
+                        "stationType":  "Bf",
+                        "ds100":  "EFP",
+                        "bfNegM":  550,
+                        "bfPosM":  1134,
+                        "platformLenM":  165
+                    },
+                    {
+                        "km":  9.3,
+                        "lat":  51.17357,
+                        "lon":  7.96453,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Finnentrop",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.17357,
+                        "ormLon":  7.96453,
+                        "ref":  "20 N1–20S4"
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  2.23,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  48.496
+                                            },
+                                            {
+                                                "t":  0.75,
+                                                "v":  49.6
+                                            },
+                                            {
+                                                "t":  2.23,
+                                                "v":  51.2
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

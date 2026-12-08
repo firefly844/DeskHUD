@@ -1,0 +1,159 @@
+{
+    "segmentId":  "seg-frankfurtfulda-schluechtern-flieden",
+    "fromNode":  "Schlüchtern",
+    "toNode":  "Flieden",
+    "lengthKm":  11,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.34572,
+                        "lon":  9.51636,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Schlüchtern",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.34572,
+                        "ormLon":  9.51636,
+                        "stationType":  "Bf",
+                        "ds100":  "FSUE",
+                        "bfNegM":  779,
+                        "bfPosM":  1142,
+                        "platformLenM":  310,
+                        "sidingLenM":  900,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  0.6,
+                        "lat":  50.35148,
+                        "lon":  9.51145,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Schlüchtern",
+                        "detail":  "Zwischensignal (S 270/S 271)",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  50.35148,
+                        "ormLon":  9.51145,
+                        "ref":  "S 270/S 271"
+                    },
+                    {
+                        "km":  4.2,
+                        "lat":  50.37909,
+                        "lon":  9.52413,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  50.37909,
+                        "ormLon":  9.52413
+                    },
+                    {
+                        "km":  5.4,
+                        "lat":  50.3873,
+                        "lon":  9.53285,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  50.3873,
+                        "ormLon":  9.53285
+                    },
+                    {
+                        "km":  6.7,
+                        "lat":  50.39298,
+                        "lon":  9.54038,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  50.39298,
+                        "ormLon":  9.54038
+                    },
+                    {
+                        "km":  7.8,
+                        "lat":  50.40168,
+                        "lon":  9.54815,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Neuer Schlüchterner Tunnel",
+                        "detail":  "Tunnel · 1,0 km",
+                        "tag":  "Tun",
+                        "grad":  0,
+                        "ormLat":  50.40168,
+                        "ormLon":  9.54815
+                    },
+                    {
+                        "km":  7.9,
+                        "lat":  50.40235,
+                        "lon":  9.54894,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  50.40235,
+                        "ormLon":  9.54894,
+                        "ref":  "82 206"
+                    },
+                    {
+                        "km":  11,
+                        "lat":  50.42412,
+                        "lon":  9.56156,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Flieden",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.42412,
+                        "ormLon":  9.56156,
+                        "stationType":  "Bf",
+                        "ds100":  "FFD",
+                        "bfNegM":  1008,
+                        "bfPosM":  600,
+                        "sidingLenM":  900
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  11,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  75.15
+                                            },
+                                            {
+                                                "t":  0.96,
+                                                "v":  76.2
+                                            },
+                                            {
+                                                "t":  8.09,
+                                                "v":  82.4
+                                            },
+                                            {
+                                                "t":  10.36,
+                                                "v":  84.6
+                                            },
+                                            {
+                                                "t":  11,
+                                                "v":  85.333
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

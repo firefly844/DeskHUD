@@ -1,0 +1,153 @@
+{
+    "segmentId":  "seg-hamburglubeck-reinfeld-bad-oldesloe",
+    "fromNode":  "Reinfeld (Holst)",
+    "toNode":  "Bad Oldesloe",
+    "lengthKm":  7.8,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  53.83058,
+                        "lon":  10.46453,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Reinfeld (Holst)",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.83058,
+                        "ormLon":  10.46453,
+                        "stationType":  "Bf",
+                        "ds100":  "ARD",
+                        "bfNegM":  732,
+                        "bfPosM":  550,
+                        "platformLenM":  320
+                    },
+                    {
+                        "km":  1.9,
+                        "lat":  53.82128,
+                        "lon":  10.43928,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  53.82128,
+                        "ormLon":  10.43928
+                    },
+                    {
+                        "km":  3.5,
+                        "lat":  53.81527,
+                        "lon":  10.41678,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 32",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  53.81527,
+                        "ormLon":  10.41678,
+                        "ref":  "32"
+                    },
+                    {
+                        "km":  5.2,
+                        "lat":  53.81404,
+                        "lon":  10.39057,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig B",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  53.81404,
+                        "ormLon":  10.39057,
+                        "ref":  "B"
+                    },
+                    {
+                        "km":  5.22,
+                        "lat":  53.81333,
+                        "lon":  10.39065,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "BÜ Bad Oldesloe",
+                        "detail":  "Bahnübergang · Vollschranke",
+                        "tag":  "BÜ",
+                        "grad":  0,
+                        "ormLat":  53.81333,
+                        "ormLon":  10.39065
+                    },
+                    {
+                        "km":  5.3,
+                        "lat":  53.81048,
+                        "lon":  10.39096,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig A/AA",
+                        "detail":  "Einfahrsignal",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  53.81048,
+                        "ormLon":  10.39096,
+                        "ref":  "A/AA"
+                    },
+                    {
+                        "km":  5.8,
+                        "lat":  53.8071,
+                        "lon":  10.38445,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig P 5/P6",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  53.8071,
+                        "ormLon":  10.38445,
+                        "ref":  "P 5–P8"
+                    },
+                    {
+                        "km":  7.8,
+                        "lat":  53.80351,
+                        "lon":  10.35488,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Bad Oldesloe",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.80351,
+                        "ormLon":  10.35488,
+                        "stationType":  "Bf",
+                        "ds100":  "AO",
+                        "bfNegM":  955,
+                        "bfPosM":  930,
+                        "platformLenM":  285,
+                        "sidingLenM":  900,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  7.8,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  17.992
+                                            },
+                                            {
+                                                "t":  5.77,
+                                                "v":  23.6
+                                            },
+                                            {
+                                                "t":  7.8,
+                                                "v":  25.543
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

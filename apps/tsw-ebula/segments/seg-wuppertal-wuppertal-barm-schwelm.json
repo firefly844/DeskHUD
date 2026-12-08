@@ -1,0 +1,166 @@
+{
+    "segmentId":  "seg-wuppertal-wuppertal-barm-schwelm",
+    "fromNode":  "Wuppertal-Barmen",
+    "toNode":  "Schwelm",
+    "lengthKm":  7,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.27677,
+                        "lon":  7.19872,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Wuppertal-Barmen",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.27677,
+                        "ormLon":  7.19872,
+                        "stationType":  "Hp",
+                        "ds100":  "KWBA"
+                    },
+                    {
+                        "km":  1.1,
+                        "lat":  51.28033,
+                        "lon":  7.21367,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Wuppertal-Oberbarmen",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.28033,
+                        "ormLon":  7.21367
+                    },
+                    {
+                        "km":  1.4,
+                        "lat":  51.28255,
+                        "lon":  7.21954,
+                        "vmax":  120,
+                        "kind":  "speed",
+                        "label":  "Vmax 160 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.28255,
+                        "ormLon":  7.21954
+                    },
+                    {
+                        "km":  1.9,
+                        "lat":  51.28292,
+                        "lon":  7.22455,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Wuppertal-Oberbarmen",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.28292,
+                        "ormLon":  7.22455,
+                        "stationType":  "Bf",
+                        "ds100":  "KWO",
+                        "bfNegM":  1264,
+                        "bfPosM":  1650,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  2.8,
+                        "lat":  51.28511,
+                        "lon":  7.23668,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Langerfeld",
+                        "detail":  "Abzweigstelle · Gbf/S-Bahn",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  51.28511,
+                        "ormLon":  7.23668
+                    },
+                    {
+                        "km":  3.5,
+                        "lat":  51.28681,
+                        "lon":  7.24611,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Wuppertal-Langerfeld",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.28681,
+                        "ormLon":  7.24611,
+                        "stationType":  "Hp",
+                        "ds100":  "KWLP",
+                        "platformLenM":  170
+                    },
+                    {
+                        "km":  5.5,
+                        "lat":  51.2938,
+                        "lon":  7.2725,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Schwelm West",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.2938,
+                        "ormLon":  7.2725,
+                        "stationType":  "Hp",
+                        "ds100":  "KSWW",
+                        "platformLenM":  145
+                    },
+                    {
+                        "km":  7,
+                        "lat":  51.2985,
+                        "lon":  7.29301,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Schwelm",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.2985,
+                        "ormLon":  7.29301,
+                        "stationType":  "Bf",
+                        "ds100":  "KSWE",
+                        "bfNegM":  550,
+                        "bfPosM":  550
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  7,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  119.533
+                                            },
+                                            {
+                                                "t":  0.69,
+                                                "v":  120.2
+                                            },
+                                            {
+                                                "t":  3.37,
+                                                "v":  122.8
+                                            },
+                                            {
+                                                "t":  4.85,
+                                                "v":  124.4
+                                            },
+                                            {
+                                                "t":  6.45,
+                                                "v":  126
+                                            },
+                                            {
+                                                "t":  7,
+                                                "v":  126.606
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

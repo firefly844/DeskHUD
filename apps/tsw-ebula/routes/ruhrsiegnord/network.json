@@ -1,0 +1,120 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "ruhrsiegnord",
+    "serviceKey":  "ruhrsiegnord",
+    "group":  "RSN",
+    "folder":  "ruhrsiegnord",
+    "folderLabel":  "Ruhr-Sieg Nord: Hagen – Finnentrop",
+    "nodes":  [
+                  {
+                      "id":  "altena",
+                      "label":  "Altena",
+                      "lat":  51.3047,
+                      "lon":  7.67277,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "finnentrop",
+                      "label":  "Finnentrop",
+                      "lat":  51.17289,
+                      "lon":  7.96448,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "hagen-hbf",
+                      "label":  "Hagen Hbf",
+                      "lat":  51.36364,
+                      "lon":  7.46682,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "plettenberg",
+                      "label":  "Plettenberg",
+                      "lat":  51.23268,
+                      "lon":  7.87067,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Letmathe",
+                      "label":  "Letmathe",
+                      "lat":  51.36296,
+                      "lon":  7.61854,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Letmathe-Yard",
+                      "label":  "Letmathe Yard",
+                      "lat":  51.36293,
+                      "lon":  7.61907,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Finnentrop-Freight-Yard",
+                      "label":  "Finnentrop Freight Yard",
+                      "lat":  51.36228,
+                      "lon":  7.61626,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Hagen",
+                      "label":  "Hagen",
+                      "lat":  51.36435,
+                      "lon":  7.4604799999999996,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Werdohl",
+                      "label":  "Werdohl",
+                      "lat":  51.2595,
+                      "lon":  7.75758,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Hagen-Freight-Yard",
+                      "label":  "Hagen Freight Yard",
+                      "lat":  51.36403,
+                      "lon":  7.46035,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Plettenberg-Freight-Yard",
+                      "label":  "Plettenberg Freight Yard",
+                      "lat":  51.23194,
+                      "lon":  7.86872,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-ruhrsiegnord-hagen-hbf-altena",
+                     "seg-ruhrsiegnord-altena-plettenberg",
+                     "seg-ruhrsiegnord-plettenberg-finnentrop"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-ruhrsiegnord",
+                      "serviceKey":  "ruhrsiegnord",
+                      "group":  "RSN",
+                      "folderLabel":  "Ruhr-Sieg Nord: Hagen – Finnentrop",
+                      "name":  "Ruhr-Sieg Nord: Hagen – Finnentrop",
+                      "route":  "Hagen Hbf – Finnentrop",
+                      "trainNumber":  "RSN",
+                      "br":  "PZB",
+                      "vmax":  120,
+                      "serviceCount":  78,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-ruhrsiegnord-hagen-hbf-altena",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-ruhrsiegnord-altena-plettenberg",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-ruhrsiegnord-plettenberg-finnentrop",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

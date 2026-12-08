@@ -1,0 +1,97 @@
+{
+    "segmentId":  "seg-mannheimkaisersl-lambrecht-neidenfels",
+    "fromNode":  "Lambrecht (Pfalz)",
+    "toNode":  "Neidenfels",
+    "lengthKm":  2.6,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  49.373241,
+                        "lon":  8.072917,
+                        "vmax":  0,
+                        "kind":  "station",
+                        "label":  "Lambrecht (Pfalz)",
+                        "detail":  "Bf · Betriebsstelle",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  49.373241,
+                        "ormLon":  8.072917,
+                        "stationType":  "Bf",
+                        "ds100":  "RLBP",
+                        "bfNegM":  635,
+                        "bfPosM":  856,
+                        "platformLenM":  210,
+                        "sidingLenM":  740
+                    },
+                    {
+                        "km":  1.605,
+                        "lat":  49.378239,
+                        "lon":  8.05264,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bk 24",
+                        "detail":  "Blocksignal · ORM",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  49.378239,
+                        "ormLon":  8.05264,
+                        "dir":  "desc",
+                        "ref":  "24"
+                    },
+                    {
+                        "km":  1.903,
+                        "lat":  49.380351,
+                        "lon":  8.050018,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Eisenbahnbrücke",
+                        "detail":  "Brücke · 35 m",
+                        "tag":  "Br",
+                        "grad":  0,
+                        "ormLat":  49.380351,
+                        "ormLon":  8.050018,
+                        "lengthM":  35
+                    },
+                    {
+                        "km":  2.6,
+                        "lat":  49.385736,
+                        "lon":  8.045257,
+                        "vmax":  0,
+                        "kind":  "station",
+                        "label":  "Neidenfels",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  49.385736,
+                        "ormLon":  8.045257,
+                        "stationType":  "Hp",
+                        "ds100":  "RNFL",
+                        "platformLenM":  160
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  2.6,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  69.997
+                                            },
+                                            {
+                                                "t":  1.62,
+                                                "v":  68
+                                            },
+                                            {
+                                                "t":  2.6,
+                                                "v":  67.368
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

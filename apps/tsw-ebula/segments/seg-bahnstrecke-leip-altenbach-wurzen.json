@@ -1,0 +1,159 @@
+{
+    "segmentId":  "seg-bahnstrecke-leip-altenbach-wurzen",
+    "fromNode":  "Altenbach",
+    "toNode":  "Wurzen",
+    "lengthKm":  7.6,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.3592,
+                        "lon":  12.6565,
+                        "vmax":  0,
+                        "kind":  "station",
+                        "label":  "Altenbach",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.3592,
+                        "ormLon":  12.6565,
+                        "stationType":  "Hp",
+                        "ds100":  "LALT"
+                    },
+                    {
+                        "km":  2.9,
+                        "lat":  51.3638,
+                        "lon":  12.6975,
+                        "vmax":  0,
+                        "kind":  "station",
+                        "label":  "Bennewitz",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.3638,
+                        "ormLon":  12.6975,
+                        "stationType":  "Hp",
+                        "ds100":  "LBEN"
+                    },
+                    {
+                        "km":  4.3,
+                        "lat":  51.35801,
+                        "lon":  12.71958,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig 02A/02AA",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.35801,
+                        "ormLon":  12.71958,
+                        "ref":  "02A/02AA"
+                    },
+                    {
+                        "km":  5.2,
+                        "lat":  51.36325,
+                        "lon":  12.7317,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig 02ZR1",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  51.36325,
+                        "ormLon":  12.7317,
+                        "ref":  "02ZR1"
+                    },
+                    {
+                        "km":  5.6,
+                        "lat":  51.36442,
+                        "lon":  12.73732,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig",
+                        "detail":  "Ausfahrsignal",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.36442,
+                        "ormLon":  12.73732,
+                        "ref":  "02P1–02P7"
+                    },
+                    {
+                        "km":  6.1,
+                        "lat":  51.36415,
+                        "lon":  12.74173,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Wurzen",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  51.36415,
+                        "ormLon":  12.74173,
+                        "ref":  "02ZS1–02ZS7"
+                    },
+                    {
+                        "km":  6.6,
+                        "lat":  51.36707,
+                        "lon":  12.75092,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Wurzen",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.36707,
+                        "ormLon":  12.75092
+                    },
+                    {
+                        "km":  7.6,
+                        "lat":  51.36813,
+                        "lon":  12.76522,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Wurzen",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.36813,
+                        "ormLon":  12.76522,
+                        "stationType":  "Bf",
+                        "ds100":  "LWZ",
+                        "bfNegM":  608,
+                        "bfPosM":  1505,
+                        "platformLenM":  215,
+                        "sidingLenM":  900
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  7.6,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  19.736
+                                            },
+                                            {
+                                                "t":  0.65,
+                                                "v":  20.4
+                                            },
+                                            {
+                                                "t":  4.86,
+                                                "v":  24.8
+                                            },
+                                            {
+                                                "t":  7.6,
+                                                "v":  27.575
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  7.6,
+                          "system":  "LZB"
+                      }
+                  ]
+}

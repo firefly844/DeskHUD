@@ -1,0 +1,55 @@
+{
+    "segmentId":  "seg-antelopevalley-glendale-la-union-stati",
+    "fromNode":  "Glendale",
+    "toNode":  "LA Union Station",
+    "lengthKm":  7.9,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  34.13063,
+                        "lon":  -118.26614,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Glendale",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.13063,
+                        "ormLon":  -118.26614
+                    },
+                    {
+                        "km":  7.9,
+                        "lat":  34.06241,
+                        "lon":  -118.24131,
+                        "vmax":  20,
+                        "kind":  "station",
+                        "label":  "LA Union Station",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.06241,
+                        "ormLon":  -118.24131
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  7.9,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  90.7
+                                            },
+                                            {
+                                                "t":  7.9,
+                                                "v":  98.6
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

@@ -1,0 +1,119 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "antelopevalley",
+    "serviceKey":  "antelopevalley",
+    "group":  "US",
+    "folder":  "antelopevalley",
+    "folderLabel":  "Antelope Valley Line",
+    "nodes":  [
+                  {
+                      "id":  "glendale",
+                      "label":  "Glendale",
+                      "lat":  34.13063,
+                      "lon":  -118.26614,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "vista-canyon",
+                      "label":  "Vista Canyon",
+                      "lat":  34.4203,
+                      "lon":  -118.4361,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "sylmar-san-fernando",
+                      "label":  "Sylmar/San Fernando",
+                      "lat":  34.30069,
+                      "lon":  -118.4549,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "newhall",
+                      "label":  "Newhall",
+                      "lat":  34.38922,
+                      "lon":  -118.53069,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "palmdale",
+                      "label":  "Palmdale",
+                      "lat":  34.59507,
+                      "lon":  -118.11852,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "la-union-station",
+                      "label":  "LA Union Station",
+                      "lat":  34.06241,
+                      "lon":  -118.24131,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "sun-valley",
+                      "label":  "Sun Valley",
+                      "lat":  34.22937,
+                      "lon":  -118.37851,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "vincent-grade-acton",
+                      "label":  "Vincent Grade Acton",
+                      "lat":  34.50206,
+                      "lon":  -118.11833,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-antelopevalley-palmdale-vincent-grade",
+                     "seg-antelopevalley-vincent-grade-vista-canyon",
+                     "seg-antelopevalley-vista-canyon-newhall",
+                     "seg-antelopevalley-newhall-sylmar-san-fer",
+                     "seg-antelopevalley-sylmar-san-fer-sun-valley",
+                     "seg-antelopevalley-sun-valley-glendale",
+                     "seg-antelopevalley-glendale-la-union-stati"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-antelopevalley",
+                      "serviceKey":  "antelopevalley",
+                      "group":  "US",
+                      "folderLabel":  "Antelope Valley Line",
+                      "name":  "Antelope Valley Line",
+                      "route":  "Palmdale – LA Union Station",
+                      "trainNumber":  "US",
+                      "br":  "PTC",
+                      "vmax":  127,
+                      "serviceCount":  51,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-antelopevalley-palmdale-vincent-grade",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-antelopevalley-vincent-grade-vista-canyon",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-antelopevalley-vista-canyon-newhall",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-antelopevalley-newhall-sylmar-san-fer",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-antelopevalley-sylmar-san-fer-sun-valley",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-antelopevalley-sun-valley-glendale",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-antelopevalley-glendale-la-union-stati",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

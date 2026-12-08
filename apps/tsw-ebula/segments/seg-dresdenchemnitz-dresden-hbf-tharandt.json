@@ -1,0 +1,189 @@
+{
+    "segmentId":  "seg-dresdenchemnitz-dresden-hbf-tharandt",
+    "fromNode":  "Dresden Hbf",
+    "toNode":  "Tharandt",
+    "lengthKm":  12.7,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.02708,
+                        "lon":  13.73669,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Dresden Hbf",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.02708,
+                        "ormLon":  13.73669,
+                        "stationType":  "Bf",
+                        "ds100":  "DH",
+                        "bfNegM":  550,
+                        "bfPosM":  566,
+                        "platformLenM":  405,
+                        "sidingLenM":  660
+                    },
+                    {
+                        "km":  2.7,
+                        "lat":  51.01808,
+                        "lon":  13.70909,
+                        "vmax":  70,
+                        "kind":  "station",
+                        "label":  "Dresden-Plauen",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.01808,
+                        "ormLon":  13.70909,
+                        "stationType":  "Hp",
+                        "ds100":  "DPL",
+                        "platformLenM":  140
+                    },
+                    {
+                        "km":  3.9,
+                        "lat":  51.01027,
+                        "lon":  13.69061,
+                        "vmax":  100,
+                        "kind":  "speed",
+                        "label":  "Vmax 100 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.01027,
+                        "ormLon":  13.69061
+                    },
+                    {
+                        "km":  4,
+                        "lat":  51.008,
+                        "lon":  13.6918,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig A",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.008,
+                        "ormLon":  13.6918,
+                        "ref":  "A"
+                    },
+                    {
+                        "km":  6,
+                        "lat":  51.0031,
+                        "lon":  13.66842,
+                        "vmax":  110,
+                        "kind":  "station",
+                        "label":  "Freital-Potschappel",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.0031,
+                        "ormLon":  13.66842,
+                        "stationType":  "Bf",
+                        "ds100":  "DPA",
+                        "bfNegM":  550,
+                        "bfPosM":  1315,
+                        "sidingLenM":  710
+                    },
+                    {
+                        "km":  8,
+                        "lat":  50.98819,
+                        "lon":  13.65148,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Freital-Deuben",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.98819,
+                        "ormLon":  13.65148,
+                        "stationType":  "Hp",
+                        "ds100":  "DFD"
+                    },
+                    {
+                        "km":  9.2,
+                        "lat":  50.97869,
+                        "lon":  13.6436,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Freital-Hainsberg",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.97869,
+                        "ormLon":  13.6436,
+                        "stationType":  "Bf",
+                        "ds100":  "DFH",
+                        "bfNegM":  1058,
+                        "bfPosM":  844,
+                        "platformLenM":  135,
+                        "sidingLenM":  530
+                    },
+                    {
+                        "km":  10.6,
+                        "lat":  50.97092,
+                        "lon":  13.62799,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Freital-Hainsberg West",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.97092,
+                        "ormLon":  13.62799,
+                        "stationType":  "Hp",
+                        "ds100":  "DHGW"
+                    },
+                    {
+                        "km":  12.7,
+                        "lat":  50.97326,
+                        "lon":  13.59782,
+                        "vmax":  110,
+                        "kind":  "station",
+                        "label":  "Tharandt",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.97326,
+                        "ormLon":  13.59782,
+                        "stationType":  "Bf",
+                        "ds100":  "DTH",
+                        "bfNegM":  562,
+                        "bfPosM":  580,
+                        "platformLenM":  170,
+                        "sidingLenM":  680
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  3.15,
+                            "tMax":  12.7,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  3.15,
+                                                "v":  4.2
+                                            },
+                                            {
+                                                "t":  8.11,
+                                                "v":  9.8
+                                            },
+                                            {
+                                                "t":  8.9,
+                                                "v":  10.64
+                                            },
+                                            {
+                                                "t":  12.7,
+                                                "v":  15.125
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  3.2,
+                          "toKm":  12.7,
+                          "system":  "GNT"
+                      }
+                  ]
+}

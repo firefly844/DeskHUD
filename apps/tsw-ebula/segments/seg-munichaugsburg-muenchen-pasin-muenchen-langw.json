@@ -1,0 +1,167 @@
+{
+    "segmentId":  "seg-munichaugsburg-muenchen-pasin-muenchen-langw",
+    "fromNode":  "München-Pasing",
+    "toNode":  "München-Langwied",
+    "lengthKm":  2.7,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  48.15007,
+                        "lon":  11.4917,
+                        "vmax":  130,
+                        "kind":  "station",
+                        "label":  "München-Pasing",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.15007,
+                        "ormLon":  11.4917,
+                        "stationType":  "Bf",
+                        "ds100":  "MP",
+                        "bfNegM":  1650,
+                        "bfPosM":  1477,
+                        "platformLenM":  220,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  0.1,
+                        "lat":  48.14642,
+                        "lon":  11.48808,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig München-Pasing",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  48.14642,
+                        "ormLon":  11.48808,
+                        "ref":  "12 B–14H"
+                    },
+                    {
+                        "km":  0.1,
+                        "lat":  48.14791,
+                        "lon":  11.48738,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw München Kanal",
+                        "detail":  "Abzweigstelle",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  48.14791,
+                        "ormLon":  11.48738
+                    },
+                    {
+                        "km":  0.7,
+                        "lat":  48.15332,
+                        "lon":  11.48369,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig München-Pasing",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  48.15332,
+                        "ormLon":  11.48369,
+                        "ref":  "14Vh–VW465"
+                    },
+                    {
+                        "km":  0.8,
+                        "lat":  48.15354,
+                        "lon":  11.48279,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  48.15354,
+                        "ormLon":  11.48279,
+                        "ref":  "405–59507"
+                    },
+                    {
+                        "km":  1,
+                        "lat":  48.15682,
+                        "lon":  11.48086,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw München-Neulustheim",
+                        "detail":  "Abzweigstelle",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  48.15682,
+                        "ormLon":  11.48086
+                    },
+                    {
+                        "km":  1.4,
+                        "lat":  48.15699,
+                        "lon":  11.47153,
+                        "vmax":  160,
+                        "kind":  "speed",
+                        "label":  "Vmax 160 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  48.15699,
+                        "ormLon":  11.47153
+                    },
+                    {
+                        "km":  1.6,
+                        "lat":  48.15751,
+                        "lon":  11.47339,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "[LZB] LZB-Anfang",
+                        "detail":  "LZB CIR-ELKE · VzG 5503",
+                        "tag":  "LZB",
+                        "grad":  0,
+                        "ormLat":  48.15751,
+                        "ormLon":  11.47339
+                    },
+                    {
+                        "km":  2.7,
+                        "lat":  48.16262,
+                        "lon":  11.4608,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "München-Langwied",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.16262,
+                        "ormLon":  11.4608,
+                        "stationType":  "Bf",
+                        "ds100":  "MLW",
+                        "bfNegM":  1546,
+                        "bfPosM":  1250
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  2.7,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  5.282
+                                            },
+                                            {
+                                                "t":  1.04,
+                                                "v":  6.8
+                                            },
+                                            {
+                                                "t":  2.7,
+                                                "v":  8.417
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  1.7,
+                          "toKm":  2.7,
+                          "system":  "LZB"
+                      }
+                  ]
+}

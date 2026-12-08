@@ -1,0 +1,87 @@
+{
+    "segmentId":  "seg-munichaugsburg-maisach-malching",
+    "fromNode":  "Maisach",
+    "toNode":  "Malching (Oberbayern)",
+    "lengthKm":  2.9,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  48.21037,
+                        "lon":  11.28111,
+                        "vmax":  230,
+                        "kind":  "station",
+                        "label":  "Maisach",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.21037,
+                        "ormLon":  11.28111,
+                        "stationType":  "Bf",
+                        "ds100":  "MMA",
+                        "bfNegM":  1054,
+                        "bfPosM":  557
+                    },
+                    {
+                        "km":  1.4,
+                        "lat":  48.21064,
+                        "lon":  11.26191,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Üst Maisach",
+                        "detail":  "Überleitstelle · LZB 230",
+                        "tag":  "Üst",
+                        "grad":  0,
+                        "ormLat":  48.21064,
+                        "ormLon":  11.26191
+                    },
+                    {
+                        "km":  2.9,
+                        "lat":  48.21092,
+                        "lon":  11.24133,
+                        "vmax":  230,
+                        "kind":  "station",
+                        "label":  "Malching (Oberbayern)",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  48.21092,
+                        "ormLon":  11.24133,
+                        "stationType":  "Hp",
+                        "ds100":  "MMAG",
+                        "platformLenM":  210
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  2.9,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  23.04
+                                            },
+                                            {
+                                                "t":  0.53,
+                                                "v":  23.6
+                                            },
+                                            {
+                                                "t":  1.96,
+                                                "v":  25
+                                            },
+                                            {
+                                                "t":  2.9,
+                                                "v":  25.96
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  2.9,
+                          "system":  "LZB"
+                      }
+                  ]
+}

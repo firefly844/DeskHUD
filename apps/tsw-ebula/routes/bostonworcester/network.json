@@ -1,0 +1,111 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "bostonworcester",
+    "serviceKey":  "bostonworcester",
+    "group":  "US",
+    "folder":  "bostonworcester",
+    "folderLabel":  "MBTA Commuter Rail: Boston – Worcester",
+    "nodes":  [
+                  {
+                      "id":  "framingham",
+                      "label":  "Framingham",
+                      "lat":  42.28328,
+                      "lon":  -71.4234,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "worcester",
+                      "label":  "Worcester",
+                      "lat":  42.27685,
+                      "lon":  -71.79906,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "jfk-umass",
+                      "label":  "JFK/UMASS",
+                      "lat":  42.32062,
+                      "lon":  -71.05318,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "westborough",
+                      "label":  "Westborough",
+                      "lat":  42.28186,
+                      "lon":  -71.6511,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "auburndale",
+                      "label":  "Auburndale",
+                      "lat":  42.34949,
+                      "lon":  -71.25059,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Boston-South-Station",
+                      "label":  "Boston South Station",
+                      "lat":  42.35106,
+                      "lon":  -71.05578,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Boston-South",
+                      "label":  "Boston South",
+                      "lat":  42.3474,
+                      "lon":  -71.07753,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Ashland",
+                      "label":  "Ashland",
+                      "lat":  42.2616,
+                      "lon":  -71.48295,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Boston-Landing",
+                      "label":  "Boston Landing",
+                      "lat":  42.35721,
+                      "lon":  -71.13965,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-bostonworcester-worcester-westborough",
+                     "seg-bostonworcester-westborough-framingham",
+                     "seg-bostonworcester-framingham-auburndale",
+                     "seg-bostonworcester-auburndale-jfk-umass"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-bostonworcester",
+                      "serviceKey":  "bostonworcester",
+                      "group":  "US",
+                      "folderLabel":  "MBTA Commuter Rail: Boston – Worcester",
+                      "name":  "MBTA Commuter Rail: Boston – Worcester",
+                      "route":  "Worcester – JFK/UMASS",
+                      "trainNumber":  "US",
+                      "br":  "ACSES / ATC",
+                      "vmax":  127,
+                      "serviceCount":  0,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-bostonworcester-worcester-westborough",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bostonworcester-westborough-framingham",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bostonworcester-framingham-auburndale",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bostonworcester-auburndale-jfk-umass",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

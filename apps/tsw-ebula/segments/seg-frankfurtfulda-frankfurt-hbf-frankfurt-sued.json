@@ -1,0 +1,86 @@
+{
+    "segmentId":  "seg-frankfurtfulda-frankfurt-hbf-frankfurt-sued",
+    "fromNode":  "Frankfurt (Main) Hbf",
+    "toNode":  "Frankfurt (Main) Süd",
+    "lengthKm":  4.2,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.10678,
+                        "lon":  8.66337,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Frankfurt (Main) Hbf",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.10678,
+                        "ormLon":  8.66337,
+                        "stationType":  "Bf",
+                        "ds100":  "FF",
+                        "bfNegM":  734,
+                        "bfPosM":  554,
+                        "platformLenM":  410,
+                        "sidingLenM":  380,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  0,
+                        "lat":  50.10769,
+                        "lon":  8.66314,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Frankfurt Hbf",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  50.10769,
+                        "ormLon":  8.66314,
+                        "ref":  "71 ZT1–71 ZW3"
+                    },
+                    {
+                        "km":  4.2,
+                        "lat":  50.09908,
+                        "lon":  8.68607,
+                        "vmax":  100,
+                        "kind":  "station",
+                        "label":  "Frankfurt (Main) Süd",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.09908,
+                        "ormLon":  8.68607,
+                        "stationType":  "Bf",
+                        "ds100":  "FFS",
+                        "bfNegM":  640,
+                        "bfPosM":  589,
+                        "sidingLenM":  780,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  4.2,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  0.6
+                                            },
+                                            {
+                                                "t":  3.78,
+                                                "v":  4
+                                            },
+                                            {
+                                                "t":  4.2,
+                                                "v":  4.442
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

@@ -1,0 +1,120 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "mittenwaldbahn",
+    "serviceKey":  "mittenwaldbahn",
+    "group":  "MWB",
+    "folder":  "mittenwaldbahn",
+    "folderLabel":  "Mittenwaldbahn: Innsbruck – Garmisch-Partenkirchen",
+    "nodes":  [
+                  {
+                      "id":  "innsbruck-hbf",
+                      "label":  "Innsbruck Hbf",
+                      "lat":  47.26425,
+                      "lon":  11.40134,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "mittenwald",
+                      "label":  "Mittenwald",
+                      "lat":  47.4383,
+                      "lon":  11.26489,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "garmisch-partenkirchen",
+                      "label":  "Garmisch-Partenkirchen",
+                      "lat":  47.49061,
+                      "lon":  11.09758,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "reith-b-seefeld",
+                      "label":  "Reith b. Seefeld",
+                      "lat":  47.30067,
+                      "lon":  11.20082,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "InnsbruckHbf",
+                      "label":  "InnsbruckHbf",
+                      "lat":  47.26084,
+                      "lon":  11.4002,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Scharnitz",
+                      "label":  "Scharnitz",
+                      "lat":  47.39134,
+                      "lon":  11.2666,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Seefeld-in-Tirol",
+                      "label":  "Seefeld in Tirol",
+                      "lat":  47.32772,
+                      "lon":  11.1895,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Seefeld",
+                      "label":  "Seefeld",
+                      "lat":  47.39131,
+                      "lon":  11.26675,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Klais",
+                      "label":  "Klais",
+                      "lat":  47.48336,
+                      "lon":  11.23735,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Innsbruck-Gbf",
+                      "label":  "Innsbruck Gbf",
+                      "lat":  47.25497,
+                      "lon":  11.39996,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Innsbruck-Hoetting",
+                      "label":  "Innsbruck Hoetting",
+                      "lat":  47.26029,
+                      "lon":  11.37415,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-mittenwaldbahn-innsbruck-hbf-reith-b-seefel",
+                     "seg-mittenwaldbahn-reith-b-seefel-mittenwald",
+                     "seg-mittenwaldbahn-mittenwald-garmisch-parte"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-mittenwaldbahn",
+                      "serviceKey":  "mittenwaldbahn",
+                      "group":  "MWB",
+                      "folderLabel":  "Mittenwaldbahn: Innsbruck – Garmisch-Partenkirchen",
+                      "name":  "Mittenwaldbahn: Innsbruck – Garmisch-Partenkirchen",
+                      "route":  "Innsbruck – Garmisch-Partenkirchen",
+                      "trainNumber":  "MWB",
+                      "br":  "ÖBB / DB PZB",
+                      "vmax":  80,
+                      "serviceCount":  146,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-mittenwaldbahn-innsbruck-hbf-reith-b-seefel",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mittenwaldbahn-reith-b-seefel-mittenwald",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mittenwaldbahn-mittenwald-garmisch-parte",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

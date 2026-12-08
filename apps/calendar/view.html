@@ -1,0 +1,157 @@
+      <!-- CALENDAR HUD PANEL -->
+      <section class="panel calendar-panel" aria-label="Kalender" data-i18n-aria="calendar.panelAria">
+        <div class="cal-glow"></div>
+        <div class="cal-content">
+          <!-- Calendar Header -->
+          <header class="cal-header">
+            <div class="cal-header-left">
+              <div class="cal-month-nav" id="cal-month-nav">
+                <button id="cal-btn-prev-month" class="cal-icon-btn" type="button" title="Vorheriger Monat" aria-label="Vorheriger Monat" data-i18n-title="calendar.prevMonth" data-i18n-aria="calendar.prevMonth">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <span id="cal-month-label" class="cal-month-label">---</span>
+                <button id="cal-btn-next-month" class="cal-icon-btn" type="button" title="Nächster Monat" aria-label="Nächster Monat" data-i18n-title="calendar.nextMonth" data-i18n-aria="calendar.nextMonth">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+              <div class="cal-stage-heading">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span data-i18n="calendar.title">Kalender</span>
+              </div>
+            </div>
+
+            <div class="cal-header-actions">
+              <button id="cal-btn-today" class="cal-pill-btn" type="button" data-i18n="calendar.today">Heute</button>
+              <button id="cal-btn-add" class="cal-icon-btn cal-add-btn" type="button" title="Neuer Termin" aria-label="Neuer Termin" data-i18n-title="calendar.newEvent" data-i18n-aria="calendar.newEvent">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+              <button id="cal-btn-refresh" class="cal-icon-btn" type="button" title="Kalender aktualisieren" aria-label="Kalender aktualisieren" data-i18n-title="calendar.refresh" data-i18n-aria="calendar.refresh">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <!-- Next-Up Live Countdown Banner -->
+          <div id="cal-next-banner" class="cal-next-banner is-empty" role="button" tabindex="0">
+            <span id="cal-next-color" class="cal-next-color"></span>
+            <div class="cal-next-body">
+              <div class="cal-next-top">
+                <span id="cal-next-badge" class="cal-next-badge" data-i18n="calendar.nextUp">DEMNÄCHST</span>
+                <span id="cal-next-countdown" class="cal-next-countdown"></span>
+              </div>
+              <div id="cal-next-title" class="cal-next-title" data-i18n="calendar.noUpcoming">Keine anstehenden Termine</div>
+              <div id="cal-next-meta" class="cal-next-meta"></div>
+            </div>
+          </div>
+
+          <!-- Combi Body: Mini-Month + Agenda -->
+          <div class="cal-body">
+            <!-- Mini Month Grid -->
+            <section class="cal-mini-month" aria-label="Monatsübersicht" data-i18n-aria="calendar.miniMonthAria">
+              <div id="cal-weekdays" class="cal-weekdays"></div>
+              <div id="cal-grid" class="cal-grid"></div>
+            </section>
+
+            <!-- Agenda List -->
+            <section class="cal-agenda" aria-label="Agenda" data-i18n-aria="calendar.agendaAria">
+              <div id="cal-filter-bar" class="cal-filter-bar hidden">
+                <span id="cal-filter-label" class="cal-filter-label"></span>
+                <button id="cal-btn-clear-filter" class="cal-filter-clear" type="button" data-i18n="calendar.showUpcoming">Alle kommenden</button>
+              </div>
+              <div id="cal-agenda-list" class="cal-agenda-list"></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Inline Event Create/Edit Modal -->
+        <div id="cal-modal" class="cal-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cal-modal-title">
+          <div id="cal-modal-backdrop" class="cal-modal-backdrop"></div>
+          <div class="cal-modal-card">
+            <div class="cal-modal-header">
+              <h3 id="cal-modal-title" class="cal-modal-title" data-i18n="calendar.modal.newTitle">Neuer Termin</h3>
+              <button id="cal-modal-close" class="cal-icon-btn" type="button" aria-label="Schließen" data-i18n-aria="calendar.modal.close">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+
+            <form id="cal-event-form" class="cal-modal-form" novalidate>
+              <div id="cal-modal-error" class="cal-modal-error hidden"></div>
+
+              <div class="cal-field">
+                <label class="cal-field-label" for="cal-inp-title" data-i18n="calendar.modal.titleLabel">Titel</label>
+                <input id="cal-inp-title" class="cal-input" type="text" maxlength="120" placeholder="Termin-Titel" data-i18n-placeholder="calendar.modal.titlePlaceholder" required />
+              </div>
+
+              <div class="cal-field-row">
+                <div class="cal-field">
+                  <label class="cal-field-label" for="cal-inp-date" data-i18n="calendar.modal.dateLabel">Datum</label>
+                  <input id="cal-inp-date" class="cal-input" type="date" required />
+                </div>
+                <label class="cal-allday-chip">
+                  <input id="cal-inp-allday" type="checkbox" />
+                  <span data-i18n="calendar.modal.allDay">Ganztägig</span>
+                </label>
+              </div>
+
+              <div id="cal-time-row" class="cal-field-row">
+                <div class="cal-field">
+                  <label class="cal-field-label" for="cal-inp-start" data-i18n="calendar.modal.startLabel">Beginn</label>
+                  <input id="cal-inp-start" class="cal-input" type="time" value="09:00" />
+                </div>
+                <div class="cal-field">
+                  <label class="cal-field-label" for="cal-inp-end" data-i18n="calendar.modal.endLabel">Ende</label>
+                  <input id="cal-inp-end" class="cal-input" type="time" value="10:00" />
+                </div>
+              </div>
+
+              <div class="cal-field">
+                <span class="cal-field-label" data-i18n="calendar.modal.colorLabel">Farbe</span>
+                <div id="cal-color-picker" class="cal-color-picker">
+                  <button type="button" class="cal-color-dot active" data-color="#00d2ff" style="--dot:#00d2ff" aria-label="Cyan"></button>
+                  <button type="button" class="cal-color-dot" data-color="#10b981" style="--dot:#10b981" aria-label="Emerald"></button>
+                  <button type="button" class="cal-color-dot" data-color="#f59e0b" style="--dot:#f59e0b" aria-label="Amber"></button>
+                  <button type="button" class="cal-color-dot" data-color="#f43f5e" style="--dot:#f43f5e" aria-label="Rose"></button>
+                  <button type="button" class="cal-color-dot" data-color="#8b5cf6" style="--dot:#8b5cf6" aria-label="Violet"></button>
+                </div>
+              </div>
+
+              <div class="cal-field">
+                <label class="cal-field-label" for="cal-inp-location" data-i18n="calendar.modal.locationLabel">Ort (optional)</label>
+                <input id="cal-inp-location" class="cal-input" type="text" maxlength="120" placeholder="Büro, Discord, Adresse…" data-i18n-placeholder="calendar.modal.locationPlaceholder" />
+              </div>
+
+              <div class="cal-field">
+                <label class="cal-field-label" for="cal-inp-notes" data-i18n="calendar.modal.notesLabel">Notizen (optional)</label>
+                <input id="cal-inp-notes" class="cal-input" type="text" maxlength="240" placeholder="Kurze Notiz…" data-i18n-placeholder="calendar.modal.notesPlaceholder" />
+              </div>
+
+              <div class="cal-modal-actions">
+                <button id="cal-btn-delete" class="cal-btn-danger hidden" type="button" data-i18n="calendar.modal.delete">Löschen</button>
+                <div class="cal-modal-actions-right">
+                  <button id="cal-btn-cancel" class="cal-btn-secondary" type="button" data-i18n="calendar.modal.cancel">Abbrechen</button>
+                  <button id="cal-btn-save" class="cal-btn-primary" type="submit" data-i18n="calendar.modal.save">Speichern</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>

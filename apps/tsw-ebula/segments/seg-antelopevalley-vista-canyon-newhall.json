@@ -1,0 +1,120 @@
+{
+    "segmentId":  "seg-antelopevalley-vista-canyon-newhall",
+    "fromNode":  "Vista Canyon",
+    "toNode":  "Newhall",
+    "lengthKm":  12,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  34.4203,
+                        "lon":  -118.4361,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Vista Canyon",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.4203,
+                        "ormLon":  -118.4361
+                    },
+                    {
+                        "km":  3.3,
+                        "lat":  34.41651,
+                        "lon":  -118.47124,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Via Princessa",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.41651,
+                        "ormLon":  -118.47124
+                    },
+                    {
+                        "km":  3.7,
+                        "lat":  34.41897,
+                        "lon":  -118.47746,
+                        "vmax":  90,
+                        "kind":  "speed",
+                        "label":  "Vmax 90 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  34.41897,
+                        "ormLon":  -118.47746
+                    },
+                    {
+                        "km":  7.3,
+                        "lat":  34.42375,
+                        "lon":  -118.51633,
+                        "vmax":  115,
+                        "kind":  "speed",
+                        "label":  "Vmax 115 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  34.42375,
+                        "ormLon":  -118.51633
+                    },
+                    {
+                        "km":  8.4,
+                        "lat":  34.42153,
+                        "lon":  -118.52637,
+                        "vmax":  65,
+                        "kind":  "station",
+                        "label":  "Santa Clarita",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.42153,
+                        "ormLon":  -118.52637
+                    },
+                    {
+                        "km":  11.6,
+                        "lat":  34.39315,
+                        "lon":  -118.53366,
+                        "vmax":  115,
+                        "kind":  "speed",
+                        "label":  "Vmax 115 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  34.39315,
+                        "ormLon":  -118.53366
+                    },
+                    {
+                        "km":  12,
+                        "lat":  34.38922,
+                        "lon":  -118.53069,
+                        "vmax":  115,
+                        "kind":  "station",
+                        "label":  "Newhall",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.38922,
+                        "ormLon":  -118.53069
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  12,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  40.8
+                                            },
+                                            {
+                                                "t":  12,
+                                                "v":  52.8
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

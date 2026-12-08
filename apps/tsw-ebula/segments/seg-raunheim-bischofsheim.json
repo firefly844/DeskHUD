@@ -1,0 +1,247 @@
+{
+    "segmentId":  "seg-raunheim-bischofsheim",
+    "fromNode":  "raunheim",
+    "toNode":  "mainz-bischofsheim",
+    "lengthKm":  7.8,
+    "source":  "orm-segment-pool",
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.00994,
+                        "lon":  8.45504,
+                        "ormLat":  50.00994,
+                        "ormLon":  8.45504,
+                        "vmax":  0,
+                        "kind":  "station",
+                        "label":  "Raunheim",
+                        "detail":  "Bf · S-Bahn S8",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "bfNegM":  600,
+                        "bfPosM":  600,
+                        "ds100":  "FRA",
+                        "platformLenM":  210
+                    },
+                    {
+                        "km":  0.01,
+                        "lat":  50.00994,
+                        "lon":  8.45504,
+                        "ormLat":  50.00994,
+                        "ormLon":  8.45504,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Raunheim",
+                        "detail":  "Ausfahrsignal",
+                        "tag":  "Asig",
+                        "grad":  0
+                    },
+                    {
+                        "km":  1.12,
+                        "lat":  50.00318,
+                        "lon":  8.44304,
+                        "ormLat":  50.00318,
+                        "ormLon":  8.44304,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Raunheim",
+                        "detail":  "Einfahrsignal",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "dir":  "desc"
+                    },
+                    {
+                        "km":  2.17,
+                        "lat":  49.99713,
+                        "lon":  8.43197,
+                        "ormLat":  49.99713,
+                        "ormLon":  8.43197,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk",
+                        "detail":  "Blocksignal",
+                        "tag":  "Sbk",
+                        "grad":  0
+                    },
+                    {
+                        "km":  3.23,
+                        "lat":  49.99306,
+                        "lon":  8.41925,
+                        "ormLat":  49.99306,
+                        "ormLon":  8.41925,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Rüsselsheim",
+                        "detail":  "Ausfahrsignal",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "dir":  "desc"
+                    },
+                    {
+                        "km":  3.6,
+                        "lat":  49.99213,
+                        "lon":  8.41558,
+                        "ormLat":  49.99213,
+                        "ormLon":  8.41558,
+                        "vmax":  0,
+                        "kind":  "station",
+                        "label":  "Rüsselsheim",
+                        "detail":  "Bf · S-Bahn S8",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "bfNegM":  600,
+                        "bfPosM":  600,
+                        "ds100":  "FRUE",
+                        "platformLenM":  210
+                    },
+                    {
+                        "km":  3.85,
+                        "lat":  49.99135,
+                        "lon":  8.41253,
+                        "ormLat":  49.99135,
+                        "ormLon":  8.41253,
+                        "vmax":  160,
+                        "kind":  "speed",
+                        "label":  "Vmax 160 km/h",
+                        "detail":  "Lf 7 · Geschwindigkeitstafel (TSW)",
+                        "tag":  "Lf 7",
+                        "grad":  0,
+                        "dir":  "desc"
+                    },
+                    {
+                        "km":  4.7,
+                        "lat":  49.99209,
+                        "lon":  8.39942,
+                        "ormLat":  49.99209,
+                        "ormLon":  8.39942,
+                        "vmax":  0,
+                        "kind":  "station",
+                        "label":  "Rüsselsheim Opelwerk",
+                        "detail":  "Hp · S-Bahn S8",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "stationType":  "Hp",
+                        "ds100":  "FROP",
+                        "platformLenM":  210
+                    },
+                    {
+                        "km":  4.8,
+                        "lat":  49.98755,
+                        "lon":  8.39966,
+                        "ormLat":  49.98755,
+                        "ormLon":  8.39966,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Rüsselsheim",
+                        "detail":  "Einfahrsignal",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "dir":  "desc"
+                    },
+                    {
+                        "km":  5.68,
+                        "lat":  49.98498,
+                        "lon":  8.38785,
+                        "ormLat":  49.98498,
+                        "ormLon":  8.38785,
+                        "vmax":  140,
+                        "kind":  "speed",
+                        "label":  "Vmax 140 km/h",
+                        "detail":  "Lf 7 · Geschwindigkeitstafel (TSW)",
+                        "tag":  "Lf 7",
+                        "grad":  0
+                    },
+                    {
+                        "km":  6.03,
+                        "lat":  49.98425,
+                        "lon":  8.38402,
+                        "ormLat":  49.98425,
+                        "ormLon":  8.38402,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk",
+                        "detail":  "Blocksignal",
+                        "tag":  "Sbk",
+                        "grad":  0
+                    },
+                    {
+                        "km":  6.63,
+                        "lat":  49.98502,
+                        "lon":  8.37547,
+                        "ormLat":  49.98502,
+                        "ormLon":  8.37547,
+                        "vmax":  130,
+                        "kind":  "speed",
+                        "label":  "Vmax 130 km/h",
+                        "detail":  "Lf 7 · Geschwindigkeitstafel (TSW)",
+                        "tag":  "Lf 7",
+                        "grad":  0
+                    },
+                    {
+                        "km":  7.08,
+                        "lat":  49.98749,
+                        "lon":  8.36967,
+                        "ormLat":  49.98749,
+                        "ormLon":  8.36967,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Mainz-Bischofsheim",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0
+                    },
+                    {
+                        "km":  7.8,
+                        "lat":  49.993,
+                        "lon":  8.35813,
+                        "ormLat":  49.993,
+                        "ormLon":  8.35813,
+                        "vmax":  0,
+                        "kind":  "station",
+                        "label":  "Mainz-Bischofsheim",
+                        "detail":  "Bf · Abzw S-Bahn S8",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "bfNegM":  750,
+                        "bfPosM":  750,
+                        "hasZsig":  true,
+                        "ds100":  "FMB",
+                        "platformLenM":  210
+                    }
+                ],
+    "vzgSegments":  [
+                        [
+                            {
+                                "tMin":  0,
+                                "tMax":  7.8,
+                                "sign":  -1,
+                                "keep":  true,
+                                "anchors":  [
+                                                {
+                                                    "t":  0,
+                                                    "v":  16.982
+                                                },
+                                                {
+                                                    "t":  0.99,
+                                                    "v":  16
+                                                },
+                                                {
+                                                    "t":  3.69,
+                                                    "v":  12
+                                                },
+                                                {
+                                                    "t":  6.06,
+                                                    "v":  10
+                                                },
+                                                {
+                                                    "t":  7.76,
+                                                    "v":  7.8
+                                                },
+                                                {
+                                                    "t":  7.8,
+                                                    "v":  7.761
+                                                }
+                                            ]
+                            }
+                        ]
+                    ]
+}

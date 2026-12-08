@@ -1,0 +1,55 @@
+{
+    "segmentId":  "seg-sanbernardino-rancho-cucumon-fontana-metrol",
+    "fromNode":  "Rancho Cucumonga",
+    "toNode":  "Fontana Metrolink",
+    "lengthKm":  11.1,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  34.09289,
+                        "lon":  -117.56177,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Rancho Cucumonga",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.09289,
+                        "ormLon":  -117.56177
+                    },
+                    {
+                        "km":  11.1,
+                        "lat":  34.09551,
+                        "lon":  -117.44084,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Fontana Metrolink",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.09551,
+                        "ormLon":  -117.44084
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  11.1,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  56.8
+                                            },
+                                            {
+                                                "t":  11.1,
+                                                "v":  67.9
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

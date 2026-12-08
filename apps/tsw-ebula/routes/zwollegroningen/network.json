@@ -1,0 +1,114 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "zwollegroningen",
+    "serviceKey":  "zwollegroningen",
+    "group":  "NL",
+    "folder":  "zwollegroningen",
+    "folderLabel":  "Spoorlijn Zwolle - Groningen",
+    "nodes":  [
+                  {
+                      "id":  "beilen",
+                      "label":  "Beilen",
+                      "lat":  52.85099,
+                      "lon":  6.52244,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "assen",
+                      "label":  "Assen",
+                      "lat":  52.98708,
+                      "lon":  6.57996,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "meppel",
+                      "label":  "Meppel",
+                      "lat":  52.69447,
+                      "lon":  6.18813,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "groningen",
+                      "label":  "Groningen",
+                      "lat":  53.20666,
+                      "lon":  6.58624,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "zwolle",
+                      "label":  "Zwolle",
+                      "lat":  52.50837,
+                      "lon":  6.08233,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "hoogeveen",
+                      "label":  "Hoogeveen",
+                      "lat":  52.73147,
+                      "lon":  6.46756,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "haren",
+                      "label":  "Haren",
+                      "lat":  53.1699,
+                      "lon":  6.63736,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Europapark",
+                      "label":  "Europapark",
+                      "lat":  53.20594,
+                      "lon":  6.58326,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-zwollegroningen-zwolle-meppel",
+                     "seg-zwollegroningen-meppel-hoogeveen",
+                     "seg-zwollegroningen-hoogeveen-beilen",
+                     "seg-zwollegroningen-beilen-assen",
+                     "seg-zwollegroningen-assen-haren",
+                     "seg-zwollegroningen-haren-groningen"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-zwollegroningen",
+                      "serviceKey":  "zwollegroningen",
+                      "group":  "NL",
+                      "folderLabel":  "Spoorlijn Zwolle - Groningen",
+                      "name":  "Spoorlijn Zwolle - Groningen",
+                      "route":  "Zwolle – Groningen",
+                      "trainNumber":  "NL",
+                      "br":  "ATB",
+                      "vmax":  140,
+                      "serviceCount":  167,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-zwollegroningen-zwolle-meppel",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-zwollegroningen-meppel-hoogeveen",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-zwollegroningen-hoogeveen-beilen",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-zwollegroningen-beilen-assen",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-zwollegroningen-assen-haren",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-zwollegroningen-haren-groningen",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

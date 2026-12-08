@@ -1,0 +1,201 @@
+{
+    "segmentId":  "seg-bahnstrecke-leip-meissen-triebi-coswig",
+    "fromNode":  "Meißen-Triebischtal",
+    "toNode":  "Coswig",
+    "lengthKm":  10.4,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.14447,
+                        "lon":  13.47365,
+                        "vmax":  70,
+                        "kind":  "station",
+                        "label":  "Meißen-Triebischtal",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.14447,
+                        "ormLon":  13.47365,
+                        "stationType":  "Bf",
+                        "ds100":  "DMT",
+                        "bfNegM":  550,
+                        "bfPosM":  711,
+                        "sidingLenM":  320
+                    },
+                    {
+                        "km":  1,
+                        "lat":  51.15052,
+                        "lon":  13.48403,
+                        "vmax":  60,
+                        "kind":  "station",
+                        "label":  "Meißen-Altstadt",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.15052,
+                        "ormLon":  13.48403,
+                        "stationType":  "Bf",
+                        "ds100":  "DMEA",
+                        "bfNegM":  613,
+                        "bfPosM":  600,
+                        "sidingLenM":  320
+                    },
+                    {
+                        "km":  1.6,
+                        "lat":  51.15402,
+                        "lon":  13.49155,
+                        "vmax":  100,
+                        "kind":  "speed",
+                        "label":  "Vmax 100 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.15402,
+                        "ormLon":  13.49155
+                    },
+                    {
+                        "km":  1.8,
+                        "lat":  51.15466,
+                        "lon":  13.49413,
+                        "vmax":  100,
+                        "kind":  "station",
+                        "label":  "Meißen",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.15466,
+                        "ormLon":  13.49413,
+                        "stationType":  "Bf",
+                        "ds100":  "DME",
+                        "bfNegM":  600,
+                        "bfPosM":  551
+                    },
+                    {
+                        "km":  7,
+                        "lat":  51.13804,
+                        "lon":  13.56376,
+                        "vmax":  100,
+                        "kind":  "station",
+                        "label":  "Neusörnewitz",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.13804,
+                        "ormLon":  13.56376,
+                        "stationType":  "Hp",
+                        "ds100":  "DNZ"
+                    },
+                    {
+                        "km":  7.2,
+                        "lat":  51.13839,
+                        "lon":  13.56779,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig 497/499",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.13839,
+                        "ormLon":  13.56779,
+                        "ref":  "491–499"
+                    },
+                    {
+                        "km":  7.7,
+                        "lat":  51.13199,
+                        "lon":  13.57154,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig 492/496",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.13199,
+                        "ormLon":  13.57154,
+                        "ref":  "492/496"
+                    },
+                    {
+                        "km":  8.3,
+                        "lat":  51.1286,
+                        "lon":  13.57943,
+                        "vmax":  120,
+                        "kind":  "speed",
+                        "label":  "Vmax 120 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.1286,
+                        "ormLon":  13.57943
+                    },
+                    {
+                        "km":  9.1,
+                        "lat":  51.12108,
+                        "lon":  13.58449,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Coswig",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  51.12108,
+                        "ormLon":  13.58449,
+                        "ref":  "513–524"
+                    },
+                    {
+                        "km":  9.5,
+                        "lat":  51.12136,
+                        "lon":  13.58421,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Coswig",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.12136,
+                        "ormLon":  13.58421,
+                        "ref":  "517/519/521"
+                    },
+                    {
+                        "km":  10.4,
+                        "lat":  51.11278,
+                        "lon":  13.59029,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Coswig",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.11278,
+                        "ormLon":  13.59029,
+                        "stationType":  "Bf",
+                        "ds100":  "DCW",
+                        "bfNegM":  1211,
+                        "bfPosM":  1650,
+                        "sidingLenM":  900
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  10.4,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  92.6
+                                            },
+                                            {
+                                                "t":  5.94,
+                                                "v":  100.8
+                                            },
+                                            {
+                                                "t":  10.4,
+                                                "v":  104.041
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

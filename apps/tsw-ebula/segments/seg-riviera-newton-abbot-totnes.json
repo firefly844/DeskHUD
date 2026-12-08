@@ -1,0 +1,56 @@
+{
+    "segmentId":  "seg-riviera-newton-abbot-totnes",
+    "fromNode":  "Newton Abbot",
+    "toNode":  "Totnes",
+    "lengthKm":  14,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.50779,
+                        "lon":  -3.61668,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Newton Abbot",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.50779,
+                        "ormLon":  -3.61668
+                    },
+                    {
+                        "km":  14,
+                        "lat":  50.4356,
+                        "lon":  -3.6886,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Totnes",
+                        "detail":  "Mainline",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.4356,
+                        "ormLon":  -3.6886,
+                        "platformLenM":  220
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  14,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  29.8
+                                            },
+                                            {
+                                                "t":  14,
+                                                "v":  43.8
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

@@ -1,0 +1,193 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "sanbernardino",
+    "serviceKey":  "sanbernardino",
+    "group":  "US",
+    "folder":  "sanbernardino",
+    "folderLabel":  "San Bernardino Line: Los Angeles - San Bernardino",
+    "nodes":  [
+                  {
+                      "id":  "rancho-cucumonga",
+                      "label":  "Rancho Cucumonga",
+                      "lat":  34.09289,
+                      "lon":  -117.56177,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "baldwin-park-station",
+                      "label":  "Baldwin Park Station",
+                      "lat":  34.08992,
+                      "lon":  -117.96243,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "fontana-metrolink",
+                      "label":  "Fontana Metrolink",
+                      "lat":  34.09551,
+                      "lon":  -117.44084,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "pomona",
+                      "label":  "Pomona (North)",
+                      "lat":  34.09561,
+                      "lon":  -117.75833,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "cal-state-la-station",
+                      "label":  "Cal State LA Station",
+                      "lat":  34.06793,
+                      "lon":  -118.17534,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "san-bernardino-downtown",
+                      "label":  "San Bernardino Downtown",
+                      "lat":  34.09978,
+                      "lon":  -117.29821,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "LA-Union-Station",
+                      "label":  "LA Union Station",
+                      "lat":  34.05598,
+                      "lon":  -118.23424,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "SanBernardinoDowntown",
+                      "label":  "SanBernardinoDowntown",
+                      "lat":  34.09976,
+                      "lon":  -117.2959,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "LAUnion",
+                      "label":  "LAUnion",
+                      "lat":  34.06267,
+                      "lon":  -118.16858,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "LosAngelesUnionStation",
+                      "label":  "LosAngelesUnionStation",
+                      "lat":  34.06267,
+                      "lon":  -118.16858,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "ElMonte",
+                      "label":  "ElMonte",
+                      "lat":  34.07645,
+                      "lon":  -118.0349,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Speedway",
+                      "label":  "Speedway",
+                      "lat":  34.09342,
+                      "lon":  -117.50143,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "San-Bernardino-Main",
+                      "label":  "San Bernardino Main",
+                      "lat":  34.09392,
+                      "lon":  -117.69581,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "SanBernardinoDepot",
+                      "label":  "SanBernardinoDepot",
+                      "lat":  34.09398,
+                      "lon":  -117.69581,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "El-Monte",
+                      "label":  "El Monte",
+                      "lat":  34.07639,
+                      "lon":  -118.03481,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Covina",
+                      "label":  "Covina",
+                      "lat":  34.09212,
+                      "lon":  -117.88898,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "RanchoCucamonga",
+                      "label":  "RanchoCucamonga",
+                      "lat":  34.09194,
+                      "lon":  -117.55864,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Kaiser-Yard-Run-Around",
+                      "label":  "Kaiser Yard Run-Around",
+                      "lat":  34.09397,
+                      "lon":  -117.49122,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Kasier-Way",
+                      "label":  "Kasier Way",
+                      "lat":  34.07884,
+                      "lon":  -117.51897,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Pomona-Pasadena-Sub-Industry",
+                      "label":  "Pomona Pasadena Sub Industry",
+                      "lat":  34.09405,
+                      "lon":  -117.7433,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-sanbernardino-cal-state-la-s-baldwin-park-s",
+                     "seg-sanbernardino-baldwin-park-s-pomona",
+                     "seg-sanbernardino-pomona-rancho-cucumon",
+                     "seg-sanbernardino-rancho-cucumon-fontana-metrol",
+                     "seg-sanbernardino-fontana-metrol-san-bernardino"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-sanbernardino",
+                      "serviceKey":  "sanbernardino",
+                      "group":  "US",
+                      "folderLabel":  "San Bernardino Line: Los Angeles - San Bernardino",
+                      "name":  "San Bernardino Line: Los Angeles - San Bernardino",
+                      "route":  "Cal State LA Station – San Bernardino Downtown",
+                      "trainNumber":  "US",
+                      "br":  "PTC",
+                      "vmax":  127,
+                      "serviceCount":  62,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-sanbernardino-cal-state-la-s-baldwin-park-s",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-sanbernardino-baldwin-park-s-pomona",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-sanbernardino-pomona-rancho-cucumon",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-sanbernardino-rancho-cucumon-fontana-metrol",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-sanbernardino-fontana-metrol-san-bernardino",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

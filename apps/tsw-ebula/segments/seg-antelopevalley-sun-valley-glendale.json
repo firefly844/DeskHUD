@@ -1,0 +1,81 @@
+{
+    "segmentId":  "seg-antelopevalley-sun-valley-glendale",
+    "fromNode":  "Sun Valley",
+    "toNode":  "Glendale",
+    "lengthKm":  15.2,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  34.22937,
+                        "lon":  -118.37851,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Sun Valley",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.22937,
+                        "ormLon":  -118.37851
+                    },
+                    {
+                        "km":  2.7,
+                        "lat":  34.21388,
+                        "lon":  -118.35624,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Burbank Airport",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.21388,
+                        "ormLon":  -118.35624
+                    },
+                    {
+                        "km":  7.4,
+                        "lat":  34.18555,
+                        "lon":  -118.31847,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Burbank",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.18555,
+                        "ormLon":  -118.31847
+                    },
+                    {
+                        "km":  15.2,
+                        "lat":  34.13063,
+                        "lon":  -118.26614,
+                        "vmax":  125,
+                        "kind":  "station",
+                        "label":  "Glendale",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.13063,
+                        "ormLon":  -118.26614
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  15.2,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  75.5
+                                            },
+                                            {
+                                                "t":  15.2,
+                                                "v":  90.7
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

@@ -1,0 +1,106 @@
+{
+    "segmentId":  "seg-hamburglubeck-hamburg-wandsb-hamburg-rothen",
+    "fromNode":  "Hamburg-Wandsbek",
+    "toNode":  "Hamburg-Rothenburgsort",
+    "lengthKm":  5,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  53.56526,
+                        "lon":  10.06148,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Hamburg-Wandsbek",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.56526,
+                        "ormLon":  10.06148,
+                        "stationType":  "Bf",
+                        "ds100":  "AHSF",
+                        "bfNegM":  550,
+                        "bfPosM":  858
+                    },
+                    {
+                        "km":  0,
+                        "lat":  53.56565,
+                        "lon":  10.05998,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  53.56565,
+                        "ormLon":  10.05998,
+                        "ref":  "181/361/362"
+                    },
+                    {
+                        "km":  0,
+                        "lat":  53.56302,
+                        "lon":  10.06445,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Hamburg-Horn",
+                        "detail":  "Abzweigstelle",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  53.56302,
+                        "ormLon":  10.06445
+                    },
+                    {
+                        "km":  0.7,
+                        "lat":  53.56992,
+                        "lon":  10.07719,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Hamburg-Wandsbek Gbf",
+                        "detail":  "Gbf · Güterumgehungsbahn",
+                        "tag":  "Gbf",
+                        "grad":  0,
+                        "ormLat":  53.56992,
+                        "ormLon":  10.07719,
+                        "ds100":  "AHWG",
+                        "bfNegM":  550,
+                        "bfPosM":  550
+                    },
+                    {
+                        "km":  5,
+                        "lat":  53.53841,
+                        "lon":  10.04401,
+                        "vmax":  60,
+                        "kind":  "station",
+                        "label":  "Hamburg-Rothenburgsort",
+                        "detail":  "Gbf · Güterbahnhof Rothenburgsort",
+                        "tag":  "Gbf",
+                        "grad":  0,
+                        "ormLat":  53.53841,
+                        "ormLon":  10.04401,
+                        "ds100":  "AHRO",
+                        "bfNegM":  600,
+                        "bfPosM":  400,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  5,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  55.4
+                                            },
+                                            {
+                                                "t":  5,
+                                                "v":  60.4
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

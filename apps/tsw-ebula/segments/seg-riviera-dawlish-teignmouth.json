@@ -1,0 +1,55 @@
+{
+    "segmentId":  "seg-riviera-dawlish-teignmouth",
+    "fromNode":  "Dawlish",
+    "toNode":  "Teignmouth",
+    "lengthKm":  4.3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.55877,
+                        "lon":  -3.47727,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Dawlish",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.55877,
+                        "ormLon":  -3.47727
+                    },
+                    {
+                        "km":  4.3,
+                        "lat":  50.52585,
+                        "lon":  -3.50898,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Teignmouth",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.52585,
+                        "ormLon":  -3.50898
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  4.3,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  17.6
+                                            },
+                                            {
+                                                "t":  4.3,
+                                                "v":  21.9
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

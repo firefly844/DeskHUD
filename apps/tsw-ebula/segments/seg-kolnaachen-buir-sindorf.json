@@ -1,0 +1,247 @@
+{
+    "segmentId":  "seg-kolnaachen-buir-sindorf",
+    "fromNode":  "Buir",
+    "toNode":  "Sindorf",
+    "lengthKm":  8.8,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.87353,
+                        "lon":  6.58348,
+                        "vmax":  250,
+                        "kind":  "station",
+                        "label":  "Buir",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.87353,
+                        "ormLon":  6.58348,
+                        "stationType":  "Hp",
+                        "ds100":  "KBUH",
+                        "platformLenM":  145
+                    },
+                    {
+                        "km":  0.4,
+                        "lat":  50.87676,
+                        "lon":  6.59246,
+                        "vmax":  140,
+                        "kind":  "speed",
+                        "label":  "Vmax 140 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.87676,
+                        "ormLon":  6.59246
+                    },
+                    {
+                        "km":  1.1,
+                        "lat":  50.87865,
+                        "lon":  6.59728,
+                        "vmax":  250,
+                        "kind":  "speed",
+                        "label":  "Vmax 250 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.87865,
+                        "ormLon":  6.59728
+                    },
+                    {
+                        "km":  1.8,
+                        "lat":  50.88174,
+                        "lon":  6.6062,
+                        "vmax":  140,
+                        "kind":  "speed",
+                        "label":  "Vmax 140 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.88174,
+                        "ormLon":  6.6062
+                    },
+                    {
+                        "km":  2.6,
+                        "lat":  50.88361,
+                        "lon":  6.61105,
+                        "vmax":  250,
+                        "kind":  "speed",
+                        "label":  "Vmax 250 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.88361,
+                        "ormLon":  6.61105
+                    },
+                    {
+                        "km":  3.2,
+                        "lat":  50.88168,
+                        "lon":  6.62372,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Sbk",
+                        "grad":  0,
+                        "ormLat":  50.88168,
+                        "ormLon":  6.62372,
+                        "ref":  "30N1–30N4"
+                    },
+                    {
+                        "km":  3.7,
+                        "lat":  50.88423,
+                        "lon":  6.63032,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Sbk",
+                        "grad":  0,
+                        "ormLat":  50.88423,
+                        "ormLon":  6.63032,
+                        "ref":  "30P1–30P4"
+                    },
+                    {
+                        "km":  4.5,
+                        "lat":  50.88786,
+                        "lon":  6.63997,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig 30A/30AA",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  50.88786,
+                        "ormLon":  6.63997,
+                        "ref":  "30A/30AA"
+                    },
+                    {
+                        "km":  5.5,
+                        "lat":  50.89304,
+                        "lon":  6.65349,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk 30065/3066",
+                        "detail":  "Selbstblocksignal-Standort",
+                        "tag":  "Sbk",
+                        "grad":  0,
+                        "ormLat":  50.89304,
+                        "ormLon":  6.65349,
+                        "ref":  "30065/3066"
+                    },
+                    {
+                        "km":  6.7,
+                        "lat":  50.90033,
+                        "lon":  6.6723,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk",
+                        "detail":  "Selbstblocksignal-Standort",
+                        "tag":  "Sbk",
+                        "grad":  0,
+                        "ormLat":  50.90033,
+                        "ormLon":  6.6723,
+                        "ref":  "30061"
+                    },
+                    {
+                        "km":  7.2,
+                        "lat":  50.90104,
+                        "lon":  6.67439,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Sindorf",
+                        "detail":  "Einfahrsignal (58F)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  50.90104,
+                        "ormLon":  6.67439,
+                        "ref":  "58F"
+                    },
+                    {
+                        "km":  7.8,
+                        "lat":  50.90412,
+                        "lon":  6.68221,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Sindorf",
+                        "detail":  "Ausfahrsignal (58P1)",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  50.90412,
+                        "ormLon":  6.68221,
+                        "ref":  "58P1"
+                    },
+                    {
+                        "km":  8.4,
+                        "lat":  50.90879,
+                        "lon":  6.69405,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk 30062/32049",
+                        "detail":  "Selbstblocksignal-Standort",
+                        "tag":  "Sbk",
+                        "grad":  0,
+                        "ormLat":  50.90879,
+                        "ormLon":  6.69405,
+                        "ref":  "32049"
+                    },
+                    {
+                        "km":  8.8,
+                        "lat":  50.91269,
+                        "lon":  6.69194,
+                        "vmax":  250,
+                        "kind":  "station",
+                        "label":  "Sindorf",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.91269,
+                        "ormLon":  6.69194,
+                        "stationType":  "Bf",
+                        "ds100":  "KSIU",
+                        "bfNegM":  600,
+                        "bfPosM":  550,
+                        "platformLenM":  145
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  8.8,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  29.243
+                                            },
+                                            {
+                                                "t":  1.67,
+                                                "v":  28
+                                            },
+                                            {
+                                                "t":  3.44,
+                                                "v":  26
+                                            },
+                                            {
+                                                "t":  5.49,
+                                                "v":  24.4
+                                            },
+                                            {
+                                                "t":  7.33,
+                                                "v":  22.2
+                                            },
+                                            {
+                                                "t":  8.8,
+                                                "v":  20.824
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  8.8,
+                          "system":  "LZB"
+                      }
+                  ]
+}

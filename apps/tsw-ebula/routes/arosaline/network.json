@@ -1,0 +1,73 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "arosaline",
+    "serviceKey":  "arosaline",
+    "group":  "ARL",
+    "folder":  "arosaline",
+    "folderLabel":  "RhB Arosalinie: Chur – Arosa",
+    "nodes":  [
+                  {
+                      "id":  "chur",
+                      "label":  "Chur",
+                      "lat":  46.853447,
+                      "lon":  9.529731,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "arosa",
+                      "label":  "Arosa",
+                      "lat":  46.783629,
+                      "lon":  9.679291,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "st-peter-molinis",
+                      "label":  "St. Peter-Molinis",
+                      "lat":  46.829227,
+                      "lon":  9.653926,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Chur-North",
+                      "label":  "Chur North",
+                      "lat":  46.85552,
+                      "lon":  9.53174,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Litziruti",
+                      "label":  "Litziruti",
+                      "lat":  46.79803,
+                      "lon":  9.70312,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-arosaline-chur-st-peter-molin",
+                     "seg-arosaline-st-peter-molin-arosa"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-arosaline",
+                      "serviceKey":  "arosaline",
+                      "group":  "ARL",
+                      "folderLabel":  "RhB Arosalinie: Chur – Arosa",
+                      "name":  "RhB Arosalinie: Chur – Arosa",
+                      "route":  "Chur – Arosa",
+                      "trainNumber":  "ARL",
+                      "br":  "ZSI-127",
+                      "vmax":  35,
+                      "serviceCount":  40,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-arosaline-chur-st-peter-molin",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-arosaline-st-peter-molin-arosa",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

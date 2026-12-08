@@ -1,0 +1,58 @@
+      <!-- YOUTUBE VIDEO THEATER STAGE (auto-shown when a YouTube video plays) -->
+      <section id="youtube-stage" class="panel youtube-stage hidden" aria-label="YouTube Video Player" data-i18n-aria="media.yt.playerAria">
+        <div id="yt-ambient" class="yt-ambient"></div>
+        <div class="yt-player-wrap">
+          <div id="yt-player-host" class="yt-player-host"></div>
+          <button id="btn-yt-tap-play" class="yt-tap-play hidden" type="button" title="Start video playback" data-i18n-title="media.yt.tapPlayTitle">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <span data-i18n="media.yt.tapToPlay">Tap to Play Video</span>
+          </button>
+          <div id="yt-fallback" class="yt-fallback hidden">
+            <img id="yt-fallback-img" class="yt-fallback-img" alt="" />
+            <div class="yt-fallback-scrim">
+              <div id="yt-fallback-title" class="yt-fallback-title" data-i18n="media.yt.embedDisabledTitle">Embedding Disabled for This Video</div>
+              <div id="yt-fallback-sub" class="yt-fallback-sub" data-i18n="media.yt.embedDisabledSub">Audio continues in your browser. Tap below to bring YouTube to front.</div>
+              <button id="btn-yt-focus-browser" class="primary-btn" type="button" data-i18n="media.yt.focusBrowser">Focus Browser</button>
+            </div>
+          </div>
+          <div class="yt-overlay-bar">
+            <span id="yt-sync-pill" class="yt-pill">
+              <span class="yt-live-dot"></span>
+              <span id="yt-sync-label" data-i18n="media.yt.statusSynced">YOUTUBE · SYNCED</span>
+            </span>
+            <div class="yt-overlay-actions">
+              <button id="btn-yt-sync" class="yt-ctrl-btn" type="button" title="Re-sync video to browser timestamp" data-i18n-title="media.yt.syncTitle">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+                <span data-i18n="media.yt.sync">Sync</span>
+              </button>
+              <button id="btn-yt-audio" class="yt-ctrl-btn" type="button" title="Toggle HUD video audio (muted by default so browser audio plays without echo)" data-i18n-title="media.yt.audioTitle">
+                <svg id="icon-yt-muted" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <line x1="23" y1="9" x2="17" y2="15"></line>
+                  <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+                <svg id="icon-yt-unmuted" class="hidden" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <span id="lbl-yt-audio" data-i18n="media.yt.muted">Muted</span>
+              </button>
+              <button id="btn-yt-exit" class="yt-ctrl-btn" type="button" title="Minimize video back to standard HUD" data-i18n-title="media.yt.exitTitle">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 14 10 14 10 20"></polyline>
+                  <polyline points="20 10 14 10 14 4"></polyline>
+                  <line x1="14" y1="10" x2="21" y2="3"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+                <span data-i18n="media.yt.exit">Exit</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>

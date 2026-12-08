@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title data-i18n="core.docTitle">Modular Desk HUD</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <meta name="theme-color" content="#07090e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="stylesheet" href="/core.css?v={{CORE_CSS_VER}}" />
+<!-- APP_STYLES -->
+</head>
+<body data-accent="cyan">
+  <div id="hud-root" class="{{HUD_ROOT_CLASSES}}">
+    <!-- Top Compact Status Bar -->
+    <header class="top-bar">
+      <div class="top-left">
+        <div class="clock-group">
+          <span id="clock-time" class="clock-time">--:--</span>
+          <span id="clock-date" class="clock-date">---</span>
+        </div>
+        <div id="conn-pill" class="status-pill pill-live">
+          <span class="pulse-dot"></span>
+          <span id="conn-label" data-i18n="core.status.live">LIVE</span>
+        </div>
+      </div>
+
+      <div id="topbar-center" class="topbar-center">
+<!-- APP_TOPBAR_CENTER -->
+      </div>
+
+      <div class="top-right">
+<!-- APP_TOPBAR_BUTTONS -->
+        <button id="btn-demo" class="icon-pill-btn" title="Toggle Demo Preview" data-i18n-title="core.btn.demoTitle" data-i18n-aria="core.btn.demoTitle" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span data-i18n="core.btn.demo">Demo</span>
+        </button>
+        <button id="btn-swap" class="icon-btn" title="Layout spiegeln (Links &#8596; Rechts)" data-i18n-title="core.btn.swapTitle" data-i18n-aria="core.btn.swapTitle" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9"></polyline>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+            <polyline points="7 23 3 19 7 15"></polyline>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          </svg>
+        </button>
+        <button id="btn-restart-server" class="icon-btn" title="HUD-Server neu starten" data-i18n-title="core.btn.restartServerTitle" type="button" aria-label="HUD-Server neu starten" data-i18n-aria="core.btn.restartServerTitle">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"></path>
+            <path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"></path>
+          </svg>
+        </button>
+        <button id="btn-fullscreen" class="icon-btn" title="Vollbild umschalten" data-i18n-title="core.btn.fullscreenEnter" type="button" aria-label="Vollbild umschalten" data-i18n-aria="core.btn.fullscreenEnter">
+          <svg id="icon-fs-enter" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+          <svg id="icon-fs-exit" class="hidden" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+          </svg>
+        </button>
+        <button id="btn-settings" class="icon-btn" title="HUD Settings" data-i18n-title="core.btn.settingsTitle" data-i18n-aria="core.btn.settingsTitle" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Modular Lego Stage (1688 x 696 target) -->
+    <main id="main-grid" class="main-grid">
+      <div id="stage-host" class="stage-host">
+<!-- APP_STAGE_VIEWS -->
+      </div>
+      <div id="main-rail" class="main-rail">
+<!-- APP_MAIN_VIEWS -->
+      </div>
+    </main>
+
+    <!-- Settings Slide-Over Drawer -->
+    <div id="settings-backdrop" class="settings-backdrop hidden"></div>
+    <aside id="settings-drawer" class="settings-drawer hidden" aria-label="HUD Settings" data-i18n-aria="core.settings.aria">
+      <div class="drawer-header">
+        <h2 data-i18n="core.settings.title">DeskHUD Settings</h2>
+        <button id="btn-close-settings" class="icon-btn" type="button" aria-label="Close Settings" data-i18n-aria="core.settings.closeAria">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="core.apps.label">Installierte Apps (Bausteine)</label>
+          <div id="installed-apps-list" class="apps-toggle-list"></div>
+          <div class="setting-hint" data-i18n="core.apps.hint">Einzelne Bausteine ein-/ausschalten — nach dem Speichern wird das HUD automatisch neu geladen.</div>
+        </div>
+
+        <div class="setting-group" id="app-catalog-section">
+          <label class="setting-label" data-i18n="core.catalog.label">GitHub App-Bausteine (Store &amp; Updates)</label>
+          <div class="catalog-panel">
+            <div class="catalog-repo-row">
+              <input id="inp-catalog-repo" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="GitHub Repo (z. B. user/xeneon-edge-hud)" data-i18n-placeholder="core.catalog.repoPlaceholder" />
+              <input id="inp-catalog-branch" class="text-input catalog-branch-inp" type="text" autocomplete="off" spellcheck="false" placeholder="main" data-i18n-placeholder="core.catalog.branchPlaceholder" />
+              <button id="btn-catalog-refresh" type="button" class="paste-btn" data-i18n="core.catalog.refreshBtn">Prüfen</button>
+            </div>
+            <div id="catalog-status-badge" class="lan-status-badge" data-i18n="core.catalog.checking">Prüfe Katalog…</div>
+            <div id="catalog-apps-list" class="catalog-apps-list"></div>
+            <div class="setting-hint" data-i18n-html="core.catalog.hintHtml">Lädt einzelne Bausteine (<code>apps/&lt;id&gt;/</code>) direkt aus GitHub. Lokale Daten (Kalender-Termine, TSW-GPS/PAKs &amp; Settings) bleiben bei Updates erhalten.</div>
+          </div>
+        </div>
+
+<!-- APP_SETTINGS_SECTIONS -->
+
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="core.theme.label">Accent Theme &amp; Layout</label>
+          <div class="swatch-row" id="swatch-row">
+            <button type="button" class="swatch" data-accent="cyan" style="--sw:#00d2ff" title="Cyan" data-i18n-title="core.theme.accentCyan"></button>
+            <button type="button" class="swatch" data-accent="blurple" style="--sw:#5865f2" title="Discord Blurple" data-i18n-title="core.theme.accentBlurple"></button>
+            <button type="button" class="swatch" data-accent="emerald" style="--sw:#10b981" title="Emerald" data-i18n-title="core.theme.accentEmerald"></button>
+            <button type="button" class="swatch" data-accent="amber" style="--sw:#f59e0b" title="Corsair Gold" data-i18n-title="core.theme.accentAmber"></button>
+            <button type="button" class="swatch" data-accent="rose" style="--sw:#f43f5e" title="Neon Rose" data-i18n-title="core.theme.accentRose"></button>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle-chip">
+              <input id="chk-24h" type="checkbox" checked />
+              <span data-i18n="core.theme.clock24h">24-Hour Clock</span>
+            </label>
+            <label class="toggle-chip" id="wrap-chk-swap">
+              <input id="chk-swap" type="checkbox" />
+              <span data-i18n="core.theme.swapSides">Layout spiegeln (Links &harr; Rechts)</span>
+            </label>
+            <label class="toggle-chip">
+              <input id="chk-demo" type="checkbox" />
+              <span data-i18n="core.theme.demoMode">Demo Preview Mode</span>
+            </label>
+          </div>
+          <div style="margin-top: 12px;">
+            <label class="setting-label" for="sel-language" data-i18n="core.lang.label">Sprache / Language</label>
+            <select id="sel-language" class="text-input select-input">
+              <option value="auto" data-i18n="core.lang.auto">Auto (System / Browser)</option>
+              <option value="de" data-i18n="core.lang.de">Deutsch</option>
+              <option value="en" data-i18n="core.lang.en">English</option>
+            </select>
+          </div>
+          <div style="margin-top: 12px;">
+            <label class="setting-label" for="sel-date-locale" data-i18n="core.dateLocale.label">Datums-Sprache (Uhr)</label>
+            <select id="sel-date-locale" class="text-input select-input">
+              <option value="de-DE">Deutsch (So, 6. Dez)</option>
+              <option value="en-US">English US (Sun Dec 6)</option>
+              <option value="en-GB">English UK (Sun, 6 Dec)</option>
+              <option value="fr-FR">Français (Dim 6 Déc)</option>
+              <option value="nl-NL">Nederlands (Zo 6 Dec)</option>
+              <option value="auto" data-i18n="core.dateLocale.auto">System / Browser</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="core.lan.label">Netzwerk &amp; Tablet-Zugriff (LAN)</label>
+          <div class="toggle-row">
+            <label class="toggle-chip">
+              <input id="chk-lan-access" type="checkbox" />
+              <span data-i18n="core.lan.allow">LAN- / Tablet-Zugriff erlauben (0.0.0.0)</span>
+            </label>
+          </div>
+          <div id="lan-panel" class="lan-panel">
+            <div id="lan-status-badge" class="lan-status-badge" data-i18n="core.lan.loadingShort">Status wird geladen…</div>
+            <div id="lan-url-list" class="lan-url-list"></div>
+            <div id="lan-qr-wrap" class="lan-qr-wrap">
+              <div id="lan-qr-box" class="lan-qr-box"></div>
+              <div id="lan-qr-caption" class="lan-qr-caption"></div>
+            </div>
+            <div class="setting-hint" data-i18n-html="core.lan.hintHtml">Bindet den Server auf <code>0.0.0.0</code>, damit Tablets &amp; Smartphones im selben WLAN das HUD als PWA öffnen können. Beim Speichern einer Änderung startet der HUD-Server automatisch neu.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button id="btn-stop-server-drawer" class="secondary-btn stop-btn" type="button" title="Beendet den HUD-Server sauber" data-i18n="core.footer.stopServer" data-i18n-title="core.footer.stopServerTitle">Server beenden</button>
+        <button id="btn-restart-server-drawer" class="secondary-btn restart-btn" type="button" title="Beendet den HUD-Server und startet ihn sauber neu" data-i18n="core.footer.restartServer" data-i18n-title="core.footer.restartServerTitle">Server neu starten</button>
+        <button id="btn-open-browser" class="secondary-btn" type="button" title="Open HUD Settings in your desktop browser to use keyboard" data-i18n="core.footer.openBrowser" data-i18n-title="core.footer.openBrowserTitle">Open in Browser</button>
+        <button id="btn-save-settings" class="primary-btn" type="button" data-i18n="core.footer.saveSettings">Save Settings</button>
+      </div>
+    </aside>
+  </div>
+
+<!-- APP_BOOT_META -->
+  <script src="/i18n.js?v={{CORE_JS_VER}}"></script>
+  <script src="/qr.js?v={{CORE_JS_VER}}"></script>
+  <script src="/core.js?v={{CORE_JS_VER}}"></script>
+<!-- APP_SCRIPTS -->
+</body>
+</html>

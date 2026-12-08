@@ -1,0 +1,237 @@
+{
+    "segmentId":  "seg-hamburglubeck-hamburg-wandsb-hamburg-hbf",
+    "fromNode":  "Hamburg-Wandsbek",
+    "toNode":  "Hamburg Hbf",
+    "lengthKm":  5,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  53.56526,
+                        "lon":  10.06148,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Hamburg-Wandsbek",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.56526,
+                        "ormLon":  10.06148,
+                        "stationType":  "Bf",
+                        "ds100":  "AHSF",
+                        "bfNegM":  550,
+                        "bfPosM":  858
+                    },
+                    {
+                        "km":  0,
+                        "lat":  53.56565,
+                        "lon":  10.05998,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  53.56565,
+                        "ormLon":  10.05998,
+                        "ref":  "181/361/362"
+                    },
+                    {
+                        "km":  0,
+                        "lat":  53.56302,
+                        "lon":  10.06445,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Hamburg-Horn",
+                        "detail":  "Abzweigstelle",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  53.56302,
+                        "ormLon":  10.06445
+                    },
+                    {
+                        "km":  0.6,
+                        "lat":  53.56493,
+                        "lon":  10.05696,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Hamburg-Wandsbek",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  53.56493,
+                        "ormLon":  10.05696,
+                        "ref":  "177–6028"
+                    },
+                    {
+                        "km":  1.6,
+                        "lat":  53.55955,
+                        "lon":  10.03958,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Hasselbrook",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.55955,
+                        "ormLon":  10.03958,
+                        "stationType":  "Bf",
+                        "ds100":  "AHSF",
+                        "bfNegM":  550,
+                        "bfPosM":  871
+                    },
+                    {
+                        "km":  2,
+                        "lat":  53.55877,
+                        "lon":  10.03539,
+                        "vmax":  100,
+                        "kind":  "speed",
+                        "label":  "Vmax 100 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  53.55877,
+                        "ormLon":  10.03539
+                    },
+                    {
+                        "km":  2,
+                        "lat":  53.55956,
+                        "lon":  10.03413,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  53.55956,
+                        "ormLon":  10.03413,
+                        "ref":  "169–997"
+                    },
+                    {
+                        "km":  2.3,
+                        "lat":  53.55767,
+                        "lon":  10.02924,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Hamburg Berliner Tor (Üst)",
+                        "detail":  "Überleitstelle · AHBT",
+                        "tag":  "Üst",
+                        "grad":  0,
+                        "ormLat":  53.55767,
+                        "ormLon":  10.02924
+                    },
+                    {
+                        "km":  2.4,
+                        "lat":  53.55767,
+                        "lon":  10.02924,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Üst Hamburg Berliner Tor (Üst)",
+                        "detail":  "Überleitstelle",
+                        "tag":  "Üst",
+                        "grad":  0,
+                        "ormLat":  53.55767,
+                        "ormLon":  10.02924
+                    },
+                    {
+                        "km":  2.7,
+                        "lat":  53.55478,
+                        "lon":  10.02587,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 366/966",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  53.55478,
+                        "ormLon":  10.02587,
+                        "ref":  "366–966"
+                    },
+                    {
+                        "km":  3,
+                        "lat":  53.55386,
+                        "lon":  10.02522,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Hasselbrook",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  53.55386,
+                        "ormLon":  10.02522,
+                        "ref":  "91/92"
+                    },
+                    {
+                        "km":  3.9,
+                        "lat":  53.55091,
+                        "lon":  10.00771,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Pfeiftafel",
+                        "detail":  "Bü 4 · Achtungspfiff abgeben",
+                        "tag":  "P",
+                        "grad":  0,
+                        "ormLat":  53.55091,
+                        "ormLon":  10.00771
+                    },
+                    {
+                        "km":  4,
+                        "lat":  53.55096,
+                        "lon":  10.00759,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 505",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  53.55096,
+                        "ormLon":  10.00759
+                    },
+                    {
+                        "km":  5,
+                        "lat":  53.54709,
+                        "lon":  9.9923,
+                        "vmax":  60,
+                        "kind":  "station",
+                        "label":  "Hamburg Hbf",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.54709,
+                        "ormLon":  9.9923,
+                        "ds100":  "AH",
+                        "bfNegM":  550,
+                        "bfPosM":  600,
+                        "platformLenM":  420,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  3.71,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  59.404
+                                            },
+                                            {
+                                                "t":  0.56,
+                                                "v":  60
+                                            },
+                                            {
+                                                "t":  2,
+                                                "v":  61.2
+                                            },
+                                            {
+                                                "t":  3.71,
+                                                "v":  64
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

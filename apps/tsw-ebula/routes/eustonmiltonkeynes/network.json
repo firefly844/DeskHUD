@@ -1,0 +1,59 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "eustonmiltonkeynes",
+    "serviceKey":  "eustonmiltonkeynes",
+    "group":  "UK",
+    "folder":  "eustonmiltonkeynes",
+    "folderLabel":  "WCML South - London Euston to Milton Keynes",
+    "nodes":  [
+                  {
+                      "id":  "south-kenton",
+                      "label":  "South Kenton",
+                      "lat":  51.58221,
+                      "lon":  -0.29591,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "south-hampstead",
+                      "label":  "South Hampstead",
+                      "lat":  51.55035,
+                      "lon":  -0.16953,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "watford-high-street",
+                      "label":  "Watford High Street",
+                      "lat":  51.66725,
+                      "lon":  -0.3739,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-eustonmiltonkeyn-south-hampstea-south-kenton",
+                     "seg-eustonmiltonkeyn-south-kenton-watford-high-s"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-eustonmiltonkeynes",
+                      "serviceKey":  "eustonmiltonkeynes",
+                      "group":  "UK",
+                      "folderLabel":  "WCML South - London Euston to Milton Keynes",
+                      "name":  "WCML South - London Euston to Milton Keynes",
+                      "route":  "South Hampstead – Watford High Street",
+                      "trainNumber":  "UK",
+                      "br":  "AWS / TPWS",
+                      "vmax":  200,
+                      "serviceCount":  707,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-eustonmiltonkeyn-south-hampstea-south-kenton",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-eustonmiltonkeyn-south-kenton-watford-high-s",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

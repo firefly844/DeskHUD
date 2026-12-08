@@ -1,0 +1,66 @@
+{
+    "segmentId":  "seg-sanbernardino-cal-state-la-s-baldwin-park-s",
+    "fromNode":  "Cal State LA Station",
+    "toNode":  "Baldwin Park Station",
+    "lengthKm":  19.8,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  34.06793,
+                        "lon":  -118.17534,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Cal State LA Station",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.06793,
+                        "ormLon":  -118.17534
+                    },
+                    {
+                        "km":  0.5,
+                        "lat":  34.07002,
+                        "lon":  -118.16429,
+                        "vmax":  115,
+                        "kind":  "speed",
+                        "label":  "Vmax 115 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  34.07002,
+                        "ormLon":  -118.16429
+                    },
+                    {
+                        "km":  12.5,
+                        "lat":  34.08074,
+                        "lon":  -118.04094,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "El Monte",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.08074,
+                        "ormLon":  -118.04094
+                    },
+                    {
+                        "km":  19.8,
+                        "lat":  34.08992,
+                        "lon":  -117.96243,
+                        "vmax":  115,
+                        "kind":  "station",
+                        "label":  "Baldwin Park Station",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  34.08992,
+                        "ormLon":  -117.96243
+                    }
+                ],
+    "vzgSegments":  [
+
+                    ],
+    "protZones":  [
+
+                  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "id": "tsw-ebula",
+  "name": "TSW Companion",
+  "description": "Train Sim World 5/6/7 Companion — DB eBuLa, ETCS/LZB/GNT/PZB Tacho, Auto-Sifa, ZDE-Rechner & Strecken-Kalibrator",
+  "version": "1.1.0",
+  "order": 10,
+  "slot": "stage",
+  "capabilities": ["stage"],
+  "backends": [
+    "backend/00-init.ps1",
+    "backend/10-routes-catalog.ps1",
+    "backend/20-telemetry-api.ps1",
+    "backend/30-calibration-gps.ps1",
+    "backend/40-orm-api.ps1",
+    "backend/50-pak-pipeline.ps1",
+    "backend/60-editor-api.ps1",
+    "backend/70-fis-api.ps1",
+    "backend/99-router.ps1"
+  ],
+  "topbar": "topbar.html",
+  "view": "view.html",
+  "settings": "settings.html",
+  "styles": [
+    "css/base-ebula.css",
+    "css/tacho-mfd.css",
+    "css/route-map.css",
+    "css/pages-zde-diag.css",
+    "css/fis.css",
+    "css/day-theme.css"
+  ],
+  "scripts": [
+    "js/state.js",
+    "js/vehicle-vmax.js",
+    "js/routes-geo.js",
+    "js/demo.js",
+    "js/calibration.js",
+    "js/signs.js",
+    "js/tacho-dmi.js",
+    "js/route-map.js",
+    "js/zde.js",
+    "js/ebula-rows.js",
+    "js/ebula-speed-la.js",
+    "js/ebula-live-overlay.js",
+    "js/ebula-dom.js",
+    "js/ebula-render.js",
+    "js/fis.js",
+    "js/app.js"
+  ],
+  "defaultEnabled": true
+}

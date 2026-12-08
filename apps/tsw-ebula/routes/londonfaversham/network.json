@@ -1,0 +1,164 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "londonfaversham",
+    "serviceKey":  "londonfaversham",
+    "group":  "UK",
+    "folder":  "londonfaversham",
+    "folderLabel":  "Southeastern High Speed",
+    "nodes":  [
+                  {
+                      "id":  "dartford",
+                      "label":  "Dartford",
+                      "lat":  51.44609,
+                      "lon":  0.22387,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "gravesend",
+                      "label":  "Gravesend",
+                      "lat":  51.43671,
+                      "lon":  0.37007,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "gillingham",
+                      "label":  "Gillingham",
+                      "lat":  51.37841,
+                      "lon":  0.5535,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Rochester",
+                      "label":  "Rochester",
+                      "lat":  51.38871,
+                      "lon":  0.50754,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Faversham",
+                      "label":  "Faversham",
+                      "lat":  51.31184,
+                      "lon":  0.89016,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "St--Pancras-International",
+                      "label":  "St. Pancras International",
+                      "lat":  51.53479,
+                      "lon":  -0.12824,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Ashford-International",
+                      "label":  "Ashford International",
+                      "lat":  51.14369,
+                      "lon":  0.87496,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Rainham",
+                      "label":  "Rainham",
+                      "lat":  51.36792,
+                      "lon":  0.60848,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Stratford-International",
+                      "label":  "Stratford International",
+                      "lat":  51.54473,
+                      "lon":  -0.00923,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Strood",
+                      "label":  "Strood",
+                      "lat":  51.39685,
+                      "lon":  0.50077,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Ashford",
+                      "label":  "Ashford",
+                      "lat":  51.14352,
+                      "lon":  0.87557,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Ebbsfleet-International",
+                      "label":  "Ebbsfleet International",
+                      "lat":  51.44364,
+                      "lon":  0.32044,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Newington",
+                      "label":  "Newington",
+                      "lat":  51.35384,
+                      "lon":  0.66457,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Up-Gillingham",
+                      "label":  "Up Gillingham",
+                      "lat":  51.38692,
+                      "lon":  0.55226,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Chatham",
+                      "label":  "Chatham",
+                      "lat":  51.38021,
+                      "lon":  0.52142,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Sittingbourne",
+                      "label":  "Sittingbourne",
+                      "lat":  51.34195,
+                      "lon":  0.73556,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Ebbsfleet",
+                      "label":  "Ebbsfleet",
+                      "lat":  51.54465,
+                      "lon":  -0.01058,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Higham",
+                      "label":  "Higham",
+                      "lat":  51.4266,
+                      "lon":  0.46648,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-londonfaversham-gillingham-gravesend",
+                     "seg-londonfaversham-gravesend-dartford"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-londonfaversham",
+                      "serviceKey":  "londonfaversham",
+                      "group":  "UK",
+                      "folderLabel":  "Southeastern High Speed",
+                      "name":  "Southeastern High Speed",
+                      "route":  "Gillingham – Dartford",
+                      "trainNumber":  "UK",
+                      "br":  "TVM / AWS",
+                      "vmax":  225,
+                      "serviceCount":  509,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-londonfaversham-gillingham-gravesend",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-londonfaversham-gravesend-dartford",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

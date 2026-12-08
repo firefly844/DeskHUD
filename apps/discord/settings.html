@@ -1,0 +1,35 @@
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="discord.settings.modeLabel">Discord Panel Mode</label>
+          <div class="seg-control" id="seg-discord-mode">
+            <button type="button" data-mode="auto" class="seg-btn active" data-i18n="discord.settings.modeAuto">Auto</button>
+            <button type="button" data-mode="streamkit" class="seg-btn" data-i18n="discord.settings.modeStreamkit">StreamKit</button>
+            <button type="button" data-mode="rpc" class="seg-btn" data-i18n="discord.settings.modeRpc">Discord RPC</button>
+            <button type="button" data-mode="mixer" class="seg-btn" data-i18n="discord.settings.modeMixer">Audio Mixer</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" for="inp-streamkit" data-i18n="discord.settings.streamkitLabel">Discord StreamKit Voice URL (Fastest Setup)</label>
+          <div class="input-with-btn">
+            <input id="inp-streamkit" class="text-input" type="url" placeholder="https://streamkit.discord.com/overlay/voice/..." />
+            <button type="button" class="paste-btn" data-paste-target="inp-streamkit" title="Paste from Windows Clipboard" data-i18n="discord.settings.paste" data-i18n-title="discord.settings.pasteTitle">Paste</button>
+          </div>
+          <div class="setting-hint" data-i18n-html="discord.settings.streamkitHintHtml">Open <strong>streamkit.discord.com/overlay</strong> &rarr; Voice Widget &rarr; copy URL and tap <strong>Paste</strong>.</div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="discord.settings.rpcLabel">Discord Local RPC (Live Avatars + Native Mute/Deafen/Leave)</label>
+          <div class="input-stack">
+            <div class="input-with-btn">
+              <input id="inp-client-id" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="Discord App Client ID" data-i18n-placeholder="discord.settings.clientIdPlaceholder" />
+              <button type="button" class="paste-btn" data-paste-target="inp-client-id" title="Paste Client ID from Windows Clipboard" data-i18n="discord.settings.paste" data-i18n-title="discord.settings.pasteClientIdTitle">Paste</button>
+            </div>
+            <div class="input-with-btn">
+              <input id="inp-client-secret" class="text-input" type="password" autocomplete="off" spellcheck="false" placeholder="Client Secret (kept local)" data-i18n-placeholder="discord.settings.clientSecretPlaceholder" />
+              <button type="button" class="paste-btn" data-paste-target="inp-client-secret" title="Paste Client Secret from Windows Clipboard" data-i18n="discord.settings.paste" data-i18n-title="discord.settings.pasteClientSecretTitle">Paste</button>
+            </div>
+          </div>
+          <div class="setting-hint" data-i18n-html="discord.settings.rpcHintHtml">Create an app at <strong>discord.com/developers/applications</strong>, add redirect URI <code>http://127.0.0.1</code> in OAuth2, then copy &amp; tap <strong>Paste</strong> (or open <code>http://127.0.0.1:18765</code> in your browser to type).</div>
+          <div id="rpc-status-line" class="rpc-status-line" data-i18n="discord.settings.rpcStatusIdle">RPC Status: Idle</div>
+        </div>
+        <div class="setting-group"><button id="btn-rpc-reconnect" class="secondary-btn" type="button" data-i18n="discord.settings.rpcReconnect">Reconnect Discord RPC</button></div>

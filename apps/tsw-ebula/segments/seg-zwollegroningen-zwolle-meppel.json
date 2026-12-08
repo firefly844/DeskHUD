@@ -1,0 +1,106 @@
+{
+    "segmentId":  "seg-zwollegroningen-zwolle-meppel",
+    "fromNode":  "Zwolle",
+    "toNode":  "Meppel",
+    "lengthKm":  27.3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  52.50837,
+                        "lon":  6.08233,
+                        "vmax":  130,
+                        "kind":  "station",
+                        "label":  "Zwolle",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  52.50837,
+                        "ormLon":  6.08233,
+                        "stationType":  "Bf",
+                        "ds100":  "Zl",
+                        "bfNegM":  550,
+                        "bfPosM":  550,
+                        "platformLenM":  475,
+                        "sidingLenM":  390
+                    },
+                    {
+                        "km":  0,
+                        "lat":  52.50832,
+                        "lon":  6.08234,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "BÜ Zwolle",
+                        "detail":  "Bahnübergang · Halbschranke",
+                        "tag":  "BÜ",
+                        "grad":  0,
+                        "ormLat":  52.50832,
+                        "ormLon":  6.08234
+                    },
+                    {
+                        "km":  0,
+                        "lat":  52.50832,
+                        "lon":  6.08234,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  52.50832,
+                        "ormLon":  6.08234,
+                        "ref":  "4220–4230"
+                    },
+                    {
+                        "km":  0.7,
+                        "lat":  52.51622,
+                        "lon":  6.07013,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 4",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  52.51622,
+                        "ormLon":  6.07013,
+                        "ref":  "4"
+                    },
+                    {
+                        "km":  26.6,
+                        "lat":  52.68839,
+                        "lon":  6.19674,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  52.68839,
+                        "ormLon":  6.19674,
+                        "ref":  "244–258"
+                    },
+                    {
+                        "km":  27.3,
+                        "lat":  52.69447,
+                        "lon":  6.18813,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Meppel",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  52.69447,
+                        "ormLon":  6.18813,
+                        "stationType":  "Bf",
+                        "ds100":  "Mp",
+                        "bfNegM":  576,
+                        "bfPosM":  607,
+                        "platformLenM":  405
+                    }
+                ],
+    "vzgSegments":  [
+
+                    ],
+    "protZones":  [
+
+                  ]
+}

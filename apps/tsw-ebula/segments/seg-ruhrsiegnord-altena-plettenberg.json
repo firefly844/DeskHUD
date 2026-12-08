@@ -1,0 +1,330 @@
+{
+    "segmentId":  "seg-ruhrsiegnord-altena-plettenberg",
+    "fromNode":  "Altena",
+    "toNode":  "Plettenberg",
+    "lengthKm":  16,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.3047,
+                        "lon":  7.67277,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Altena",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.3047,
+                        "ormLon":  7.67277,
+                        "stationType":  "Bf",
+                        "ds100":  "EALN",
+                        "bfNegM":  785,
+                        "bfPosM":  565
+                    },
+                    {
+                        "km":  0.4,
+                        "lat":  51.29878,
+                        "lon":  7.67239,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Altena",
+                        "detail":  "Ausfahrsignal (13 N1/13 N2)",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.29878,
+                        "ormLon":  7.67239,
+                        "ref":  "13 N1/13 N2"
+                    },
+                    {
+                        "km":  6.48,
+                        "lat":  51.26329,
+                        "lon":  7.73979,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "BÜ Werdohl",
+                        "detail":  "Bahnübergang · Halbschranke",
+                        "tag":  "BÜ",
+                        "grad":  0,
+                        "ormLat":  51.26329,
+                        "ormLon":  7.73979
+                    },
+                    {
+                        "km":  7.1,
+                        "lat":  51.25967,
+                        "lon":  7.74666,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Werdohl",
+                        "detail":  "Einfahrsignal (14 A/14 AA)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.25967,
+                        "ormLon":  7.74666,
+                        "ref":  "14 A/14 AA"
+                    },
+                    {
+                        "km":  7.7,
+                        "lat":  51.26156,
+                        "lon":  7.75997,
+                        "vmax":  110,
+                        "kind":  "station",
+                        "label":  "Werdohl",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.26156,
+                        "ormLon":  7.75997,
+                        "stationType":  "Bf",
+                        "ds100":  "EWHL",
+                        "bfNegM":  578,
+                        "bfPosM":  600,
+                        "platformLenM":  175,
+                        "sidingLenM":  630
+                    },
+                    {
+                        "km":  8,
+                        "lat":  51.26046,
+                        "lon":  7.76424,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Werdohl",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.26046,
+                        "ormLon":  7.76424,
+                        "ref":  "14 N1/14 N2/14N4"
+                    },
+                    {
+                        "km":  8.3,
+                        "lat":  51.26133,
+                        "lon":  7.76972,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Werdohler Tunnel",
+                        "detail":  "Tunnel · 320 m",
+                        "tag":  "Tun",
+                        "grad":  0,
+                        "ormLat":  51.26133,
+                        "ormLon":  7.76972
+                    },
+                    {
+                        "km":  8.6,
+                        "lat":  51.26219,
+                        "lon":  7.77517,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Werdohl",
+                        "detail":  "Einfahrsignal (14F)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.26219,
+                        "ormLon":  7.77517,
+                        "ref":  "14F"
+                    },
+                    {
+                        "km":  10.71,
+                        "lat":  51.25433,
+                        "lon":  7.80191,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "BÜ Werdohl",
+                        "detail":  "Bahnübergang · Halbschranke",
+                        "tag":  "BÜ",
+                        "grad":  0,
+                        "ormLat":  51.25433,
+                        "ormLon":  7.80191
+                    },
+                    {
+                        "km":  10.9,
+                        "lat":  51.25362,
+                        "lon":  7.80432,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Baukloher Tunnel",
+                        "detail":  "Tunnel · 310 m",
+                        "tag":  "Tun",
+                        "grad":  0,
+                        "ormLat":  51.25362,
+                        "ormLon":  7.80432
+                    },
+                    {
+                        "km":  11.5,
+                        "lat":  51.25062,
+                        "lon":  7.80919,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 14 17",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.25062,
+                        "ormLon":  7.80919,
+                        "ref":  "14 17"
+                    },
+                    {
+                        "km":  11.57,
+                        "lat":  51.25018,
+                        "lon":  7.80993,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "BÜ Werdohl",
+                        "detail":  "Bahnübergang · Halbschranke",
+                        "tag":  "BÜ",
+                        "grad":  0,
+                        "ormLat":  51.25018,
+                        "ormLon":  7.80993
+                    },
+                    {
+                        "km":  12,
+                        "lat":  51.2475,
+                        "lon":  7.81451,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 14 16",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.2475,
+                        "ormLon":  7.81451,
+                        "ref":  "14 16"
+                    },
+                    {
+                        "km":  12.66,
+                        "lat":  51.2443,
+                        "lon":  7.82236,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "BÜ Plettenberg",
+                        "detail":  "Bahnübergang · Halbschranke",
+                        "tag":  "BÜ",
+                        "grad":  0,
+                        "ormLat":  51.2443,
+                        "ormLon":  7.82236
+                    },
+                    {
+                        "km":  14.6,
+                        "lat":  51.23488,
+                        "lon":  7.84544,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Plettenberg",
+                        "detail":  "Einfahrsignal (18 A)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.23488,
+                        "ormLon":  7.84544,
+                        "ref":  "18 A"
+                    },
+                    {
+                        "km":  15.2,
+                        "lat":  51.23365,
+                        "lon":  7.85473,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Plettenberg",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.23365,
+                        "ormLon":  7.85473,
+                        "ref":  "18 P31/18 P33/18 P39"
+                    },
+                    {
+                        "km":  15.6,
+                        "lat":  51.23416,
+                        "lon":  7.86011,
+                        "vmax":  40,
+                        "kind":  "speed",
+                        "label":  "Vmax 40 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.23416,
+                        "ormLon":  7.86011
+                    },
+                    {
+                        "km":  15.9,
+                        "lat":  51.23208,
+                        "lon":  7.86653,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Plettenberg",
+                        "detail":  "Zwischensignal (18 ZS34)",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  51.23208,
+                        "ormLon":  7.86653,
+                        "ref":  "18 ZR31–18 ZU3"
+                    },
+                    {
+                        "km":  16,
+                        "lat":  51.23268,
+                        "lon":  7.87067,
+                        "vmax":  110,
+                        "kind":  "station",
+                        "label":  "Plettenberg",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.23268,
+                        "ormLon":  7.87067,
+                        "stationType":  "Bf",
+                        "ds100":  "EPLT",
+                        "bfNegM":  838,
+                        "bfPosM":  713,
+                        "platformLenM":  150,
+                        "sidingLenM":  780,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  16,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  30.182
+                                            },
+                                            {
+                                                "t":  0.53,
+                                                "v":  30.8
+                                            },
+                                            {
+                                                "t":  6.01,
+                                                "v":  37.4
+                                            },
+                                            {
+                                                "t":  7.29,
+                                                "v":  38.8
+                                            },
+                                            {
+                                                "t":  9.24,
+                                                "v":  41.2
+                                            },
+                                            {
+                                                "t":  11.22,
+                                                "v":  43.2
+                                            },
+                                            {
+                                                "t":  13.16,
+                                                "v":  45.2
+                                            },
+                                            {
+                                                "t":  15.12,
+                                                "v":  47.2
+                                            },
+                                            {
+                                                "t":  16,
+                                                "v":  48.496
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

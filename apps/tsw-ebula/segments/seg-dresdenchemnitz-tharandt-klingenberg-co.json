@@ -1,0 +1,137 @@
+{
+    "segmentId":  "seg-dresdenchemnitz-tharandt-klingenberg-co",
+    "fromNode":  "Tharandt",
+    "toNode":  "Klingenberg-Colmnitz",
+    "lengthKm":  10.1,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.97326,
+                        "lon":  13.59782,
+                        "vmax":  110,
+                        "kind":  "station",
+                        "label":  "Tharandt",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.97326,
+                        "ormLon":  13.59782,
+                        "stationType":  "Bf",
+                        "ds100":  "DTH",
+                        "bfNegM":  562,
+                        "bfPosM":  580,
+                        "platformLenM":  170,
+                        "sidingLenM":  680
+                    },
+                    {
+                        "km":  1.1,
+                        "lat":  50.96087,
+                        "lon":  13.58921,
+                        "vmax":  90,
+                        "kind":  "speed",
+                        "label":  "Vmax 90 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.96087,
+                        "ormLon":  13.58921
+                    },
+                    {
+                        "km":  3.3,
+                        "lat":  50.94336,
+                        "lon":  13.58677,
+                        "vmax":  70,
+                        "kind":  "speed",
+                        "label":  "Vmax 70 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.94336,
+                        "ormLon":  13.58677
+                    },
+                    {
+                        "km":  3.7,
+                        "lat":  50.94041,
+                        "lon":  13.58783,
+                        "vmax":  70,
+                        "kind":  "station",
+                        "label":  "Edle Krone",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.94041,
+                        "ormLon":  13.58783,
+                        "stationType":  "Hp",
+                        "ds100":  "DKR"
+                    },
+                    {
+                        "km":  4.8,
+                        "lat":  50.93492,
+                        "lon":  13.56983,
+                        "vmax":  90,
+                        "kind":  "speed",
+                        "label":  "Vmax 90 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.93492,
+                        "ormLon":  13.56983
+                    },
+                    {
+                        "km":  10.1,
+                        "lat":  50.91721,
+                        "lon":  13.50454,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Klingenberg-Colmnitz",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.91721,
+                        "ormLon":  13.50454,
+                        "stationType":  "Bf",
+                        "ds100":  "DKC",
+                        "bfNegM":  966,
+                        "bfPosM":  806,
+                        "platformLenM":  115,
+                        "sidingLenM":  770
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  10.1,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  15.125
+                                            },
+                                            {
+                                                "t":  1.08,
+                                                "v":  16.4
+                                            },
+                                            {
+                                                "t":  2.87,
+                                                "v":  18.4
+                                            },
+                                            {
+                                                "t":  9.12,
+                                                "v":  24.6
+                                            },
+                                            {
+                                                "t":  10.1,
+                                                "v":  25.652
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  10.1,
+                          "system":  "GNT"
+                      }
+                  ]
+}

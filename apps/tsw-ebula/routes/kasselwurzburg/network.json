@@ -1,0 +1,59 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "kasselwurzburg",
+    "serviceKey":  "kasselwurzburg",
+    "group":  "SKW",
+    "folder":  "kasselwurzburg",
+    "folderLabel":  "Schnellfahrstrecke: Kassel - Würzburg",
+    "nodes":  [
+                  {
+                      "id":  "wuerzburg-hbf",
+                      "label":  "Würzburg Hbf",
+                      "lat":  49.80373,
+                      "lon":  9.95012,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "fulda",
+                      "label":  "Fulda",
+                      "lat":  50.55281,
+                      "lon":  9.686719,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "kassel-wilhelmshoehe",
+                      "label":  "Kassel-Wilhelmshöhe",
+                      "lat":  51.311291,
+                      "lon":  9.447262,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-kasselwurzburg-kassel-wilhelm-fulda",
+                     "seg-kasselwurzburg-fulda-wuerzburg-hbf"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-kasselwurzburg",
+                      "serviceKey":  "kasselwurzburg",
+                      "group":  "SKW",
+                      "folderLabel":  "Schnellfahrstrecke: Kassel - Würzburg",
+                      "name":  "Schnellfahrstrecke: Kassel - Würzburg",
+                      "route":  "Kassel-Wilhelmshöhe – Fulda – Würzburg Hbf (SFS 1733)",
+                      "trainNumber":  "SKW",
+                      "br":  "LZB / PZB",
+                      "vmax":  280,
+                      "serviceCount":  41,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-kasselwurzburg-kassel-wilhelm-fulda",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kasselwurzburg-fulda-wuerzburg-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

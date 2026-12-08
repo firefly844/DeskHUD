@@ -1,0 +1,112 @@
+{
+    "segmentId":  "seg-munichaugsburg-gernlinden-maisach",
+    "fromNode":  "Gernlinden",
+    "toNode":  "Maisach",
+    "lengthKm":  3.3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  48.20983,
+                        "lon":  11.32535,
+                        "vmax":  230,
+                        "kind":  "station",
+                        "label":  "Gernlinden",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  48.20983,
+                        "ormLon":  11.32535,
+                        "stationType":  "Hp",
+                        "ds100":  "MGLD",
+                        "platformLenM":  220
+                    },
+                    {
+                        "km":  0.3,
+                        "lat":  48.21173,
+                        "lon":  11.32367,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Gernlinden",
+                        "detail":  "Einfahrsignal (19GG/20FF)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  48.21173,
+                        "ormLon":  11.32367,
+                        "ref":  "19G–20H"
+                    },
+                    {
+                        "km":  1.3,
+                        "lat":  48.21251,
+                        "lon":  11.31448,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk",
+                        "detail":  "Selbstblocksignal-Standort",
+                        "tag":  "Sbk",
+                        "grad":  0,
+                        "ormLat":  48.21251,
+                        "ormLon":  11.31448,
+                        "ref":  "19605/20403"
+                    },
+                    {
+                        "km":  2.4,
+                        "lat":  48.21287,
+                        "lon":  11.29812,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk",
+                        "detail":  "Selbstblocksignal-Standort",
+                        "tag":  "Sbk",
+                        "grad":  0,
+                        "ormLat":  48.21287,
+                        "ormLon":  11.29812,
+                        "ref":  "20136/20139/20405"
+                    },
+                    {
+                        "km":  3.3,
+                        "lat":  48.21037,
+                        "lon":  11.28111,
+                        "vmax":  230,
+                        "kind":  "station",
+                        "label":  "Maisach",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.21037,
+                        "ormLon":  11.28111,
+                        "stationType":  "Bf",
+                        "ds100":  "MMA",
+                        "bfNegM":  1054,
+                        "bfPosM":  557
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  3.3,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  19.663
+                                            },
+                                            {
+                                                "t":  1.37,
+                                                "v":  21
+                                            },
+                                            {
+                                                "t":  3.3,
+                                                "v":  23.04
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  3.3,
+                          "system":  "LZB"
+                      }
+                  ]
+}

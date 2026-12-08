@@ -1,0 +1,141 @@
+{
+    "segmentId":  "seg-bahnstrecke-leip-weinboehla-niederau",
+    "fromNode":  "Weinböhla",
+    "toNode":  "Niederau",
+    "lengthKm":  3.963,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.159059,
+                        "lon":  13.561484,
+                        "vmax":  0,
+                        "kind":  "station",
+                        "label":  "Weinböhla",
+                        "detail":  "Hp · versetzter Bahnsteig (62 m)",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.159059,
+                        "ormLon":  13.561484,
+                        "dir":  "desc",
+                        "stationType":  "Hp",
+                        "ds100":  "DWBL",
+                        "platformLenM":  170
+                    },
+                    {
+                        "km":  0.141,
+                        "lat":  51.159606,
+                        "lon":  13.561283,
+                        "vmax":  0,
+                        "kind":  "station",
+                        "label":  "Weinböhla",
+                        "detail":  "Hp · versetzter Bahnsteig (62 m)",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.159606,
+                        "ormLon":  13.561283,
+                        "dir":  "asc",
+                        "stationType":  "Hp",
+                        "ds100":  "DWBL",
+                        "platformLenM":  170
+                    },
+                    {
+                        "km":  1.437,
+                        "lat":  51.164632,
+                        "lon":  13.5595,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Niederau 18F",
+                        "detail":  "Einfahrsignal · ORM",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.164632,
+                        "ormLon":  13.5595,
+                        "dir":  "desc",
+                        "ref":  "18F"
+                    },
+                    {
+                        "km":  1.437,
+                        "lat":  51.164625,
+                        "lon":  13.559439,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Niederau 18FF",
+                        "detail":  "Einfahrsignal · ORM",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.164625,
+                        "ormLon":  13.559439,
+                        "dir":  "asc",
+                        "ref":  "18FF"
+                    },
+                    {
+                        "km":  3.023,
+                        "lat":  51.170882,
+                        "lon":  13.559533,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Niederau 18N2",
+                        "detail":  "Ausfahrsignal · ORM",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.170882,
+                        "ormLon":  13.559533,
+                        "dir":  "asc",
+                        "ref":  "18N2"
+                    },
+                    {
+                        "km":  3.042,
+                        "lat":  51.170964,
+                        "lon":  13.559412,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Niederau 18N3",
+                        "detail":  "Ausfahrsignal · ORM",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.170964,
+                        "ormLon":  13.559412,
+                        "dir":  "desc",
+                        "ref":  "18N3"
+                    },
+                    {
+                        "km":  3.963,
+                        "lat":  51.174598,
+                        "lon":  13.560131,
+                        "vmax":  0,
+                        "kind":  "station",
+                        "label":  "Niederau",
+                        "detail":  "Bf · Betriebsstelle",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.174598,
+                        "ormLon":  13.560131,
+                        "stationType":  "Bf",
+                        "ds100":  "DNAU",
+                        "bfNegM":  580,
+                        "bfPosM":  580,
+                        "platformLenM":  170
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  3.963,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  17.837
+                                            },
+                                            {
+                                                "t":  3.963,
+                                                "v":  21.8
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

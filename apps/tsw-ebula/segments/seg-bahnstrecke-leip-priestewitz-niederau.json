@@ -1,0 +1,203 @@
+{
+    "segmentId":  "seg-bahnstrecke-leip-priestewitz-niederau",
+    "fromNode":  "Priestewitz",
+    "toNode":  "Niederau",
+    "lengthKm":  9,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.24163,
+                        "lon":  13.52391,
+                        "vmax":  60,
+                        "kind":  "station",
+                        "label":  "Priestewitz",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.24163,
+                        "ormLon":  13.52391,
+                        "stationType":  "Bf",
+                        "ds100":  "DPR",
+                        "bfNegM":  714,
+                        "bfPosM":  1228,
+                        "platformLenM":  160,
+                        "sidingLenM":  680,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  1.8,
+                        "lat":  51.22674,
+                        "lon":  13.53421,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 571",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.22674,
+                        "ormLon":  13.53421,
+                        "ref":  "571"
+                    },
+                    {
+                        "km":  1.84,
+                        "lat":  51.22639,
+                        "lon":  13.53437,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "BÜ Priestewitz",
+                        "detail":  "Bahnübergang · Halbschranke",
+                        "tag":  "BÜ",
+                        "grad":  0,
+                        "ormLat":  51.22639,
+                        "ormLon":  13.53437
+                    },
+                    {
+                        "km":  3.8,
+                        "lat":  51.20945,
+                        "lon":  13.54239,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 1109",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.20945,
+                        "ormLon":  13.54239,
+                        "ref":  "1109"
+                    },
+                    {
+                        "km":  4.8,
+                        "lat":  51.20127,
+                        "lon":  13.54931,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Kottewitz",
+                        "detail":  "Abzweigstelle · SFS-Kurve",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  51.20127,
+                        "ormLon":  13.54931
+                    },
+                    {
+                        "km":  6.2,
+                        "lat":  51.19288,
+                        "lon":  13.55702,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 11 02/1105",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.19288,
+                        "ormLon":  13.55702,
+                        "ref":  "1105"
+                    },
+                    {
+                        "km":  7.06,
+                        "lat":  51.18333,
+                        "lon":  13.56423,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "BÜ Niederau",
+                        "detail":  "Bahnübergang · Halbschranke",
+                        "tag":  "BÜ",
+                        "grad":  0,
+                        "ormLat":  51.18333,
+                        "ormLon":  13.56423
+                    },
+                    {
+                        "km":  7.1,
+                        "lat":  51.18289,
+                        "lon":  13.56457,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 1101",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.18289,
+                        "ormLon":  13.56457,
+                        "ref":  "1101/1103"
+                    },
+                    {
+                        "km":  8.2,
+                        "lat":  51.17306,
+                        "lon":  13.5659,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Niederau",
+                        "detail":  "Ausfahrsignal (15 N1/15 N2)",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.17306,
+                        "ormLon":  13.5659,
+                        "ref":  "15 N1/15 N2"
+                    },
+                    {
+                        "km":  8.7,
+                        "lat":  51.16827,
+                        "lon":  13.56986,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Niederau",
+                        "detail":  "Ausfahrsignal (15 P1/15 P2)",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.16827,
+                        "ormLon":  13.56986,
+                        "ref":  "15 P1/15 P2"
+                    },
+                    {
+                        "km":  9,
+                        "lat":  51.16596,
+                        "lon":  13.57154,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Niederau",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.16596,
+                        "ormLon":  13.57154,
+                        "stationType":  "Bf",
+                        "ds100":  "DNDR",
+                        "bfNegM":  643,
+                        "bfPosM":  808,
+                        "platformLenM":  180,
+                        "sidingLenM":  770
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  9,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  86.287
+                                            },
+                                            {
+                                                "t":  0.11,
+                                                "v":  86.4
+                                            },
+                                            {
+                                                "t":  1.87,
+                                                "v":  88.4
+                                            },
+                                            {
+                                                "t":  7.8,
+                                                "v":  95.8
+                                            },
+                                            {
+                                                "t":  9,
+                                                "v":  97.063
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

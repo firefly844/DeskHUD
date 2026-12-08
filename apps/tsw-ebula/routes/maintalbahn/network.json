@@ -1,0 +1,115 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "maintalbahn",
+    "serviceKey":  "maintalbahn",
+    "group":  "MTB",
+    "folder":  "maintalbahn",
+    "folderLabel":  "Maintalbahn: Aschaffenburg Hbf – Miltenberg",
+    "nodes":  [
+                  {
+                      "id":  "miltenberg",
+                      "label":  "Miltenberg",
+                      "lat":  49.706092,
+                      "lon":  9.247044,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "aschaffenburg-hbf",
+                      "label":  "Aschaffenburg Hbf",
+                      "lat":  49.980364,
+                      "lon":  9.143876,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "obernburg-elsenfeld",
+                      "label":  "Obernburg-Elsenfeld",
+                      "lat":  49.841392,
+                      "lon":  9.154628,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Aschaffenburg",
+                      "label":  "Aschaffenburg",
+                      "lat":  49.9803,
+                      "lon":  9.14691,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "AschaffenburgHbf",
+                      "label":  "AschaffenburgHbf",
+                      "lat":  49.98056,
+                      "lon":  9.146,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Aschaffenburg-Sued",
+                      "label":  "Aschaffenburg Sued",
+                      "lat":  49.9684,
+                      "lon":  9.15237,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "AschaffenburgS-d",
+                      "label":  "AschaffenburgSüd",
+                      "lat":  49.96829,
+                      "lon":  9.15232,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Aschaffenburg-Port-Yard",
+                      "label":  "Aschaffenburg Port Yard",
+                      "lat":  49.97271,
+                      "lon":  9.12756,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "AschaffenburgHafen",
+                      "label":  "AschaffenburgHafen",
+                      "lat":  49.97271,
+                      "lon":  9.12756,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Glanzstoffwerke",
+                      "label":  "Glanzstoffwerke",
+                      "lat":  49.82913,
+                      "lon":  9.15235,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Elsenfeld",
+                      "label":  "Elsenfeld",
+                      "lat":  49.84034,
+                      "lon":  9.15416,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-maintalbahn-aschaffenburg-obernburg-else",
+                     "seg-maintalbahn-obernburg-else-miltenberg"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-maintalbahn",
+                      "serviceKey":  "maintalbahn",
+                      "group":  "MTB",
+                      "folderLabel":  "Maintalbahn: Aschaffenburg Hbf – Miltenberg",
+                      "name":  "Maintalbahn: Aschaffenburg Hbf – Miltenberg",
+                      "route":  "Aschaffenburg Hbf – Miltenberg",
+                      "trainNumber":  "RB88",
+                      "br":  "PZB",
+                      "vmax":  100,
+                      "serviceCount":  109,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-maintalbahn-aschaffenburg-obernburg-else",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-maintalbahn-obernburg-else-miltenberg",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

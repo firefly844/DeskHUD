@@ -1,0 +1,68 @@
+{
+    "segmentId":  "seg-pborodonny-grantham-peterborough",
+    "fromNode":  "Grantham",
+    "toNode":  "Peterborough",
+    "lengthKm":  45,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  52.90844,
+                        "lon":  -0.71566,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Grantham",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  52.90844,
+                        "ormLon":  -0.71566
+                    },
+                    {
+                        "km":  35.6,
+                        "lat":  52.64303,
+                        "lon":  -0.39164,
+                        "vmax":  130,
+                        "kind":  "speed",
+                        "label":  "Vmax 130 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  52.64303,
+                        "ormLon":  -0.39164
+                    },
+                    {
+                        "km":  45,
+                        "lat":  52.58467,
+                        "lon":  -0.31389,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Peterborough",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  52.58467,
+                        "ormLon":  -0.31389
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  45,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  49.6
+                                            },
+                                            {
+                                                "t":  45,
+                                                "v":  94.6
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

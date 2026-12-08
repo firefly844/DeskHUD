@@ -1,0 +1,233 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "munichaugsburg",
+    "serviceKey":  "munichaugsburg",
+    "group":  "HMA",
+    "folder":  "munich-augsburg",
+    "folderLabel":  "Hauptstrecke München – Augsburg",
+    "nodes":  [
+                  {
+                      "id":  "muenchen-langwied",
+                      "label":  "München-Langwied",
+                      "lat":  48.16262,
+                      "lon":  11.4608,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "augsburg-hbf",
+                      "label":  "Augsburg Hbf",
+                      "lat":  48.36544,
+                      "lon":  10.88557,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "mering",
+                      "label":  "Mering",
+                      "lat":  48.2654,
+                      "lon":  10.9852,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "malching",
+                      "label":  "Malching (Oberbayern)",
+                      "lat":  48.21092,
+                      "lon":  11.24133,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "muenchen-hbf",
+                      "label":  "München Hbf",
+                      "lat":  48.14023,
+                      "lon":  11.55999,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "muenchen-hirschgarten",
+                      "label":  "München-Hirschgarten",
+                      "lat":  48.14524,
+                      "lon":  11.54955,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "mammendorf",
+                      "label":  "Mammendorf",
+                      "lat":  48.21152,
+                      "lon":  11.19907,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "olching",
+                      "label":  "Olching",
+                      "lat":  48.20761,
+                      "lon":  11.36131,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "maisach",
+                      "label":  "Maisach",
+                      "lat":  48.21037,
+                      "lon":  11.28111,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "gernlinden",
+                      "label":  "Gernlinden",
+                      "lat":  48.20983,
+                      "lon":  11.32535,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "muenchen-pasing",
+                      "label":  "München-Pasing",
+                      "lat":  48.15007,
+                      "lon":  11.4917,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "muenchen-lochhausen",
+                      "label":  "München-Lochhausen",
+                      "lat":  48.17487,
+                      "lon":  11.43669,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "groebenzell",
+                      "label":  "Gröbenzell",
+                      "lat":  48.19284,
+                      "lon":  11.40115,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-munichaugsburg-muenchen-hbf-muenchen-hirsc",
+                     "seg-munichaugsburg-muenchen-hirsc-muenchen-pasin",
+                     "seg-munichaugsburg-muenchen-pasin-muenchen-langw",
+                     "seg-munichaugsburg-muenchen-langw-muenchen-lochh",
+                     "seg-munichaugsburg-muenchen-lochh-groebenzell",
+                     "seg-munichaugsburg-groebenzell-olching",
+                     "seg-munichaugsburg-olching-gernlinden",
+                     "seg-munichaugsburg-gernlinden-maisach",
+                     "seg-munichaugsburg-maisach-malching",
+                     "seg-munichaugsburg-malching-mammendorf",
+                     "seg-munichaugsburg-mammendorf-mering",
+                     "seg-munichaugsburg-mering-augsburg-hbf"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-munichaugsburg",
+                      "serviceKey":  "munichaugsburg",
+                      "group":  "HMA",
+                      "folderLabel":  "Hauptstrecke München – Augsburg",
+                      "name":  "Fernbahn (LZB / ICE / RE): München Hbf – Augsburg Hbf",
+                      "route":  "München Donnersbergerbrücke – Mammendorf",
+                      "trainNumber":  "HMA",
+                      "br":  "LZB / ETCS",
+                      "vmax":  230,
+                      "serviceCount":  348,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-muenchen-hbf-muenchen-hirsc",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-muenchen-hirsc-muenchen-pasin",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-muenchen-pasin-muenchen-langw",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-muenchen-langw-muenchen-lochh",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-muenchen-lochh-groebenzell",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-groebenzell-olching",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-olching-gernlinden",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-gernlinden-maisach",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-maisach-malching",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-malching-mammendorf",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-mammendorf-mering",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-mering-augsburg-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "tsw-munichaugsburg-sbahn",
+                      "serviceKey":  "munichaugsburg",
+                      "group":  "HMA",
+                      "folderLabel":  "Hauptstrecke München – Augsburg",
+                      "name":  "S-Bahn (S3): München Hbf – Pasing – Olching – Maisach – Mammendorf",
+                      "route":  "München Hbf – Mammendorf",
+                      "trainNumber":  "S3",
+                      "br":  "PZB",
+                      "vmax":  140,
+                      "serviceCount":  320,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-muenchen-hbf-muenchen-hirsc",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-muenchen-hirsc-muenchen-pasin",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-muenchen-pasin-muenchen-langw",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-muenchen-langw-muenchen-lochh",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-muenchen-lochh-groebenzell",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-groebenzell-olching",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-olching-gernlinden",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-gernlinden-maisach",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-maisach-malching",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-munichaugsburg-malching-mammendorf",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

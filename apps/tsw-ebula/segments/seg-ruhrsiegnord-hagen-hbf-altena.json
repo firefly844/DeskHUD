@@ -1,0 +1,295 @@
+{
+    "segmentId":  "seg-ruhrsiegnord-hagen-hbf-altena",
+    "fromNode":  "Hagen Hbf",
+    "toNode":  "Altena",
+    "lengthKm":  20.4,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.36364,
+                        "lon":  7.46682,
+                        "vmax":  100,
+                        "kind":  "station",
+                        "label":  "Hagen Hbf",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.36364,
+                        "ormLon":  7.46682,
+                        "stationType":  "Bf",
+                        "ds100":  "EHG",
+                        "bfNegM":  550,
+                        "bfPosM":  600,
+                        "platformLenM":  370,
+                        "sidingLenM":  430,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  0,
+                        "lat":  51.36337,
+                        "lon":  7.46136,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Hagen Hbf",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.36337,
+                        "ormLon":  7.46136,
+                        "ref":  "015–R009"
+                    },
+                    {
+                        "km":  7.6,
+                        "lat":  51.35464,
+                        "lon":  7.55844,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 980",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.35464,
+                        "ormLon":  7.55844,
+                        "ref":  "980"
+                    },
+                    {
+                        "km":  9.2,
+                        "lat":  51.35294,
+                        "lon":  7.57772,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Hohenlimburg",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.35294,
+                        "ormLon":  7.57772,
+                        "stationType":  "Bf",
+                        "ds100":  "EHOG",
+                        "bfNegM":  688,
+                        "bfPosM":  1124,
+                        "platformLenM":  170
+                    },
+                    {
+                        "km":  11.27,
+                        "lat":  51.36071,
+                        "lon":  7.60926,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "BÜ Letmathe",
+                        "detail":  "Bahnübergang · Halbschranke (4-fach)",
+                        "tag":  "BÜ",
+                        "grad":  0,
+                        "ormLat":  51.36071,
+                        "ormLon":  7.60926
+                    },
+                    {
+                        "km":  11.6,
+                        "lat":  51.36327,
+                        "lon":  7.61346,
+                        "vmax":  40,
+                        "kind":  "speed",
+                        "label":  "Vmax 40 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.36327,
+                        "ormLon":  7.61346
+                    },
+                    {
+                        "km":  11.6,
+                        "lat":  51.36195,
+                        "lon":  7.61429,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Letmathe",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  51.36195,
+                        "ormLon":  7.61429,
+                        "ref":  "S101/S102/S103"
+                    },
+                    {
+                        "km":  11.9,
+                        "lat":  51.36175,
+                        "lon":  7.61383,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Letmathe",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.36175,
+                        "ormLon":  7.61383,
+                        "ref":  "N105/S104/S105"
+                    },
+                    {
+                        "km":  12.2,
+                        "lat":  51.36277,
+                        "lon":  7.61772,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Letmathe",
+                        "detail":  "Zwischensignal (S101)",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  51.36277,
+                        "ormLon":  7.61772,
+                        "ref":  "S101/S102/S103"
+                    },
+                    {
+                        "km":  12.7,
+                        "lat":  51.3665,
+                        "lon":  7.62323,
+                        "vmax":  40,
+                        "kind":  "station",
+                        "label":  "Letmathe",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.3665,
+                        "ormLon":  7.62323,
+                        "stationType":  "Bf",
+                        "ds100":  "ELE",
+                        "bfNegM":  550,
+                        "bfPosM":  550,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  13.1,
+                        "lat":  51.36326,
+                        "lon":  7.62945,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Letmathe",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.36326,
+                        "ormLon":  7.62945
+                    },
+                    {
+                        "km":  14.9,
+                        "lat":  51.34587,
+                        "lon":  7.63584,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 13 987",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.34587,
+                        "ormLon":  7.63584,
+                        "ref":  "13 987"
+                    },
+                    {
+                        "km":  15.4,
+                        "lat":  51.34147,
+                        "lon":  7.63784,
+                        "vmax":  100,
+                        "kind":  "speed",
+                        "label":  "Vmax 100 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.34147,
+                        "ormLon":  7.63784
+                    },
+                    {
+                        "km":  16.9,
+                        "lat":  51.32867,
+                        "lon":  7.64856,
+                        "vmax":  80,
+                        "kind":  "speed",
+                        "label":  "Vmax 80 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.32867,
+                        "ormLon":  7.64856
+                    },
+                    {
+                        "km":  19.6,
+                        "lat":  51.30684,
+                        "lon":  7.66109,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Altena",
+                        "detail":  "Einfahrsignal (13 A)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.30684,
+                        "ormLon":  7.66109,
+                        "ref":  "13 A"
+                    },
+                    {
+                        "km":  20.1,
+                        "lat":  51.30331,
+                        "lon":  7.6663,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Altena",
+                        "detail":  "Ausfahrsignal (13 P1/13 P2)",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.30331,
+                        "ormLon":  7.6663,
+                        "ref":  "13 P1/13 P2"
+                    },
+                    {
+                        "km":  20.4,
+                        "lat":  51.3047,
+                        "lon":  7.67277,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Altena",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.3047,
+                        "ormLon":  7.67277,
+                        "stationType":  "Bf",
+                        "ds100":  "EALN",
+                        "bfNegM":  785,
+                        "bfPosM":  565
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  10.56,
+                            "tMax":  20.4,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  10.56,
+                                                "v":  19.2
+                                            },
+                                            {
+                                                "t":  13.83,
+                                                "v":  22.6
+                                            },
+                                            {
+                                                "t":  15.44,
+                                                "v":  24.6
+                                            },
+                                            {
+                                                "t":  17.71,
+                                                "v":  27.2
+                                            },
+                                            {
+                                                "t":  19.73,
+                                                "v":  29.4
+                                            },
+                                            {
+                                                "t":  20.4,
+                                                "v":  30.182
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

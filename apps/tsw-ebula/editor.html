@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n-doc-title="ed.docTitle">TSW Companion · Streckenelemente-Editor</title>
+  <link rel="stylesheet" href="/apps/tsw-ebula/editor.css" />
+</head>
+<body>
+  <div class="ed-shell">
+    <header class="ed-header">
+      <div class="ed-head-left">
+        <span class="ed-brand">TSW Companion</span>
+        <h1 class="ed-title" data-i18n="ed.title">Streckenelemente-Editor</h1>
+        <div class="ed-mode-switch" role="group" aria-label="Editor-Modus" data-i18n-aria="ed.mode.aria">
+          <button id="btn-mode-routes" class="ed-mode-btn active" type="button" data-i18n="ed.mode.routes">Linien</button>
+          <button id="btn-mode-segments" class="ed-mode-btn" type="button" data-i18n="ed.mode.segments">Segmente</button>
+          <button id="btn-mode-calib" class="ed-mode-btn" type="button"><span data-i18n="ed.mode.calib">Messfahrten</span> <span id="ed-calib-badge" class="ed-calib-badge hidden">0</span></button>
+        </div>
+        <input id="ed-route-search" class="ed-input ed-route-search" type="text" placeholder="Strecke/Segment filtern…" autocomplete="off" title="Auswahl nach Name/ID filtern" data-i18n-placeholder="ed.routeSearch.placeholder" data-i18n-title="ed.routeSearch.title" />
+        <select id="ed-route-select" class="ed-route-select" title="Strecke oder Segment auswählen" data-i18n-title="ed.routeSelect.title"></select>
+        <select id="ed-dlc-select" class="ed-dlc-select hidden" title="DLC-Kontext für Segment-Kalibrierung &amp; Overrides" data-i18n-title="ed.dlcSelect.title"></select>
+        <button id="btn-ed-load-hud" class="ed-btn sm" type="button" title="Lädt das aktuell im HUD geladene Segment / die aktive Linie" data-i18n-title="ed.btn.loadHudTitle" data-i18n-html="ed.btn.loadHudHtml">&#127919; Aktives HUD</button>
+        <span id="ed-route-meta" class="ed-meta-pill">---</span>
+      </div>
+      <div class="ed-head-right">
+        <select id="ed-lang-select" class="ed-select-sm ed-lang-select" title="Sprache / Language" data-i18n-title="ed.lang.title" aria-label="Sprache / Language" data-i18n-aria="ed.lang.title">
+          <option value="auto" data-i18n="ed.lang.auto">Auto</option>
+          <option value="de" data-i18n="ed.lang.de">DE</option>
+          <option value="en" data-i18n="ed.lang.en">EN</option>
+        </select>
+        <span id="ed-live-pill" class="ed-live-pill offline" title="Live-Position aus Train Sim World" data-i18n-title="ed.livePill.title" data-i18n="ed.livePill.offline">TSW OFFLINE</span>
+        <button id="btn-ed-pak-toggle" class="ed-btn" type="button" title="In-Game Streckendaten direkt aus lokaler TSW-.pak-Datei auf der Karte anzeigen" data-i18n-title="ed.btn.pakTitle" data-i18n-html="ed.btn.pakHtml">&#128230; PAK</button>
+        <button id="btn-ed-map-toggle" class="ed-btn" type="button" title="Vergleichskarte neben der Tabelle ein-/ausblenden" data-i18n-title="ed.btn.mapTitle" data-i18n-html="ed.btn.mapHtml">&#128506; Karte</button>
+        <button id="btn-ed-undo" class="ed-btn" type="button" disabled title="Letzte Änderung rückgängig machen" data-i18n-title="ed.btn.undoTitle" data-i18n-html="ed.btn.undoHtml">&#8630; Rückgängig</button>
+        <button id="btn-ed-add" class="ed-btn primary" type="button" data-i18n="ed.btn.add">+ Neues Element</button>
+      </div>
+    </header>
+
+    <div class="ed-toolbar">
+      <div class="ed-search-wrap">
+        <input id="ed-search" class="ed-input ed-search" type="text" placeholder="Suchen (Name, Abschnitt, km, Tag, Ref, DS100)…" autocomplete="off" data-i18n-placeholder="ed.filter.searchPlaceholder" />
+      </div>
+      <div class="ed-section-wrap" title="Nach Streckenabschnitt (Segment oder Bahnhof-zu-Bahnhof) filtern" data-i18n-title="ed.filter.sectionWrapTitle">
+        <input id="ed-section-search" class="ed-input ed-section-search" type="text" placeholder="Abschnitt…" autocomplete="off" data-i18n-placeholder="ed.filter.sectionPlaceholder" />
+        <select id="ed-section-select" class="ed-select-sm ed-section-select" title="Streckenabschnitt auswählen" data-i18n-title="ed.filter.sectionSelectTitle">
+          <option value="all" data-i18n="ed.filter.allSections">Alle Abschnitte</option>
+        </select>
+      </div>
+      <div class="ed-km-range" title="Kilometer-Bereich einschränken" data-i18n-title="ed.filter.kmRangeTitle">
+        <span>km</span>
+        <input id="ed-km-min" class="ed-input ed-km-inp" type="number" step="0.1" placeholder="von" data-i18n-placeholder="ed.filter.kmFrom" />
+        <span>&ndash;</span>
+        <input id="ed-km-max" class="ed-input ed-km-inp" type="number" step="0.1" placeholder="bis" data-i18n-placeholder="ed.filter.kmTo" />
+      </div>
+      <div id="ed-cat-chips" class="ed-chip-group">
+        <button class="ed-chip active" type="button" data-cat="all" data-i18n="ed.cat.all">Alle</button>
+        <button class="ed-chip" type="button" data-cat="signals" data-i18n="ed.cat.signals">Signale</button>
+        <button class="ed-chip" type="button" data-cat="bu" data-i18n="ed.cat.bu">BÜ</button>
+        <button class="ed-chip" type="button" data-cat="tunnel" data-i18n="ed.cat.tunnel">Tunnel</button>
+        <button class="ed-chip" type="button" data-cat="bridge" data-i18n="ed.cat.bridge">Brücken</button>
+        <button class="ed-chip" type="button" data-cat="station" data-i18n="ed.cat.station">Bf / Hp</button>
+        <button class="ed-chip" type="button" data-cat="speed" data-i18n="ed.cat.speed">Lf 7 / Zs 3</button>
+        <button class="ed-chip" type="button" data-cat="infra" data-i18n="ed.cat.infra">Betriebsstellen / LZB / El</button>
+      </div>
+      <div class="ed-filter-right">
+        <select id="ed-dir-filter" class="ed-select-sm" title="Richtung filtern" data-i18n-title="ed.filter.dirTitle">
+          <option value="all" data-i18n="ed.dir.all">Alle Richtungen</option>
+          <option value="asc" data-i18n="ed.dir.asc">Hin (aufsteigend)</option>
+          <option value="desc" data-i18n="ed.dir.desc">Rück (absteigend)</option>
+          <option value="both" data-i18n="ed.dir.both">Beide / Ohne</option>
+        </select>
+        <label class="ed-toggle-lbl" title="Gelöschte und durch Geister-Filter ausgeblendete Elemente zum Wiederherstellen anzeigen" data-i18n-title="ed.filter.showHiddenTitle">
+          <input id="ed-show-hidden" type="checkbox" />
+          <span id="ed-hidden-lbl" data-i18n="ed.filter.showHiddenInit">Gelöschte / Ausgebl. anzeigen (0)</span>
+        </label>
+        <button id="btn-ed-reset-filters" class="ed-btn sm" type="button" title="Alle Such- und Abschnittsfilter zurücksetzen" data-i18n-title="ed.filter.resetTitle" data-i18n-html="ed.filter.resetHtml">&#10005; Filter</button>
+      </div>
+    </div>
+
+    <div id="ed-status-bar" class="ed-status-bar" data-i18n="ed.status.ready">Bereit.</div>
+
+    <div id="ed-pak-bar" class="ed-pak-bar hidden" aria-label="TSW PAK Extraktor" data-i18n-aria="ed.pak.aria">
+      <div class="ed-pak-left">
+        <strong class="ed-pak-title" data-i18n-html="ed.pak.titleHtml">&#128230; TSW-PAK-Extraktor</strong>
+        <select id="ed-pak-select" class="ed-select-sm ed-pak-select" title="Lokale TSW-Strecken-.pak auswählen" data-i18n-title="ed.pak.selectTitle"></select>
+        <button id="btn-pak-load" class="ed-btn primary sm" type="button" data-i18n="ed.pak.loadBtn">Auf Karte laden</button>
+        <button id="btn-pak-refresh" class="ed-btn sm" type="button" title="Neu aus .pak einlesen (Cache ignorieren)" data-i18n-title="ed.pak.refreshTitle" data-i18n-html="ed.pak.refreshHtml">&#8635; Neu lesen</button>
+        <button id="btn-pak-dir" class="ed-btn sm" type="button" title="TSW- oder PAK-Ordner manuell festlegen" data-i18n-title="ed.pak.dirTitle" data-i18n-html="ed.pak.dirBtnHtml">&#128193; PAK-Ordner</button>
+        <button id="btn-pak-fit" class="ed-btn sm" type="button" disabled title="Kartenansicht auf geladenes PAK-Netz einpassen" data-i18n-title="ed.pak.fitTitle" data-i18n="ed.pak.fitBtn">Auf PAK zoomen</button>
+        <button id="btn-pak-route-toggle" class="ed-btn sm" type="button" disabled title="Fahrweg direkt auf dem PAK-Gleisnetz routen &amp; als Segment speichern" data-i18n-title="ed.pak.routeTitle" data-i18n-html="ed.pak.routeHtml">&#128740; PAK-Routing</button>
+        <button id="btn-pak-batch-toggle" class="ed-btn sm" type="button" title="Korridor-Fahrpläne für eine oder alle lokalen TSW-Strecken vorbauen" data-i18n-title="ed.pak.batchTitle" data-i18n-html="ed.pak.batchHtml">&#9889; Vorbauen</button>
+        <button id="btn-pak-clear" class="ed-btn sm" type="button" disabled title="PAK-Overlay von der Karte entfernen" data-i18n-title="ed.pak.clearTitle" data-i18n="ed.pak.clearBtn">Ausblenden</button>
+      </div>
+      <div class="ed-pak-sublayers">
+        <label><input id="chk-pak-tracks" type="checkbox" checked /> <span data-i18n="ed.pak.subTracks">Gleise</span></label>
+        <label><input id="chk-pak-signals" type="checkbox" checked /> <span data-i18n="ed.pak.subSignals">Signale</span></label>
+        <label><input id="chk-pak-speeds" type="checkbox" checked /> <span data-i18n="ed.pak.subSpeeds">Vmax</span></label>
+        <label><input id="chk-pak-markers" type="checkbox" checked /> <span data-i18n="ed.pak.subMarkers">Bstg/Tunnel</span></label>
+      </div>
+      <span id="ed-pak-stats" class="ed-pak-stats" data-i18n="ed.pak.statsInit">Wähle eine lokale TSW-Strecke…</span>
+    </div>
+
+    <div id="ed-pak-batch-panel" class="ed-pak-batch-panel hidden" aria-label="PAK Korridor-Vorbau" data-i18n-aria="ed.pakBatch.aria">
+      <div class="ed-pak-batch-row">
+        <strong class="ed-pak-batch-title" data-i18n-html="ed.pakBatch.titleHtml">&#9889; Korridor-Vorbau (Variante 1 + Abzweig-Split)</strong>
+        <button id="btn-pak-batch-one" class="ed-btn primary sm" type="button" title="Alle Korridore der gewählten Strecke vorbauen" data-i18n-title="ed.pakBatch.oneTitle" data-i18n-html="ed.pakBatch.oneHtml">&#9889; Gewählte Strecke vorbauen</button>
+        <button id="btn-pak-batch-all" class="ed-btn sm" type="button" title="Einmalig alle Korridore aller lokalen Strecken vorbauen (bestehende Edits bleiben erhalten)" data-i18n-title="ed.pakBatch.allTitle" data-i18n-html="ed.pakBatch.allHtml">&#9889; Alle Strecken vorbauen</button>
+        <button id="btn-pak-batch-cancel" class="ed-btn danger sm" type="button" disabled data-i18n-html="ed.pakBatch.cancelHtml">&#9209; Abbrechen</button>
+        <label class="ed-pak-chk"><input id="chk-pak-batch-orm" type="checkbox" checked /> <span data-i18n="ed.pakBatch.orm">ORM-Abgleich (1×/Strecke)</span></label>
+        <label class="ed-pak-chk" title="Rüstet fehlende ORM-Daten (DS100, VzG, BÜ, Brücken) auf bereits vorhandenen PAK-Segmenten schnell nach — ohne Neu-Routing und ohne manuelle Edits anzutasten" data-i18n-title="ed.pakBatch.backfillTitle"><input id="chk-pak-batch-backfill" type="checkbox" checked /> <span data-i18n="ed.pakBatch.backfill">Fehlendes ORM nachrüsten</span></label>
+        <label class="ed-pak-chk"><input id="chk-pak-batch-freight" type="checkbox" checked /> <span data-i18n="ed.pakBatch.freight">Güterzüge</span></label>
+        <label class="ed-pak-chk" title="Wenn deaktiviert, bleiben bereits vorhandene Segmente &amp; manuelle Editor-Edits unberührt" data-i18n-title="ed.pakBatch.forceTitle"><input id="chk-pak-batch-force" type="checkbox" /> <span data-i18n="ed.pakBatch.force">Vorhandene neu bauen</span></label>
+      </div>
+      <div class="ed-pak-batch-prog-row">
+        <div class="ed-pak-batch-progress">
+          <div id="ed-pak-batch-progress-fill" class="ed-pak-batch-progress-fill"></div>
+        </div>
+        <span id="ed-pak-batch-status" class="ed-pak-batch-status" data-i18n="ed.pakBatch.statusInit">Bereit. Bestehende manuelle Edits bleiben geschützt.</span>
+      </div>
+      <div id="ed-pak-batch-log" class="ed-pak-batch-log hidden"></div>
+    </div>
+
+    <div id="ed-pak-route-panel" class="ed-pak-route-panel hidden" aria-label="PAK Fahrweg-Routing" data-i18n-aria="ed.pakRoute.aria">
+      <div class="ed-pak-rrow">
+        <span class="ed-pak-rlbl" data-i18n-html="ed.pakRoute.timetableLblHtml">&#128339; Fahrplan (PAK):</span>
+        <input id="inp-pak-svc-search" class="ed-input ed-pak-inp-sm" type="text" placeholder="Zug suchen (RE, S4, 06:30…)" autocomplete="off" data-i18n-placeholder="ed.pakRoute.svcSearchPlaceholder" />
+        <select id="sel-pak-service" class="ed-select-sm ed-pak-svcsel" title="Echten Spiel-Zugfahrplan auswählen" data-i18n-title="ed.pakRoute.svcSelectTitle"></select>
+        <button id="btn-pak-apply-svc" class="ed-btn primary sm" type="button" disabled title="Routet diesen Dienst exakt über seine Bahnsteige und legt Haltezeiten, Gleise &amp; Durchfahrten auf die Karte" data-i18n-title="ed.pakRoute.applySvcTitle" data-i18n-html="ed.pakRoute.applySvcHtml">&#128339; Fahrplan drauflegen</button>
+        <span id="ed-pak-svc-meta" class="ed-pak-stats"></span>
+      </div>
+      <div class="ed-pak-rrow">
+        <span class="ed-pak-rlbl" data-i18n="ed.pakRoute.stationQuickLbl">Bf-Schnellwahl:</span>
+        <select id="sel-pak-from" class="ed-select-sm ed-pak-stsel" title="Startbahnhof auswählen" data-i18n-title="ed.pakRoute.fromTitle"></select>
+        <span>&rarr;</span>
+        <select id="sel-pak-to" class="ed-select-sm ed-pak-stsel" title="Zielbahnhof auswählen" data-i18n-title="ed.pakRoute.toTitle"></select>
+        <button id="btn-pak-use-stations" class="ed-btn sm" type="button" data-i18n="ed.pakRoute.useStationsBtn">Aus Bf setzen</button>
+        <span id="ed-pak-wp-count" class="ed-orm-wp-lbl" data-i18n="ed.pakRoute.wpZero">0 Wegpunkte</span>
+        <button id="btn-pak-undo-wp" class="ed-btn sm" type="button" disabled data-i18n-html="ed.pakRoute.undoWpHtml">&#8630; Punkt</button>
+        <button id="btn-pak-route-clear" class="ed-btn sm" type="button" data-i18n="ed.pakRoute.clearBtn">Leeren</button>
+      </div>
+      <div class="ed-pak-rrow">
+        <label class="ed-pak-chk"><input id="chk-pak-both-dirs" type="checkbox" checked /> <span data-i18n="ed.pakRoute.bothDirs">Hin+Rück</span></label>
+        <label class="ed-pak-chk"><input id="chk-pak-shunt" type="checkbox" /> <span data-i18n="ed.pakRoute.shunt">Rangier (Ls)</span></label>
+        <button id="btn-pak-calc" class="ed-btn primary sm" type="button" disabled data-i18n-html="ed.pakRoute.calcHtml">&#9889; Route berechnen (PAK)</button>
+        <button id="btn-pak-enrich" class="ed-btn sm" type="button" disabled title="DS100, VzG-km, BÜ und Brücken aus ORM auf die PAK-Strecke übertragen" data-i18n-title="ed.pakRoute.enrichTitle" data-i18n-html="ed.pakRoute.enrichHtml">&#127760; Mit ORM anreichern</button>
+        <span id="ed-pak-route-stats" class="ed-pak-stats" data-i18n="ed.pakRoute.statsInit">Fahrplan wählen oder Start/Ziel per Bf/Klick aufs PAK-Gleis setzen.</span>
+      </div>
+      <div id="ed-pak-tt-preview" class="ed-pak-tt-preview hidden" aria-label="Buchfahrplan Vorschau" data-i18n-aria="ed.pakRoute.ttPreviewAria"></div>
+      <div class="ed-pak-rrow">
+        <span class="ed-pak-rlbl" data-i18n="ed.pakRoute.saveLbl">Speichern:</span>
+        <select id="sel-pak-save-mode" class="ed-select-sm">
+          <option value="ebula-line" data-i18n="ed.pakRoute.saveModeLine">Fahrbare eBuLa-Linie (Segment + network.json + GPS)</option>
+          <option value="new-segment" data-i18n="ed.pakRoute.saveModeSeg">Nur Segment (segments/*.json)</option>
+          <option value="apply-to-segment" data-i18n="ed.pakRoute.saveModeApply">In bestehendes Segment einpassen</option>
+        </select>
+        <input id="inp-pak-seg-id" class="ed-input ed-pak-inp" type="text" placeholder="seg-dlc-start-ziel" data-i18n-placeholder="ed.pakRoute.segIdPlaceholder" />
+        <select id="sel-pak-target-seg" class="ed-select-sm hidden"></select>
+        <input id="inp-pak-from" class="ed-input ed-pak-inp-sm" type="text" placeholder="Von (Bf)" data-i18n-placeholder="ed.pakRoute.fromPlaceholder" />
+        <input id="inp-pak-to" class="ed-input ed-pak-inp-sm" type="text" placeholder="Nach (Bf)" data-i18n-placeholder="ed.pakRoute.toPlaceholder" />
+        <button id="btn-pak-save" class="ed-btn primary sm" type="button" disabled data-i18n-html="ed.pakRoute.saveBtnHtml">&#10003; Als kalibriertes Segment speichern</button>
+      </div>
+    </div>
+
+    <main id="ed-main" class="ed-main">
+      <section class="ed-table-pane" aria-label="Streckenelemente Liste" data-i18n-aria="ed.table.aria">
+        <div class="ed-table-subbar">
+          <span id="ed-count-info" class="ed-count-info" data-i18n="ed.table.countInit">0 Elemente</span>
+          <div class="ed-table-subact">
+            <button id="btn-ed-seg-reset" class="ed-btn danger sm hidden" type="button" title="Gespeicherte TSW-Kalibrierung (GPS, Anker, Prunes) dieses Segments löschen — manuelle Edits bleiben erhalten" data-i18n-title="ed.table.segResetTitle" data-i18n="ed.table.segResetBtn">TSW-Reset</button>
+            <button id="btn-ed-seg-delete" class="ed-btn danger sm hidden" type="button" title="Segmentdatei, Kalibrierung und zugehörige Linien endgültig löschen (Auto-PAK baut es beim nächsten Start neu)" data-i18n-title="ed.table.segDeleteTitle" data-i18n="ed.table.segDeleteBtn">Segment löschen</button>
+            <button id="btn-ed-jump-live" class="ed-btn sm" type="button" title="Zur aktuellen Live-km-Position in der Liste scrollen" data-i18n-title="ed.table.jumpLiveTitle" data-i18n-html="ed.table.jumpLiveHtml">&#128205; Zu Live-km scrollen</button>
+          </div>
+        </div>
+        <div id="ed-table-scroll" class="ed-table-scroll">
+          <table class="ed-table">
+            <thead>
+              <tr>
+                <th class="col-km" data-i18n="ed.table.colKm">km</th>
+                <th class="col-tag" data-i18n="ed.table.colTag">Typ</th>
+                <th class="col-lbl" data-i18n="ed.table.colLabel">Bezeichnung</th>
+                <th class="col-dir" data-i18n="ed.table.colDir">Richt.</th>
+                <th class="col-vmax" data-i18n="ed.table.colVmax">Vmax</th>
+                <th class="col-det" data-i18n="ed.table.colDetail">Detail / Abschnitt</th>
+                <th class="col-st" data-i18n="ed.table.colStatus">Status</th>
+                <th class="col-act" data-i18n="ed.table.colActions">Aktionen</th>
+              </tr>
+            </thead>
+            <tbody id="ed-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="ed-form-pane" aria-label="Element bearbeiten" data-i18n-aria="ed.form.aria">
+        <div class="ed-form-head">
+          <strong id="ed-form-title" data-i18n="ed.form.titleEdit">Element bearbeiten</strong>
+          <button id="btn-ed-live-pos" class="ed-btn sm" type="button" title="Aktuelle km/Lat/Lon-Position aus TSW übernehmen" data-i18n-title="ed.form.livePosTitle" data-i18n-html="ed.form.livePosHtml">&#128205; Live-Position übernehmen</button>
+        </div>
+
+        <div class="ed-quick-types">
+          <span class="ed-sub-lbl" data-i18n="ed.form.quickType">Schnellwahl Typ:</span>
+          <div id="ed-type-chips" class="ed-type-chips"></div>
+        </div>
+
+        <form id="ed-form" class="ed-form" autocomplete="off">
+          <div class="ed-row-2">
+            <label class="ed-field">
+              <span data-i18n="ed.form.km">Kilometer (km)</span>
+              <input id="f-km" class="ed-input" type="number" step="0.001" required />
+            </label>
+            <label class="ed-field">
+              <span data-i18n="ed.form.dir">Richtung</span>
+              <select id="f-dir" class="ed-input">
+                <option value="" data-i18n="ed.form.dirBoth">Beide / Ungerichtet</option>
+                <option value="asc" data-i18n="ed.form.dirAsc">Hin (asc)</option>
+                <option value="desc" data-i18n="ed.form.dirDesc">Rück (desc)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="ed-row-2">
+            <label class="ed-field">
+              <span data-i18n="ed.form.tag">Tag / Kürzel</span>
+              <input id="f-tag" class="ed-input" type="text" placeholder="z. B. Esig, BÜ, Tun, Br, Inf" data-i18n-placeholder="ed.form.tagPlaceholder" required />
+            </label>
+            <label class="ed-field">
+              <span data-i18n="ed.form.kind">Kategorie (kind)</span>
+              <select id="f-kind" class="ed-input">
+                <option value="marker" data-i18n="ed.form.kindMarker">Marker / Signal / Infrastruktur</option>
+                <option value="station" data-i18n="ed.form.kindStation">Bahnhof / Haltepunkt (station)</option>
+                <option value="speed" data-i18n="ed.form.kindSpeed">Geschwindigkeit (speed)</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="ed-field">
+            <span data-i18n="ed.form.label">Bezeichnung / Name</span>
+            <input id="f-label" class="ed-input" type="text" placeholder="z. B. Esig Kelsterbach, BÜ Waldstraße" data-i18n-placeholder="ed.form.labelPlaceholder" required />
+          </label>
+
+          <label class="ed-field">
+            <span data-i18n="ed.form.detail">Detail / Zusatztext</span>
+            <input id="f-detail" class="ed-input" type="text" placeholder="z. B. Einfahrsignal, Tunnel 1,3 km, Bstg 210 m" data-i18n-placeholder="ed.form.detailPlaceholder" />
+          </label>
+
+          <div class="ed-row-3">
+            <label class="ed-field">
+              <span data-i18n="ed.form.vmax">Vmax (km/h)</span>
+              <input id="f-vmax" class="ed-input" type="number" min="0" max="320" step="5" value="0" />
+            </label>
+            <label class="ed-field">
+              <span data-i18n="ed.form.length">Länge (m)</span>
+              <input id="f-length" class="ed-input" type="number" min="0" step="1" value="0" />
+            </label>
+            <label class="ed-field">
+              <span data-i18n="ed.form.grad">Steigung (‰)</span>
+              <input id="f-grad" class="ed-input" type="number" step="0.1" value="0" />
+            </label>
+          </div>
+
+          <div class="ed-row-2">
+            <label class="ed-field">
+              <span data-i18n="ed.form.ref">Signal-Ref</span>
+              <input id="f-ref" class="ed-input" type="text" placeholder="z. B. 71 A / N2" data-i18n-placeholder="ed.form.refPlaceholder" />
+            </label>
+            <label class="ed-field">
+              <span data-i18n="ed.form.ds100">DS100 (Bf)</span>
+              <input id="f-ds100" class="ed-input" type="text" placeholder="z. B. FF, FMZ" data-i18n-placeholder="ed.form.ds100Placeholder" />
+            </label>
+          </div>
+
+          <div class="ed-row-2">
+            <label class="ed-field">
+              <span data-i18n="ed.form.lat">Breitengrad (Lat)</span>
+              <input id="f-lat" class="ed-input" type="number" step="0.000001" value="0" />
+            </label>
+            <label class="ed-field">
+              <span data-i18n="ed.form.lon">Längengrad (Lon)</span>
+              <input id="f-lon" class="ed-input" type="number" step="0.000001" value="0" />
+            </label>
+          </div>
+
+          <div class="ed-flags">
+            <label><input id="f-hp" type="checkbox" /> <span data-i18n="ed.form.flagHp">Haltepunkt (Hp)</span></label>
+            <label><input id="f-portal" type="checkbox" /> <span data-i18n="ed.form.flagPortal">Tunnelportal</span></label>
+            <label><input id="f-zs3" type="checkbox" /> <span data-i18n="ed.form.flagZs3">Ortsfestes Zs 3</span></label>
+          </div>
+
+          <div id="ed-seg-note" class="ed-seg-note hidden"></div>
+
+          <div class="ed-form-actions">
+            <button id="btn-ed-save" class="ed-btn primary" type="submit" data-i18n-html="ed.form.saveHtml">&#10003; Speichern (Strg+S)</button>
+            <button id="btn-ed-cancel" class="ed-btn" type="button" data-i18n="ed.form.cancel">Abbrechen</button>
+            <button id="btn-ed-find-signal" class="ed-btn sm hidden" type="button" title="Alle Segmente nach diesem Signal/Element durchsuchen" data-i18n-title="ed.form.findSignalTitle" data-i18n-html="ed.form.findSignalHtml">&#128269; In Segmenten suchen</button>
+            <button id="btn-ed-form-del" class="ed-btn danger hidden" type="button" data-i18n="ed.form.delete">Löschen</button>
+            <button id="btn-ed-form-restore" class="ed-btn restore hidden" type="button" data-i18n-html="ed.form.restoreHtml">&#8634; Wiederherstellen</button>
+          </div>
+        </form>
+        <div id="ed-sig-search-box" class="ed-sig-search-box hidden" aria-label="Signal in Segmenten suchen" data-i18n-aria="ed.sigSearch.aria">
+          <div class="ed-sig-search-head">
+            <strong id="ed-sig-search-title" data-i18n="ed.sigSearch.titleInit">Vorkommen in Segmenten</strong>
+            <div class="ed-sig-search-acts">
+              <label class="ed-sig-scope-lbl" title="Auch andere DLCs durchsuchen" data-i18n-title="ed.sigSearch.allDlcsTitle"><input id="chk-ed-sig-all-dlcs" type="checkbox" /> <span data-i18n="ed.sigSearch.allDlcs">Alle DLCs</span></label>
+              <button id="btn-ed-sig-apply-all" class="ed-btn primary sm hidden" type="button" title="Aktuelle Formularwerte (Tag, Bezeichnung, Detail, Vmax, Zs 3, Ref, DS100) auf alle anderen Treffer-Segmente anwenden" data-i18n-title="ed.sigSearch.applyAllTitle" data-i18n="ed.sigSearch.applyAll">Auf alle anwenden</button>
+              <button id="btn-ed-sig-close" class="ed-btn sm" type="button" title="Trefferliste schließen" data-i18n-title="ed.sigSearch.closeTitle">&#10005;</button>
+            </div>
+          </div>
+          <div id="ed-sig-search-list" class="ed-sig-search-list"></div>
+        </div>
+      </aside>
+
+      <aside id="ed-inline-map-pane" class="ed-inline-map-pane hidden" aria-label="Vergleichskarte" data-i18n-aria="ed.map.aria"></aside>
+    </main>
+
+    <section id="ed-calib-view" class="ed-calib-view hidden" aria-label="Messfahrten und Vergleich" data-i18n-aria="ed.calib.aria">
+      <div class="ed-calib-sidebar">
+        <div class="ed-calib-top">
+          <div class="ed-calib-top-info">
+            <strong id="ed-calib-title" data-i18n="ed.calib.title">Messfahrten-Prüfung</strong>
+            <span id="ed-calib-sub" class="ed-calib-sub" data-i18n="ed.calib.subInit">Lade ausstehende Daten…</span>
+          </div>
+          <div class="ed-calib-top-acts">
+            <button id="btn-calib-refresh" class="ed-btn sm" type="button" title="Pending-Liste neu laden" data-i18n-title="ed.calib.refreshTitle" data-i18n-html="ed.calib.refreshHtml">&#8635; Aktualisieren</button>
+            <button id="btn-calib-approve-all" class="ed-btn sm primary" type="button" data-i18n="ed.calib.approveAll">Alle übernehmen</button>
+            <button id="btn-calib-discard-all" class="ed-btn sm danger" type="button" data-i18n="ed.calib.discardAll">Alle verwerfen</button>
+          </div>
+        </div>
+
+        <div id="ed-calib-list" class="ed-calib-list"></div>
+
+        <div id="ed-calib-detail" class="ed-calib-detail hidden">
+          <div class="ed-calib-detail-head">
+            <strong id="ed-calib-sel-title" data-i18n="ed.calib.selTitleInit">Auswahl</strong>
+            <span id="ed-calib-sel-meta" class="ed-calib-sel-meta"></span>
+          </div>
+
+          <div class="ed-calib-cats">
+            <label><input id="chk-cal-tracks" type="checkbox" checked /> <span data-i18n="ed.calib.catTracks">GPS-Gleise</span></label>
+            <label><input id="chk-cal-anchors" type="checkbox" checked /> <span data-i18n="ed.calib.catAnchors">Signal-Anker</span></label>
+            <label><input id="chk-cal-tswonly" type="checkbox" checked /> <span data-i18n="ed.calib.catTswOnly">TSW-Only / Lf 7</span></label>
+            <label><input id="chk-cal-pruned" type="checkbox" checked /> <span data-i18n="ed.calib.catPruned">Geister-Ausbl.</span></label>
+            <label><input id="chk-cal-discovered" type="checkbox" checked /> <span data-i18n="ed.calib.catDiscovered">Entdeckte Seg.</span></label>
+          </div>
+
+          <label class="ed-calib-newtrack" title="Legt eine eigene Gleis-Variante (v2, v3, …) an, statt innerhalb von 9 m mit bestehenden Gleisen zu mergen" data-i18n-title="ed.calib.newTrackTitle">
+            <input id="chk-cal-new-track" type="checkbox" />
+            <div>
+              <strong data-i18n="ed.calib.newTrackStrong">Als neues Gleis (neue Gleis-Variante) anlegen</strong>
+              <span data-i18n="ed.calib.newTrackDesc">Kein Merge mit bestehenden Gleisen · eigene Parallelgleis-Variante erzeugen</span>
+            </div>
+          </label>
+
+          <div class="ed-calib-acts">
+            <button id="btn-cal-approve-seg" class="ed-btn primary sm" type="button" data-i18n-html="ed.calib.approveSegHtml">&#10003; Auswahl übernehmen</button>
+            <button id="btn-cal-cut-toggle" class="ed-btn sm" type="button" title="Spur manuell auf der Karte in Teil A und Teil B schneiden" data-i18n-title="ed.calib.cutToggleTitle" data-i18n-html="ed.calib.cutToggleHtml">&#9986; Schneiden</button>
+            <button id="btn-cal-orm-toggle" class="ed-btn sm" type="button" title="ORM-Fahrweg auf der Karte auswählen und automatisch auf Spiel-GPS einpassen" data-i18n-title="ed.calib.ormToggleTitle" data-i18n-html="ed.calib.ormToggleHtml">&#128740; ORM-Fahrweg</button>
+            <button id="btn-cal-discard-seg" class="ed-btn danger sm" type="button" data-i18n="ed.calib.discardSeg">Verwerfen</button>
+            <button id="btn-cal-reset-seg" class="ed-btn danger sm hidden" type="button" title="Löscht alte TSW-Daten dieses Segments (Manual-Edits bleiben)" data-i18n-title="ed.calib.resetSegTitle" data-i18n="ed.calib.resetSeg">TSW-Alt-Daten zurücksetzen</button>
+          </div>
+
+          <div id="ed-calib-assign-row" class="ed-calib-assign-row hidden">
+            <span data-i18n="ed.calib.assignTarget">Ziel-Segment:</span>
+            <select id="sel-cal-assign-seg" class="ed-select-sm"></select>
+            <button id="btn-cal-assign-seg" class="ed-btn sm primary" type="button" data-i18n="ed.calib.assignBtn">Zuordnen</button>
+          </div>
+
+          <div id="ed-calib-cut-panel" class="ed-calib-cut-panel hidden">
+            <div class="ed-cut-head">
+              <strong data-i18n-html="ed.cut.titleHtml">&#9986; Segment manuell schneiden</strong>
+              <span id="ed-cut-info" class="ed-cut-info" data-i18n="ed.cut.infoInit">Klicke auf die grüne Spur in der Karte</span>
+            </div>
+            <input id="inp-cal-cut-slider" class="ed-cut-slider" type="range" min="20" max="980" value="500" />
+            <div class="ed-cut-preview-row">
+              <span id="ed-cut-prev-a" class="ed-sbadge ok" data-i18n="ed.cut.prevAInit">Teil A: --</span>
+              <span id="ed-cut-prev-b" class="ed-sbadge warn" data-i18n="ed.cut.prevBInit">Teil B: --</span>
+            </div>
+            <div class="ed-cut-targets">
+              <label class="ed-cut-trow">
+                <span style="color:#4ade80;" data-i18n="ed.cut.partALabel">Teil A (Grün)</span>
+                <select id="sel-cal-cut-a" class="ed-select-sm"></select>
+              </label>
+              <label class="ed-cut-trow">
+                <span style="color:#fbbf24;" data-i18n="ed.cut.partBLabel">Teil B (Orange)</span>
+                <select id="sel-cal-cut-b" class="ed-select-sm"></select>
+              </label>
+            </div>
+            <div class="ed-calib-acts">
+              <button id="btn-cal-cut-apply" class="ed-btn primary sm" type="button" data-i18n-html="ed.cut.applyHtml">&#9986; Jetzt schneiden</button>
+              <button id="btn-cal-cut-cancel" class="ed-btn sm" type="button" data-i18n="ed.cut.cancel">Abbrechen</button>
+            </div>
+          </div>
+
+          <div id="ed-calib-orm-panel" class="ed-calib-orm-panel hidden">
+            <div class="ed-cut-head">
+              <strong data-i18n-html="ed.orm.titleHtml">&#128740; ORM-Fahrweg &amp; GPS-Einpassung</strong>
+              <span id="ed-orm-wp-count" class="ed-orm-wp-lbl" data-i18n="ed.orm.wpZero">0 Wegpunkte</span>
+            </div>
+            <div class="ed-calib-acts">
+              <button id="btn-orm-route" class="ed-btn primary sm" type="button" disabled data-i18n="ed.orm.routeBtn">Route holen (ORM)</button>
+              <button id="btn-orm-undo-wp" class="ed-btn sm" type="button" disabled data-i18n-html="ed.orm.undoWpHtml">&#8630; Punkt</button>
+              <button id="btn-orm-clear" class="ed-btn sm" type="button" data-i18n="ed.orm.clearBtn">Leeren</button>
+              <button id="btn-orm-close" class="ed-btn sm" type="button" data-i18n="ed.orm.closeBtn">Schließen</button>
+            </div>
+            <div id="ed-orm-route-stats" class="ed-orm-stats" data-i18n="ed.orm.statsInit">Klicke Start → optionale Via-Punkte → Ziel direkt auf die ORM-Gleise.</div>
+
+            <div class="ed-calib-cats">
+              <label><input id="chk-orm-elastic" type="checkbox" checked /> <span data-i18n="ed.orm.elastic">Elastischer Gleis-Snap</span></label>
+              <label><input id="chk-orm-rot" type="checkbox" checked /> <span data-i18n="ed.orm.rot">Drehung &amp; Skalierung</span></label>
+            </div>
+            <div class="ed-calib-acts">
+              <button id="btn-orm-align" class="ed-btn primary sm" type="button" disabled data-i18n-html="ed.orm.alignHtml">&#9889; Auf Spiel-GPS einpassen</button>
+              <span id="ed-orm-nudge-val" class="ed-calib-sel-meta" data-i18n="ed.orm.nudgeInit">Fein: N 0m · O 0m</span>
+            </div>
+            <div id="ed-orm-align-stats" class="ed-orm-stats hidden"></div>
+            <div class="ed-orm-nudge-grid">
+              <button type="button" class="ed-btn sm" data-nudge="n:5">N +5m</button>
+              <button type="button" class="ed-btn sm" data-nudge="n:1">N +1m</button>
+              <button type="button" class="ed-btn sm" data-nudge="n:-1">S -1m</button>
+              <button type="button" class="ed-btn sm" data-nudge="n:-5">S -5m</button>
+              <button type="button" class="ed-btn sm" data-nudge="e:-5">W -5m</button>
+              <button type="button" class="ed-btn sm" data-nudge="e:-1">W -1m</button>
+              <button type="button" class="ed-btn sm" data-nudge="e:1" data-i18n="ed.orm.nudgeE1">O +1m</button>
+              <button type="button" class="ed-btn sm" data-nudge="e:5" data-i18n="ed.orm.nudgeE5">O +5m</button>
+              <button type="button" class="ed-btn sm" data-nudge="reset">0m</button>
+            </div>
+
+            <div class="ed-cut-targets">
+              <label class="ed-cut-trow">
+                <span data-i18n="ed.orm.saveAs">Speichern als</span>
+                <select id="sel-orm-save-mode" class="ed-select-sm">
+                  <option value="new-segment" data-i18n="ed.orm.saveModeNew">Neues Segment (segments/*.json)</option>
+                  <option value="apply-to-segment" data-i18n="ed.orm.saveModeApply">In bestehendes Segment einpassen</option>
+                </select>
+              </label>
+              <label id="row-orm-new-seg" class="ed-cut-trow">
+                <span data-i18n="ed.orm.segId">Segment-ID</span>
+                <input id="inp-orm-seg-id" class="ed-input" type="text" placeholder="seg-dlc-start-ziel" data-i18n-placeholder="ed.orm.segIdPlaceholder" />
+              </label>
+              <label id="row-orm-exist-seg" class="ed-cut-trow hidden">
+                <span data-i18n="ed.orm.targetSeg">Ziel-Segment</span>
+                <select id="sel-orm-target-seg" class="ed-select-sm"></select>
+              </label>
+              <div class="ed-row-2">
+                <input id="inp-orm-from" class="ed-input" type="text" placeholder="Von (Bahnhof)" data-i18n-placeholder="ed.orm.fromPlaceholder" />
+                <input id="inp-orm-to" class="ed-input" type="text" placeholder="Nach (Bahnhof)" data-i18n-placeholder="ed.orm.toPlaceholder" />
+              </div>
+            </div>
+            <div class="ed-calib-acts">
+              <button id="btn-orm-save" class="ed-btn primary sm" type="button" disabled data-i18n-html="ed.orm.saveBtnHtml">&#10003; Eingepasste ORM-Strecke speichern</button>
+            </div>
+          </div>
+
+          <div id="ed-calib-diff-head" class="ed-calib-diff-head">
+            <span data-i18n="ed.diff.title">Erfasste Details</span>
+            <div id="ed-calib-diff-tabs" class="ed-calib-diff-tabs">
+              <button type="button" class="ed-dtab active" data-df="all" data-i18n="ed.diff.all">Alle</button>
+              <button type="button" class="ed-dtab" data-df="variant" data-i18n="ed.diff.variant">Gleise</button>
+              <button type="button" class="ed-dtab" data-df="anchor" data-i18n="ed.diff.anchor">Anker</button>
+              <button type="button" class="ed-dtab" data-df="tswOnly" data-i18n="ed.diff.tswOnly">TSW/Lf7</button>
+              <button type="button" class="ed-dtab" data-df="pruned" data-i18n="ed.diff.pruned">Geister</button>
+            </div>
+          </div>
+          <div id="ed-calib-diff-list" class="ed-calib-diff-list"></div>
+        </div>
+      </div>
+
+      <div id="ed-calib-map-host" class="ed-calib-map-pane"></div>
+    </section>
+  </div>
+
+  <script src="/i18n.js"></script>
+  <script src="/apps/tsw-ebula/editor/state.js"></script>
+  <script src="/apps/tsw-ebula/editor/api.js"></script>
+  <script src="/apps/tsw-ebula/editor/map.js"></script>
+  <script src="/apps/tsw-ebula/editor/table.js"></script>
+  <script src="/apps/tsw-ebula/editor/calib.js"></script>
+  <script src="/apps/tsw-ebula/editor/pak.js"></script>
+  <script src="/apps/tsw-ebula/editor/main.js"></script>
+</body>
+</html>

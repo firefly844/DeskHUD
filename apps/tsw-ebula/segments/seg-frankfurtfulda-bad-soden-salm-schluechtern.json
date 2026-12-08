@@ -1,0 +1,188 @@
+{
+    "segmentId":  "seg-frankfurtfulda-bad-soden-salm-schluechtern",
+    "fromNode":  "Bad Soden-Salmünster",
+    "toNode":  "Schlüchtern",
+    "lengthKm":  13,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.28042,
+                        "lon":  9.36986,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Bad Soden-Salmünster",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.28042,
+                        "ormLon":  9.36986,
+                        "stationType":  "Bf",
+                        "ds100":  "FBSS",
+                        "bfNegM":  550,
+                        "bfPosM":  627,
+                        "platformLenM":  315,
+                        "sidingLenM":  900
+                    },
+                    {
+                        "km":  0.3,
+                        "lat":  50.28292,
+                        "lon":  9.3734,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Bad Soden-Salmünster",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  50.28292,
+                        "ormLon":  9.3734,
+                        "ref":  "N 801–N 814"
+                    },
+                    {
+                        "km":  6.6,
+                        "lat":  50.30752,
+                        "lon":  9.45586,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Steinau (Straße)",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.30752,
+                        "ormLon":  9.45586,
+                        "stationType":  "Bf",
+                        "ds100":  "FSA",
+                        "bfNegM":  719,
+                        "bfPosM":  653,
+                        "platformLenM":  330,
+                        "sidingLenM":  870,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  10.1,
+                        "lat":  50.32946,
+                        "lon":  9.48672,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 224",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  50.32946,
+                        "ormLon":  9.48672,
+                        "ref":  "224"
+                    },
+                    {
+                        "km":  10.5,
+                        "lat":  50.33159,
+                        "lon":  9.4909,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig 225",
+                        "detail":  "Ausfahrsignal",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  50.33159,
+                        "ormLon":  9.4909,
+                        "ref":  "225"
+                    },
+                    {
+                        "km":  11.6,
+                        "lat":  50.33834,
+                        "lon":  9.50141,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Schlüchtern",
+                        "detail":  "Einfahrsignal (A 228/A 229)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  50.33834,
+                        "ormLon":  9.50141,
+                        "ref":  "A 228/A 229"
+                    },
+                    {
+                        "km":  12.1,
+                        "lat":  50.34017,
+                        "lon":  9.50737,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Schlüchtern",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  50.34017,
+                        "ormLon":  9.50737,
+                        "ref":  "P 201–P 205"
+                    },
+                    {
+                        "km":  12.8,
+                        "lat":  50.34546,
+                        "lon":  9.51387,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Schlüchtern",
+                        "detail":  "Zwischensignal (R 202/R 251)",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  50.34546,
+                        "ormLon":  9.51387,
+                        "ref":  "R 202/R 251"
+                    },
+                    {
+                        "km":  13,
+                        "lat":  50.34572,
+                        "lon":  9.51636,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Schlüchtern",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.34572,
+                        "ormLon":  9.51636,
+                        "stationType":  "Bf",
+                        "ds100":  "FSUE",
+                        "bfNegM":  779,
+                        "bfPosM":  1142,
+                        "platformLenM":  310,
+                        "sidingLenM":  900,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  13,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  61.199
+                                            },
+                                            {
+                                                "t":  1.11,
+                                                "v":  62.6
+                                            },
+                                            {
+                                                "t":  7.43,
+                                                "v":  69
+                                            },
+                                            {
+                                                "t":  9.27,
+                                                "v":  71
+                                            },
+                                            {
+                                                "t":  10.12,
+                                                "v":  72
+                                            },
+                                            {
+                                                "t":  13,
+                                                "v":  75.15
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

@@ -1,0 +1,58 @@
+{
+    "segmentId":  "seg-riviera-totnes-ivybridge",
+    "fromNode":  "Totnes",
+    "toNode":  "Ivybridge",
+    "lengthKm":  16.6,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.4356,
+                        "lon":  -3.6886,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Totnes",
+                        "detail":  "Mainline",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.4356,
+                        "ormLon":  -3.6886,
+                        "platformLenM":  220
+                    },
+                    {
+                        "km":  16.6,
+                        "lat":  50.3935,
+                        "lon":  -3.9051,
+                        "vmax":  110,
+                        "kind":  "station",
+                        "label":  "Ivybridge",
+                        "detail":  "Mainline",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  50.3935,
+                        "ormLon":  -3.9051,
+                        "platformLenM":  150,
+                        "isHp":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  16.6,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  43.8
+                                            },
+                                            {
+                                                "t":  16.6,
+                                                "v":  60.4
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

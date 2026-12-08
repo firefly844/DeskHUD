@@ -1,0 +1,197 @@
+{
+    "segmentId":  "seg-duisburgbochum-duisburg-hbf-muelheim-hbf",
+    "fromNode":  "Duisburg Hbf",
+    "toNode":  "Mülheim (Ruhr) Hbf",
+    "lengthKm":  8.6,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.44319,
+                        "lon":  6.77973,
+                        "vmax":  100,
+                        "kind":  "station",
+                        "label":  "Duisburg Hbf",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.44319,
+                        "ormLon":  6.77973,
+                        "ds100":  "EDG",
+                        "bfNegM":  550,
+                        "bfPosM":  706,
+                        "platformLenM":  420,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  0.8,
+                        "lat":  51.44494,
+                        "lon":  6.79012,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Duisburg Hbf",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.44494,
+                        "ormLon":  6.79012
+                    },
+                    {
+                        "km":  1.3,
+                        "lat":  51.445,
+                        "lon":  6.79837,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 35",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.445,
+                        "ormLon":  6.79837,
+                        "ref":  "32 115/35/37 402"
+                    },
+                    {
+                        "km":  1.4,
+                        "lat":  51.4475,
+                        "lon":  6.79765,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Duisburg Sigle",
+                        "detail":  "Abzweigstelle",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  51.4475,
+                        "ormLon":  6.79765
+                    },
+                    {
+                        "km":  2,
+                        "lat":  51.44643,
+                        "lon":  6.8068,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 37505",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.44643,
+                        "ormLon":  6.8068,
+                        "ref":  "32 104–37505"
+                    },
+                    {
+                        "km":  2.6,
+                        "lat":  51.44886,
+                        "lon":  6.81348,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Duisburg-Kaiserberg",
+                        "detail":  "Abzweigstelle · VzG 2158",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  51.44886,
+                        "ormLon":  6.81348
+                    },
+                    {
+                        "km":  2.9,
+                        "lat":  51.44844,
+                        "lon":  6.81451,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 32113",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.44844,
+                        "ormLon":  6.81451
+                    },
+                    {
+                        "km":  5.5,
+                        "lat":  51.45519,
+                        "lon":  6.85113,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Mülheim (Ruhr)-Styrum",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.45519,
+                        "ormLon":  6.85113,
+                        "stationType":  "Bf",
+                        "ds100":  "EMRY",
+                        "bfNegM":  674,
+                        "bfPosM":  1063,
+                        "sidingLenM":  750
+                    },
+                    {
+                        "km":  7.4,
+                        "lat":  51.44399,
+                        "lon":  6.87156,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Mülheim (Ruhr) Hbf",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.44399,
+                        "ormLon":  6.87156,
+                        "ref":  "38 F–38 GG"
+                    },
+                    {
+                        "km":  8.6,
+                        "lat":  51.43691,
+                        "lon":  6.88446,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Mülheim (Ruhr) Hbf",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.43691,
+                        "ormLon":  6.88446,
+                        "ds100":  "EMLR",
+                        "bfNegM":  651,
+                        "bfPosM":  859,
+                        "platformLenM":  370,
+                        "sidingLenM":  750
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0.53,
+                            "tMax":  4.76,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0.53,
+                                                "v":  5
+                                            },
+                                            {
+                                                "t":  3.42,
+                                                "v":  2.2
+                                            },
+                                            {
+                                                "t":  4.76,
+                                                "v":  1
+                                            }
+                                        ]
+                        },
+                        {
+                            "tMin":  6.85,
+                            "tMax":  8.6,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  6.85,
+                                                "v":  117.2
+                                            },
+                                            {
+                                                "t":  8.6,
+                                                "v":  119.761
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

@@ -1,0 +1,104 @@
+{
+    "segmentId":  "seg-wuppertal-wuppertal-hbf-wuppertal-barm",
+    "fromNode":  "Wuppertal Hbf",
+    "toNode":  "Wuppertal-Barmen",
+    "lengthKm":  3.5,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.26462,
+                        "lon":  7.1525,
+                        "vmax":  90,
+                        "kind":  "station",
+                        "label":  "Wuppertal Hbf",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.26462,
+                        "ormLon":  7.1525,
+                        "ds100":  "KW",
+                        "bfNegM":  957,
+                        "bfPosM":  793,
+                        "platformLenM":  350
+                    },
+                    {
+                        "km":  0.7,
+                        "lat":  51.26648,
+                        "lon":  7.16187,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Wuppertal Hbf",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.26648,
+                        "ormLon":  7.16187
+                    },
+                    {
+                        "km":  1.2,
+                        "lat":  51.26806,
+                        "lon":  7.17165,
+                        "vmax":  120,
+                        "kind":  "speed",
+                        "label":  "Vmax 130 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.26806,
+                        "ormLon":  7.17165
+                    },
+                    {
+                        "km":  1.6,
+                        "lat":  51.26888,
+                        "lon":  7.17392,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Wuppertal-Unterbarmen",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.26888,
+                        "ormLon":  7.17392,
+                        "stationType":  "Bf",
+                        "ds100":  "KWU",
+                        "bfNegM":  748,
+                        "bfPosM":  569
+                    },
+                    {
+                        "km":  3.5,
+                        "lat":  51.27677,
+                        "lon":  7.19872,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Wuppertal-Barmen",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.27677,
+                        "ormLon":  7.19872,
+                        "stationType":  "Hp",
+                        "ds100":  "KWBA"
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  1.5,
+                            "tMax":  3.5,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  1.5,
+                                                "v":  117.6
+                                            },
+                                            {
+                                                "t":  3.5,
+                                                "v":  119.533
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

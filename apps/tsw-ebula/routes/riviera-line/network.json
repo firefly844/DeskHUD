@@ -1,0 +1,197 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "riviera",
+    "serviceKey":  "riviera",
+    "group":  "UK",
+    "folder":  "riviera-line",
+    "folderLabel":  "Riviera Line: Exeter – Plymouth \u0026 Paignton",
+    "nodes":  [
+                  {
+                      "id":  "exeter-st-thomas",
+                      "label":  "Exeter St. Thomas",
+                      "lat":  50.69491,
+                      "lon":  -3.55299,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "ivybridge",
+                      "label":  "Ivybridge",
+                      "lat":  50.3935,
+                      "lon":  -3.9051,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "marsh-barton",
+                      "label":  "Marsh Barton",
+                      "lat":  50.68255,
+                      "lon":  -3.5358,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "totnes",
+                      "label":  "Totnes",
+                      "lat":  50.4356,
+                      "lon":  -3.6886,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "starcross",
+                      "label":  "Starcross",
+                      "lat":  50.60511,
+                      "lon":  -3.46081,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "dawlish",
+                      "label":  "Dawlish",
+                      "lat":  50.55877,
+                      "lon":  -3.47727,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "dawlish-warren",
+                      "label":  "Dawlish Warren",
+                      "lat":  50.57674,
+                      "lon":  -3.45702,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "teignmouth",
+                      "label":  "Teignmouth",
+                      "lat":  50.52585,
+                      "lon":  -3.50898,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "paignton",
+                      "label":  "Paignton",
+                      "lat":  50.41185,
+                      "lon":  -3.58305,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "plymouth",
+                      "label":  "Plymouth",
+                      "lat":  50.3778,
+                      "lon":  -4.1431,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "exeter-st-davids",
+                      "label":  "Exeter St Davids",
+                      "lat":  50.7296,
+                      "lon":  -3.5435,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "newton-abbot",
+                      "label":  "Newton Abbot",
+                      "lat":  50.50779,
+                      "lon":  -3.61668,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-riviera-exeter-st-thom-starcross",
+                     "seg-riviera-starcross-dawlish-warren",
+                     "seg-riviera-dawlish-warren-dawlish",
+                     "seg-riviera-dawlish-teignmouth",
+                     "seg-riviera-teignmouth-newton-abbot",
+                     "seg-riviera-newton-abbot-paignton",
+                     "seg-riviera-exeter-st-davi-marsh-barton",
+                     "seg-riviera-marsh-barton-starcross",
+                     "seg-riviera-newton-abbot-totnes",
+                     "seg-riviera-totnes-ivybridge",
+                     "seg-riviera-ivybridge-plymouth"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-riviera",
+                      "serviceKey":  "riviera",
+                      "group":  "UK",
+                      "folderLabel":  "Riviera Line: Exeter – Plymouth \u0026 Paignton",
+                      "name":  "Torbay Branch: Exeter – Newton Abbot – Torquay – Paignton",
+                      "route":  "Exeter St. Thomas – Paignton",
+                      "trainNumber":  "UK",
+                      "br":  "AWS / TPWS",
+                      "vmax":  120,
+                      "serviceCount":  178,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-riviera-exeter-st-thom-starcross",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-riviera-starcross-dawlish-warren",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-riviera-dawlish-warren-dawlish",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-riviera-dawlish-teignmouth",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-riviera-teignmouth-newton-abbot",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-riviera-newton-abbot-paignton",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "tsw-riviera-plymouth",
+                      "serviceKey":  "rivieraline",
+                      "group":  "UK",
+                      "folderLabel":  "Riviera Line: Exeter – Plymouth \u0026 Paignton",
+                      "name":  "Mainline: Exeter St Davids – Newton Abbot – Totnes – Plymouth",
+                      "route":  "Exeter St Davids – Plymouth",
+                      "trainNumber":  "GWR",
+                      "br":  "AWS / TPWS",
+                      "vmax":  160,
+                      "serviceCount":  340,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-riviera-exeter-st-davi-marsh-barton",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-riviera-marsh-barton-starcross",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-riviera-starcross-dawlish-warren",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-riviera-dawlish-warren-dawlish",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-riviera-dawlish-teignmouth",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-riviera-teignmouth-newton-abbot",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-riviera-newton-abbot-totnes",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-riviera-totnes-ivybridge",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-riviera-ivybridge-plymouth",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

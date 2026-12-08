@@ -1,0 +1,122 @@
+{
+    "segmentId":  "seg-londonfaversham-gillingham-gravesend",
+    "fromNode":  "Gillingham",
+    "toNode":  "Gravesend",
+    "lengthKm":  15.9,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.37841,
+                        "lon":  0.5535,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Gillingham",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.37841,
+                        "ormLon":  0.5535
+                    },
+                    {
+                        "km":  2,
+                        "lat":  51.37023,
+                        "lon":  0.52558,
+                        "vmax":  50,
+                        "kind":  "speed",
+                        "label":  "Vmax 50 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.37023,
+                        "ormLon":  0.52558
+                    },
+                    {
+                        "km":  2.4,
+                        "lat":  51.37256,
+                        "lon":  0.52032,
+                        "vmax":  50,
+                        "kind":  "station",
+                        "label":  "Chatham",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.37256,
+                        "ormLon":  0.52032
+                    },
+                    {
+                        "km":  3.7,
+                        "lat":  51.38104,
+                        "lon":  0.50774,
+                        "vmax":  50,
+                        "kind":  "station",
+                        "label":  "Rochester",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.38104,
+                        "ormLon":  0.50774
+                    },
+                    {
+                        "km":  4.4,
+                        "lat":  51.38689,
+                        "lon":  0.49737,
+                        "vmax":  115,
+                        "kind":  "speed",
+                        "label":  "Vmax 115 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.38689,
+                        "ormLon":  0.49737
+                    },
+                    {
+                        "km":  4.7,
+                        "lat":  51.38917,
+                        "lon":  0.50105,
+                        "vmax":  115,
+                        "kind":  "station",
+                        "label":  "Strood",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.38917,
+                        "ormLon":  0.50105
+                    },
+                    {
+                        "km":  8.8,
+                        "lat":  51.41965,
+                        "lon":  0.46897,
+                        "vmax":  115,
+                        "kind":  "station",
+                        "label":  "Higham",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.41965,
+                        "ormLon":  0.46897
+                    },
+                    {
+                        "km":  15.9,
+                        "lat":  51.43671,
+                        "lon":  0.37007,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Gravesend",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.43671,
+                        "ormLon":  0.37007
+                    }
+                ],
+    "vzgSegments":  [
+
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  15.9,
+                          "system":  "ETCS"
+                      }
+                  ]
+}

@@ -1,0 +1,248 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "mannheimkaiserslautern",
+    "serviceKey":  "mannheimkaiserslautern",
+    "group":  "MKN",
+    "folder":  "mannheim-kaiserslautern",
+    "folderLabel":  "Ludwigsbahn: Mannheim – Kaiserslautern",
+    "nodes":  [
+                  {
+                      "id":  "boehl-iggelheim",
+                      "label":  "Böhl-Iggelheim",
+                      "lat":  49.379943,
+                      "lon":  8.305324,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "neustadt-a-d-w-boebig",
+                      "label":  "Neustadt A.D.W.-Böbig",
+                      "lat":  49.353039,
+                      "lon":  8.156549,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "ludwigshafen-rheingoenhe",
+                      "label":  "Ludwigshafen-Rheingönheim",
+                      "lat":  49.447619,
+                      "lon":  8.409584,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "lambrecht",
+                      "label":  "Lambrecht (Pfalz)",
+                      "lat":  49.373241,
+                      "lon":  8.072917,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "hassloch",
+                      "label":  "Haßloch (Pfalz)",
+                      "lat":  49.371909,
+                      "lon":  8.252703,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "weidenthal",
+                      "label":  "Weidenthal",
+                      "lat":  49.417904,
+                      "lon":  7.993129,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "ludwigshafen-hbf",
+                      "label":  "Ludwigshafen (Rhein) Hbf",
+                      "lat":  49.476567,
+                      "lon":  8.431776,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "neidenfels",
+                      "label":  "Neidenfels",
+                      "lat":  49.385736,
+                      "lon":  8.045257,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "mannheim-hbf",
+                      "label":  "Mannheim Hbf",
+                      "lat":  49.478773,
+                      "lon":  8.468781,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "frankenstein",
+                      "label":  "Frankenstein (Pfalz)",
+                      "lat":  49.438994,
+                      "lon":  7.968783,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "kaiserslautern-hbf",
+                      "label":  "Kaiserslautern Hbf",
+                      "lat":  49.446713,
+                      "lon":  7.750605,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "hochspeyer",
+                      "label":  "Hochspeyer",
+                      "lat":  49.443875,
+                      "lon":  7.902419,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "limburgerhof",
+                      "label":  "Limburgerhof",
+                      "lat":  49.423916,
+                      "lon":  8.390217,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-mannheimkaisersl-mannheim-hbf-ludwigshafen-h",
+                     "seg-mannheimkaisersl-ludwigshafen-h-ludwigshafen-r",
+                     "seg-mannheimkaisersl-ludwigshafen-r-limburgerhof",
+                     "seg-mannheimkaisersl-limburgerhof-boehl-iggelhei",
+                     "seg-mannheimkaisersl-boehl-iggelhei-hassloch",
+                     "seg-mannheimkaisersl-hassloch-neustadt-a-d-w",
+                     "seg-mannheimkaisersl-neustadt-a-d-w-lambrecht",
+                     "seg-mannheimkaisersl-lambrecht-neidenfels",
+                     "seg-mannheimkaisersl-neidenfels-weidenthal",
+                     "seg-mannheimkaisersl-weidenthal-frankenstein",
+                     "seg-mannheimkaisersl-frankenstein-hochspeyer",
+                     "seg-mannheimkaisersl-hochspeyer-kaiserslautern",
+                     "seg-mannheimkaisersl-mannheim-hbf-ludwigshafen-h-2",
+                     "seg-mannheimkaisersl-limburgerhof-boehl-iggelhei-2"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-mannheimkaiserslautern",
+                      "serviceKey":  "mannheimkaiserslautern",
+                      "group":  "MKN",
+                      "folderLabel":  "Ludwigsbahn: Mannheim – Kaiserslautern",
+                      "name":  "Hauptstrecke (S1 / S2 / RB): Mannheim Hbf – Schifferstadt – Neustadt – Kaiserslautern Hbf",
+                      "route":  "Mannheim Hbf – Kaiserslautern Hbf",
+                      "trainNumber":  "MKN",
+                      "br":  "PZB",
+                      "vmax":  160,
+                      "serviceCount":  261,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-mannheim-hbf-ludwigshafen-h",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-ludwigshafen-h-ludwigshafen-r",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-ludwigshafen-r-limburgerhof",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-limburgerhof-boehl-iggelhei",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-boehl-iggelhei-hassloch",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-hassloch-neustadt-a-d-w",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-neustadt-a-d-w-lambrecht",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-lambrecht-neidenfels",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-neidenfels-weidenthal",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-weidenthal-frankenstein",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-frankenstein-hochspeyer",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-hochspeyer-kaiserslautern",
+                                           "dir":  "asc"
+                                       }
+                                   ],
+                      "era":  "historical",
+                      "year":  2014
+                  },
+                  {
+                      "id":  "tsw-mannheimkaiserslautern-umfahrung",
+                      "serviceKey":  "mannheimkaiserslautern",
+                      "group":  "MKN",
+                      "folderLabel":  "Ludwigsbahn: Mannheim – Kaiserslautern",
+                      "name":  "Fernbahn / ICE / Güter (Umfahrung Schifferstadt): Mannheim Hbf – Neustadt – Kaiserslautern Hbf",
+                      "route":  "Mannheim Hbf – Umfahrung Schifferstadt – Kaiserslautern Hbf",
+                      "trainNumber":  "ICE",
+                      "br":  "PZB",
+                      "vmax":  160,
+                      "serviceCount":  120,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-mannheim-hbf-ludwigshafen-h-2",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-ludwigshafen-h-ludwigshafen-r",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-ludwigshafen-r-limburgerhof",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-limburgerhof-boehl-iggelhei-2",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-boehl-iggelhei-hassloch",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-hassloch-neustadt-a-d-w",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-neustadt-a-d-w-lambrecht",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-lambrecht-neidenfels",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-neidenfels-weidenthal",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-weidenthal-frankenstein",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-frankenstein-hochspeyer",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-mannheimkaisersl-hochspeyer-kaiserslautern",
+                                           "dir":  "asc"
+                                       }
+                                   ],
+                      "era":  "historical",
+                      "year":  2014
+                  }
+              ],
+    "era":  "historical"
+}

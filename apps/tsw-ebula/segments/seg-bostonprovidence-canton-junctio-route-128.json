@@ -1,0 +1,55 @@
+{
+    "segmentId":  "seg-bostonprovidence-canton-junctio-route-128",
+    "fromNode":  "Canton Junction",
+    "toNode":  "Route 128",
+    "lengthKm":  5.3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  42.16483,
+                        "lon":  -71.16041,
+                        "vmax":  210,
+                        "kind":  "station",
+                        "label":  "Canton Junction",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.16483,
+                        "ormLon":  -71.16041
+                    },
+                    {
+                        "km":  5.3,
+                        "lat":  42.21199,
+                        "lon":  -71.15214,
+                        "vmax":  210,
+                        "kind":  "station",
+                        "label":  "Route 128",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.21199,
+                        "ormLon":  -71.15214
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  5.3,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  34.7
+                                            },
+                                            {
+                                                "t":  5.3,
+                                                "v":  40
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

@@ -1,0 +1,189 @@
+{
+    "segmentId":  "seg-londonfaversham-gravesend-dartford",
+    "fromNode":  "Gravesend",
+    "toNode":  "Dartford",
+    "lengthKm":  10.4,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.43671,
+                        "lon":  0.37007,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Gravesend",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.43671,
+                        "ormLon":  0.37007
+                    },
+                    {
+                        "km":  0.4,
+                        "lat":  51.43492,
+                        "lon":  0.36074,
+                        "vmax":  115,
+                        "kind":  "speed",
+                        "label":  "Vmax 115 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.43492,
+                        "ormLon":  0.36074
+                    },
+                    {
+                        "km":  1.9,
+                        "lat":  51.43864,
+                        "lon":  0.33887,
+                        "vmax":  30,
+                        "kind":  "speed",
+                        "label":  "Vmax 30 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.43864,
+                        "ormLon":  0.33887
+                    },
+                    {
+                        "km":  2.6,
+                        "lat":  51.43843,
+                        "lon":  0.3328,
+                        "vmax":  115,
+                        "kind":  "speed",
+                        "label":  "Vmax 115 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.43843,
+                        "ormLon":  0.3328
+                    },
+                    {
+                        "km":  3,
+                        "lat":  51.44194,
+                        "lon":  0.32797,
+                        "vmax":  130,
+                        "kind":  "station",
+                        "label":  "Northfleet",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.44194,
+                        "ormLon":  0.32797
+                    },
+                    {
+                        "km":  3.2,
+                        "lat":  51.44189,
+                        "lon":  0.32234,
+                        "vmax":  170,
+                        "kind":  "speed",
+                        "label":  "Vmax 170 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.44189,
+                        "ormLon":  0.32234
+                    },
+                    {
+                        "km":  3.9,
+                        "lat":  51.44552,
+                        "lon":  0.31636,
+                        "vmax":  170,
+                        "kind":  "station",
+                        "label":  "Swanscombe",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.44552,
+                        "ormLon":  0.31636
+                    },
+                    {
+                        "km":  4.3,
+                        "lat":  51.44658,
+                        "lon":  0.30595,
+                        "vmax":  115,
+                        "kind":  "speed",
+                        "label":  "Vmax 115 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.44658,
+                        "ormLon":  0.30595
+                    },
+                    {
+                        "km":  6.1,
+                        "lat":  51.44773,
+                        "lon":  0.28432,
+                        "vmax":  115,
+                        "kind":  "station",
+                        "label":  "Greenhithe for Bluewater",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.44773,
+                        "ormLon":  0.28432
+                    },
+                    {
+                        "km":  7.3,
+                        "lat":  51.44916,
+                        "lon":  0.26778,
+                        "vmax":  115,
+                        "kind":  "station",
+                        "label":  "Stone Crossing",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.44916,
+                        "ormLon":  0.26778
+                    },
+                    {
+                        "km":  9.2,
+                        "lat":  51.44923,
+                        "lon":  0.24495,
+                        "vmax":  80,
+                        "kind":  "speed",
+                        "label":  "Vmax 80 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.44923,
+                        "ormLon":  0.24495
+                    },
+                    {
+                        "km":  10.4,
+                        "lat":  51.44609,
+                        "lon":  0.22387,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Dartford",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.44609,
+                        "ormLon":  0.22387
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  10.4,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  15.9
+                                            },
+                                            {
+                                                "t":  10.4,
+                                                "v":  26.3
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  10.4,
+                          "system":  "ETCS"
+                      }
+                  ]
+}

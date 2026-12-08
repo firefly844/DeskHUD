@@ -1,0 +1,167 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "salzburgrosenheim",
+    "serviceKey":  "salzburgrosenheim",
+    "group":  "SRM",
+    "folder":  "salzburgrosenheim",
+    "folderLabel":  "Bahnstrecke Salzburg - Rosenheim",
+    "nodes":  [
+                  {
+                      "id":  "bernau-chiemsee",
+                      "label":  "Bernau Chiemsee",
+                      "lat":  47.816258,
+                      "lon":  12.381394,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "bergen",
+                      "label":  "Bergen (Oberbay)",
+                      "lat":  47.825539,
+                      "lon":  12.594921,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "salzburg-hbf",
+                      "label":  "Salzburg Hbf",
+                      "lat":  47.812923,
+                      "lon":  13.045661,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "teisendorf",
+                      "label":  "Teisendorf",
+                      "lat":  47.904783,
+                      "lon":  12.301889,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "rosenheim",
+                      "label":  "Rosenheim",
+                      "lat":  47.849986,
+                      "lon":  12.119256,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "bad-endorf",
+                      "label":  "Bad Endorf",
+                      "lat":  47.904926,
+                      "lon":  12.301688,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Freilassing-Central",
+                      "label":  "Freilassing Central",
+                      "lat":  47.81495,
+                      "lon":  13.01203,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Freilassing",
+                      "label":  "Freilassing",
+                      "lat":  47.83673,
+                      "lon":  12.97842,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Hufschlag",
+                      "label":  "Hufschlag",
+                      "lat":  47.87555,
+                      "lon":  12.66484,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Traunstein",
+                      "label":  "Traunstein",
+                      "lat":  47.87029,
+                      "lon":  12.63905,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Prien-a-Chiemsee",
+                      "label":  "Prien a Chiemsee",
+                      "lat":  47.90558,
+                      "lon":  12.30074,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Prien-Chiemsee",
+                      "label":  "Prien Chiemsee",
+                      "lat":  47.85359,
+                      "lon":  12.34772,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Uebersee",
+                      "label":  "Uebersee",
+                      "lat":  47.82225,
+                      "lon":  12.48518,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Rosenheim-to-Salzburg",
+                      "label":  "Rosenheim to Salzburg",
+                      "lat":  47.84532,
+                      "lon":  12.13476,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Salzburg-Liefering",
+                      "label":  "Salzburg Liefering",
+                      "lat":  47.82414,
+                      "lon":  13.00058,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Ubersee",
+                      "label":  "Ubersee",
+                      "lat":  47.82212,
+                      "lon":  12.48518,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-salzburgrosenhei-rosenheim-bad-endorf",
+                     "seg-salzburgrosenhei-bad-endorf-bernau-chiemse",
+                     "seg-salzburgrosenhei-bernau-chiemse-bergen",
+                     "seg-salzburgrosenhei-bergen-teisendorf",
+                     "seg-salzburgrosenhei-teisendorf-salzburg-hbf"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-salzburgrosenheim",
+                      "serviceKey":  "salzburgrosenheim",
+                      "group":  "SRM",
+                      "folderLabel":  "Bahnstrecke Salzburg - Rosenheim",
+                      "name":  "Bahnstrecke Salzburg - Rosenheim",
+                      "route":  "Rosenheim – Salzburg Hbf",
+                      "trainNumber":  "SRM",
+                      "br":  "PZB",
+                      "vmax":  140,
+                      "serviceCount":  178,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-salzburgrosenhei-rosenheim-bad-endorf",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-salzburgrosenhei-bad-endorf-bernau-chiemse",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-salzburgrosenhei-bernau-chiemse-bergen",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-salzburgrosenhei-bergen-teisendorf",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-salzburgrosenhei-teisendorf-salzburg-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ],
+                      "era":  "historical",
+                      "year":  2013
+                  }
+              ]
+}

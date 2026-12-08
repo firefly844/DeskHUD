@@ -1,0 +1,172 @@
+{
+    "segmentId":  "seg-eustonmiltonkeyn-south-kenton-watford-high-s",
+    "fromNode":  "South Kenton",
+    "toNode":  "Watford High Street",
+    "lengthKm":  11.4,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.58221,
+                        "lon":  -0.29591,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "South Kenton",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.58221,
+                        "ormLon":  -0.29591
+                    },
+                    {
+                        "km":  1.4,
+                        "lat":  51.59366,
+                        "lon":  -0.3029,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Kenton",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.59366,
+                        "ormLon":  -0.3029
+                    },
+                    {
+                        "km":  3.1,
+                        "lat":  51.60517,
+                        "lon":  -0.3201,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Harrow \u0026 Wealdstone",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.60517,
+                        "ormLon":  -0.3201
+                    },
+                    {
+                        "km":  5,
+                        "lat":  51.61631,
+                        "lon":  -0.34176,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Headstone Lane",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.61631,
+                        "ormLon":  -0.34176
+                    },
+                    {
+                        "km":  5.3,
+                        "lat":  51.61692,
+                        "lon":  -0.34295,
+                        "vmax":  70,
+                        "kind":  "speed",
+                        "label":  "Vmax 70 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.61692,
+                        "ormLon":  -0.34295
+                    },
+                    {
+                        "km":  5.8,
+                        "lat":  51.62125,
+                        "lon":  -0.34978,
+                        "vmax":  200,
+                        "kind":  "speed",
+                        "label":  "Vmax 175 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.62125,
+                        "ormLon":  -0.34978
+                    },
+                    {
+                        "km":  6.1,
+                        "lat":  51.62361,
+                        "lon":  -0.35317,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Hatch End",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.62361,
+                        "ormLon":  -0.35317
+                    },
+                    {
+                        "km":  8.4,
+                        "lat":  51.64191,
+                        "lon":  -0.36854,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Carpenders Park",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.64191,
+                        "ormLon":  -0.36854
+                    },
+                    {
+                        "km":  10.4,
+                        "lat":  51.6598,
+                        "lon":  -0.36715,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Bushey",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.6598,
+                        "ormLon":  -0.36715
+                    },
+                    {
+                        "km":  11.1,
+                        "lat":  51.66266,
+                        "lon":  -0.37466,
+                        "vmax":  55,
+                        "kind":  "speed",
+                        "label":  "Vmax 55 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  51.66266,
+                        "ormLon":  -0.37466
+                    },
+                    {
+                        "km":  11.4,
+                        "lat":  51.66725,
+                        "lon":  -0.3739,
+                        "vmax":  55,
+                        "kind":  "station",
+                        "label":  "Watford High Street",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.66725,
+                        "ormLon":  -0.3739
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  11.4,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  10.9
+                                            },
+                                            {
+                                                "t":  11.4,
+                                                "v":  22.3
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

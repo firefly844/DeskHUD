@@ -1,0 +1,318 @@
+{
+    "segmentId":  "seg-bahnstrecke-leip-leipzig-hbf-altenbach",
+    "fromNode":  "Leipzig Hbf",
+    "toNode":  "Altenbach",
+    "lengthKm":  17.4,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  51.3455,
+                        "lon":  12.3821,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Leipzig Hbf",
+                        "detail":  "Bf · VzG 6363 Start",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.3455,
+                        "ormLon":  12.3821,
+                        "stationType":  "Bf",
+                        "ds100":  "LL",
+                        "bfNegM":  1309,
+                        "bfPosM":  974,
+                        "platformLenM":  415,
+                        "sidingLenM":  630,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  0.2,
+                        "lat":  51.34627,
+                        "lon":  12.38466,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Leipzig Hbf",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  51.34627,
+                        "ormLon":  12.38466,
+                        "ref":  "50Q23–86Q102"
+                    },
+                    {
+                        "km":  1,
+                        "lat":  51.3472,
+                        "lon":  12.398,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Leipzig Hbf",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.3472,
+                        "ormLon":  12.398
+                    },
+                    {
+                        "km":  1.7,
+                        "lat":  51.3488,
+                        "lon":  12.41171,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Leipzig Hbf",
+                        "detail":  "Ausfahrsignal (50N80)",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.3488,
+                        "ormLon":  12.41171,
+                        "ref":  "50N24/50N25/50N80"
+                    },
+                    {
+                        "km":  2.2,
+                        "lat":  51.34637,
+                        "lon":  12.42065,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 5223",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.34637,
+                        "ormLon":  12.42065,
+                        "ref":  "5223/5228"
+                    },
+                    {
+                        "km":  3,
+                        "lat":  51.35063,
+                        "lon":  12.43664,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig P",
+                        "detail":  "Ausfahrsignal",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.35063,
+                        "ormLon":  12.43664,
+                        "ref":  "P"
+                    },
+                    {
+                        "km":  3.6,
+                        "lat":  51.3498,
+                        "lon":  12.448,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Sellerhausen",
+                        "detail":  "Abzweigstelle · Güterring",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  51.3498,
+                        "ormLon":  12.448
+                    },
+                    {
+                        "km":  6.8,
+                        "lat":  51.35304,
+                        "lon":  12.50508,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Leipzig-Engelsdorf",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.35304,
+                        "ormLon":  12.50508,
+                        "stationType":  "Hp",
+                        "ds100":  "LE H",
+                        "platformLenM":  145
+                    },
+                    {
+                        "km":  9.5,
+                        "lat":  51.3533,
+                        "lon":  12.544,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Borsdorf",
+                        "detail":  "Einfahrsignal",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  51.3533,
+                        "ormLon":  12.544,
+                        "ref":  "55A/55AA"
+                    },
+                    {
+                        "km":  11.2,
+                        "lat":  51.35351,
+                        "lon":  12.56783,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Borsdorf (Sachs)",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  51.35351,
+                        "ormLon":  12.56783,
+                        "stationType":  "Bf",
+                        "ds100":  "LBOR",
+                        "bfNegM":  1086,
+                        "bfPosM":  899,
+                        "platformLenM":  140,
+                        "sidingLenM":  870
+                    },
+                    {
+                        "km":  11.3,
+                        "lat":  51.3536,
+                        "lon":  12.5695,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Borsdorf",
+                        "detail":  "Ausfahrsignal",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  51.3536,
+                        "ormLon":  12.5695,
+                        "ref":  "55N1–55N7"
+                    },
+                    {
+                        "km":  12.8,
+                        "lat":  51.35542,
+                        "lon":  12.5907,
+                        "vmax":  0,
+                        "kind":  "station",
+                        "label":  "Gerichshain",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.35542,
+                        "ormLon":  12.5907,
+                        "stationType":  "Hp",
+                        "ds100":  "LGER"
+                    },
+                    {
+                        "km":  12.9,
+                        "lat":  51.35557,
+                        "lon":  12.5933,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.35557,
+                        "ormLon":  12.5933,
+                        "ref":  "0115–0118"
+                    },
+                    {
+                        "km":  15.4,
+                        "lat":  51.3574,
+                        "lon":  12.6275,
+                        "vmax":  0,
+                        "kind":  "station",
+                        "label":  "Machern (Sachs)",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.3574,
+                        "ormLon":  12.6275,
+                        "stationType":  "Hp",
+                        "ds100":  "LMA"
+                    },
+                    {
+                        "km":  15.8,
+                        "lat":  51.35769,
+                        "lon":  12.63307,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 0125/0127",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.35769,
+                        "ormLon":  12.63307,
+                        "ref":  "0125/0127"
+                    },
+                    {
+                        "km":  16.2,
+                        "lat":  51.35757,
+                        "lon":  12.63997,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Üst Machern",
+                        "detail":  "Überleitstelle · LMAU",
+                        "tag":  "Üst",
+                        "grad":  0,
+                        "ormLat":  51.35757,
+                        "ormLon":  12.63997
+                    },
+                    {
+                        "km":  16.6,
+                        "lat":  51.35749,
+                        "lon":  12.64533,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 0124/0126",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  51.35749,
+                        "ormLon":  12.64533,
+                        "ref":  "0124/0126"
+                    },
+                    {
+                        "km":  17.4,
+                        "lat":  51.3592,
+                        "lon":  12.6565,
+                        "vmax":  0,
+                        "kind":  "station",
+                        "label":  "Altenbach",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  51.3592,
+                        "ormLon":  12.6565,
+                        "stationType":  "Hp",
+                        "ds100":  "LALT"
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  17.4,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  0.2
+                                            },
+                                            {
+                                                "t":  5.66,
+                                                "v":  7.6
+                                            },
+                                            {
+                                                "t":  10.21,
+                                                "v":  12.4
+                                            },
+                                            {
+                                                "t":  11.36,
+                                                "v":  13.6
+                                            },
+                                            {
+                                                "t":  13.65,
+                                                "v":  16
+                                            },
+                                            {
+                                                "t":  15.31,
+                                                "v":  17.6
+                                            },
+                                            {
+                                                "t":  17.4,
+                                                "v":  19.736
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  2.46,
+                          "toKm":  17.4,
+                          "system":  "LZB"
+                      }
+                  ]
+}

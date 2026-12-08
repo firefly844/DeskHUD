@@ -1,0 +1,66 @@
+{
+    "segmentId":  "seg-bostonprovidence-south-attlebor-mansfield",
+    "fromNode":  "South Attleboro",
+    "toNode":  "Mansfield",
+    "lengthKm":  19.1,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  41.90392,
+                        "lon":  -71.37222,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "South Attleboro",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  41.90392,
+                        "ormLon":  -71.37222
+                    },
+                    {
+                        "km":  6.7,
+                        "lat":  41.93995,
+                        "lon":  -71.30429,
+                        "vmax":  240,
+                        "kind":  "speed",
+                        "label":  "Vmax 240 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  41.93995,
+                        "ormLon":  -71.30429
+                    },
+                    {
+                        "km":  7.8,
+                        "lat":  41.94724,
+                        "lon":  -71.29873,
+                        "vmax":  240,
+                        "kind":  "station",
+                        "label":  "Attleboro",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  41.94724,
+                        "ormLon":  -71.29873
+                    },
+                    {
+                        "km":  19.1,
+                        "lat":  42.03581,
+                        "lon":  -71.23155,
+                        "vmax":  240,
+                        "kind":  "station",
+                        "label":  "Mansfield",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.03581,
+                        "ormLon":  -71.23155
+                    }
+                ],
+    "vzgSegments":  [
+
+                    ],
+    "protZones":  [
+
+                  ]
+}

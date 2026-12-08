@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "media",
+  "name": "Media & YouTube",
+  "description": "Windows Media-Player (SMTC), Touch-Mixer & YouTube-Video auf Knopfdruck",
+  "version": "1.1.0",
+  "order": 20,
+  "slot": "main",
+  "layoutWeight": 1.32,
+  "railFlex": "0 0 auto",
+  "capabilities": ["audio", "stage"],
+  "backends": ["backend.ps1"],
+  "topbar": "topbar.html",
+  "topbarCenter": "topbar-center.html",
+  "view": "view.html",
+  "stageView": "stage.html",
+  "settings": "settings.html",
+  "styles": ["styles.css"],
+  "scripts": ["app.js"],
+  "defaultEnabled": true
+}

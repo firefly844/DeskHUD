@@ -1,0 +1,65 @@
+{
+    "segmentId":  "seg-frankfurtfulda-flieden-neuhof",
+    "fromNode":  "Flieden",
+    "toNode":  "Neuhof (Kr Fulda)",
+    "lengthKm":  11.6,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.42412,
+                        "lon":  9.56156,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Flieden",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.42412,
+                        "ormLon":  9.56156,
+                        "stationType":  "Bf",
+                        "ds100":  "FFD",
+                        "bfNegM":  1008,
+                        "bfPosM":  600,
+                        "sidingLenM":  900
+                    },
+                    {
+                        "km":  11.6,
+                        "lat":  50.45602,
+                        "lon":  9.61166,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Neuhof (Kr Fulda)",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.45602,
+                        "ormLon":  9.61166,
+                        "sidingLenM":  900
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  11.6,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  85.333
+                                            },
+                                            {
+                                                "t":  8.96,
+                                                "v":  95.6
+                                            },
+                                            {
+                                                "t":  11.6,
+                                                "v":  97.397
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

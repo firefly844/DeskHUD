@@ -1,0 +1,192 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "frankfurtsbahn",
+    "serviceKey":  "frankfurtsbahn",
+    "group":  "FSN",
+    "folder":  "frankfurt-sbahn",
+    "folderLabel":  "S-Bahn Rhein-Main",
+    "nodes":  [
+                  {
+                      "id":  "ffm-hbf",
+                      "label":  "Frankfurt (Main) Hbf",
+                      "lat":  50.1065,
+                      "lon":  8.6608,
+                      "radiusM":  500
+                  },
+                  {
+                      "id":  "ffm-stadion",
+                      "label":  "Frankfurt Stadion",
+                      "lat":  50.0684,
+                      "lon":  8.6327,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "raunheim",
+                      "label":  "Raunheim",
+                      "lat":  50.0099,
+                      "lon":  8.455,
+                      "radiusM":  350
+                  },
+                  {
+                      "id":  "mainz-bischofsheim",
+                      "label":  "Mainz-Bischofsheim",
+                      "lat":  49.993,
+                      "lon":  8.3581,
+                      "radiusM":  450
+                  },
+                  {
+                      "id":  "mainz-kastel",
+                      "label":  "Mainz-Kastel",
+                      "lat":  50.007,
+                      "lon":  8.2825,
+                      "radiusM":  350
+                  },
+                  {
+                      "id":  "wiesbaden-ost",
+                      "label":  "Wiesbaden Ost",
+                      "lat":  50.0401,
+                      "lon":  8.2577,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "wiesbaden-hbf",
+                      "label":  "Wiesbaden Hbf",
+                      "lat":  50.0668,
+                      "lon":  8.2455,
+                      "radiusM":  450
+                  }
+              ],
+    "segments":  [
+                     "seg-ffm-hbf-stadion",
+                     "seg-stadion-flughafen-reg-raunheim",
+                     "seg-stadion-flughafen-fern-raunheim",
+                     "seg-raunheim-bischofsheim",
+                     "seg-bischofsheim-mainz-wiesbaden-ost",
+                     "seg-bischofsheim-kastel",
+                     "seg-ffm-hbf-hoechst-kastel",
+                     "seg-kastel-wiesbaden-ost",
+                     "seg-wiesbaden-ost-wiesbaden-hbf"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-frankfurtsbahn",
+                      "name":  "S8: Frankfurt Hbf – Flughafen – Mainz Hbf – Wiesbaden Hbf",
+                      "route":  "Frankfurt (Main) Hbf – Mainz Hbf – Wiesbaden Hbf",
+                      "trainNumber":  "S8",
+                      "br":  "PZB",
+                      "vmax":  160,
+                      "serviceCount":  697,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-ffm-hbf-stadion",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-stadion-flughafen-reg-raunheim",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-raunheim-bischofsheim",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bischofsheim-mainz-wiesbaden-ost",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-wiesbaden-ost-wiesbaden-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "tsw-frankfurtsbahn-s9",
+                      "name":  "S9: Frankfurt Hbf (tief) – Flughafen – Mainz-Kastel – Wiesbaden Hbf",
+                      "route":  "Frankfurt Hbf (tief) – Flughafen – Mainz-Kastel – Wiesbaden Hbf",
+                      "trainNumber":  "S9",
+                      "br":  "PZB",
+                      "vmax":  160,
+                      "serviceCount":  700,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-ffm-hbf-stadion",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-stadion-flughafen-reg-raunheim",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-raunheim-bischofsheim",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bischofsheim-kastel",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kastel-wiesbaden-ost",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-wiesbaden-ost-wiesbaden-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "tsw-frankfurtsbahn-s1",
+                      "name":  "S1: Frankfurt Hbf (tief) – Höchst – Mainz-Kastel – Wiesbaden Hbf",
+                      "route":  "Frankfurt Hbf (tief) – Höchst – Wiesbaden Hbf",
+                      "trainNumber":  "S1",
+                      "br":  "PZB",
+                      "vmax":  160,
+                      "serviceCount":  700,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-ffm-hbf-hoechst-kastel",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-kastel-wiesbaden-ost",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-wiesbaden-ost-wiesbaden-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "tsw-frankfurtsbahn-ice",
+                      "name":  "Fernbahn (ICE / IC): Frankfurt Hbf – Flughafen Fernbf – Mainz – Wiesbaden",
+                      "route":  "Frankfurt (Main) Hbf – Flughafen Fernbf – SFS Mönchhof – Mainz – Wiesbaden",
+                      "trainNumber":  "ICE",
+                      "br":  "LZB / PZB",
+                      "vmax":  220,
+                      "serviceCount":  288,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-ffm-hbf-stadion",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-stadion-flughafen-fern-raunheim",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-raunheim-bischofsheim",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-bischofsheim-mainz-wiesbaden-ost",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-wiesbaden-ost-wiesbaden-hbf",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

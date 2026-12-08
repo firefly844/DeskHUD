@@ -1,0 +1,92 @@
+{
+    "segmentId":  "seg-kolnaachen-sindorf-horrem",
+    "fromNode":  "Sindorf",
+    "toNode":  "Horrem",
+    "lengthKm":  2.7,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.91269,
+                        "lon":  6.69194,
+                        "vmax":  250,
+                        "kind":  "station",
+                        "label":  "Sindorf",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.91269,
+                        "ormLon":  6.69194,
+                        "stationType":  "Bf",
+                        "ds100":  "KSIU",
+                        "bfNegM":  600,
+                        "bfPosM":  550,
+                        "platformLenM":  145
+                    },
+                    {
+                        "km":  1.6,
+                        "lat":  50.91923,
+                        "lon":  6.71354,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Horrem",
+                        "detail":  "Zwischensignal (32ZS21)",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  50.91923,
+                        "ormLon":  6.71354,
+                        "ref":  "32ZS20–32ZS6"
+                    },
+                    {
+                        "km":  2.7,
+                        "lat":  50.92499,
+                        "lon":  6.72576,
+                        "vmax":  250,
+                        "kind":  "station",
+                        "label":  "Horrem",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.92499,
+                        "ormLon":  6.72576,
+                        "stationType":  "Bf",
+                        "ds100":  "KHR",
+                        "bfNegM":  847,
+                        "bfPosM":  1646,
+                        "sidingLenM":  890,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  2.7,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  20.824
+                                            },
+                                            {
+                                                "t":  0.88,
+                                                "v":  20
+                                            },
+                                            {
+                                                "t":  2.62,
+                                                "v":  17.6
+                                            },
+                                            {
+                                                "t":  2.7,
+                                                "v":  17.529
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  2.7,
+                          "system":  "LZB"
+                      }
+                  ]
+}

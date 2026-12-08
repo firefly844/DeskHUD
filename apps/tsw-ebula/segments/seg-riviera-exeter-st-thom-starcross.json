@@ -1,0 +1,53 @@
+{
+    "segmentId":  "seg-riviera-exeter-st-thom-starcross",
+    "fromNode":  "Exeter St. Thomas",
+    "toNode":  "Starcross",
+    "lengthKm":  11.9,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.69491,
+                        "lon":  -3.55299,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Exeter St. Thomas",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.69491,
+                        "ormLon":  -3.55299
+                    },
+                    {
+                        "km":  1.8,
+                        "lat":  50.68255,
+                        "lon":  -3.5358,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Marsh Barton",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.68255,
+                        "ormLon":  -3.5358
+                    },
+                    {
+                        "km":  11.9,
+                        "lat":  50.60511,
+                        "lon":  -3.46081,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Starcross",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.60511,
+                        "ormLon":  -3.46081
+                    }
+                ],
+    "vzgSegments":  [
+
+                    ],
+    "protZones":  [
+
+                  ]
+}

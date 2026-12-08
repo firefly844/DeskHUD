@@ -1,0 +1,94 @@
+{
+    "segmentId":  "seg-bostonprovidence-ruggles-boston-south-s",
+    "fromNode":  "Ruggles",
+    "toNode":  "Boston South Station",
+    "lengthKm":  3.3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  42.33769,
+                        "lon":  -71.08923,
+                        "vmax":  195,
+                        "kind":  "station",
+                        "label":  "Ruggles",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.33769,
+                        "ormLon":  -71.08923
+                    },
+                    {
+                        "km":  1.3,
+                        "lat":  42.34693,
+                        "lon":  -71.07726,
+                        "vmax":  95,
+                        "kind":  "speed",
+                        "label":  "Vmax 95 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  42.34693,
+                        "ormLon":  -71.07726
+                    },
+                    {
+                        "km":  1.7,
+                        "lat":  42.34784,
+                        "lon":  -71.07438,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Boston Back Bay",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.34784,
+                        "ormLon":  -71.07438
+                    },
+                    {
+                        "km":  2.1,
+                        "lat":  42.34789,
+                        "lon":  -71.0685,
+                        "vmax":  50,
+                        "kind":  "speed",
+                        "label":  "Vmax 50 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  42.34789,
+                        "ormLon":  -71.0685
+                    },
+                    {
+                        "km":  3.3,
+                        "lat":  42.35022,
+                        "lon":  -71.05567,
+                        "vmax":  50,
+                        "kind":  "station",
+                        "label":  "Boston South Station",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.35022,
+                        "ormLon":  -71.05567
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  3.3,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  54.9
+                                            },
+                                            {
+                                                "t":  3.3,
+                                                "v":  58.2
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

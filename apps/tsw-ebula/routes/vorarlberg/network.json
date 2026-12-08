@@ -1,0 +1,224 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "vorarlberg",
+    "serviceKey":  "vorarlberg",
+    "group":  "VRBG",
+    "folder":  "vorarlberg",
+    "folderLabel":  "S-Bahn Vorarlberg: Lindau – Bregenz – Bludenz",
+    "nodes":  [
+                  {
+                      "id":  "altach",
+                      "label":  "Altach",
+                      "lat":  47.352394,
+                      "lon":  9.661679,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "lustenau",
+                      "label":  "Lustenau",
+                      "lat":  47.450594,
+                      "lon":  9.667357,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "bregenz",
+                      "label":  "Bregenz",
+                      "lat":  47.503046,
+                      "lon":  9.739782,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "bludenz",
+                      "label":  "Bludenz",
+                      "lat":  47.154679,
+                      "lon":  9.814846,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "lauterach",
+                      "label":  "Lauterach",
+                      "lat":  47.477682,
+                      "lon":  9.724296,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "frastanz",
+                      "label":  "Frastanz",
+                      "lat":  47.2201,
+                      "lon":  9.638988,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "lindau-insel",
+                      "label":  "Lindau-Insel",
+                      "lat":  47.544622,
+                      "lon":  9.681027,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Bregenz-Hafen",
+                      "label":  "Bregenz Hafen",
+                      "lat":  47.5061,
+                      "lon":  9.7484,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Lindau",
+                      "label":  "Lindau",
+                      "lat":  47.54763,
+                      "lon":  9.68067,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Lochau-Horbranz",
+                      "label":  "Lochau-Horbranz",
+                      "lat":  47.52908,
+                      "lon":  9.74282,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Lochau-Hoerbranz",
+                      "label":  "Lochau-Hoerbranz",
+                      "lat":  47.52983,
+                      "lon":  9.74208,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Feldkirch",
+                      "label":  "Feldkirch",
+                      "lat":  47.24328,
+                      "lon":  9.60693,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Dornbirn",
+                      "label":  "Dornbirn",
+                      "lat":  47.41829,
+                      "lon":  9.74049,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Rankweil",
+                      "label":  "Rankweil",
+                      "lat":  47.27241,
+                      "lon":  9.6375,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "BregenzHafen",
+                      "label":  "BregenzHafen",
+                      "lat":  47.50625,
+                      "lon":  9.74845,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Gotzis",
+                      "label":  "Gotzis",
+                      "lat":  47.33805,
+                      "lon":  9.63797,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "LindauHbf",
+                      "label":  "LindauHbf",
+                      "lat":  47.52907,
+                      "lon":  9.74283,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Wolfurt",
+                      "label":  "Wolfurt",
+                      "lat":  47.45755,
+                      "lon":  9.74012,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Hohenems",
+                      "label":  "Hohenems",
+                      "lat":  47.36554,
+                      "lon":  9.68203,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Lindau-Reutin",
+                      "label":  "Lindau-Reutin",
+                      "lat":  47.55244,
+                      "lon":  9.70346,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Feldkirch-Yard",
+                      "label":  "Feldkirch Yard",
+                      "lat":  47.24177,
+                      "lon":  9.60512,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-vorarlberg-bludenz-frastanz",
+                     "seg-vorarlberg-frastanz-altach",
+                     "seg-vorarlberg-altach-lauterach",
+                     "seg-vorarlberg-lauterach-bregenz",
+                     "seg-vorarlberg-bregenz-lindau-insel",
+                     "seg-vorarlberg-bregenz-lauterach",
+                     "seg-vorarlberg-lauterach-lustenau"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-vorarlberg",
+                      "serviceKey":  "vorarlberg",
+                      "group":  "VRBG",
+                      "folderLabel":  "S-Bahn Vorarlberg: Lindau – Bregenz – Bludenz",
+                      "name":  "Hauptstrecke: Bludenz – Feldkirch – Bregenz – Lindau",
+                      "route":  "Bludenz – Lindau-Insel",
+                      "trainNumber":  "VRBG",
+                      "br":  "PZB",
+                      "vmax":  160,
+                      "serviceCount":  225,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-vorarlberg-bludenz-frastanz",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-vorarlberg-frastanz-altach",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-vorarlberg-altach-lauterach",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-vorarlberg-lauterach-bregenz",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-vorarlberg-bregenz-lindau-insel",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "tsw-vorarlberg-lustenau",
+                      "serviceKey":  "vorarlberg",
+                      "group":  "VRBG",
+                      "folderLabel":  "S-Bahn Vorarlberg: Lindau – Bregenz – Bludenz",
+                      "name":  "Abzweig (S3 / St. Margrethen): Bregenz – Lauterach – Hard-Fußach – Lustenau",
+                      "route":  "Bregenz – Hard-Fußach – Lustenau",
+                      "trainNumber":  "S3",
+                      "br":  "PZB",
+                      "vmax":  120,
+                      "serviceCount":  90,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-vorarlberg-bregenz-lauterach",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-vorarlberg-lauterach-lustenau",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

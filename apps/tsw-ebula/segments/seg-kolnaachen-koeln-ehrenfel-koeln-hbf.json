@@ -1,0 +1,230 @@
+{
+    "segmentId":  "seg-kolnaachen-koeln-ehrenfel-koeln-hbf",
+    "fromNode":  "Köln - Ehrenfeld",
+    "toNode":  "Köln Hbf",
+    "lengthKm":  3.3,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  50.95613,
+                        "lon":  6.92909,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Köln - Ehrenfeld",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.95613,
+                        "ormLon":  6.92909,
+                        "stationType":  "Bf",
+                        "ds100":  "KKER",
+                        "bfNegM":  600,
+                        "bfPosM":  1424,
+                        "platformLenM":  250,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  0.8,
+                        "lat":  50.95538,
+                        "lon":  6.93888,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Köln - Ehrenfeld",
+                        "detail":  "Einfahrsignal (E630)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  50.95538,
+                        "ormLon":  6.93888,
+                        "ref":  "36A–E630"
+                    },
+                    {
+                        "km":  1,
+                        "lat":  50.95758,
+                        "lon":  6.94102,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Köln-Nippes (Abzw)",
+                        "detail":  "Abzweigstelle",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  50.95758,
+                        "ormLon":  6.94102
+                    },
+                    {
+                        "km":  1,
+                        "lat":  50.95785,
+                        "lon":  6.94146,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Köln - Ehrenfeld",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  50.95785,
+                        "ormLon":  6.94146,
+                        "ref":  "N504–P505"
+                    },
+                    {
+                        "km":  1.2,
+                        "lat":  50.95484,
+                        "lon":  6.941,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig C610/C611",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  50.95484,
+                        "ormLon":  6.941,
+                        "ref":  "603/C610/C611"
+                    },
+                    {
+                        "km":  1.6,
+                        "lat":  50.95083,
+                        "lon":  6.94582,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Schlundgleis",
+                        "detail":  "Tunnel · 60 m",
+                        "tag":  "Tun",
+                        "grad":  0,
+                        "ormLat":  50.95083,
+                        "ormLon":  6.94582
+                    },
+                    {
+                        "km":  1.6,
+                        "lat":  50.95065,
+                        "lon":  6.94599,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Köln - Hansaring",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  50.95065,
+                        "ormLon":  6.94599,
+                        "ref":  "512–712"
+                    },
+                    {
+                        "km":  1.9,
+                        "lat":  50.9535,
+                        "lon":  6.94946,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  50.9535,
+                        "ormLon":  6.94946,
+                        "ref":  "513–613"
+                    },
+                    {
+                        "km":  2,
+                        "lat":  50.95284,
+                        "lon":  6.95074,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Köln - Hansaring",
+                        "detail":  "Ausfahrsignal (P127)",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  50.95284,
+                        "ormLon":  6.95074,
+                        "ref":  "P127"
+                    },
+                    {
+                        "km":  2,
+                        "lat":  50.95298,
+                        "lon":  6.95061,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Köln - Hansaring",
+                        "detail":  "Zwischensignal (A127)",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  50.95298,
+                        "ormLon":  6.95061,
+                        "ref":  "95 ZR 0101–A127"
+                    },
+                    {
+                        "km":  2.1,
+                        "lat":  50.9533,
+                        "lon":  6.9526,
+                        "vmax":  95,
+                        "kind":  "speed",
+                        "label":  "Vmax 95 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  50.9533,
+                        "ormLon":  6.9526
+                    },
+                    {
+                        "km":  2.5,
+                        "lat":  50.95308,
+                        "lon":  6.9645,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Köln - Hansaring",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.95308,
+                        "ormLon":  6.9645,
+                        "stationType":  "Bf",
+                        "ds100":  "KKHR",
+                        "bfNegM":  1209,
+                        "bfPosM":  643,
+                        "sidingLenM":  450,
+                        "hasZsig":  true
+                    },
+                    {
+                        "km":  3.3,
+                        "lat":  50.94724,
+                        "lon":  6.97007,
+                        "vmax":  95,
+                        "kind":  "station",
+                        "label":  "Köln Hbf",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  50.94724,
+                        "ormLon":  6.97007,
+                        "stationType":  "Bf",
+                        "ds100":  "KKDT",
+                        "bfNegM":  550,
+                        "bfPosM":  967,
+                        "platformLenM":  405
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  3.3,
+                            "sign":  -1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  2.818
+                                            },
+                                            {
+                                                "t":  1.39,
+                                                "v":  1.6
+                                            },
+                                            {
+                                                "t":  3.3,
+                                                "v":  0.4
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  2,
+                          "system":  "LZB"
+                      }
+                  ]
+}

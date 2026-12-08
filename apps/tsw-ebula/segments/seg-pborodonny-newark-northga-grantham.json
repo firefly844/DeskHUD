@@ -1,0 +1,81 @@
+{
+    "segmentId":  "seg-pborodonny-newark-northga-grantham",
+    "fromNode":  "Newark Northgate",
+    "toNode":  "Grantham",
+    "lengthKm":  22,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  53.08069,
+                        "lon":  -0.87587,
+                        "vmax":  65,
+                        "kind":  "station",
+                        "label":  "Newark Northgate",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.08069,
+                        "ormLon":  -0.87587
+                    },
+                    {
+                        "km":  19.2,
+                        "lat":  52.92855,
+                        "lon":  -0.73973,
+                        "vmax":  120,
+                        "kind":  "speed",
+                        "label":  "Vmax 120 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  52.92855,
+                        "ormLon":  -0.73973
+                    },
+                    {
+                        "km":  21.1,
+                        "lat":  52.92328,
+                        "lon":  -0.72569,
+                        "vmax":  95,
+                        "kind":  "speed",
+                        "label":  "Vmax 95 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  52.92328,
+                        "ormLon":  -0.72569
+                    },
+                    {
+                        "km":  22,
+                        "lat":  52.90844,
+                        "lon":  -0.71566,
+                        "vmax":  200,
+                        "kind":  "station",
+                        "label":  "Grantham",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  52.90844,
+                        "ormLon":  -0.71566
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  22,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  27.6
+                                            },
+                                            {
+                                                "t":  22,
+                                                "v":  49.6
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

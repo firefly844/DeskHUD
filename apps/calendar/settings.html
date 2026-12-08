@@ -1,0 +1,25 @@
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="calendar.settings.feedsLabel">Kalender &amp; iCal-Abos (.ics)</label>
+          <div id="cal-feeds-list" class="cal-feeds-list"></div>
+          <button id="cal-btn-add-feed" class="secondary-btn cal-add-feed-btn" type="button" data-i18n="calendar.settings.addFeed">+ iCal-Abo hinzufügen</button>
+          <div id="cal-feeds-status-summary" class="cal-feeds-status" data-i18n="calendar.settings.statusNone">Keine iCal-Abos konfiguriert</div>
+          <div class="setting-hint" data-i18n-html="calendar.settings.icsHintHtml">Geheime <code>.ics</code>-Adresse finden: <strong>Google Kalender</strong> &rarr; Einstellungen &rarr; Kalender &rarr; Privatadresse im iCal-Format &middot; <strong>Outlook</strong> &rarr; Einstellungen &rarr; Kalender &rarr; Geteilte Kalender &rarr; Veröffentlichen &middot; <strong>iCloud</strong> &rarr; Kalender teilen &rarr; Öffentlicher Kalender (<code>webcal://</code> wird automatisch unterstützt).</div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="calendar.settings.weekStartLabel">Wochenstart</label>
+          <div class="seg-control cal-seg-2" id="seg-cal-week-start">
+            <button type="button" data-week-start="mon" class="seg-btn active" data-i18n="calendar.settings.weekMon">Montag</button>
+            <button type="button" data-week-start="sun" class="seg-btn" data-i18n="calendar.settings.weekSun">Sonntag</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="calendar.settings.refreshLabel">iCal-Sync-Intervall</label>
+          <div class="seg-control" id="seg-cal-refresh-min">
+            <button type="button" data-refresh-min="5" class="seg-btn" data-i18n="calendar.settings.min5">5 Min</button>
+            <button type="button" data-refresh-min="15" class="seg-btn active" data-i18n="calendar.settings.min15">15 Min</button>
+            <button type="button" data-refresh-min="30" class="seg-btn" data-i18n="calendar.settings.min30">30 Min</button>
+            <button type="button" data-refresh-min="60" class="seg-btn" data-i18n="calendar.settings.min60">60 Min</button>
+          </div>
+        </div>

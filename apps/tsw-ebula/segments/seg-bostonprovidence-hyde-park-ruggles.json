@@ -1,0 +1,55 @@
+{
+    "segmentId":  "seg-bostonprovidence-hyde-park-ruggles",
+    "fromNode":  "Hyde Park",
+    "toNode":  "Ruggles",
+    "lengthKm":  9.6,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  42.25615,
+                        "lon":  -71.12903,
+                        "vmax":  195,
+                        "kind":  "station",
+                        "label":  "Hyde Park",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.25615,
+                        "ormLon":  -71.12903
+                    },
+                    {
+                        "km":  9.6,
+                        "lat":  42.33769,
+                        "lon":  -71.08923,
+                        "vmax":  195,
+                        "kind":  "station",
+                        "label":  "Ruggles",
+                        "detail":  "Bf / Halt (TSW Daten)",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  42.33769,
+                        "ormLon":  -71.08923
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  9.6,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  45.3
+                                            },
+                                            {
+                                                "t":  9.6,
+                                                "v":  54.9
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

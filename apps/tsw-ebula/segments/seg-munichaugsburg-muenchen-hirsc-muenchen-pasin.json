@@ -1,0 +1,171 @@
+{
+    "segmentId":  "seg-munichaugsburg-muenchen-hirsc-muenchen-pasin",
+    "fromNode":  "München-Hirschgarten",
+    "toNode":  "München-Pasing",
+    "lengthKm":  4.4,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  48.14524,
+                        "lon":  11.54955,
+                        "vmax":  130,
+                        "kind":  "station",
+                        "label":  "München-Hirschgarten",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  48.14524,
+                        "ormLon":  11.54955,
+                        "stationType":  "Hp",
+                        "ds100":  "MH",
+                        "platformLenM":  210
+                    },
+                    {
+                        "km":  1.2,
+                        "lat":  48.14564,
+                        "lon":  11.53404,
+                        "vmax":  130,
+                        "kind":  "station",
+                        "label":  "München-Laim",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.14564,
+                        "ormLon":  11.53404,
+                        "stationType":  "Bf",
+                        "ds100":  "MH",
+                        "bfNegM":  1282,
+                        "bfPosM":  1650,
+                        "platformLenM":  210
+                    },
+                    {
+                        "km":  1.3,
+                        "lat":  48.14255,
+                        "lon":  11.53204,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw München-Neuhausen",
+                        "detail":  "Abzweigstelle",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  48.14255,
+                        "ormLon":  11.53204
+                    },
+                    {
+                        "km":  1.3,
+                        "lat":  48.14281,
+                        "lon":  11.53298,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig München-Laim",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  48.14281,
+                        "ormLon":  11.53298,
+                        "ref":  "42F–CC"
+                    },
+                    {
+                        "km":  1.6,
+                        "lat":  48.14287,
+                        "lon":  11.52782,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk",
+                        "detail":  "Selbstblocksignal-Standort",
+                        "tag":  "Sbk",
+                        "grad":  0,
+                        "ormLat":  48.14287,
+                        "ormLon":  11.52782,
+                        "ref":  "15310–552"
+                    },
+                    {
+                        "km":  2,
+                        "lat":  48.1435,
+                        "lon":  11.52113,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig München-Laim",
+                        "detail":  "Ausfahrsignal (62 P401)",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  48.1435,
+                        "ormLon":  11.52113,
+                        "ref":  "17 P6–62 P404"
+                    },
+                    {
+                        "km":  2.4,
+                        "lat":  48.1473,
+                        "lon":  11.51816,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Abzw Kanal",
+                        "detail":  "Abzweigstelle · Fernbahn",
+                        "tag":  "Abzw",
+                        "grad":  0,
+                        "ormLat":  48.1473,
+                        "ormLon":  11.51816
+                    },
+                    {
+                        "km":  3.7,
+                        "lat":  48.1491,
+                        "lon":  11.50096,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig München-Pasing",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  48.1491,
+                        "ormLon":  11.50096
+                    },
+                    {
+                        "km":  4.4,
+                        "lat":  48.15007,
+                        "lon":  11.4917,
+                        "vmax":  130,
+                        "kind":  "station",
+                        "label":  "München-Pasing",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.15007,
+                        "ormLon":  11.4917,
+                        "stationType":  "Bf",
+                        "ds100":  "MP",
+                        "bfNegM":  1650,
+                        "bfPosM":  1477,
+                        "platformLenM":  220,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  4.4,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  1.788
+                                            },
+                                            {
+                                                "t":  1.98,
+                                                "v":  3
+                                            },
+                                            {
+                                                "t":  4.07,
+                                                "v":  4.8
+                                            },
+                                            {
+                                                "t":  4.4,
+                                                "v":  5.282
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

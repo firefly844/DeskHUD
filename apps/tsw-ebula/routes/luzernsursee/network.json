@@ -1,0 +1,59 @@
+{
+    "schemaVersion":  1,
+    "dlcId":  "luzernsursee",
+    "serviceKey":  "luzernsursee",
+    "group":  "LZN",
+    "folder":  "luzernsursee",
+    "folderLabel":  "S-Bahn Zentralschweiz: Luzern – Sursee",
+    "nodes":  [
+                  {
+                      "id":  "sursee",
+                      "label":  "Sursee",
+                      "lat":  47.16921,
+                      "lon":  8.09912,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "luzern",
+                      "label":  "Luzern",
+                      "lat":  47.04977,
+                      "lon":  8.30978,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "sempach-neuenkirch",
+                      "label":  "Sempach-Neuenkirch",
+                      "lat":  47.11599,
+                      "lon":  8.19625,
+                      "radiusM":  400
+                  }
+              ],
+    "segments":  [
+                     "seg-luzernsursee-luzern-sempach-neuenk",
+                     "seg-luzernsursee-sempach-neuenk-sursee"
+                 ],
+    "lines":  [
+                  {
+                      "id":  "tsw-luzernsursee",
+                      "serviceKey":  "luzernsursee",
+                      "group":  "LZN",
+                      "folderLabel":  "S-Bahn Zentralschweiz: Luzern – Sursee",
+                      "name":  "S-Bahn Zentralschweiz: Luzern – Sursee",
+                      "route":  "Luzern – Sursee",
+                      "trainNumber":  "LZN",
+                      "br":  "ETCS L1 LS / ZUB",
+                      "vmax":  160,
+                      "serviceCount":  108,
+                      "segments":  [
+                                       {
+                                           "segmentId":  "seg-luzernsursee-luzern-sempach-neuenk",
+                                           "dir":  "asc"
+                                       },
+                                       {
+                                           "segmentId":  "seg-luzernsursee-sempach-neuenk-sursee",
+                                           "dir":  "asc"
+                                       }
+                                   ]
+                  }
+              ]
+}

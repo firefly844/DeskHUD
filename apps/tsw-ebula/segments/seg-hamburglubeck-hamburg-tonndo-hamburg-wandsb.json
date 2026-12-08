@@ -1,0 +1,134 @@
+{
+    "segmentId":  "seg-hamburglubeck-hamburg-tonndo-hamburg-wandsb",
+    "fromNode":  "Hamburg-Tonndorf",
+    "toNode":  "Hamburg-Wandsbek",
+    "lengthKm":  3.4,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  53.58181,
+                        "lon":  10.10555,
+                        "vmax":  140,
+                        "kind":  "station",
+                        "label":  "Hamburg-Tonndorf",
+                        "detail":  "Hp · Haltepunkt",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  53.58181,
+                        "ormLon":  10.10555,
+                        "stationType":  "Hp",
+                        "ds100":  "AOW"
+                    },
+                    {
+                        "km":  1,
+                        "lat":  53.57408,
+                        "lon":  10.09367,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  53.57408,
+                        "ormLon":  10.09367,
+                        "ref":  "P1–P6"
+                    },
+                    {
+                        "km":  1.7,
+                        "lat":  53.57197,
+                        "lon":  10.084,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Zsig Hamburg-Wandsbek –",
+                        "detail":  "Zwischensignal-Standort",
+                        "tag":  "Zsig",
+                        "grad":  0,
+                        "ormLat":  53.57197,
+                        "ormLon":  10.084,
+                        "ref":  "R1–R5"
+                    },
+                    {
+                        "km":  2.4,
+                        "lat":  53.56945,
+                        "lon":  10.0751,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Hamburg-Wandsbek",
+                        "detail":  "Ausfahrsignal (N1/N2)",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  53.56945,
+                        "ormLon":  10.0751,
+                        "ref":  "N1/N2"
+                    },
+                    {
+                        "km":  2.7,
+                        "lat":  53.56854,
+                        "lon":  10.07154,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Hamburg-Wandsbek",
+                        "detail":  "Einfahrsignal (F/FF)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  53.56854,
+                        "ormLon":  10.07154,
+                        "ref":  "F/FF"
+                    },
+                    {
+                        "km":  3,
+                        "lat":  53.56748,
+                        "lon":  10.06816,
+                        "vmax":  120,
+                        "kind":  "speed",
+                        "label":  "Vmax 120 km/h",
+                        "detail":  "Lf / Streckenwechsel (TSW)",
+                        "tag":  "Lf",
+                        "grad":  0,
+                        "ormLat":  53.56748,
+                        "ormLon":  10.06816
+                    },
+                    {
+                        "km":  3.4,
+                        "lat":  53.56526,
+                        "lon":  10.06148,
+                        "vmax":  120,
+                        "kind":  "station",
+                        "label":  "Hamburg-Wandsbek",
+                        "detail":  "Bf · Bahnhof",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  53.56526,
+                        "ormLon":  10.06148,
+                        "stationType":  "Bf",
+                        "ds100":  "AHSF",
+                        "bfNegM":  550,
+                        "bfPosM":  858
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  3.4,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  55.789
+                                            },
+                                            {
+                                                "t":  0.2,
+                                                "v":  56
+                                            },
+                                            {
+                                                "t":  3.4,
+                                                "v":  59.404
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+
+                  ]
+}

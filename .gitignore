@@ -1,0 +1,28 @@
+# DeskHUD User Runtime Data & Secrets
+config.json
+.discord_token
+tsw-api-export.json
+TODO.md
+dist/
+
+# Calendar User Data
+apps/calendar/local-events.json
+apps/calendar/ics-cache.json
+
+# TSW Local PAK Extracts, GPS Tracks & Voice Packs
+apps/tsw-ebula/pak-routes/
+apps/tsw-ebula/gps-tracks/
+apps/tsw-ebula/routes/services/local-*.json
+apps/tsw-ebula/segments/seg-pak-*.json
+apps/tsw-ebula/announcements/*
+!apps/tsw-ebula/announcements/_default/
+!apps/tsw-ebula/announcements/_default/**
+
+# Backups, Logs & OS Files
+**/_backups/
+**/unowned/
+*.bak
+*.log
+*.tmp.*
+.DS_Store
+Thumbs.db

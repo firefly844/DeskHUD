@@ -1,0 +1,254 @@
+{
+    "segmentId":  "seg-munichaugsburg-mering-augsburg-hbf",
+    "fromNode":  "Mering",
+    "toNode":  "Augsburg Hbf",
+    "lengthKm":  15.9,
+    "entries":  [
+                    {
+                        "km":  0,
+                        "lat":  48.2654,
+                        "lon":  10.9852,
+                        "vmax":  230,
+                        "kind":  "station",
+                        "label":  "Mering",
+                        "detail":  "Bf · Abzw Ammerseebahn",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.2654,
+                        "ormLon":  10.9852,
+                        "stationType":  "Bf",
+                        "ds100":  "MMR",
+                        "bfNegM":  1310,
+                        "bfPosM":  760,
+                        "platformLenM":  300,
+                        "sidingLenM":  380
+                    },
+                    {
+                        "km":  0.4,
+                        "lat":  48.26767,
+                        "lon":  10.98009,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk 13630",
+                        "detail":  "Selbstblocksignal-Standort",
+                        "tag":  "Sbk",
+                        "grad":  0,
+                        "ormLat":  48.26767,
+                        "ormLon":  10.98009,
+                        "ref":  "13630"
+                    },
+                    {
+                        "km":  5.6,
+                        "lat":  48.3015,
+                        "lon":  10.9718,
+                        "vmax":  230,
+                        "kind":  "station",
+                        "label":  "Kissing",
+                        "detail":  "Hp · VzG 5503",
+                        "tag":  "Hp",
+                        "grad":  0,
+                        "ormLat":  48.3015,
+                        "ormLon":  10.9718,
+                        "stationType":  "Hp",
+                        "ds100":  "MKIS",
+                        "platformLenM":  300
+                    },
+                    {
+                        "km":  9,
+                        "lat":  48.329,
+                        "lon":  10.958,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "[LZB] LZB-Ende",
+                        "detail":  "Übergabe LZB → PZB",
+                        "tag":  "LZB",
+                        "grad":  0,
+                        "ormLat":  48.329,
+                        "ormLon":  10.958
+                    },
+                    {
+                        "km":  9.2,
+                        "lat":  48.33102,
+                        "lon":  10.95418,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  48.33102,
+                        "ormLon":  10.95418,
+                        "ref":  "11636"
+                    },
+                    {
+                        "km":  11.2,
+                        "lat":  48.3522,
+                        "lon":  10.9355,
+                        "vmax":  160,
+                        "kind":  "station",
+                        "label":  "Augsburg-Hochzoll",
+                        "detail":  "Bf · Abzw Paartalbahn",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.3522,
+                        "ormLon":  10.9355,
+                        "stationType":  "Bf",
+                        "ds100":  "MAHZH",
+                        "bfNegM":  550,
+                        "bfPosM":  606,
+                        "platformLenM":  320
+                    },
+                    {
+                        "km":  11.2,
+                        "lat":  48.35327,
+                        "lon":  10.93527,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Sbk 12446",
+                        "detail":  "Selbstblocksignal-Standort",
+                        "tag":  "Sbk",
+                        "grad":  0,
+                        "ormLat":  48.35327,
+                        "ormLon":  10.93527,
+                        "ref":  "12446"
+                    },
+                    {
+                        "km":  11.6,
+                        "lat":  48.35343,
+                        "lon":  10.93122,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Augsburg-Hochzoll",
+                        "detail":  "Einfahrsignal (11F/11FF)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  48.35343,
+                        "ormLon":  10.93122,
+                        "ref":  "11F/11FF"
+                    },
+                    {
+                        "km":  12.1,
+                        "lat":  48.35334,
+                        "lon":  10.92547,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Bksig 12449",
+                        "detail":  "Blocksignal-Standort",
+                        "tag":  "Bk",
+                        "grad":  0,
+                        "ormLat":  48.35334,
+                        "ormLon":  10.92547,
+                        "ref":  "12449"
+                    },
+                    {
+                        "km":  12.4,
+                        "lat":  48.35341,
+                        "lon":  10.92094,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Augsburg-Hochzoll",
+                        "detail":  "Einfahrsignal (B127/B227)",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  48.35341,
+                        "ormLon":  10.92094,
+                        "ref":  "B127/B227"
+                    },
+                    {
+                        "km":  14.3,
+                        "lat":  48.361,
+                        "lon":  10.902,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Esig Augsburg Hbf",
+                        "detail":  "Einfahrsignal-Standort",
+                        "tag":  "Esig",
+                        "grad":  0,
+                        "ormLat":  48.361,
+                        "ormLon":  10.902
+                    },
+                    {
+                        "km":  15.7,
+                        "lat":  48.36383,
+                        "lon":  10.88729,
+                        "vmax":  0,
+                        "kind":  "marker",
+                        "label":  "Asig Augsburg Hbf",
+                        "detail":  "Ausfahrsignal-Standort",
+                        "tag":  "Asig",
+                        "grad":  0,
+                        "ormLat":  48.36383,
+                        "ormLon":  10.88729,
+                        "ref":  "P1–P23"
+                    },
+                    {
+                        "km":  15.9,
+                        "lat":  48.36544,
+                        "lon":  10.88557,
+                        "vmax":  80,
+                        "kind":  "station",
+                        "label":  "Augsburg Hbf",
+                        "detail":  "Bf · Fernbahn",
+                        "tag":  "Bf",
+                        "grad":  0,
+                        "ormLat":  48.36544,
+                        "ormLon":  10.88557,
+                        "stationType":  "Bf",
+                        "ds100":  "MA",
+                        "bfNegM":  1025,
+                        "bfPosM":  736,
+                        "platformLenM":  410,
+                        "sidingLenM":  710,
+                        "hasZsig":  true
+                    }
+                ],
+    "vzgSegments":  [
+                        {
+                            "tMin":  0,
+                            "tMax":  15.54,
+                            "sign":  1,
+                            "keep":  true,
+                            "anchors":  [
+                                            {
+                                                "t":  0,
+                                                "v":  46.259
+                                            },
+                                            {
+                                                "t":  2.01,
+                                                "v":  48.2
+                                            },
+                                            {
+                                                "t":  6.03,
+                                                "v":  51.2
+                                            },
+                                            {
+                                                "t":  7.9,
+                                                "v":  53
+                                            },
+                                            {
+                                                "t":  10.12,
+                                                "v":  55.8
+                                            },
+                                            {
+                                                "t":  11.18,
+                                                "v":  57.4
+                                            },
+                                            {
+                                                "t":  13.76,
+                                                "v":  60
+                                            },
+                                            {
+                                                "t":  15.54,
+                                                "v":  61.6
+                                            }
+                                        ]
+                        }
+                    ],
+    "protZones":  [
+                      {
+                          "fromKm":  0,
+                          "toKm":  14.07,
+                          "system":  "LZB"
+                      }
+                  ]
+}
