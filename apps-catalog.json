@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "generatedUtc":  "2026-12-08T19:48:37Z",
+    "generatedUtc":  "2026-12-08T22:21:11Z",
     "defaultRepo":  "firefly844/DeskHUD",
     "defaultBranch":  "main",
     "apps":  [
@@ -8,7 +8,7 @@
                      "id":  "tsw-ebula",
                      "name":  "TSW Companion",
                      "description":  "Train Sim World 5/6/7 Companion — DB eBuLa, ETCS/LZB/GNT/PZB Tacho, Auto-Sifa, ZDE-Rechner \u0026 Strecken-Kalibrator",
-                     "version":  "1.2.0",
+                     "version":  "1.2.1",
                      "slot":  "stage",
                      "order":  10,
                      "defaultEnabled":  true,

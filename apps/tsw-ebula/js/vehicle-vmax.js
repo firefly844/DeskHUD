@@ -82,9 +82,10 @@
     // Locomotives
     { name: "BR 182 Taurus", kind: "loco", rx: /(?:BR|DB|OEBB|OBB)[_\-\s]*(182|1116|1216)(?![0-9])|taurus/i, mass: 86, len: 19.3, vmax: 230, brake: { "R+Mg": 150, R: 142, P: 112, PG: 112, G: 92 } },
     { name: "BR 193 Vectron", kind: "loco", rx: /(?:BR|DB|OEBB|OBB|MRCE|RP)[_\-\s]*193(?![0-9])|vectron/i, mass: 87, len: 19.0, vmax: 200, brake: { "R+Mg": 146, R: 140, P: 110, PG: 110, G: 92 } },
-    { name: "BR 101/120", kind: "loco",    rx: /(?:BR|DB)[_\-\s]*(101|120)(?![0-9])/i, mass: 84, len: 19.1, vmax: 200, brake: { "R+Mg": 152, R: 145, P: 110, PG: 110, G: 90 } },
+    { name: "BR 101/120", kind: "loco",    rx: /(?:BR|DB)[_\-\s]*(101|120)(?![0-9])/i, mass: 84, len: 19.1, vmax: 220, brake: { "R+Mg": 152, R: 145, P: 110, PG: 110, G: 90 } },
     { name: "BR 146",     kind: "loco",    rx: /(?:BR|DB)[_\-\s]*146(?![0-9])/i, mass: 84, len: 18.9, vmax: 160, brake: { "R+Mg": 142, R: 136, P: 106, PG: 106, G: 88 } },
-    { name: "BR 185/187", kind: "loco",    rx: /(?:BR|DB)[_\-\s]*(145|185|187|189)(?![0-9])/i, mass: 85, len: 18.9, vmax: 140, brake: { "R+Mg": 140, R: 134, P: 105, PG: 105, G: 88 } },
+    { name: "BR 145",     kind: "loco",    rx: /(?:BR|DB)[_\-\s]*145(?![0-9])/i, mass: 80, len: 18.9, vmax: 140, brake: { "R+Mg": 134, R: 128, P: 90, PG: 90, G: 76 } },
+    { name: "BR 185/187", kind: "loco",    rx: /(?:BR|DB)[_\-\s]*(185|187|189)(?![0-9])/i, mass: 84, len: 18.9, vmax: 140, brake: { "R+Mg": 140, R: 134, P: 105, PG: 105, G: 88 } },
     { name: "BR 111/112", kind: "loco",    rx: /(?:BR|DB)[_\-\s]*(111|112|114)(?![0-9])/i, mass: 83, len: 16.8, vmax: 160, brake: { "R+Mg": 124, R: 124, P: 96, PG: 96, G: 80 } },
     { name: "BR 110/115", kind: "loco",    rx: /(?:BR|DB)[_\-\s]*(110|115)(?![0-9])/i, mass: 86, len: 16.5, vmax: 140, brake: { "R+Mg": 120, R: 120, P: 94, PG: 94, G: 78 } },
     { name: "BR 143",     kind: "loco",    rx: /(?:BR|DB|DR)[_\-\s]*143(?![0-9])/i, mass: 83, len: 16.6, vmax: 120, brake: { "R+Mg": 114, R: 114, P: 88, PG: 88, G: 72 } },
@@ -108,10 +109,12 @@
     { name: "Habbiins",   kind: "freight", rx: /habbiins|habbins|hbbillns|habis|hbis/i, massEmpty: 26, massLoaded: 76, len: 21.7, vmax: 100, brakeEmpty: { P: 30, PG: 30, G: 25 }, brakeLoaded: { P: 56, PG: 56, G: 46 } },
     { name: "Zacns",      kind: "freight", rx: /zacns|zans|zags|zas|tank/i, massEmpty: 24, massLoaded: 84, len: 16.5, vmax: 100, brakeEmpty: { P: 28, PG: 28, G: 23 }, brakeLoaded: { P: 58, PG: 58, G: 48 } },
     { name: "Falns",      kind: "freight", rx: /falns|fals|facns|tadgs|tads|hopper/i, massEmpty: 25, massLoaded: 85, len: 12.5, vmax: 100, brakeEmpty: { P: 28, PG: 28, G: 23 }, brakeLoaded: { P: 56, PG: 56, G: 46 } },
-    { name: "Sggrss",     kind: "freight", rx: /sggrss|sggmrss|sgnss|sgns|lgns|sgs|container|intermodal|wellcar/i, massEmpty: 28, massLoaded: 82, len: 26.7, vmax: 120, brakeEmpty: { P: 32, PG: 32, G: 26 }, brakeLoaded: { P: 62, PG: 62, G: 50 } },
+    { name: "Sggrss/Sdggmrss", kind: "freight", rx: /sggrss|sggmrss|sdggmrss|sdggmrs/i, articulatedParts: 2, massEmpty: 14, massLoaded: 41, len: 13.4, vmax: 100, brakeEmpty: { P: 16, PG: 16, G: 13 }, brakeLoaded: { P: 33, PG: 33, G: 26 } },
+    { name: "Sgnss/Sgns", kind: "freight", rx: /sgnss|sgns|lgns|sgs|rgs|container|intermodal|wellcar/i, massEmpty: 20, massLoaded: 68, len: 19.6, vmax: 100, brakeEmpty: { P: 24, PG: 24, G: 20 }, brakeLoaded: { P: 54, PG: 54, G: 44 } },
     { name: "Roos/Res",   kind: "freight", rx: /roos|snps|rils|res(?![a-z])|kbs|flat|timber|stake/i, massEmpty: 24, massLoaded: 76, len: 19.9, vmax: 100, brakeEmpty: { P: 28, PG: 28, G: 23 }, brakeLoaded: { P: 54, PG: 54, G: 44 } },
     { name: "Eanos",      kind: "freight", rx: /eanos|eaos|eanox/i, massEmpty: 23, massLoaded: 80, len: 15.7, vmax: 100, brakeEmpty: { P: 27, PG: 27, G: 22 }, brakeLoaded: { P: 54, PG: 54, G: 45 } },
-    { name: "Laaers",     kind: "freight", rx: /laaers|laeks|autotransport|carcarrier/i, massEmpty: 28, massLoaded: 56, len: 27.0, vmax: 120, brakeEmpty: { P: 32, PG: 32, G: 26 }, brakeLoaded: { P: 52, PG: 52, G: 44 } },
+    { name: "Laaers",     kind: "freight", rx: /laaers|laaeers|laeks|hccrrs|autotransport|carcarrier/i, articulatedParts: 2, massEmpty: 14, massLoaded: 25, len: 15.5, vmax: 100, brakeEmpty: { P: 15, PG: 15, G: 13 }, brakeLoaded: { P: 25, PG: 25, G: 21 } },
+    { name: "Hiirrs/Laails", kind: "freight", rx: /hiirrs|laails/i, articulatedParts: 2, massEmpty: 13, massLoaded: 36, len: 14.2, vmax: 100, brakeEmpty: { P: 15, PG: 15, G: 12 }, brakeLoaded: { P: 28, PG: 28, G: 23 } },
     { name: "Uacns",      kind: "freight", rx: /uacns|uacs|silo/i, massEmpty: 23, massLoaded: 82, len: 15.5, vmax: 100, brakeEmpty: { P: 27, PG: 27, G: 22 }, brakeLoaded: { P: 56, PG: 56, G: 46 } },
   ];
 
@@ -148,6 +151,7 @@
     let emuCount = 0;
     let passCount = 0;
     let freightCount = 0;
+    let effectiveVehicleCount = 0;
     let minVmax = 999;
     let minFreightVmax = 999;
     const countsByName = new Map();
@@ -155,25 +159,27 @@
     for (const item of specs) {
       const sp = item.spec;
       if (!sp) continue;
-      countsByName.set(sp.name, (countsByName.get(sp.name) || 0) + 1);
+      const unitWeight = 1 / (sp.articulatedParts || 1);
+      effectiveVehicleCount += unitWeight;
+      countsByName.set(sp.name, (countsByName.get(sp.name) || 0) + unitWeight);
       if (sp.kind === "loco") locoCount++;
       else if (sp.kind === "emu") emuCount++;
       else if (sp.kind === "pass") passCount++;
       else if (sp.kind === "freight") {
-        freightCount++;
+        freightCount += unitWeight;
         if (sp.vmax > 0 && sp.vmax < minFreightVmax) minFreightVmax = sp.vmax;
       }
       if (sp.vmax > 0 && sp.vmax < minVmax) minVmax = sp.vmax;
     }
 
-    // Pick authentic default brake mode if not forced
+    // Pick authentic default brake mode if not forced (DB Ril 915.01: Wagenzugmasse > 1200 t -> G, else P / PG)
     let bmode = forcedBmode || "";
     if (!bmode) {
       if (freightCount > 0) {
-        const estMass = specs.reduce((s, it) => s + (it.spec.kind === "freight"
+        const estWagonMass = specs.reduce((s, it) => s + (it.spec.kind === "freight"
           ? (it.spec.massEmpty + loadFrac * (it.spec.massLoaded - it.spec.massEmpty))
-          : (it.spec.mass || 60)), 0);
-        bmode = (estMass >= 1200 || freightCount >= 22) ? "G" : "PG";
+          : 0), 0);
+        bmode = (estWagonMass > 1200) ? "G" : "PG";
       } else if (emuCount > 0 || (passCount > 0 && minVmax >= 160)) {
         bmode = "R+Mg";
       } else {
@@ -219,11 +225,15 @@
     if (bmode === "G" && effVmax > 90) effVmax = 90;
 
     const parts = [];
-    countsByName.forEach((cnt, nm) => parts.push(`${cnt}× ${nm}`));
-    const summaryText = `TSW Live (${list.length} Fzg${usedLiveLen ? " · Länge TSW" : ""}${usedLiveMass ? " · Masse TSW" : ""}): ${parts.join(" + ")}`;
+    countsByName.forEach((cnt, nm) => {
+      const dispCnt = Math.round(cnt * 10) / 10;
+      parts.push(`${dispCnt}× ${nm}`);
+    });
+    const effDispCount = Math.round(effectiveVehicleCount * 10) / 10;
+    const summaryText = `TSW Live (${effDispCount} Fzg${usedLiveLen ? " · Länge TSW" : ""}${usedLiveMass ? " · Masse TSW" : ""}): ${parts.join(" + ")}`;
 
     return {
-      vehicleCount: list.length,
+      vehicleCount: effDispCount,
       hasFormationList: rawList.length > 0,
       locoCount,
       emuCount,

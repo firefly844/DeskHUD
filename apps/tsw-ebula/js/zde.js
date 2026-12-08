@@ -122,7 +122,7 @@
       const safeVmax = Math.max(40, Math.min(300, Number(zde.vmax) || 100));
 
       const brhRaw = Math.floor((safeBrake / safeMass) * 100);
-      const brhZde = Math.min(250, brhRaw);
+      const brhZde = Math.min(250, Math.floor(brhRaw / 10) * 10);
       const zlRounded = Math.ceil(safeLen / 10) * 10;
       const zlLzbCode = String(Math.round(zlRounded / 10)).padStart(3, "0");
       const vmzStep = Math.floor(safeVmax / 10) * 10;
@@ -146,7 +146,7 @@
       if ($("zde-out-bra")) $("zde-out-bra").textContent = String(braInfo.code);
       if ($("zde-out-bra-sub")) $("zde-out-bra-sub").textContent = braInfo.sub;
       if ($("zde-out-brh")) $("zde-out-brh").textContent = String(brhZde);
-      if ($("zde-out-brh-sub")) $("zde-out-brh-sub").textContent = `${safeBrake}/${safeMass} t`;
+      if ($("zde-out-brh-sub")) $("zde-out-brh-sub").textContent = `${brhRaw}% · ${safeBrake}/${safeMass} t`;
       if ($("zde-out-zl")) $("zde-out-zl").textContent = `${zlRounded}`;
       if ($("zde-out-zl-sub")) $("zde-out-zl-sub").textContent = `${safeLen} m (${zlLzbCode})`;
       if ($("zde-out-vmz")) $("zde-out-vmz").textContent = String(vmzStep);
@@ -391,7 +391,7 @@
         state.game.tsw.zdeFreightLoad = order[(order.indexOf(cur) + 1) % order.length];
         const tsw = (state.data && state.data.games && state.data.games.tsw) || null;
         if (state.game.tsw.zdeAutoSynced) {
-          syncAutoZdeFromTsw(tsw, true, true);
+          syncAutoZdeFromTsw(tsw, true, false);
         } else {
           renderZdeCalculator();
         }
@@ -486,4 +486,5 @@
     wireZdeEvents,
   });
   T.state.zde = zde;
+  state.game.tsw.zde = zde;
 })();
