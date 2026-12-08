@@ -1,13 +1,14 @@
-// TSW Companion Frontend Module: Optional Web Audio Warning & Alarm Synthesizer
+// TSW Companion Frontend Module: Warm, Non-Fatiguing Cabin Acoustic Cue Synthesizer
 (() => {
   "use strict";
   const H = window.XeneonHud;
   if (!H) return;
   const T = H.ns("tsw-ebula");
-  const fn = T.fn;
   const { state } = H;
 
   let audioCtx = null;
+  let masterBus = null;
+  let masterBusCtx = null;
   let unlockWired = false;
 
   const tracker = {
@@ -28,8 +29,10 @@
     lastSignalAspect: "",
     lastSignalLabel: "",
     lastSignalDistM: 0,
+    lastSignalAt: 0,
     lastSpeedDropKey: "",
     lastSpeedDropAt: 0,
+    lastAnyAlarmAt: 0,
   };
 
   function resetAlarmTracker(routeKey, cabKey) {
@@ -47,7 +50,9 @@
     tracker.lastSignalAspect = "";
     tracker.lastSignalLabel = "";
     tracker.lastSignalDistM = 0;
+    tracker.lastSignalAt = 0;
     tracker.lastSpeedDropKey = "";
+    tracker.lastAnyAlarmAt = 0;
   }
 
   function ensureAudioContext() {
@@ -63,9 +68,53 @@
     return audioCtx;
   }
 
+  function ensureMasterBus(ctx) {
+    if (!ctx) return null;
+    if (masterBus && masterBusCtx === ctx) return masterBus;
+    try {
+      const hpf = ctx.createBiquadFilter();
+      hpf.type = "highpass";
+      hpf.frequency.setValueAtTime(110, ctx.currentTime);
+      hpf.Q.setValueAtTime(0.65, ctx.currentTime);
+
+      const lpf = ctx.createBiquadFilter();
+      lpf.type = "lowpass";
+      lpf.frequency.setValueAtTime(1450, ctx.currentTime);
+      lpf.Q.setValueAtTime(0.55, ctx.currentTime);
+
+      hpf.connect(lpf);
+      lpf.connect(ctx.destination);
+
+      if (typeof ctx.createDelay === "function") {
+        const delay = ctx.createDelay(0.5);
+        delay.delayTime.setValueAtTime(0.075, ctx.currentTime);
+
+        const tailLpf = ctx.createBiquadFilter();
+        tailLpf.type = "lowpass";
+        tailLpf.frequency.setValueAtTime(850, ctx.currentTime);
+        tailLpf.Q.setValueAtTime(0.6, ctx.currentTime);
+
+        const tailGain = ctx.createGain();
+        tailGain.gain.setValueAtTime(0.14, ctx.currentTime);
+
+        lpf.connect(delay);
+        delay.connect(tailLpf);
+        tailLpf.connect(tailGain);
+        tailGain.connect(ctx.destination);
+      }
+
+      masterBus = hpf;
+      masterBusCtx = ctx;
+      return masterBus;
+    } catch (_) {
+      return ctx.destination;
+    }
+  }
+
   function unlockAlarmAudio() {
     const ctx = ensureAudioContext();
     if (!ctx) return false;
+    ensureMasterBus(ctx);
     if (ctx.state === "suspended") {
       try {
         ctx.resume().catch(() => {});
@@ -86,8 +135,167 @@
   function getMasterGain(volScale = 1) {
     const rawVol = Number(state.config && state.config.ebulaAlarmVolume != null ? state.config.ebulaAlarmVolume : 70);
     const clamped = Math.max(0, Math.min(100, Number.isFinite(rawVol) ? rawVol : 70));
-    return (clamped / 100) * Math.max(0, Number(volScale) || 1);
+    const norm = clamped / 100;
+    return Math.pow(norm, 1.6) * 0.34 * Math.max(0, Number(volScale) || 1);
   }
+
+  function scheduleSoftChime(ctx, bus, startTime, opt, master) {
+    const freq = Math.max(120, Number(opt.freq) || 330);
+    const dur = Math.max(0.12, Number(opt.dur) || 0.26);
+    const atk = Math.min(0.03, Math.max(0.018, Number(opt.atk) || 0.021));
+    const hold = Math.max(0, Math.min(dur * 0.22, Number(opt.hold) || 0));
+    const peakGain = Math.min(0.42, Math.max(0.005, (Number(opt.gain) || 0.22) * master));
+    const cutoff = Math.max(550, Math.min(1300, Number(opt.cutoff) || 960));
+
+    const voiceLpf = ctx.createBiquadFilter();
+    voiceLpf.type = "lowpass";
+    voiceLpf.frequency.setValueAtTime(cutoff, startTime);
+    voiceLpf.Q.setValueAtTime(0.55, startTime);
+    voiceLpf.connect(bus);
+
+    const env = ctx.createGain();
+    const peakTime = startTime + atk;
+    const decayStart = peakTime + hold;
+    const endTime = Math.max(decayStart + 0.04, startTime + dur);
+
+    env.gain.setValueAtTime(0.0001, startTime);
+    env.gain.linearRampToValueAtTime(peakGain, peakTime);
+    if (hold > 0) {
+      env.gain.setValueAtTime(peakGain, decayStart);
+    }
+    env.gain.exponentialRampToValueAtTime(0.0001, endTime);
+    env.connect(voiceLpf);
+
+    const osc1 = ctx.createOscillator();
+    osc1.type = "sine";
+    osc1.frequency.setValueAtTime(freq, startTime);
+    osc1.connect(env);
+    osc1.start(startTime);
+    osc1.stop(endTime + 0.02);
+
+    const h2Gain = ctx.createGain();
+    const h2End = Math.max(peakTime + 0.02, startTime + dur * 0.45);
+    h2Gain.gain.setValueAtTime(0.0001, startTime);
+    h2Gain.gain.linearRampToValueAtTime(peakGain * 0.07, peakTime);
+    h2Gain.gain.exponentialRampToValueAtTime(0.0001, h2End);
+    h2Gain.connect(voiceLpf);
+
+    const osc2 = ctx.createOscillator();
+    osc2.type = "sine";
+    osc2.frequency.setValueAtTime(freq * 2.0, startTime);
+    osc2.connect(h2Gain);
+    osc2.start(startTime);
+    osc2.stop(h2End + 0.02);
+
+    if (opt.warmBody !== false && freq >= 240) {
+      const subGain = ctx.createGain();
+      const subEnd = Math.max(peakTime + 0.03, startTime + dur * 0.78);
+      subGain.gain.setValueAtTime(0.0001, startTime);
+      subGain.gain.linearRampToValueAtTime(peakGain * 0.12, peakTime);
+      subGain.gain.exponentialRampToValueAtTime(0.0001, subEnd);
+      subGain.connect(voiceLpf);
+
+      const oscSub = ctx.createOscillator();
+      oscSub.type = "sine";
+      oscSub.frequency.setValueAtTime(freq * 0.5, startTime);
+      oscSub.connect(subGain);
+      oscSub.start(startTime);
+      oscSub.stop(subEnd + 0.02);
+    }
+  }
+
+  function scheduleWarmPulse(ctx, bus, startTime, opt, master) {
+    const freq = Math.max(120, Number(opt.freq) || 246.94);
+    const dur = Math.max(0.14, Number(opt.dur) || 0.26);
+    const atk = Math.min(0.035, Math.max(0.018, Number(opt.atk) || 0.022));
+    const rel = Math.min(dur * 0.55, Math.max(0.09, Number(opt.rel) || 0.11));
+    const peakGain = Math.min(0.45, Math.max(0.005, (Number(opt.gain) || 0.24) * master));
+    const cutoff = Math.max(520, Math.min(900, Number(opt.cutoff) || 740));
+    const companionFreq = Number(opt.companionFreq) > 0 ? Number(opt.companionFreq) : (freq * 1.5);
+
+    const voiceLpf = ctx.createBiquadFilter();
+    voiceLpf.type = "lowpass";
+    voiceLpf.frequency.setValueAtTime(cutoff, startTime);
+    voiceLpf.Q.setValueAtTime(0.6, startTime);
+    voiceLpf.connect(bus);
+
+    const env = ctx.createGain();
+    const peakTime = startTime + atk;
+    const bodyEnd = Math.max(peakTime + 0.02, startTime + dur - rel);
+    const endTime = Math.max(bodyEnd + 0.04, startTime + dur);
+
+    env.gain.setValueAtTime(0.0001, startTime);
+    env.gain.linearRampToValueAtTime(peakGain, peakTime);
+    env.gain.setValueAtTime(peakGain, bodyEnd);
+    env.gain.exponentialRampToValueAtTime(0.0001, endTime);
+    env.connect(voiceLpf);
+
+    const oscFund = ctx.createOscillator();
+    oscFund.type = "sine";
+    oscFund.frequency.setValueAtTime(freq, startTime);
+    oscFund.connect(env);
+    oscFund.start(startTime);
+    oscFund.stop(endTime + 0.02);
+
+    const triGain = ctx.createGain();
+    triGain.gain.setValueAtTime(0.16, startTime);
+    triGain.connect(env);
+    const oscTri = ctx.createOscillator();
+    oscTri.type = "triangle";
+    oscTri.frequency.setValueAtTime(freq, startTime);
+    oscTri.connect(triGain);
+    oscTri.start(startTime);
+    oscTri.stop(endTime + 0.02);
+
+    const compGain = ctx.createGain();
+    compGain.gain.setValueAtTime(0.08, startTime);
+    compGain.connect(env);
+    const oscComp = ctx.createOscillator();
+    oscComp.type = "sine";
+    oscComp.frequency.setValueAtTime(companionFreq, startTime);
+    oscComp.connect(compGain);
+    oscComp.start(startTime);
+    oscComp.stop(endTime + 0.02);
+  }
+
+  const SOUND_PRESETS = {
+    overspeed: [
+      { voice: "chime", freq: 392.00, dur: 0.18, offset: 0.00, cutoff: 920, atk: 0.020, gain: 0.25 },
+      { voice: "chime", freq: 329.63, dur: 0.22, offset: 0.17, cutoff: 920, atk: 0.020, gain: 0.25 },
+    ],
+    "signal-red": [
+      { voice: "chime", freq: 329.63, dur: 0.26, offset: 0.00, cutoff: 920, atk: 0.022, gain: 0.26 },
+      { voice: "chime", freq: 246.94, dur: 0.40, offset: 0.18, cutoff: 920, atk: 0.024, gain: 0.26 },
+    ],
+    "signal-yellow": [
+      { voice: "chime", freq: 293.66, dur: 0.30, offset: 0.00, cutoff: 980, atk: 0.022, gain: 0.21 },
+    ],
+    "doors-open": [
+      { voice: "chime", freq: 261.63, dur: 0.20, offset: 0.00, cutoff: 1100, atk: 0.020, gain: 0.20 },
+      { voice: "chime", freq: 392.00, dur: 0.28, offset: 0.13, cutoff: 1100, atk: 0.020, gain: 0.20 },
+    ],
+    "doors-close": [
+      { voice: "chime", freq: 392.00, dur: 0.20, offset: 0.00, cutoff: 1100, atk: 0.020, gain: 0.20 },
+      { voice: "chime", freq: 261.63, dur: 0.30, offset: 0.13, cutoff: 1100, atk: 0.022, gain: 0.20 },
+    ],
+    "protection-info": [
+      { voice: "pulse", freq: 246.94, companionFreq: 329.63, dur: 0.26, offset: 0.00, cutoff: 760, atk: 0.022, rel: 0.11, gain: 0.24 },
+    ],
+    "protection-sifa": [
+      { voice: "pulse", freq: 261.63, dur: 0.26, offset: 0.00, cutoff: 740, atk: 0.022, rel: 0.11, gain: 0.22 },
+    ],
+    "protection-emergency": [
+      { voice: "pulse", freq: 196.00, dur: 0.24, offset: 0.00, cutoff: 700, atk: 0.022, rel: 0.10, gain: 0.30 },
+      { voice: "pulse", freq: 196.00, dur: 0.32, offset: 0.30, cutoff: 700, atk: 0.022, rel: 0.13, gain: 0.30 },
+    ],
+    "speed-drop": [
+      { voice: "chime", freq: 440.00, dur: 0.18, offset: 0.00, cutoff: 1000, atk: 0.020, gain: 0.18 },
+      { voice: "chime", freq: 329.63, dur: 0.28, offset: 0.13, cutoff: 1000, atk: 0.022, gain: 0.18 },
+    ],
+    confirm: [
+      { voice: "chime", freq: 329.63, dur: 0.18, offset: 0.00, cutoff: 1050, atk: 0.018, gain: 0.18 },
+    ],
+  };
 
   function playToneSeq(steps, volScale = 1) {
     if (!Array.isArray(steps) || steps.length === 0) return false;
@@ -98,74 +306,51 @@
     if (ctx.state === "suspended") {
       try { ctx.resume().catch(() => {}); } catch (_) {}
     }
-    let t = ctx.currentTime + 0.015;
+    const bus = ensureMasterBus(ctx);
+    const baseTime = ctx.currentTime + 0.015;
+    let seqCursor = baseTime;
+
     for (const s of steps) {
-      const dur = Math.max(0.03, Number(s.dur) || 0.12);
-      const gap = Math.max(0, Number(s.gap) || 0);
-      const freq = Math.max(80, Number(s.freq) || 660);
-      const peakGain = Math.min(0.65, Math.max(0.01, (Number(s.gain) || 0.25) * master));
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = s.type || "sine";
-      osc.frequency.setValueAtTime(freq, t);
-      if (Number(s.slideTo) > 0) {
-        osc.frequency.exponentialRampToValueAtTime(Math.max(80, Number(s.slideTo)), t + dur);
+      const startTime = Number.isFinite(Number(s.offset))
+        ? (baseTime + Math.max(0, Number(s.offset)))
+        : seqCursor;
+      const dur = Math.max(0.08, Number(s.dur) || 0.22);
+      if (s.voice === "pulse" || s.voice === "reed") {
+        scheduleWarmPulse(ctx, bus, startTime, s, master);
+      } else if (s.voice === "chime" || !s.type) {
+        scheduleSoftChime(ctx, bus, startTime, s, master);
+      } else {
+        const freq = Math.max(100, Number(s.freq) || 330);
+        const peakGain = Math.min(0.42, Math.max(0.005, (Number(s.gain) || 0.20) * master));
+        const osc = ctx.createOscillator();
+        const lpf = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        osc.type = s.type === "sawtooth" || s.type === "square" ? "triangle" : (s.type || "sine");
+        osc.frequency.setValueAtTime(freq, startTime);
+        if (Number(s.slideTo) > 0) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(100, Number(s.slideTo)), startTime + dur);
+        }
+        lpf.type = "lowpass";
+        lpf.frequency.setValueAtTime(Math.min(1250, Number(s.cutoff) || 980), startTime);
+        lpf.Q.setValueAtTime(0.55, startTime);
+        const atk = Math.min(0.025, Math.max(0.016, dur * 0.2));
+        const endTime = Math.max(startTime + atk + 0.03, startTime + dur);
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(peakGain, startTime + atk);
+        gain.gain.exponentialRampToValueAtTime(0.0001, endTime);
+        osc.connect(lpf);
+        lpf.connect(gain);
+        gain.connect(bus);
+        osc.start(startTime);
+        osc.stop(endTime + 0.02);
       }
-      const atk = Math.min(0.012, dur * 0.25);
-      const rel = Math.min(0.024, dur * 0.35);
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.linearRampToValueAtTime(peakGain, t + atk);
-      gain.gain.setValueAtTime(peakGain, Math.max(t + atk, t + dur - rel));
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t);
-      osc.stop(t + dur + 0.01);
-      t += dur + gap;
+      seqCursor = startTime + dur + Math.max(0, Number(s.gap) || 0);
     }
     return true;
   }
 
-  const TONE_PRESETS = {
-    overspeed: [
-      { freq: 988, dur: 0.10, gap: 0.05, type: "triangle", gain: 0.34 },
-      { freq: 988, dur: 0.14, type: "triangle", gain: 0.34 },
-    ],
-    "signal-red": [
-      { freq: 880, dur: 0.13, gap: 0.04, type: "triangle", gain: 0.32 },
-      { freq: 622, dur: 0.22, type: "triangle", gain: 0.32 },
-    ],
-    "signal-yellow": [
-      { freq: 659, dur: 0.16, type: "sine", gain: 0.25 },
-    ],
-    "doors-open": [
-      { freq: 523.25, dur: 0.09, gap: 0.03, type: "sine", gain: 0.24 },
-      { freq: 659.25, dur: 0.13, type: "sine", gain: 0.24 },
-    ],
-    "doors-close": [
-      { freq: 659.25, dur: 0.09, gap: 0.03, type: "sine", gain: 0.24 },
-      { freq: 440.0, dur: 0.14, type: "sine", gain: 0.24 },
-    ],
-    "protection-emergency": [
-      { freq: 1100, dur: 0.10, gap: 0.04, type: "sawtooth", gain: 0.24 },
-      { freq: 820, dur: 0.10, gap: 0.04, type: "sawtooth", gain: 0.24 },
-      { freq: 1100, dur: 0.15, type: "sawtooth", gain: 0.24 },
-    ],
-    "protection-info": [
-      { freq: 784, dur: 0.12, gap: 0.05, type: "triangle", gain: 0.26 },
-      { freq: 784, dur: 0.12, type: "triangle", gain: 0.26 },
-    ],
-    "speed-drop": [
-      { freq: 740, dur: 0.10, gap: 0.04, type: "sine", gain: 0.23 },
-      { freq: 554.37, dur: 0.17, type: "sine", gain: 0.23 },
-    ],
-    confirm: [
-      { freq: 880, dur: 0.07, type: "sine", gain: 0.18 },
-    ],
-  };
-
   function playAlarmTone(kind, volScale = 1) {
-    const seq = TONE_PRESETS[kind];
+    const seq = SOUND_PRESETS[kind];
     if (!seq) return false;
     return playToneSeq(seq, volScale);
   }
@@ -251,20 +436,27 @@
     let soundPlayedThisTick = false;
     const triggerOnce = (kind) => {
       if (soundPlayedThisTick) return false;
+      if (now - tracker.lastAnyAlarmAt < 450) return false;
       soundPlayedThisTick = true;
-      return playAlarmTone(kind);
+      if (playAlarmTone(kind)) {
+        tracker.lastAnyAlarmAt = now;
+        return true;
+      }
+      return false;
     };
 
     // 1. Train Protection (highest priority: PZB emergency / 1000Hz / 500Hz, LZB, manual Sifa)
     if (cfg.ebulaAlarmProtection !== false) {
       const emergencyEdge = (pzbEmergency && !tracker.prevPzbEmergency) || (lzbOverspeed && !tracker.prevLzbOverspeed);
+      const sifaEdge = !autoSifaSuppressed && sifaActive && !tracker.prevSifaActive;
       const infoEdge = (pzb1000 && !tracker.prevPzb1000)
         || (pzb500 && !tracker.prevPzb500)
-        || (lzbEnde && !tracker.prevLzbEnde)
-        || (!autoSifaSuppressed && sifaActive && !tracker.prevSifaActive);
-      if (emergencyEdge && now - tracker.lastProtAt >= 800) {
+        || (lzbEnde && !tracker.prevLzbEnde);
+      if (emergencyEdge && now - tracker.lastProtAt >= 1800) {
         if (triggerOnce("protection-emergency")) tracker.lastProtAt = now;
-      } else if (infoEdge && now - tracker.lastProtAt >= 900) {
+      } else if (sifaEdge && now - tracker.lastProtAt >= 1800) {
+        if (triggerOnce("protection-sifa")) tracker.lastProtAt = now;
+      } else if (infoEdge && now - tracker.lastProtAt >= 1800) {
         if (triggerOnce("protection-info")) tracker.lastProtAt = now;
       }
     }
@@ -280,7 +472,7 @@
       const speedKmh = Math.abs(Number(src.speedKmh || 0));
       const effLimit = getEffectiveLimitKmh(src, curLimit);
       if (effLimit > 0 && speedKmh > effLimit + 3.0) {
-        if (!tracker.wasOverspeed || (now - tracker.lastOverspeedAt >= 2600)) {
+        if (!tracker.wasOverspeed || (now - tracker.lastOverspeedAt >= 6500)) {
           if (triggerOnce("overspeed")) {
             tracker.lastOverspeedAt = now;
             tracker.wasOverspeed = true;
@@ -293,24 +485,22 @@
       tracker.wasOverspeed = false;
     }
 
-    // 3. Next Signal Aspect (Red / Yellow / Double Yellow within 1600 m)
+    // 3. Next Signal Aspect (Red / Yellow / Double Yellow within 1600 m, 5.0 s cooldown)
     if (cfg.ebulaAlarmSignal !== false) {
       const isWarnAspect = aspect === "red" || aspect === "yellow" || aspect === "double_yellow";
       if (isWarnAspect && sigDistM > 0 && sigDistM <= 1600) {
         const aspectChanged = aspect !== tracker.lastSignalAspect;
         const labelChanged = Boolean(sigLabel && sigLabel !== tracker.lastSignalLabel);
         const nextSignalJump = tracker.lastSignalDistM > 0 && sigDistM > tracker.lastSignalDistM + 250;
-        if (aspectChanged || labelChanged || nextSignalJump) {
-          triggerOnce(aspect === "red" ? "signal-red" : "signal-yellow");
+        if ((aspectChanged || labelChanged || nextSignalJump) && (now - tracker.lastSignalAt >= 5000)) {
+          if (triggerOnce(aspect === "red" ? "signal-red" : "signal-yellow")) {
+            tracker.lastSignalAt = now;
+          }
         }
-        tracker.lastSignalAspect = aspect;
-        tracker.lastSignalLabel = sigLabel;
-        tracker.lastSignalDistM = sigDistM;
-      } else {
-        tracker.lastSignalAspect = aspect;
-        tracker.lastSignalLabel = sigLabel;
-        tracker.lastSignalDistM = sigDistM;
       }
+      tracker.lastSignalAspect = aspect;
+      tracker.lastSignalLabel = sigLabel;
+      tracker.lastSignalDistM = sigDistM;
     }
 
     // 4. Doors (1200 ms debounce on open/close edge)
@@ -323,12 +513,12 @@
     }
     tracker.prevDoorsOpen = doorsOpen;
 
-    // 5. Upcoming Speed Drop (>= 15 km/h drop within 50..1100 m)
+    // 5. Upcoming Speed Drop (>= 15 km/h drop within 50..1100 m, 8.0 s cooldown)
     if (cfg.ebulaAlarmSpeedDrop !== false) {
       const drop = findUpcomingSpeedDrop(src, upcoming, curLimit);
       if (drop) {
         const dropKey = `${Math.round(drop.curLimit)}->${Math.round(drop.targetKmh)}`;
-        if (dropKey !== tracker.lastSpeedDropKey && (now - tracker.lastSpeedDropAt >= 6000)) {
+        if (dropKey !== tracker.lastSpeedDropKey && (now - tracker.lastSpeedDropAt >= 8000)) {
           if (triggerOnce("speed-drop")) {
             tracker.lastSpeedDropKey = dropKey;
             tracker.lastSpeedDropAt = now;
