@@ -185,6 +185,12 @@
       fn.renderTswEbula(state.data && state.data.games && state.data.games.tsw);
     };
 
+    const doToggleDistUnit = () => {
+      state.config.ebulaUseMiles = !state.config.ebulaUseMiles;
+      apiPost("/api/config", { ebulaUseMiles: state.config.ebulaUseMiles });
+      fn.renderTswEbula(state.data && state.data.games && state.data.games.tsw);
+    };
+
     const doExportApi = async () => {
       const tswCfg = state.game.tsw;
       tswCfg.apiExportText = H.t("tsw.api.exportingShort");
@@ -427,7 +433,8 @@
         else if (keyNum === 3) doToggleSwapTacho();
         else if (keyNum === 4) doCycleSupMode();
         else if (keyNum === 5) doToggleUnit();
-        else if (keyNum === 6) doToggleDir();
+        else if (keyNum === 6) doToggleDistUnit();
+        else if (keyNum === 7) doToggleDir();
         else if (keyNum === 9) openLeftPage("menu");
         else if (keyNum === 0) openLeftPage("fahrplan");
       } else if (page === "menu-system") {

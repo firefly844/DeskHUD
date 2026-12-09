@@ -4,9 +4,11 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.IO.Compression;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
+using Microsoft.Win32.SafeHandles;
 
 namespace XeneonHud
 {
@@ -53,6 +55,8 @@ namespace XeneonHud
     {
         public int kmh;
         public int secKmh;
+        public int gntKmh;
+        public string gntType;
         public string dir;
         public double lat;
         public double lon;
@@ -139,6 +143,8 @@ namespace XeneonHud
         public bool isHp;
         public bool isPortal;
         public bool isZs3;
+        public bool isGnt;
+        public double gntRegVmax;
         public string sigId;
         public string cls;
         public string source;
@@ -191,6 +197,8 @@ namespace XeneonHud
         public double minGrad;
         public double maxGrad;
         public long elapsedMs;
+        public bool hasGntData;
+        public string gntLabel;
         public string serviceName;
         public string serviceTitle;
         public string serviceClass;
@@ -274,13 +282,117 @@ namespace XeneonHud
 
     public static class TswPakRouteExtractor
     {
-        private const int CurrentRouteSchemaVersion = 4;
+        private const int CurrentRouteSchemaVersion = 5;
         private static readonly object _pakFilterLock = new object();
         private static readonly Dictionary<string, bool> _hasTrackTilesCache = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
         private static readonly object _routeObjLock = new object();
         private static readonly Dictionary<string, PakRouteData> _routeObjCache = new Dictionary<string, PakRouteData>(StringComparer.OrdinalIgnoreCase);
         private static readonly object _geoIndexLock = new object();
         private static Dictionary<string, PakGeoIndexEntry> _geoIndexMem = null;
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool GetFileTime(SafeFileHandle hFile, IntPtr lpCreationTime, IntPtr lpLastAccessTime, out long lpLastWriteTime);
+
+        private static FileStream OpenPakRead(string pakPath)
+        {
+            return new FileStream(pakPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        }
+
+        private static bool TryGetPakFileMeta(string pakPath, out long length, out long lastWriteTicks)
+        {
+            length = 0L;
+            lastWriteTicks = 0L;
+            if (string.IsNullOrEmpty(pakPath)) return false;
+            try
+            {
+                FileInfo fi = new FileInfo(pakPath);
+                if (!fi.Exists) return false;
+                bool isReparse = (fi.Attributes & FileAttributes.ReparsePoint) != 0;
+                if (!isReparse && fi.Length > 0L)
+                {
+                    length = fi.Length;
+                    lastWriteTicks = fi.LastWriteTimeUtc.Ticks;
+                    return true;
+                }
+                using (FileStream fs = OpenPakRead(pakPath))
+                {
+                    length = fs.Length;
+                    long ftWrite;
+                    if (GetFileTime(fs.SafeFileHandle, IntPtr.Zero, IntPtr.Zero, out ftWrite) && ftWrite > 0L)
+                    {
+                        lastWriteTicks = DateTime.FromFileTimeUtc(ftWrite).Ticks;
+                    }
+                    else
+                    {
+                        lastWriteTicks = fi.LastWriteTimeUtc.Ticks;
+                    }
+                }
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static string[] FindPakFiles(string rootDir)
+        {
+            List<string> results = new List<string>();
+            if (string.IsNullOrEmpty(rootDir) || !Directory.Exists(rootDir)) return results.ToArray();
+
+            HashSet<string> visitedDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            HashSet<string> seenFiles = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            Queue<string> dirQueue = new Queue<string>();
+            Queue<int> depthQueue = new Queue<int>();
+
+            string rootFull = rootDir;
+            try { rootFull = Path.GetFullPath(rootDir).TrimEnd('\\', '/'); } catch { }
+            visitedDirs.Add(rootFull);
+            dirQueue.Enqueue(rootDir);
+            depthQueue.Enqueue(0);
+
+            const int maxDepth = 4;
+            while (dirQueue.Count > 0)
+            {
+                string curDir = dirQueue.Dequeue();
+                int depth = depthQueue.Dequeue();
+
+                try
+                {
+                    string[] files = Directory.GetFiles(curDir, "*.pak");
+                    foreach (string f in files)
+                    {
+                        if (!string.IsNullOrEmpty(f) && seenFiles.Add(f))
+                        {
+                            results.Add(f);
+                        }
+                    }
+                }
+                catch { }
+
+                if (depth >= maxDepth) continue;
+
+                try
+                {
+                    string[] subDirs = Directory.GetDirectories(curDir);
+                    foreach (string sub in subDirs)
+                    {
+                        if (string.IsNullOrEmpty(sub)) continue;
+                        string normSub = sub;
+                        try { normSub = Path.GetFullPath(sub).TrimEnd('\\', '/'); } catch { }
+                        if (visitedDirs.Add(normSub))
+                        {
+                            dirQueue.Enqueue(sub);
+                            depthQueue.Enqueue(depth + 1);
+                        }
+                    }
+                }
+                catch { }
+            }
+
+            results.Sort(StringComparer.OrdinalIgnoreCase);
+            return results.ToArray();
+        }
         private class RawCurve
         {
             public bool isArc;
@@ -311,6 +423,8 @@ namespace XeneonHud
         {
             public double primaryMs;
             public double secondaryMs;
+            public double gntMs;
+            public string gntType;
             public double startT;
             public double endT;
             public Guid propGuid;
@@ -438,7 +552,7 @@ namespace XeneonHud
                 }
                 try
                 {
-                    if (Directory.GetFiles(cand, "*.pak").Length > 0 ||
+                    if (FindPakFiles(cand).Length > 0 ||
                         string.Equals(Path.GetFileName(cand), "DLC", StringComparison.OrdinalIgnoreCase))
                     {
                         resolvedRoot = cand;
@@ -1047,7 +1161,7 @@ namespace XeneonHud
             bool found = false;
             try
             {
-                using (FileStream fs = File.OpenRead(pakPath))
+                using (FileStream fs = OpenPakRead(pakPath))
                 using (BinaryReader br = new BinaryReader(fs))
                 {
                     if (fs.Length >= 256)
@@ -1141,16 +1255,17 @@ namespace XeneonHud
             string dlcDir = ResolveDlcDir(explicitTswDir, out tswDir);
             if (string.IsNullOrEmpty(dlcDir)) return list;
 
-            string[] paks = Directory.GetFiles(dlcDir, "*.pak");
-            Array.Sort(paks, StringComparer.OrdinalIgnoreCase);
+            string[] paks = FindPakFiles(dlcDir);
             foreach (string pakPath in paks)
             {
                 try
                 {
-                    FileInfo fi = new FileInfo(pakPath);
-                    if (fi.Length < 150L * 1024L * 1024L) continue;
-                    if (!HasTrackTiles(pakPath, fi.LastWriteTimeUtc.Ticks)) continue;
-                    string pakFile = fi.Name;
+                    long pakLen;
+                    long pakTicks;
+                    if (!TryGetPakFileMeta(pakPath, out pakLen, out pakTicks)) continue;
+                    if (pakLen < 150L * 1024L * 1024L) continue;
+                    if (!HasTrackTiles(pakPath, pakTicks)) continue;
+                    string pakFile = Path.GetFileName(pakPath);
                     string key = NormalizeKey(pakFile);
                     if (string.IsNullOrEmpty(key)) continue;
 
@@ -1168,7 +1283,7 @@ namespace XeneonHud
                         name = StripPakPrefix(pakFile),
                         pakFile = pakFile,
                         pakPath = pakPath,
-                        sizeMb = Math.Round(fi.Length / (1024.0 * 1024.0), 1),
+                        sizeMb = Math.Round(pakLen / (1024.0 * 1024.0), 1),
                         cached = cached,
                         cacheFile = cached ? Path.GetFileName(cacheFile) : "",
                         extractedAt = extractedAt
@@ -1338,7 +1453,7 @@ namespace XeneonHud
 
             try
             {
-                using (FileStream fs = File.OpenRead(pakPath))
+                using (FileStream fs = OpenPakRead(pakPath))
                 using (BinaryReader br = new BinaryReader(fs))
                 {
                     byte[] encBuf;
@@ -1525,19 +1640,65 @@ namespace XeneonHud
                                 else if (cn.StartsWith("TrackSpeedLimitProperty ", StringComparison.Ordinal))
                                 {
                                     ms.Seek(exp.relOff, SeekOrigin.Begin);
-                                    RawSpeed spd = new RawSpeed { startT = 0.0, endT = 1.0 };
+                                    RawSpeed spd = new RawSpeed { startT = 0.0, endT = 1.0, gntType = "" };
                                     string pn, pt, sn, it; int psz; bool bv;
                                     while (ms.Position < limit && ReadPropertyTag(mbr, names, out pn, out pt, out psz, out sn, out it, out bv))
                                     {
                                         long vs = ms.Position; long ve = vs + psz; if (ve > limit || psz < 0) break;
                                         if (pn == "PrimarySpeedLimit" && sn == "SpeedQuantity" && psz == 4) spd.primaryMs = mbr.ReadSingle();
                                         else if (pn == "SecondarySpeedLimit" && sn == "SpeedQuantity" && psz == 4) spd.secondaryMs = mbr.ReadSingle();
+                                        else if (pn == "AncillarySpeedLimits" && pt == "StructProperty" && psz > 0)
+                                        {
+                                            string ipn, ipt, isn, iit; int ipsz; bool ibv;
+                                            while (ms.Position < ve && ReadPropertyTag(mbr, names, out ipn, out ipt, out ipsz, out isn, out iit, out ibv))
+                                            {
+                                                long ivs = ms.Position; long ive = ivs + ipsz; if (ive > ve || ipsz < 0) break;
+                                                if (ipn == "Entries" && ipt == "ArrayProperty" && iit == "StructProperty" && ipsz >= 4)
+                                                {
+                                                    int cnt = mbr.ReadInt32();
+                                                    string hpn, hpt, hsn, hit; int hpsz; bool hbv;
+                                                    if (cnt > 0 && cnt < 64 && ReadPropertyTag(mbr, names, out hpn, out hpt, out hpsz, out hsn, out hit, out hbv))
+                                                    {
+                                                        for (int el = 0; el < cnt && ms.Position < ive; el++)
+                                                        {
+                                                            string ancName = "";
+                                                            double ancMs = 0.0;
+                                                            string spn, spt, ssn, sit; int spsz; bool sbv;
+                                                            while (ms.Position < ive && ReadPropertyTag(mbr, names, out spn, out spt, out spsz, out ssn, out sit, out sbv))
+                                                            {
+                                                                long svs = ms.Position; long sve = svs + spsz; if (sve > ive || spsz < 0) break;
+                                                                if (spn == "Name" && spsz >= 8) ancName = ReadFName(mbr, names);
+                                                                else if (spn == "Speed" && ssn == "SpeedQuantity" && spsz == 4) ancMs = mbr.ReadSingle();
+                                                                ms.Position = sve;
+                                                            }
+                                                            if (ancMs > 0.1 && !string.IsNullOrEmpty(ancName))
+                                                            {
+                                                                if (string.Equals(ancName, "GNT", StringComparison.OrdinalIgnoreCase))
+                                                                {
+                                                                    spd.gntMs = ancMs;
+                                                                    spd.gntType = "GNT";
+                                                                }
+                                                                else if (ancName.StartsWith("EPS", StringComparison.OrdinalIgnoreCase))
+                                                                {
+                                                                    if (spd.gntMs <= 0.1 || ancName.IndexOf("390", StringComparison.OrdinalIgnoreCase) >= 0)
+                                                                    {
+                                                                        spd.gntMs = ancMs;
+                                                                        spd.gntType = "EPS";
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                                ms.Position = ive;
+                                            }
+                                        }
                                         else if (pn == "Start" && pt == "FloatProperty" && psz == 4) spd.startT = mbr.ReadSingle();
                                         else if (pn == "End" && pt == "FloatProperty" && psz == 4) spd.endT = mbr.ReadSingle();
                                         else if (pn == "PropertyGuid" && sn == "Guid" && psz == 16) spd.propGuid = new Guid(mbr.ReadBytes(16));
                                         ms.Position = ve;
                                     }
-                                    if (spd.primaryMs > 0.1) tileSpeeds[expRef] = spd;
+                                    if (spd.primaryMs > 0.1 || spd.gntMs > 0.1) tileSpeeds[expRef] = spd;
                                 }
                                 else if (cn.StartsWith("TrackMarkerProperty ", StringComparison.Ordinal))
                                 {
@@ -1804,8 +1965,11 @@ namespace XeneonHud
                                     string spdKey = rr.id.ToString(CultureInfo.InvariantCulture) + ":" + passDir.ToString(CultureInfo.InvariantCulture) + ":" + expRef.ToString(CultureInfo.InvariantCulture);
                                     if (seenSpeedKeys.Add(spdKey))
                                     {
-                                        int kmh = (int)Math.Round(spd.primaryMs * 3.6);
-                                        if (kmh >= 5 && kmh <= 400)
+                                        int kmh = spd.primaryMs > 0.1 ? (int)Math.Round(spd.primaryMs * 3.6) : 0;
+                                        int gntKmh = spd.gntMs > 0.1 ? (int)Math.Round(spd.gntMs * 3.6) : 0;
+                                        bool validPrim = (kmh >= 5 && kmh <= 400);
+                                        bool validGnt = (gntKmh >= 5 && gntKmh <= 400);
+                                        if (validPrim || validGnt)
                                         {
                                             int secKmh = spd.secondaryMs > 0.1 ? (int)Math.Round(spd.secondaryMs * 3.6) : 0;
                                             double posT = (passDir == 0) ? spd.startT : spd.endT;
@@ -1816,8 +1980,10 @@ namespace XeneonHud
 
                                             data.speeds.Add(new PakRouteSpeed
                                             {
-                                                kmh = kmh,
+                                                kmh = validPrim ? kmh : 0,
                                                 secKmh = secKmh,
+                                                gntKmh = validGnt ? gntKmh : 0,
+                                                gntType = validGnt ? (spd.gntType ?? "GNT") : "",
                                                 dir = dirLabel,
                                                 lat = R6(la),
                                                 lon = R6(lo),
@@ -2413,6 +2579,9 @@ namespace XeneonHud
         {
             public int kmh;
             public int secKmh;
+            public int gntKmh;
+            public int regKmh;
+            public string gntType;
             public double entryKm;
             public double exitKm;
             public double lat;
@@ -2428,6 +2597,9 @@ namespace XeneonHud
         {
             public int kmh;
             public int secKmh;
+            public int gntKmh;
+            public int regKmh;
+            public string gntType;
             public double entryKm;
             public double lenKm;
             public double lat;
@@ -2445,6 +2617,8 @@ namespace XeneonHud
             public double b;
             public int kmh;
             public int secKmh;
+            public int gntKmh;
+            public string gntType;
         }
 
         private static void InterpolateRibbonCoord(PakRouteRibbon r, double tRibbon, out double lat, out double lon)
@@ -2749,6 +2923,332 @@ namespace XeneonHud
             }
         }
 
+        private static List<PakSpeedSpan> CollectEffectiveGntSpeedSpansForStep(
+            PakStep st,
+            PakRouteRibbon r,
+            List<PakRouteSpeed> spds,
+            double effGrad,
+            bool isAsc)
+        {
+            List<PakSpeedSpan> spans = new List<PakSpeedSpan>();
+            if (st == null || r == null) return spans;
+            double sf = st.startFrac;
+            double ef = st.endFrac;
+            if (ef - sf <= 1e-5) return spans;
+
+            List<PakSpeedOverride> regOvs = new List<PakSpeedOverride>();
+            List<PakSpeedOverride> gntOvs = new List<PakSpeedOverride>();
+            if (spds != null)
+            {
+                for (int i = 0; i < spds.Count; i++)
+                {
+                    PakRouteSpeed sp = spds[i];
+                    bool spIsAsc = (sp.dir == "fwd" && !st.isRev) || (sp.dir == "rev" && st.isRev);
+                    if (spIsAsc != isAsc) continue;
+                    double s0 = Math.Min(sp.s, sp.e);
+                    double s1 = Math.Max(sp.s, sp.e);
+                    double o0 = st.isRev ? (1.0 - s1) : s0;
+                    double o1 = st.isRev ? (1.0 - s0) : s1;
+                    double a = Math.Max(sf, o0);
+                    double b = Math.Min(ef, o1);
+                    if (b - a <= 1e-4) continue;
+                    if (sp.kmh >= 5 && sp.kmh <= 400)
+                    {
+                        regOvs.Add(new PakSpeedOverride { a = a, b = b, kmh = sp.kmh, secKmh = sp.secKmh });
+                    }
+                    if (sp.gntKmh >= 5 && sp.gntKmh <= 400)
+                    {
+                        gntOvs.Add(new PakSpeedOverride
+                        {
+                            a = a,
+                            b = b,
+                            gntKmh = sp.gntKmh,
+                            gntType = !string.IsNullOrEmpty(sp.gntType) ? sp.gntType : "GNT"
+                        });
+                    }
+                }
+            }
+
+            List<double> cuts = new List<double>();
+            cuts.Add(sf);
+            cuts.Add(ef);
+            for (int i = 0; i < regOvs.Count; i++)
+            {
+                cuts.Add(regOvs[i].a);
+                cuts.Add(regOvs[i].b);
+            }
+            for (int i = 0; i < gntOvs.Count; i++)
+            {
+                cuts.Add(gntOvs[i].a);
+                cuts.Add(gntOvs[i].b);
+            }
+            cuts.Sort();
+
+            List<double> uniqCuts = new List<double>(cuts.Count);
+            for (int i = 0; i < cuts.Count; i++)
+            {
+                if (uniqCuts.Count == 0 || cuts[i] - uniqCuts[uniqCuts.Count - 1] > 1e-4)
+                {
+                    uniqCuts.Add(cuts[i]);
+                }
+            }
+            if (uniqCuts.Count >= 2) uniqCuts[uniqCuts.Count - 1] = ef;
+
+            double spanFrac = Math.Max(1e-6, ef - sf);
+            double stepKmLen = Math.Max(0.0, st.endKm - st.startKm);
+            double gradVal = isAsc ? R1(effGrad) : R1(-effGrad);
+
+            double fEntry = 0.0, fExit = 0.0, rEntry = 0.0, rExit = 0.0;
+            bool ribHasBrg = (r.lenM >= 5.0 && TryComputeEdgeBearings(r.pts, r.lenM, out fEntry, out fExit, out rEntry, out rExit));
+            bool travFwd = isAsc ? !st.isRev : st.isRev;
+            double ribInBrg = ribHasBrg ? (travFwd ? fEntry : rEntry) : 0.0;
+            double ribOutBrg = ribHasBrg ? (travFwd ? fExit : rExit) : 0.0;
+
+            for (int i = 0; i < uniqCuts.Count - 1; i++)
+            {
+                double f0 = uniqCuts[i];
+                double f1 = uniqCuts[i + 1];
+                if (f1 - f0 <= 1e-4) continue;
+                double fMid = 0.5 * (f0 + f1);
+
+                PakSpeedOverride bestRegOv = null;
+                double bestRegSpan = double.MaxValue;
+                for (int oi = 0; oi < regOvs.Count; oi++)
+                {
+                    PakSpeedOverride ov = regOvs[oi];
+                    if (fMid >= ov.a - 1e-6 && fMid <= ov.b + 1e-6)
+                    {
+                        double spLen = ov.b - ov.a;
+                        if (spLen < bestRegSpan) { bestRegSpan = spLen; bestRegOv = ov; }
+                    }
+                }
+
+                PakSpeedOverride bestGntOv = null;
+                double bestGntSpan = double.MaxValue;
+                for (int oi = 0; oi < gntOvs.Count; oi++)
+                {
+                    PakSpeedOverride ov = gntOvs[oi];
+                    if (fMid >= ov.a - 1e-6 && fMid <= ov.b + 1e-6)
+                    {
+                        double spLen = ov.b - ov.a;
+                        if (spLen < bestGntSpan) { bestGntSpan = spLen; bestGntOv = ov; }
+                    }
+                }
+
+                int regKmh = (bestRegOv != null) ? bestRegOv.kmh : r.vmax;
+                int effKmh = (bestGntOv != null) ? bestGntOv.gntKmh : regKmh;
+                string gType = (bestGntOv != null && !string.IsNullOrEmpty(bestGntOv.gntType)) ? bestGntOv.gntType : "GNT";
+                if (effKmh < 5 || effKmh > 400) continue;
+
+                double entryFrac = isAsc ? f0 : f1;
+                double exitFrac = isAsc ? f1 : f0;
+                double entryKm = st.startKm + ((entryFrac - sf) / spanFrac) * stepKmLen;
+                double exitKm = st.startKm + ((exitFrac - sf) / spanFrac) * stepKmLen;
+                double tRibEntry = st.isRev ? (1.0 - entryFrac) : entryFrac;
+                double lat, lon;
+                InterpolateRibbonCoord(r, tRibEntry, out lat, out lon);
+
+                spans.Add(new PakSpeedSpan
+                {
+                    kmh = effKmh,
+                    regKmh = regKmh,
+                    gntKmh = (bestGntOv != null) ? bestGntOv.gntKmh : 0,
+                    gntType = gType,
+                    entryKm = entryKm,
+                    exitKm = exitKm,
+                    lat = lat,
+                    lon = lon,
+                    grad = gradVal,
+                    isOverride = (bestRegOv != null || bestGntOv != null),
+                    hasBrg = ribHasBrg,
+                    inBrg = ribInBrg,
+                    outBrg = ribOutBrg
+                });
+            }
+
+            if (!isAsc && spans.Count > 1)
+            {
+                spans.Reverse();
+            }
+            return spans;
+        }
+
+        private static void EmitDirectionalGntSpeedEntries(
+            PakRouteData data,
+            List<PakStep> steps,
+            Dictionary<int, List<PakRouteSpeed>> spdByRid,
+            bool isAsc,
+            PakRoutePathResult res)
+        {
+            List<PakSpeedZone> zones = new List<PakSpeedZone>();
+            int stepStart = isAsc ? 0 : (steps.Count - 1);
+            int stepEnd = isAsc ? steps.Count : -1;
+            int stepDelta = isAsc ? 1 : -1;
+
+            for (int si = stepStart; si != stepEnd; si += stepDelta)
+            {
+                PakStep st = steps[si];
+                PakRouteRibbon r = data.ribbons[st.ribbonIdx];
+                double effGrad = st.isRev ? -r.grad : r.grad;
+                List<PakRouteSpeed> spds = null;
+                spdByRid.TryGetValue(r.id, out spds);
+                List<PakSpeedSpan> stepSpans = CollectEffectiveGntSpeedSpansForStep(st, r, spds, effGrad, isAsc);
+
+                for (int ki = 0; ki < stepSpans.Count; ki++)
+                {
+                    PakSpeedSpan sp = stepSpans[ki];
+                    double segLenKm = Math.Abs(sp.exitKm - sp.entryKm);
+                    bool curDiff = (sp.gntKmh > 0 && sp.kmh != sp.regKmh);
+                    if (zones.Count > 0)
+                    {
+                        PakSpeedZone prev = zones[zones.Count - 1];
+                        bool prevDiff = (prev.gntKmh > 0 && prev.kmh != prev.regKmh);
+                        if (prev.kmh == sp.kmh && prevDiff == curDiff)
+                        {
+                            prev.lenKm += segLenKm;
+                            if (sp.isOverride) prev.isOverride = true;
+                            if (prev.regKmh <= 0 && sp.regKmh > 0) prev.regKmh = sp.regKmh;
+                            if (sp.hasBrg)
+                            {
+                                if (!prev.hasBrg) prev.inBrg = sp.inBrg;
+                                prev.outBrg = sp.outBrg;
+                                prev.hasBrg = true;
+                            }
+                            continue;
+                        }
+                    }
+                    zones.Add(new PakSpeedZone
+                    {
+                        kmh = sp.kmh,
+                        regKmh = sp.regKmh,
+                        gntKmh = sp.gntKmh,
+                        gntType = sp.gntType,
+                        entryKm = sp.entryKm,
+                        lenKm = segLenKm,
+                        lat = sp.lat,
+                        lon = sp.lon,
+                        grad = sp.grad,
+                        isOverride = sp.isOverride,
+                        hasBrg = sp.hasBrg,
+                        inBrg = sp.inBrg,
+                        outBrg = sp.outBrg
+                    });
+                }
+            }
+
+            bool sliverMerged = true;
+            while (sliverMerged && zones.Count >= 2)
+            {
+                sliverMerged = false;
+                for (int i = 0; i < zones.Count; i++)
+                {
+                    PakSpeedZone z = zones[i];
+                    if (z.lenKm >= 0.025) continue;
+                    if (i > 0 && zones[i - 1].kmh == z.kmh)
+                    {
+                        zones[i - 1].lenKm += z.lenKm;
+                        zones.RemoveAt(i);
+                        sliverMerged = true;
+                        break;
+                    }
+                    if (i + 1 < zones.Count && zones[i + 1].kmh == z.kmh)
+                    {
+                        zones[i + 1].lenKm += z.lenKm;
+                        zones[i + 1].entryKm = z.entryKm;
+                        zones[i + 1].lat = z.lat;
+                        zones[i + 1].lon = z.lon;
+                        zones.RemoveAt(i);
+                        sliverMerged = true;
+                        break;
+                    }
+                }
+            }
+
+            bool changed = true;
+            while (changed && zones.Count >= 3)
+            {
+                changed = false;
+                for (int i = 1; i < zones.Count - 1; i++)
+                {
+                    PakSpeedZone z = zones[i];
+                    double zBendDeg = z.hasBrg ? TurnAngleDeg(z.inBrg, z.outBrg) : 0.0;
+                    double zRadiusM = (zBendDeg >= 0.5 && z.lenKm >= 0.005) ? ((z.lenKm * 1000.0) / (zBendDeg * Math.PI / 180.0)) : 99999.0;
+                    bool zCurved = (zBendDeg >= 5.5) || (z.kmh <= 60 && zRadiusM <= 550.0) || (z.kmh <= 80 && zRadiusM <= 850.0);
+                    bool isTinySwitchGlitch = (!z.isOverride && z.lenKm < 0.025 && zones[i - 1].kmh == zones[i + 1].kmh);
+                    bool isShortUpwardSpike = (z.lenKm < 0.140 && z.kmh > zones[i - 1].kmh && z.kmh > zones[i + 1].kmh);
+                    bool isStraightSwitchDip = (!z.isOverride && !zCurved && z.lenKm < 0.165 && z.kmh < zones[i - 1].kmh && z.kmh < zones[i + 1].kmh);
+                    bool isHighSpeedStraightSwitchDip = (!z.isOverride && !zCurved && zBendDeg < 2.5 && z.lenKm < 0.230 &&
+                        zones[i - 1].kmh >= 200 && zones[i - 1].kmh == zones[i + 1].kmh && z.kmh < zones[i - 1].kmh);
+                    if (isTinySwitchGlitch || isShortUpwardSpike || isStraightSwitchDip || isHighSpeedStraightSwitchDip)
+                    {
+                        if (zones[i - 1].kmh == zones[i + 1].kmh)
+                        {
+                            zones[i - 1].lenKm += z.lenKm + zones[i + 1].lenKm;
+                            if (zones[i + 1].isOverride) zones[i - 1].isOverride = true;
+                            if (zones[i + 1].hasBrg)
+                            {
+                                if (!zones[i - 1].hasBrg) zones[i - 1].inBrg = zones[i + 1].inBrg;
+                                zones[i - 1].outBrg = zones[i + 1].outBrg;
+                                zones[i - 1].hasBrg = true;
+                            }
+                            else if (z.hasBrg)
+                            {
+                                if (!zones[i - 1].hasBrg) zones[i - 1].inBrg = z.inBrg;
+                                zones[i - 1].outBrg = z.outBrg;
+                                zones[i - 1].hasBrg = true;
+                            }
+                            zones.RemoveAt(i + 1);
+                            zones.RemoveAt(i);
+                        }
+                        else
+                        {
+                            zones[i - 1].lenKm += z.lenKm;
+                            if (z.hasBrg)
+                            {
+                                if (!zones[i - 1].hasBrg) zones[i - 1].inBrg = z.inBrg;
+                                zones[i - 1].outBrg = z.outBrg;
+                                zones[i - 1].hasBrg = true;
+                            }
+                            zones.RemoveAt(i);
+                        }
+                        changed = true;
+                        break;
+                    }
+                }
+            }
+
+            string dirStr = isAsc ? "asc" : "desc";
+            for (int i = 0; i < zones.Count; i++)
+            {
+                PakSpeedZone z = zones[i];
+                if (z.kmh < 5 || z.kmh > 400) continue;
+                string zType = !string.IsNullOrEmpty(z.gntType) ? z.gntType : "GNT";
+                bool isGntBoost = (z.gntKmh > 0 && z.kmh != z.regKmh);
+                res.entries.Add(new PakRoutedEntry
+                {
+                    km = Math.Round(z.entryKm, 3),
+                    lat = z.lat,
+                    lon = z.lon,
+                    ormLat = z.lat,
+                    ormLon = z.lon,
+                    vmax = z.kmh,
+                    grad = z.grad,
+                    kind = "speed",
+                    tag = "Lf 7",
+                    label = "Vmax " + z.kmh.ToString(CultureInfo.InvariantCulture),
+                    detail = isGntBoost
+                        ? ("PAK " + zType)
+                        : (z.isOverride ? "PAK TrackSpeedLimit" : "PAK TrackRule"),
+                    dir = dirStr,
+                    refCode = z.kmh.ToString(CultureInfo.InvariantCulture),
+                    isGnt = false,
+                    gntRegVmax = 0.0,
+                    source = "pak"
+                });
+                res.speedCount++;
+            }
+        }
+
         private static bool IsTurnaroundDetourLeg(double legRouteM, double legCrowM)
         {
             if (legRouteM < 8000.0) return false;
@@ -2764,6 +3264,42 @@ namespace XeneonHud
             return false;
         }
 
+        private static double ComputeDirectedEdgeCost(
+            double lenM,
+            int effVmax,
+            bool sigThis,
+            bool sigOpp,
+            bool useGntSpeeds,
+            int gntThis,
+            int gntOpp,
+            bool hasBrg,
+            double ribBendDeg,
+            int ruleVmax)
+        {
+            double spdMult = 1.0;
+            if (effVmax > 0 && effVmax <= 30) spdMult = 3.0;
+            else if (effVmax > 0 && effVmax <= 45) spdMult = 2.0;
+            else if (effVmax > 0 && effVmax <= 65) spdMult = 1.35;
+            else if (effVmax > 0 && effVmax <= 85) spdMult = 1.20;
+            else if (effVmax > 0 && effVmax <= 115) spdMult = 1.12;
+            else if (effVmax > 0 && effVmax <= 155) spdMult = 1.05;
+            double cost = lenM * spdMult;
+            if (hasBrg && lenM < 120.0 && ruleVmax > 0 && ruleVmax <= 80 && ribBendDeg >= 4.0)
+            {
+                cost += ribBendDeg * 8.0;
+            }
+            if (!sigThis && sigOpp)
+            {
+                cost = cost * 1.45 + 45.0;
+            }
+            if (useGntSpeeds)
+            {
+                if (gntThis >= 5) cost *= 0.88;
+                else if (gntOpp >= 5) cost = cost * 1.50 + 40.0;
+            }
+            return cost;
+        }
+
         public static PakRoutePathResult RouteOnPakGraph(
             string pakRoutesDir,
             string keyOrPak,
@@ -2771,6 +3307,18 @@ namespace XeneonHud
             List<PakWaypoint> waypoints,
             bool includeBothDirs,
             bool includeShuntSignals)
+        {
+            return RouteOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, waypoints, includeBothDirs, includeShuntSignals, false);
+        }
+
+        public static PakRoutePathResult RouteOnPakGraph(
+            string pakRoutesDir,
+            string keyOrPak,
+            string explicitTswDir,
+            List<PakWaypoint> waypoints,
+            bool includeBothDirs,
+            bool includeShuntSignals,
+            bool useGntSpeeds)
         {
             Stopwatch sw = Stopwatch.StartNew();
             PakRoutePathResult res = new PakRoutePathResult
@@ -2781,6 +3329,8 @@ namespace XeneonHud
                 toNode = "Ziel",
                 minGrad = 0.0,
                 maxGrad = 0.0,
+                hasGntData = false,
+                gntLabel = "",
                 polyline = new List<double[]>(),
                 entries = new List<PakRoutedEntry>()
             };
@@ -2800,7 +3350,34 @@ namespace XeneonHud
             res.key = data.key;
             res.name = data.name;
 
-            // 1) Build directed graph over NetworkRibbons (with speed-weighted edge costs so mainline tracks beat 30/40 km/h yard detours)
+            HashSet<int> hasMainSigFwd = new HashSet<int>();
+            HashSet<int> hasMainSigRev = new HashSet<int>();
+            if (data.signals != null)
+            {
+                foreach (PakRouteSignal s in data.signals)
+                {
+                    string sTag;
+                    bool isShunt, skip;
+                    ClassifyPakSignal(s.id, s.disp, out sTag, out isShunt, out skip);
+                    if (skip || isShunt) continue;
+                    if (s.dir == "fwd") hasMainSigFwd.Add(s.rid);
+                    else if (s.dir == "rev") hasMainSigRev.Add(s.rid);
+                }
+            }
+            Dictionary<int, int> maxGntFwd = new Dictionary<int, int>();
+            Dictionary<int, int> maxGntRev = new Dictionary<int, int>();
+            if (data.speeds != null)
+            {
+                foreach (PakRouteSpeed sp in data.speeds)
+                {
+                    if (sp.gntKmh < 5) continue;
+                    Dictionary<int, int> tgt = (sp.dir == "rev") ? maxGntRev : maxGntFwd;
+                    int cur;
+                    if (!tgt.TryGetValue(sp.rid, out cur) || sp.gntKmh > cur) tgt[sp.rid] = sp.gntKmh;
+                }
+            }
+
+            // 1) Build directed graph over NetworkRibbons (with speed-weighted + Regelgleis/GNT edge costs)
             List<PakDirEdge> edges = new List<PakDirEdge>(data.ribbons.Count * 2);
             Dictionary<string, List<int>> outEdgesByNode = new Dictionary<string, List<int>>(StringComparer.Ordinal);
             Dictionary<int, int[]> edgesByRibbon = new Dictionary<int, int[]>();
@@ -2811,27 +3388,20 @@ namespace XeneonHud
                 PakRouteRibbon r = data.ribbons[rIdx];
                 ribbonIdxById[r.id] = rIdx;
                 if (r.pts == null || r.pts.Count < 2 || string.IsNullOrEmpty(r.sNode) || string.IsNullOrEmpty(r.eNode)) continue;
-                int np = r.pts.Count;
                 double len = Math.Max(0.5, r.lenM);
-                double spdMult = 1.0;
-                if (r.vmax > 0 && r.vmax <= 30) spdMult = 3.0;
-                else if (r.vmax > 0 && r.vmax <= 45) spdMult = 2.0;
-                else if (r.vmax > 0 && r.vmax <= 65) spdMult = 1.35;
-                else if (r.vmax > 0 && r.vmax <= 85) spdMult = 1.20;
-                else if (r.vmax > 0 && r.vmax <= 115) spdMult = 1.12;
-                else if (r.vmax > 0 && r.vmax <= 155) spdMult = 1.05;
-                double cost = len * spdMult;
 
                 double fEntry, fExit, rEntry, rExit;
                 bool hasBrg = TryComputeEdgeBearings(r.pts, r.lenM, out fEntry, out fExit, out rEntry, out rExit);
-                if (hasBrg)
-                {
-                    double ribBendDeg = TurnAngleDeg(fEntry, fExit);
-                    if (r.lenM < 120.0 && r.vmax > 0 && r.vmax <= 80 && ribBendDeg >= 4.0)
-                    {
-                        cost += ribBendDeg * 8.0;
-                    }
-                }
+                double ribBendDeg = hasBrg ? TurnAngleDeg(fEntry, fExit) : 0.0;
+
+                bool sigF = hasMainSigFwd.Contains(r.id);
+                bool sigR = hasMainSigRev.Contains(r.id);
+                int gntF = 0; maxGntFwd.TryGetValue(r.id, out gntF);
+                int gntR = 0; maxGntRev.TryGetValue(r.id, out gntR);
+                int vmaxF = (useGntSpeeds && gntF > r.vmax) ? gntF : r.vmax;
+                int vmaxR = (useGntSpeeds && gntR > r.vmax) ? gntR : r.vmax;
+                double costF = ComputeDirectedEdgeCost(len, vmaxF, sigF, sigR, useGntSpeeds, gntF, gntR, hasBrg, ribBendDeg, r.vmax);
+                double costR = ComputeDirectedEdgeCost(len, vmaxR, sigR, sigF, useGntSpeeds, gntR, gntF, hasBrg, ribBendDeg, r.vmax);
 
                 int efId = edges.Count;
                 edges.Add(new PakDirEdge
@@ -2841,9 +3411,9 @@ namespace XeneonHud
                     isRev = false,
                     fromNode = r.sNode,
                     toNode = r.eNode,
-                    vmax = r.vmax,
+                    vmax = vmaxF,
                     lenM = len,
-                    costM = cost,
+                    costM = costF,
                     entryBrg = fEntry,
                     exitBrg = fExit,
                     hasBearing = hasBrg
@@ -2856,9 +3426,9 @@ namespace XeneonHud
                     isRev = true,
                     fromNode = r.eNode,
                     toNode = r.sNode,
-                    vmax = r.vmax,
+                    vmax = vmaxR,
                     lenM = len,
-                    costM = cost,
+                    costM = costR,
                     entryBrg = rEntry,
                     exitBrg = rExit,
                     hasBearing = hasBrg
@@ -3399,11 +3969,44 @@ namespace XeneonHud
                 }
             }
 
-            // Emit directional Lf 7 speed changes (combining TrackRule base Vmax + TrackSpeedLimitProperty overrides)
-            EmitDirectionalSpeedEntries(data, steps, spdByRid, true, res);
-            if (includeBothDirs)
+            bool foundGntBoost = false;
+            string foundGntLbl = "";
+            for (int si = 0; si < steps.Count; si++)
             {
-                EmitDirectionalSpeedEntries(data, steps, spdByRid, false, res);
+                PakStep stG = steps[si];
+                PakRouteRibbon rG = data.ribbons[stG.ribbonIdx];
+                List<PakRouteSpeed> spdsG;
+                if (!spdByRid.TryGetValue(rG.id, out spdsG) || spdsG == null) continue;
+                for (int ki = 0; ki < spdsG.Count; ki++)
+                {
+                    PakRouteSpeed spG = spdsG[ki];
+                    if (spG.gntKmh >= 5 && (spG.kmh <= 0 || spG.gntKmh != spG.kmh))
+                    {
+                        foundGntBoost = true;
+                        if (string.Equals(spG.gntType, "EPS", StringComparison.OrdinalIgnoreCase)) foundGntLbl = "EPS";
+                        else if (string.IsNullOrEmpty(foundGntLbl)) foundGntLbl = "GNT";
+                    }
+                }
+            }
+            res.hasGntData = foundGntBoost;
+            res.gntLabel = foundGntBoost ? foundGntLbl : "";
+
+            // Emit directional Lf 7 speed changes (strictly EITHER regular OR GNT/EPS, never mixed)
+            if (!useGntSpeeds)
+            {
+                EmitDirectionalSpeedEntries(data, steps, spdByRid, true, res);
+                if (includeBothDirs)
+                {
+                    EmitDirectionalSpeedEntries(data, steps, spdByRid, false, res);
+                }
+            }
+            else
+            {
+                EmitDirectionalGntSpeedEntries(data, steps, spdByRid, true, res);
+                if (includeBothDirs)
+                {
+                    EmitDirectionalGntSpeedEntries(data, steps, spdByRid, false, res);
+                }
             }
 
             // Consolidate stations (merge platforms within 0.5 km for same station name)
@@ -4217,7 +4820,19 @@ namespace XeneonHud
             bool includeBothDirs,
             bool includeShuntSignals)
         {
-            return RouteServiceOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, service, includeBothDirs, includeShuntSignals, 0.0, 0.0);
+            return RouteServiceOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, service, includeBothDirs, includeShuntSignals, 0.0, 0.0, false);
+        }
+
+        public static PakRoutePathResult RouteServiceOnPakGraph(
+            string pakRoutesDir,
+            string keyOrPak,
+            string explicitTswDir,
+            PakTimetableService service,
+            bool includeBothDirs,
+            bool includeShuntSignals,
+            bool useGntSpeeds)
+        {
+            return RouteServiceOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, service, includeBothDirs, includeShuntSignals, 0.0, 0.0, useGntSpeeds);
         }
 
         private static string CoreStationForShunt(string raw)
@@ -4237,11 +4852,12 @@ namespace XeneonHud
             List<string> wpCoreBase,
             bool includeBothDirs,
             bool includeShuntSignals,
+            bool useGntSpeeds,
             out PakRoutePathResult res,
             out List<PakWaypoint> usedWps)
         {
             usedWps = wps;
-            res = RouteOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, wps, includeBothDirs, includeShuntSignals);
+            res = RouteOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, wps, includeBothDirs, includeShuntSignals, useGntSpeeds);
             if (res.ok) return true;
 
             int n = wps.Count;
@@ -4250,7 +4866,7 @@ namespace XeneonHud
                  res.error.IndexOf("Wendeschleife", StringComparison.Ordinal) >= 0))
             {
                 List<PakWaypoint> trimTail = wps.GetRange(0, n - 1);
-                PakRoutePathResult rTail = RouteOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, trimTail, includeBothDirs, includeShuntSignals);
+                PakRoutePathResult rTail = RouteOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, trimTail, includeBothDirs, includeShuntSignals, useGntSpeeds);
                 if (rTail.ok) { res = rTail; usedWps = trimTail; return true; }
             }
 
@@ -4270,7 +4886,7 @@ namespace XeneonHud
                 if (headDup || brgTurn > 120.0)
                 {
                     List<PakWaypoint> trimHead = wps.GetRange(1, n - 1);
-                    PakRoutePathResult rHead = RouteOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, trimHead, includeBothDirs, includeShuntSignals);
+                    PakRoutePathResult rHead = RouteOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, trimHead, includeBothDirs, includeShuntSignals, useGntSpeeds);
                     if (rHead.ok) { res = rHead; usedWps = trimHead; return true; }
 
                     int hn = trimHead.Count;
@@ -4279,7 +4895,7 @@ namespace XeneonHud
                          rHead.error.IndexOf("Wendeschleife", StringComparison.Ordinal) >= 0))
                     {
                         List<PakWaypoint> trimBoth = trimHead.GetRange(0, hn - 1);
-                        PakRoutePathResult rBoth = RouteOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, trimBoth, includeBothDirs, includeShuntSignals);
+                        PakRoutePathResult rBoth = RouteOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, trimBoth, includeBothDirs, includeShuntSignals, useGntSpeeds);
                         if (rBoth.ok) { res = rBoth; usedWps = trimBoth; return true; }
                     }
                 }
@@ -4296,6 +4912,20 @@ namespace XeneonHud
             bool includeShuntSignals,
             double startLat,
             double startLon)
+        {
+            return RouteServiceOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, service, includeBothDirs, includeShuntSignals, startLat, startLon, false);
+        }
+
+        public static PakRoutePathResult RouteServiceOnPakGraph(
+            string pakRoutesDir,
+            string keyOrPak,
+            string explicitTswDir,
+            PakTimetableService service,
+            bool includeBothDirs,
+            bool includeShuntSignals,
+            double startLat,
+            double startLon,
+            bool useGntSpeeds)
         {
             PakRoutePathResult errRes = new PakRoutePathResult
             {
@@ -4392,7 +5022,7 @@ namespace XeneonHud
 
             PakRoutePathResult res;
             List<PakWaypoint> usedWps;
-            TryRouteWithEndpointRetries(pakRoutesDir, keyOrPak, explicitTswDir, wps, wpUntimed, wpBare, wpCoreBase, includeBothDirs, includeShuntSignals, out res, out usedWps);
+            TryRouteWithEndpointRetries(pakRoutesDir, keyOrPak, explicitTswDir, wps, wpUntimed, wpBare, wpCoreBase, includeBothDirs, includeShuntSignals, useGntSpeeds, out res, out usedWps);
             res.serviceName = effService.name ?? "";
             res.serviceTitle = effService.title ?? "";
             res.serviceClass = effService.serviceClass ?? "passenger";
@@ -4623,7 +5253,7 @@ namespace XeneonHud
             if (item == null || string.IsNullOrEmpty(item.pakPath) || !File.Exists(item.pakPath)) return null;
             try
             {
-                using (FileStream fs = File.OpenRead(item.pakPath))
+                using (FileStream fs = OpenPakRead(item.pakPath))
                 using (BinaryReader br = new BinaryReader(fs))
                 {
                     byte[] encBuf;
@@ -4862,13 +5492,7 @@ namespace XeneonHud
                 {
                     long sz = 0;
                     long ticks = 0;
-                    try
-                    {
-                        FileInfo fi = new FileInfo(item.pakPath);
-                        sz = fi.Length;
-                        ticks = fi.LastWriteTimeUtc.Ticks;
-                    }
-                    catch { continue; }
+                    if (!TryGetPakFileMeta(item.pakPath, out sz, out ticks)) continue;
 
                     PakGeoIndexEntry cached;
                     if (_geoIndexMem.TryGetValue(item.key, out cached) &&
@@ -5962,6 +6586,18 @@ namespace XeneonHud
             double lon,
             List<string> aheadStations)
         {
+            return MatchPrebuiltCorridorFallback(routesDir, segmentsDir, dlcId, lat, lon, aheadStations, false);
+        }
+
+        public static PakScenarioFallbackMatch MatchPrebuiltCorridorFallback(
+            string routesDir,
+            string segmentsDir,
+            string dlcId,
+            double lat,
+            double lon,
+            List<string> aheadStations,
+            bool wantGnt)
+        {
             PakScenarioFallbackMatch best = new PakScenarioFallbackMatch { matched = false };
             if (string.IsNullOrEmpty(routesDir) || string.IsNullOrEmpty(segmentsDir) || string.IsNullOrEmpty(dlcId)) return best;
             string cleanDlc = SanitizeRouteId(dlcId);
@@ -6000,6 +6636,10 @@ namespace XeneonHud
                     Dictionary<string, object> sRef = segArr[0] as Dictionary<string, object>;
                     string segId = sRef != null ? DictStr(sRef, "segmentId") : "";
                     if (string.IsNullOrEmpty(segId)) continue;
+                    bool isGntLine = segId.EndsWith("-gnt", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(DictStr(ld, "br"), "GNT", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(DictStr(ld, "br"), "EPS", StringComparison.OrdinalIgnoreCase);
+                    if (!wantGnt && isGntLine) continue;
 
                     string segPath = Path.Combine(segmentsDir, segId + ".json");
                     if (!File.Exists(segPath)) continue;
@@ -6084,7 +6724,7 @@ namespace XeneonHud
                     bool firstHit = (ascHits >= descHits) ? ascFirstHit : descFirstHit;
                     double pakBonus = segId.StartsWith("seg-pak-", StringComparison.OrdinalIgnoreCase) ? 10.0 : 0.0;
                     double frtPenalty = segId.IndexOf("-frt", StringComparison.OrdinalIgnoreCase) >= 0 ? -15.0 : 0.0;
-                    double sc = 100.0 - gpsDistM * 0.15 + bestHits * 65.0 + (firstHit ? 15.0 : 0.0) + Math.Min(20.0, lenKm * 0.2) + pakBonus + frtPenalty;
+                    double sc = 100.0 - gpsDistM * 0.15 + bestHits * 65.0 + (firstHit ? 15.0 : 0.0) + Math.Min(20.0, lenKm * 0.2) + pakBonus + frtPenalty + (wantGnt && isGntLine ? 45.0 : 0.0);
 
                     PakScenarioFallbackMatch cand = new PakScenarioFallbackMatch
                     {

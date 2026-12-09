@@ -44,6 +44,8 @@ namespace XeneonHud
         public double grad;
         public bool isPortal;
         public bool isZs3;
+        public bool isGnt;
+        public double gntRegVmax;
         public string sigId;
         public string cls;
         public string source;
@@ -1864,6 +1866,8 @@ namespace XeneonHud
             d["isHp"] = e.isHp;
             d["isPortal"] = e.isPortal;
             d["isZs3"] = e.isZs3;
+            d["isGnt"] = e.isGnt;
+            d["gntRegVmax"] = e.gntRegVmax;
             d["sigId"] = e.sigId ?? "";
             d["cls"] = e.cls ?? "";
             d["source"] = string.IsNullOrEmpty(e.source) ? "pak" : e.source;
@@ -2696,6 +2700,8 @@ namespace XeneonHud
                         isHp = src.isHp,
                         isPortal = src.isPortal,
                         isZs3 = src.isZs3,
+                        isGnt = src.isGnt,
+                        gntRegVmax = src.gntRegVmax,
                         sigId = src.sigId,
                         cls = src.cls,
                         source = string.IsNullOrEmpty(src.source) ? "pak" : src.source,

@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
+using Microsoft.Win32.SafeHandles;
 
 namespace XeneonHud
 {
@@ -58,6 +60,110 @@ namespace XeneonHud
 
     public static class TswPakExtractor
     {
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool GetFileTime(SafeFileHandle hFile, IntPtr lpCreationTime, IntPtr lpLastAccessTime, out long lpLastWriteTime);
+
+        private static FileStream OpenPakRead(string pakPath)
+        {
+            return new FileStream(pakPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        }
+
+        private static bool TryGetPakFileMeta(string pakPath, out long length, out long lastWriteTicks)
+        {
+            length = 0L;
+            lastWriteTicks = 0L;
+            if (string.IsNullOrEmpty(pakPath)) return false;
+            try
+            {
+                FileInfo fi = new FileInfo(pakPath);
+                if (!fi.Exists) return false;
+                bool isReparse = (fi.Attributes & FileAttributes.ReparsePoint) != 0;
+                if (!isReparse && fi.Length > 0L)
+                {
+                    length = fi.Length;
+                    lastWriteTicks = fi.LastWriteTimeUtc.Ticks;
+                    return true;
+                }
+                using (FileStream fs = OpenPakRead(pakPath))
+                {
+                    length = fs.Length;
+                    long ftWrite;
+                    if (GetFileTime(fs.SafeFileHandle, IntPtr.Zero, IntPtr.Zero, out ftWrite) && ftWrite > 0L)
+                    {
+                        lastWriteTicks = DateTime.FromFileTimeUtc(ftWrite).Ticks;
+                    }
+                    else
+                    {
+                        lastWriteTicks = fi.LastWriteTimeUtc.Ticks;
+                    }
+                }
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public static string[] FindPakFiles(string rootDir)
+        {
+            List<string> results = new List<string>();
+            if (string.IsNullOrEmpty(rootDir) || !Directory.Exists(rootDir)) return results.ToArray();
+
+            HashSet<string> visitedDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            HashSet<string> seenFiles = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            Queue<string> dirQueue = new Queue<string>();
+            Queue<int> depthQueue = new Queue<int>();
+
+            string rootFull = rootDir;
+            try { rootFull = Path.GetFullPath(rootDir).TrimEnd('\\', '/'); } catch { }
+            visitedDirs.Add(rootFull);
+            dirQueue.Enqueue(rootDir);
+            depthQueue.Enqueue(0);
+
+            const int maxDepth = 4;
+            while (dirQueue.Count > 0)
+            {
+                string curDir = dirQueue.Dequeue();
+                int depth = depthQueue.Dequeue();
+
+                try
+                {
+                    string[] files = Directory.GetFiles(curDir, "*.pak");
+                    foreach (string f in files)
+                    {
+                        if (!string.IsNullOrEmpty(f) && seenFiles.Add(f))
+                        {
+                            results.Add(f);
+                        }
+                    }
+                }
+                catch { }
+
+                if (depth >= maxDepth) continue;
+
+                try
+                {
+                    string[] subDirs = Directory.GetDirectories(curDir);
+                    foreach (string sub in subDirs)
+                    {
+                        if (string.IsNullOrEmpty(sub)) continue;
+                        string normSub = sub;
+                        try { normSub = Path.GetFullPath(sub).TrimEnd('\\', '/'); } catch { }
+                        if (visitedDirs.Add(normSub))
+                        {
+                            dirQueue.Enqueue(sub);
+                            depthQueue.Enqueue(depth + 1);
+                        }
+                    }
+                }
+                catch { }
+            }
+
+            results.Sort(StringComparer.OrdinalIgnoreCase);
+            return results.ToArray();
+        }
+
         private static string ReadFStr(BinaryReader br)
         {
             int len = br.ReadInt32();
@@ -760,7 +866,7 @@ namespace XeneonHud
                 }
                 try
                 {
-                    if (Directory.GetFiles(cand, "*.pak").Length > 0 ||
+                    if (FindPakFiles(cand).Length > 0 ||
                         string.Equals(Path.GetFileName(cand), "DLC", StringComparison.OrdinalIgnoreCase))
                     {
                         resolvedRoot = cand;
@@ -806,7 +912,7 @@ namespace XeneonHud
 
             try
             {
-                using (FileStream fs = File.OpenRead(pakPath))
+                using (FileStream fs = OpenPakRead(pakPath))
                 using (BinaryReader br = new BinaryReader(fs))
                 {
                     if (fs.Length < 256)
@@ -1096,15 +1202,15 @@ namespace XeneonHud
             JavaScriptSerializer json = new JavaScriptSerializer { MaxJsonLength = 32 * 1024 * 1024 };
             UTF8Encoding utf8 = new UTF8Encoding(false);
 
-            string[] paks = Directory.GetFiles(dlcDir, "*.pak");
-            Array.Sort(paks, StringComparer.OrdinalIgnoreCase);
+            string[] paks = FindPakFiles(dlcDir);
 
             Dictionary<string, object> localIndex = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
 
             foreach (string pakPath in paks)
             {
-                FileInfo fi = new FileInfo(pakPath);
-                if (fi.Length < 10 * 1024 * 1024) continue;
+                long pakLen;
+                long pakTicks;
+                if (!TryGetPakFileMeta(pakPath, out pakLen, out pakTicks) || pakLen < 10L * 1024L * 1024L) continue;
                 rep.paksScanned++;
 
                 Dictionary<string, object> one = ExtractSinglePakTimetable(pakPath, outputServicesDir);

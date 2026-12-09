@@ -517,6 +517,8 @@ function Find-SignalAcrossSegments($body) {
             $outDet   = if ($effE.PSObject.Properties["detail"] -and $effE.detail) { [string]$effE.detail } else { "" }
             $outVmax  = if ($effE.PSObject.Properties["vmax"] -and $null -ne $effE.vmax) { [int][math]::Round([double]$effE.vmax) } else { 0 }
             $outZs3   = ($null -ne $effE.PSObject.Properties["isZs3"] -and [bool]$effE.isZs3)
+            $outGnt   = ($null -ne $effE.PSObject.Properties["isGnt"] -and [bool]$effE.isGnt)
+            $outGntReg = if ($null -ne $effE.PSObject.Properties["gntRegVmax"] -and $null -ne $effE.gntRegVmax) { [int][math]::Round([double]$effE.gntRegVmax) } else { 0 }
             $outKey   = if ($effE.PSObject.Properties["entryKey"] -and $effE.entryKey) { [string]$effE.entryKey } else { "" }
             $outLat   = if ($effE.PSObject.Properties["lat"] -and $null -ne $effE.lat) { [double]$effE.lat } else { 0.0 }
             $outLon   = if ($effE.PSObject.Properties["lon"] -and $null -ne $effE.lon) { [double]$effE.lon } else { 0.0 }
@@ -537,6 +539,8 @@ function Find-SignalAcrossSegments($body) {
                 detail      = $outDet
                 vmax        = $outVmax
                 isZs3       = $outZs3
+                isGnt       = $outGnt
+                gntRegVmax  = $outGntReg
                 lat         = $outLat
                 lon         = $outLon
                 ormLat      = $outOLat

@@ -748,13 +748,15 @@
     if (!realSvcName && !fallbackOnly && !tsw.simTime) return;
     if (fallbackOnly && aheadStations.length === 0 && (Date.now() - tswCfg._cabEnteredAt) < 4000) return;
 
+    const wantGnt = typeof fn.isTiltingGntMode === "function" && fn.isTiltingGntMode(tsw, tswCfg);
     const svcNorm = realSvcName.toLowerCase().replace(/[^a-z0-9]+/g, "");
     const firstAheadSlug = aheadStations.length > 0 ? aheadStations[0].toLowerCase().replace(/[^a-z0-9]+/g, "") : "";
-    const sig = (!fallbackOnly && svcNorm.length >= 2)
+    const sig = ((!fallbackOnly && svcNorm.length >= 2)
       ? `svc:${svcNorm}`
       : (fallbackOnly
           ? `fb:${Math.round(lat * 20)},${Math.round(lon * 20)}|${firstAheadSlug}`
-          : `gps:${Math.round(lat * 10)},${Math.round(lon * 10)}|${Math.floor((fn.hhmmToMin(tsw.simTime) || 0) / 15)}`);
+          : `gps:${Math.round(lat * 10)},${Math.round(lon * 10)}|${Math.floor((fn.hhmmToMin(tsw.simTime) || 0) / 15)}`))
+      + (wantGnt ? "|gnt" : "|reg");
 
     const prevSt = tswCfg._autoPakState;
     if (prevSt && prevSt.sig === sig) {
@@ -837,6 +839,7 @@
       routeName: tsw.routeName || "",
       aheadStations,
       fallbackOnly,
+      isGnt: wantGnt,
     }).then((res) => {
       if (!tswCfg._autoPakState || tswCfg._autoPakState.sig !== sig) return;
       if (res && res.status === "ready") {

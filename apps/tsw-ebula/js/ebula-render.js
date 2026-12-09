@@ -26,6 +26,7 @@
       }
     }
     const useMph = Boolean(state.config.ebulaUseMph);
+    const useMiles = Boolean(state.config.ebulaUseMiles);
     const nightMode = state.config.ebulaNightMode !== false;
 
     const shell = $("module-tsw-ebula");
@@ -65,6 +66,7 @@
 
     const routeTitle = fn.computeRouteTitle(tsw, activeRoute, activeDir);
     const curLimit = fn.computeCurrentLineLimit(tsw, activeRoute, activeDir, effectiveKm, isDemoMode);
+    const useGntProfile = Boolean(activeRoute && activeRoute.isGntRoute);
 
     fn.renderEbulaHeaderAndBanner({
       tsw,
@@ -79,6 +81,7 @@
       explicitNoService,
       realSvcName,
       useMph,
+      useGntProfile,
     });
 
     // Build unified bottom-to-top DB eBuLa timetable rows
@@ -191,9 +194,15 @@
       signMeta,
       showSignalAspects,
       useMph,
+      useMiles,
     });
 
     // Cursor bar, ETCS DMI & Next Stop Card
+    const effDirAfterSvc = tswCfg.direction || activeDir;
+    const effCurLimitAfterSvc = effDirAfterSvc !== activeDir
+      ? fn.computeCurrentLineLimit(tsw, activeRoute, effDirAfterSvc, effectiveKm, isDemoMode)
+      : curLimit;
+    const effUseGntAfterSvc = Boolean(activeRoute && activeRoute.isGntRoute);
     fn.renderEbulaCursorAndNextStop({
       upcoming,
       passed,
@@ -202,10 +211,12 @@
       activeRoute,
       tsw,
       tswCfg,
-      curLimit,
+      curLimit: effCurLimitAfterSvc,
       hasAuthenticVmax,
       isDemoMode,
       useMph,
+      useMiles,
+      useGntProfile: effUseGntAfterSvc,
     });
 
     // Inline left-column pages, Route Map/Tacho toggle, MFD menu badges & Softkeys
@@ -224,6 +235,7 @@
       showTacho,
       nightMode,
       useMph,
+      useMiles,
     });
 
     // Auto-sync ZDE whenever live TSW formation changes (locomotive/wagons coupled or switched)

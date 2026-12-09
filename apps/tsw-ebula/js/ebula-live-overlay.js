@@ -553,6 +553,7 @@
         // Replace static/calibrated speed rows ONLY within the actual live TSW speed horizon (never wipe upcoming calibrated Lf 7 at 2-5 km ahead when TSW only reports one near limit!)
         const hasLiveVmax = Boolean(tsw.apiConnected && tsw.inCab && Number(tsw.speedLimitKmh || 0) > 0);
         const staticNoZs3Spds = rows.filter((r) => r.kind === "speed" && r.noZs3);
+        const staticZs3Spds = rows.filter((r) => (Boolean(r.isZs3) || /^zs\s*3$/i.test(String(r.tag || "").trim())) && Number(r.vmax || 0) > 0);
         if (hasLiveVmax || liveSpeeds.length > 0) {
           const furthestLiveSpdM = liveSpeeds.length > 0
             ? Math.max(...liveSpeeds.map((s) => Number(s.distanceM || 0)))
@@ -562,6 +563,10 @@
             : 700;
           rows = rows.filter((r) => {
             if (r.kind !== "speed") return true;
+            const isExplicitZs3Row = Boolean(r.isZs3) || /^zs\s*3$/i.test(String(r.tag || "").trim());
+            if (isExplicitZs3Row && !liveSpeeds.some((sp) => Math.abs(Number(sp.distanceM || 0) - r.distM) <= 160 && Math.abs(Math.round(Number(sp.speedKmh || 0)) - Math.round(r.vmax || 0)) <= 2)) {
+              return true;
+            }
             if (r.distM >= -60 && r.distM <= activeLiveReachM) return false;
             if (liveSpeeds.some((sp) => Math.abs(Number(sp.distanceM || 0) - r.distM) <= 320)) return false;
             return true;
@@ -572,19 +577,29 @@
           const spKmh = Math.round(Number(sp.speedKmh || 0));
           const spDist = Math.round(Number(sp.distanceM || 0));
           const isLaSp = /\b(la|lf\s*1|lf\s*2|langsamfahr|baustelle|tsr|temporary)\b/i.test(`${sp.label || ""} ${sp.detail || ""}`);
+          const matchZs3 = staticZs3Spds.find((sz) =>
+            (Math.abs(sz.distM - spDist) <= 160 && Math.abs(Math.round(sz.vmax || 0) - spKmh) <= 2)
+            || (sz.kind === "speed" && Math.abs(sz.distM - spDist) <= 90)
+          );
+          if (matchZs3 && matchZs3.kind !== "speed") continue;
           const matchNoZs3 = staticNoZs3Spds.some((sn) => Math.abs(sn.distM - spDist) <= 120 && Math.round(sn.vmax || 0) === spKmh);
           const spTswKm = effectiveKm + (dirSign * spDist) / 1000;
           rows.push({
             km: vzgMapper ? vzgMapper.toVzg(spTswKm) : spTswKm,
             vmax: spKmh,
             kind: "speed",
-            label: isLaSp ? `La · ${fn.convertSpeed(spKmh, useMph)} ${useMph ? "mph" : "km/h"}` : `Vmax ${fn.convertSpeed(spKmh, useMph)} ${useMph ? "mph" : "km/h"}`,
-            detail: sp.detail || (isLaSp ? H.t("tsw.row.laDetail") : "TSW Live-Vmax"),
+            label: matchZs3
+              ? (matchZs3.label || `Vmax ${fn.convertSpeed(spKmh, useMph)} ${useMph ? "mph" : "km/h"}`)
+              : (isLaSp ? `La · ${fn.convertSpeed(spKmh, useMph)} ${useMph ? "mph" : "km/h"}` : `Vmax ${fn.convertSpeed(spKmh, useMph)} ${useMph ? "mph" : "km/h"}`),
+            detail: matchZs3
+              ? (matchZs3.detail || "Zs 3 · TSW Live")
+              : (sp.detail || (isLaSp ? H.t("tsw.row.laDetail") : "TSW Live-Vmax")),
             grad: 0,
             time: "",
-            tag: isLaSp ? "Lf 1" : "Lf 7",
-            isLa: isLaSp,
-            noZs3: matchNoZs3,
+            tag: matchZs3 ? "Zs 3" : (isLaSp ? "Lf 1" : "Lf 7"),
+            isLa: matchZs3 ? false : isLaSp,
+            isZs3: Boolean(matchZs3),
+            noZs3: Boolean(!matchZs3 && matchNoZs3),
             isLiveSpeed: true,
             distM: spDist,
             passed: false,

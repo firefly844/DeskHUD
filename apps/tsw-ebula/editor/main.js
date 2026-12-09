@@ -653,12 +653,19 @@
       await fn.submitElementOp("restore", ed.selectedEntry);
     });
 
+    if ($("btn-spd-lf7")) $("btn-spd-lf7").addEventListener("click", () => fn.applySpeedSignType("lf7"));
+    if ($("btn-spd-zs3")) $("btn-spd-zs3").addEventListener("click", () => fn.applySpeedSignType("zs3"));
+    if ($("f-tag")) $("f-tag").addEventListener("input", () => fn.syncSpeedSignSwitch());
+    if ($("f-kind")) $("f-kind").addEventListener("change", () => fn.syncSpeedSignSwitch());
+    if ($("f-zs3")) $("f-zs3").addEventListener("change", () => fn.syncSpeedSignSwitch());
+
     $("ed-form").addEventListener("submit", async (ev) => {
       ev.preventDefault();
+      const rawTag = $("f-tag").value.trim() || "Inf";
       const elem = {
         km: Number($("f-km").value || 0),
         dir: $("f-dir").value || "",
-        tag: $("f-tag").value.trim() || "Inf",
+        tag: rawTag,
         kind: $("f-kind").value || "marker",
         label: $("f-label").value.trim(),
         detail: $("f-detail").value.trim(),
@@ -671,7 +678,7 @@
         lon: Number($("f-lon").value || 0),
         isHp: Boolean($("f-hp").checked),
         isPortal: Boolean($("f-portal").checked),
-        isZs3: Boolean($("f-zs3").checked),
+        isZs3: Boolean($("f-zs3").checked) || /^zs\s*3$/i.test(rawTag),
       };
       if (!elem.label) {
         fn.setStatus(fn.t("ed.main.enterLabel"), "err");

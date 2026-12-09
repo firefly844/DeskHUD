@@ -117,6 +117,7 @@ function Initialize-App_tsw_ebula([string]$appDir) {
     if (-not $script:Config.Contains("tswApiKey"))      { $script:Config["tswApiKey"]      = "" }
     if (-not $script:Config.Contains("ebulaNightMode")) { $script:Config["ebulaNightMode"] = $true }
     if (-not $script:Config.Contains("ebulaUseMph"))    { $script:Config["ebulaUseMph"]    = $false }
+    if (-not $script:Config.Contains("ebulaUseMiles"))  { $script:Config["ebulaUseMiles"]  = $false }
     if (-not $script:Config.Contains("ebulaShowTacho")) { $script:Config["ebulaShowTacho"] = $true }
     if (-not $script:Config.Contains("ebulaSwapTacho"))       { $script:Config["ebulaSwapTacho"]       = $false }
     if (-not $script:Config.Contains("ebulaAlarmsEnabled"))   { $script:Config["ebulaAlarmsEnabled"]   = $false }
@@ -363,6 +364,7 @@ function Apply-AppConfig_tsw_ebula($body) {
     }
     if ($null -ne $body.PSObject.Properties["ebulaNightMode"]) { $script:Config.ebulaNightMode = [bool]$body.ebulaNightMode }
     if ($null -ne $body.PSObject.Properties["ebulaUseMph"])    { $script:Config.ebulaUseMph    = [bool]$body.ebulaUseMph }
+    if ($null -ne $body.PSObject.Properties["ebulaUseMiles"])  { $script:Config.ebulaUseMiles  = [bool]$body.ebulaUseMiles }
     if ($null -ne $body.PSObject.Properties["ebulaShowTacho"]) { $script:Config.ebulaShowTacho = [bool]$body.ebulaShowTacho }
     if ($null -ne $body.PSObject.Properties["ebulaSwapTacho"]) { $script:Config.ebulaSwapTacho = [bool]$body.ebulaSwapTacho }
     if ($null -ne $body.PSObject.Properties["ebulaAlarmsEnabled"])   { $script:Config.ebulaAlarmsEnabled   = [bool]$body.ebulaAlarmsEnabled }
@@ -439,6 +441,7 @@ function Get-AppPublicConfig_tsw_ebula($pubCfg) {
     $pubCfg["hasTswApiKey"]   = (-not [string]::IsNullOrWhiteSpace($script:Config.tswApiKey))
     $pubCfg["ebulaNightMode"] = [bool]$script:Config.ebulaNightMode
     $pubCfg["ebulaUseMph"]    = [bool]$script:Config.ebulaUseMph
+    $pubCfg["ebulaUseMiles"]  = [bool]$script:Config.ebulaUseMiles
     $pubCfg["ebulaShowTacho"] = [bool]$script:Config.ebulaShowTacho
     $pubCfg["ebulaSwapTacho"]       = [bool]$script:Config.ebulaSwapTacho
     $pubCfg["ebulaAlarmsEnabled"]   = [bool]$script:Config.ebulaAlarmsEnabled

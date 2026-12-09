@@ -542,7 +542,15 @@
         for (const c of pool) {
           if (c.distM < minDist) minDist = c.distM;
         }
-        const near = pool.filter((c) => c.distM <= minDist + 450 || ((c.liveHits > 0 || c.svcHit) && c.distM <= 2500));
+        const wantGnt = typeof fn.isTiltingGntMode === "function" && fn.isTiltingGntMode(tsw, state.game && state.game.tsw);
+        const isGntR = (r) => Boolean(r && (r.isGntRoute || /-gnt$/i.test(String(r.id || "")) || /^(gnt|eps)$/i.test(String(r.br || ""))));
+        let near = pool.filter((c) => c.distM <= minDist + 450 || ((c.liveHits > 0 || c.svcHit) && c.distM <= 2500));
+        if (!wantGnt && near.some((c) => !isGntR(c.route))) {
+          near = near.filter((c) => !isGntR(c.route));
+        } else if (wantGnt && near.some((c) => isGntR(c.route))) {
+          const gntIds = new Set(near.filter((c) => isGntR(c.route)).map((c) => String(c.route.id || "").replace(/-gnt$/i, "")));
+          near = near.filter((c) => isGntR(c.route) || !gntIds.has(String(c.route.id || "")));
+        }
 
         // Ahead-route branch disambiguation via DriverAid.TrackData.markers:
         // Reward markers/stations ahead on the set path that UNIQUELY belong to one branch (e.g. Asperg/Tamm -> S-Bahn,
@@ -562,6 +570,7 @@
         }
 
         const lockedRouteId = state.game.tsw.detectedRouteId || "";
+        const anyWantGntMatch = near.some((c) => isGntR(c.route) === wantGnt);
         const anySvcHit = near.some((c) => c.svcHit);
         const anyLiveHit = near.some((c) => (c.liveHits || 0) > 0);
         const svcTypeLow = String(tsw.serviceName || "").trim().toLowerCase();
@@ -605,6 +614,7 @@
         const scoreCand = (c) => {
           // Only grant route-lock stickiness when resolved or no stronger live station/branch/trail proof exists!
           const lockAllowed = allowStickyLock && lockedRouteId && c.route.id === lockedRouteId && c.distM <= 3500
+            && (!anyWantGntMatch || isGntR(c.route) === wantGnt)
             && (!anySvcHit || c.svcHit)
             && (!anyLiveHit || (c.liveHits || 0) > 0)
             && (maxUniqueHits === 0 || (c.uniqueLiveHits || 0) >= maxUniqueHits);
@@ -641,6 +651,7 @@
             + Math.min(3, c.liveHits || 0) * 75
             + Math.min(2, c.uniqueLiveHits || 0) * 155
             + svcKindBonus
+            + (wantGnt && isGntR(c.route) ? 260 : 0)
             + (lockAllowed ? 45 : 0);
 
           if (near.length >= 2 && !hasApiProof && spanM >= 85) {
@@ -687,7 +698,7 @@
         // Anti-flicker hysteresis when locked onto a branch without clear API or 11cm separation proof
         if (!hasApiProof && lockedRouteId && top.route.id !== lockedRouteId) {
           const lockedCand = near.find((c) => c.route.id === lockedRouteId);
-          if (lockedCand && lockedCand.distM <= 60 && (top._score - lockedCand._score) < 35) {
+          if (lockedCand && (!anyWantGntMatch || isGntR(lockedCand.route) === wantGnt) && lockedCand.distM <= 60 && (top._score - lockedCand._score) < 35) {
             top = lockedCand;
           }
         }
@@ -725,8 +736,16 @@
 
     // Fallback: match by TSW PlayerInfo routeName only if GPS wasn't exposed & keywords match
     if (!hasGps && tsw.routeName) {
-      const ordered = routes.slice().sort((a, b) => routeSourceTier(a) - routeSourceTier(b));
+      const wantGnt = typeof fn.isTiltingGntMode === "function" && fn.isTiltingGntMode(tsw, state.game && state.game.tsw);
+      const isGntR = (r) => Boolean(r && (r.isGntRoute || /-gnt$/i.test(String(r.id || "")) || /^(gnt|eps)$/i.test(String(r.br || ""))));
+      const ordered = routes.slice().sort((a, b) => {
+        const gA = isGntR(a) === wantGnt ? 0 : 1;
+        const gB = isGntR(b) === wantGnt ? 0 : 1;
+        if (gA !== gB) return gA - gB;
+        return routeSourceTier(a) - routeSourceTier(b);
+      });
       for (const r of ordered) {
+        if (!wantGnt && isGntR(r) && ordered.some((o) => !isGntR(o) && routeNameMatchBonus(o, tsw.routeName) > 0)) continue;
         if (routeNameMatchBonus(r, tsw.routeName) > 0) {
           return { route: r, distM: -1, projKm: null, segBearing: null, via: "name" };
         }

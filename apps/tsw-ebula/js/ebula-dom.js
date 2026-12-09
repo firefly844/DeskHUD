@@ -20,6 +20,7 @@
     explicitNoService,
     realSvcName,
     useMph,
+    useGntProfile,
   }) {
     // Header (prefer real live TSW serviceName like "S1-39112"; when TSW explicitly reports "None", NEVER guess random AI services!)
     const cleanLocoLbl = (() => {
@@ -35,9 +36,14 @@
 
     const vmaxBadge = $("ebula-vmax-badge");
     if (vmaxBadge) {
-      vmaxBadge.textContent = curLimit > 0
-        ? `Vmax ${fn.convertSpeed(curLimit, useMph)} ${useMph ? "mph" : "km/h"}`
-        : "Vmax --";
+      if (curLimit > 0) {
+        const dispLim = fn.convertSpeed(curLimit, useMph);
+        const uTxt = useMph ? "mph" : "km/h";
+        const prefix = tsw.gntActive ? "GNT" : "Vmax";
+        vmaxBadge.textContent = `${prefix} ${dispLim} ${uTxt}`;
+      } else {
+        vmaxBadge.textContent = "Vmax --";
+      }
     }
 
     const badge = $("ebula-conn-badge");
@@ -102,7 +108,9 @@
     signMeta,
     showSignalAspects,
     useMph,
+    useMiles,
   }) {
+    const impDist = typeof useMiles === "boolean" ? useMiles : Boolean(state.config && state.config.ebulaUseMiles);
     // Slice visible window (DB eBuLa reads bottom-to-top: closest upcoming item at bottom above cursor!)
     const maxVisible = 9;
     const offset = tswCfg.autoScroll ? 0 : Math.max(0, Math.min(Math.max(0, filteredUpcoming.length - 3), tswCfg.scrollOffset));
@@ -116,11 +124,12 @@
       if (!useMph || !txt) return String(txt || "");
       return String(txt)
         .replace(/(\d+)\s*(?:\u2192|->)\s*(\d+)\s*km\/h\b/gi, (_, a, b) => `${fn.convertSpeed(Number(a), true)} \u2192 ${fn.convertSpeed(Number(b), true)} mph`)
-        .replace(/(\d+)\s*km\/h\b/gi, (_, a) => `${fn.convertSpeed(Number(a), true)} mph`);
+        .replace(/(\d+)\s*km\/h\b/gi, (_, a) => `${fn.convertSpeed(Number(a), true)} mph`)
+        .replace(/\bVmax\s+(\d+)(?!\s*(?:km\/h|mph))\b/gi, (_, a) => `Vmax ${fn.convertSpeed(Number(a), true)} mph`);
     };
     const kmHeadEl = document.querySelector(".ebula-table-head .col-km");
     if (kmHeadEl) {
-      const wantKmHead = useMph ? "mi" : "km";
+      const wantKmHead = impDist ? "mi" : "km";
       if (kmHeadEl.textContent !== wantKmHead) kmHeadEl.textContent = wantKmHead;
     }
 
@@ -131,6 +140,7 @@
     for (const r of displayRows) {
       const isNext = nextItem && r === nextItem;
       const isSpeedRow = r.kind === "speed";
+      const isZs3Speed = Boolean(r.isZs3) || /^zs\s*3$/i.test(String(r.tag || "").trim());
       const isLa = Boolean(r.isLa) || (!r.isLaEnd && /\b(la|lf\s*1|lf\s*2|langsamfahr|baustelle|tsr|temporary)\b/i.test(`${r.tag || ""} ${r.label || ""} ${r.detail || ""}`));
       const rowTswKm = Number.isFinite(Number(r.distM))
         ? (effectiveKm + (dirSign * Number(r.distM)) / 1000)
@@ -146,6 +156,8 @@
           speedSignHtml = `<span class="row-spd-sign-cell"><span class="row-tag tag-lf3" title="${escapeHtml(rowMeta.laEnd)}">${escapeHtml(rowMeta.laEndTag)}</span></span>`;
         } else if (isLa) {
           speedSignHtml = `<span class="row-spd-sign-cell"><span class="row-tag tag-lf2" title="${escapeHtml(rowMeta.laStart)}">${escapeHtml(rowMeta.laStartTag)}</span></span>`;
+        } else if (isZs3Speed) {
+          speedSignHtml = fn.renderCountrySignalSpeedSign(rowCountry, r.vmax, useMph);
         } else {
           speedSignHtml = fn.renderCountrySpeedSign(rowCountry, r.vmax, r.prevVmax, useMph);
         }
@@ -189,6 +201,9 @@
       ].filter(Boolean).join(" ");
 
       let detWithDs100 = r.detail || "";
+      if (isZs3Speed && detWithDs100) {
+        detWithDs100 = detWithDs100.replace(/Lf\s*7\s*·\s*Geschwindigkeitstafel/gi, rowMeta.sigName);
+      }
       if (rowCountry !== "DE" && detWithDs100) {
         detWithDs100 = detWithDs100
           .replace(/Lf\s*7\s*·\s*Geschwindigkeitstafel/gi, rowMeta.boardName)
@@ -237,10 +252,10 @@
         }
       }
 
-      const kmVal = Math.abs(Number(r.km || 0)) * (useMph ? 0.6213712 : 1);
+      const kmVal = Math.abs(Number(r.km || 0)) * (impDist ? 0.6213712 : 1);
       const kmTxt = fn.fmtDeNum(kmVal, 1);
       const timeTxt = String(r.time || "--:--");
-      const distTxt = r.passed ? H.t("tsw.row.passed") : fn.fmtDist(r.distM, useMph);
+      const distTxt = r.passed ? H.t("tsw.row.passed") : fn.fmtDist(r.distM, impDist);
       const rowLabel = useMph ? convertSpeedText(r.label || "") : (r.label || "");
       if (useMph && detWithDs100) detWithDs100 = convertSpeedText(detWithDs100);
       rowStructKeys.push(`${rowCls}|${kmTxt}|${tagHtml}|${speedSignHtml}|${rowLabel}|${detWithDs100}|${timeTxt}`);
@@ -304,7 +319,10 @@
     hasAuthenticVmax,
     isDemoMode,
     useMph,
+    useMiles,
+    useGntProfile,
   }) {
+    const impDist = typeof useMiles === "boolean" ? useMiles : Boolean(state.config && state.config.ebulaUseMiles);
     const isSignalLbl = (r) => /^(esig|asig|zsig|bksig|bk|sbk|vsig|evsig|avsig)\b/i.test(String(r.label || "").trim());
     const isStationOrBf = (r) => !isSignalLbl(r) && (
       r.kind === "station" || r.isScheduledStop || r.isLiveStop || r.isPassingStation || r.isFinalStop
@@ -333,9 +351,9 @@
     if (nextStationOrBf) {
       const isStopRow = Boolean(nextStationOrBf.isScheduledStop || nextStationOrBf.isLiveStop || nextStationOrBf.isFinalStop || (nextStationOrBf.time && nextStationOrBf.time !== "--:--"));
       const stPrefix = isStopRow ? H.t("tsw.cursor.nextStop") : H.t("tsw.cursor.nextStation");
-      stPart = `${stPrefix}: ${nextStationOrBf.label} (${fn.fmtDist(nextStationOrBf.distM, useMph)})`;
+      stPart = `${stPrefix}: ${nextStationOrBf.label} (${fn.fmtDist(nextStationOrBf.distM, impDist)})`;
     }
-    const tunPart = activeTunExitDistM > 0 ? `${H.t("tsw.cursor.tunnelExit")}: ${fn.fmtDist(activeTunExitDistM, useMph)}` : "";
+    const tunPart = activeTunExitDistM > 0 ? `${H.t("tsw.cursor.tunnelExit")}: ${fn.fmtDist(activeTunExitDistM, impDist)}` : "";
     let cursorText = H.t("tsw.cursor.trainPos");
     if (tunPart && stPart) {
       cursorText = nextStationOrBf.distM < activeTunExitDistM ? `${stPart} · ${tunPart}` : `${tunPart} · ${stPart}`;
@@ -345,8 +363,8 @@
       cursorText = stPart;
     }
 
-    const dispPosVal = Math.abs(displayKm) * (useMph ? 0.6213712 : 1);
-    $("ebula-cursor-km").textContent = `${useMph ? "mi" : "km"} ${fn.fmtDeNum(dispPosVal, 2)}`;
+    const dispPosVal = Math.abs(displayKm) * (impDist ? 0.6213712 : 1);
+    $("ebula-cursor-km").textContent = `${impDist ? "mi" : "km"} ${fn.fmtDeNum(dispPosVal, 2)}`;
     $("ebula-cursor-label").textContent = cursorText;
     const autoPakBusy = tswCfg._autoPakState && tswCfg._autoPakState.status === "building";
     $("ebula-cursor-source").textContent = autoPakBusy
@@ -355,18 +373,31 @@
 
     // Right Telemetry Rail: Needle-Free ETCS Speedometer & Supervision
     // Prefer reliable live TSW nextSpeedLimit (<= 5.5 km; ignore >5.5 km tile-boundary phantoms); fall back to static route speed drops beyond 5.5 km!
+    // Under GNT/EPS, prefer the GNT/EPS timetable drop over DriverAid's conventional track speed target!
     const spdKmh = Number(tsw.speedKmh || 0);
     let targetKmh = Number(tsw.nextSpeedLimitKmh || 0);
     let targetDistM = Number(tsw.nextSpeedLimitDistM ?? -1);
-    if (targetDistM > 5500) {
-      targetKmh = 0;
-      targetDistM = -1;
-    }
-    if (targetDistM < 0 && hasAuthenticVmax) {
-      const routeDrop = upcoming.find((r) => r.vmax > 0 && curLimit > 0 && r.vmax < curLimit && r.distM > 0);
-      if (routeDrop) {
-        targetKmh = routeDrop.vmax;
-        targetDistM = routeDrop.distM;
+    const isGntActiveOrRoute = Boolean(useGntProfile || (activeRoute && activeRoute.isGntRoute) || tsw.gntActive);
+    if (isGntActiveOrRoute && hasAuthenticVmax) {
+      const gntDrop = upcoming.find((r) => r.vmax > 0 && curLimit > 0 && r.vmax < curLimit && r.distM > 0);
+      if (gntDrop) {
+        targetKmh = gntDrop.vmax;
+        targetDistM = gntDrop.distM;
+      } else {
+        targetKmh = 0;
+        targetDistM = -1;
+      }
+    } else {
+      if (targetDistM > 5500) {
+        targetKmh = 0;
+        targetDistM = -1;
+      }
+      if (targetDistM < 0 && hasAuthenticVmax) {
+        const routeDrop = upcoming.find((r) => r.vmax > 0 && curLimit > 0 && r.vmax < curLimit && r.distM > 0);
+        if (routeDrop) {
+          targetKmh = routeDrop.vmax;
+          targetDistM = routeDrop.distM;
+        }
       }
     }
     tswCfg._lastDmiCtx = { curLimit, targetKmh, targetDistM, useMph };
@@ -388,7 +419,7 @@
     if ($("ebula-next-stop-lbl")) {
       $("ebula-next-stop-lbl").textContent = isConfirmedStop ? H.t("tsw.nextStop.confirmed") : H.t("tsw.nextStop.operatingPoint");
       $("ebula-next-stop-name").textContent = nextStop ? nextStop.label : "---";
-      $("ebula-next-stop-dist").textContent = nextStop ? fn.fmtDist(nextStop.distM, useMph) : "--";
+      $("ebula-next-stop-dist").textContent = nextStop ? fn.fmtDist(nextStop.distM, impDist) : "--";
       $("ebula-next-stop-time").textContent = nextStop && nextStop.time ? `${H.t("tsw.nextStop.plan")} ${nextStop.time}` : "";
     }
   }
@@ -408,7 +439,9 @@
     showTacho,
     nightMode,
     useMph,
+    useMiles,
   }) {
+    const impDist = typeof useMiles === "boolean" ? useMiles : Boolean(state.config && state.config.ebulaUseMiles);
     // Sync inline left-column page visibility (Fahrplan / Menü / Submenüs / ZDE / Strecke / API)
     const debugOn = Boolean(state.config.ebulaDebugMode);
     if (!debugOn && tswCfg.leftPage === "api") {
@@ -497,6 +530,8 @@
     if (mDir) mDir.textContent = activeDir === "desc" ? H.t("tsw.sk.dirReturn") : H.t("tsw.sk.dirOut");
     const mUnit = $("menu-val-unit");
     if (mUnit) mUnit.textContent = useMph ? "mph" : "km/h";
+    const mDistUnit = $("menu-val-dist-unit");
+    if (mDistUnit) mDistUnit.textContent = impDist ? "mi / yd" : "km / m";
     const mTacho = $("menu-val-tacho");
     if (mTacho) {
       mTacho.textContent = showTacho ? H.t("tsw.common.on") : H.t("tsw.common.off");
@@ -534,7 +569,7 @@
     }
     const mSubDisp = $("menu-val-sub-display");
     if (mSubDisp) {
-      mSubDisp.textContent = `${nightMode ? H.t("tsw.sk.night") : H.t("tsw.sk.day")} · ${useMph ? "mph" : "km/h"}`;
+      mSubDisp.textContent = `${useMph ? "mph" : "km/h"} · ${impDist ? "mi" : "km"}`;
     }
     const mSubSys = $("menu-val-sub-system");
     if (mSubSys) {
@@ -609,8 +644,8 @@
       setSk(3, H.t("tsw.sk.swapTacho"), swapTacho ? "active" : "");
       setSk(4, supLbl === "AUTO" ? H.t("tsw.sk.autoTrain") : supLbl, supLbl !== "AUTO" ? "active" : "");
       setSk(5, useMph ? "mph" : "km/h");
-      setSk(6, activeDir === "desc" ? H.t("tsw.sk.dirReturn") : H.t("tsw.sk.dirOut"));
-      setSk(7, "");
+      setSk(6, impDist ? "mi/yd" : "km/m");
+      setSk(7, activeDir === "desc" ? H.t("tsw.sk.dirReturn") : H.t("tsw.sk.dirOut"));
       setSk(8, "");
       setSk(9, H.t("tsw.sk.menu"));
       setSk(0, H.t("tsw.sk.timetable"), "active");

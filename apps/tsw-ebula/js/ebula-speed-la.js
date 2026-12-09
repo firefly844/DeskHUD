@@ -88,13 +88,16 @@
 
       if (r.kind === "speed") {
         const isLaSpRow = Boolean(r.isLa) || /\b(la|lf\s*1|lf\s*2|langsamfahr|baustelle|tsr|temporary)\b/i.test(`${r.tag || ""} ${r.label || ""} ${r.detail || ""}`);
-        // Lf 7 / Zs 3 max ceiling = 160 km/h (Kennziffer 16): > 160 km/h is LZB/ETCS only!
-        if (!isLaSpRow && Math.round(r.vmax || 0) > 160) {
+        const isExplicitZs3 = Boolean(r.isZs3) || /^zs\s*3$/i.test(String(r.tag || "").trim());
+        const isUkRoute = typeof fn.detectRouteCountry === "function" && fn.detectRouteCountry(activeRoute, tsw) === "UK";
+        const maxSignKmh = isUkRoute ? 210 : 160;
+        // Lf 7 / Zs 3 max ceiling = 160 km/h (Kennziffer 16): > 160 km/h is LZB/ETCS only (except UK EPS up to 125 mph / 201 km/h)!
+        if (!isLaSpRow && Math.round(r.vmax || 0) > maxSignKmh) {
           runningVmax = r.vmax;
           continue;
         }
-        // Also collapse any consecutive identical speed rows after merging live + static route rows!
-        if (r.vmax > 0 && runningVmax > 0 && Math.round(r.vmax) === Math.round(runningVmax)) {
+        // Also collapse any consecutive identical speed rows after merging live + static route rows (unless explicitly marked as Zs 3)!
+        if (!isExplicitZs3 && r.vmax > 0 && runningVmax > 0 && Math.round(r.vmax) === Math.round(runningVmax)) {
           continue;
         }
       }
@@ -106,11 +109,14 @@
         r.vmax = runningVmax;
       }
 
+      const isRowZs3 = Boolean(r.isZs3) || /^zs\s*3$/i.test(String(r.tag || "").trim());
       const insideLiveReach = activeLiveReachM > 0 && r.distM >= -60 && r.distM <= activeLiveReachM;
-      if (r.kind !== "speed" && !insideLiveReach && r.vmax > 0 && r.prevVmax > 0 && r.vmax !== r.prevVmax) {
+      if (r.kind !== "speed" && !isRowZs3 && !insideLiveReach && r.vmax > 0 && r.prevVmax > 0 && r.vmax !== r.prevVmax) {
         const isLaChange = Boolean(r.isLa) || /\b(la|lf\s*1|lf\s*2|langsamfahr|baustelle|tsr|temporary)\b/i.test(`${r.tag || ""} ${r.label || ""} ${r.detail || ""}`);
         const hasNearbySpeed = rows.some((o) =>
-          o.kind === "speed" && Math.abs(o.distM - r.distM) < 180 && Math.round(o.vmax || 0) === Math.round(r.vmax)
+          (o.kind === "speed" || o.isZs3 || /^zs\s*3$/i.test(String(o.tag || "").trim()))
+          && Math.abs(o.distM - r.distM) < 180
+          && Math.round(o.vmax || 0) === Math.round(r.vmax)
         );
         if (!hasNearbySpeed && (isLaChange || Math.round(r.vmax) <= 160)) {
           const newDisp = fn.convertSpeed(r.vmax, useMph);
@@ -170,7 +176,7 @@
     const isRouteCalib = Boolean(activeRoute && activeRoute.calibrated);
     const zs3Pairs = [];
     for (const sp of rows) {
-      if (sp.kind !== "speed" || !(sp.vmax > 0) || Math.round(sp.vmax) > 160 || sp.noZs3 || sp.isLaEnd || isExplicitLaSpeed(sp)) continue;
+      if (sp.kind !== "speed" || !(sp.vmax > 0) || Math.round(sp.vmax) > 160 || sp.noZs3 || sp.isZs3 || /^zs\s*3$/i.test(String(sp.tag || "").trim()) || sp.isLaEnd || isExplicitLaSpeed(sp)) continue;
       const spRefVmax = sp.prevVmax > 0 ? sp.prevVmax : curLimit;
       const isSpDrop = spRefVmax > 0 && sp.vmax < spRefVmax;
       for (const cand of rows) {
@@ -396,7 +402,7 @@
       ? upcoming
       : upcoming.filter((r) => {
           const isSt = r.kind === "station" || r.isScheduledStop || r.isLiveStop || r.isPassingStation || r.isFinalStop;
-          const isSpd = r.kind === "speed" || r.isLa || r.isLaEnd;
+          const isSpd = r.kind === "speed" || r.isLa || r.isLaEnd || r.isZs3 || /^zs\s*3$/i.test(String(r.tag || "").trim());
           const tLow = String(r.tag || "").trim().toLowerCase();
           if (fMode === "stops") return isSt || isSpd || r.isTunnelExit || tLow === "tun-e";
           return isSt || isSpd || r.isTunnelExit || tLow === "tun" || tLow === "tun-e" || tLow === "bü" || tLow === "bu" || tLow === "br" || tLow === "lzb" || tLow === "gnt" || tLow === "etcs";

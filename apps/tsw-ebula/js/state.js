@@ -186,9 +186,11 @@
         "tsw.menu.subSystem.title": "System & Debug ▸",
         "tsw.menu.subSystem.desc": "DEBUG-Modus, Auto-PAK, Verbindung & API-Diagnose",
         "tsw.menu.displayPage.title": "Menü › Anzeige & Tacho",
-        "tsw.menu.displayPage.sub": "1–6 Auswahl · 9 Hauptmenü · 0 Fahrplan",
+        "tsw.menu.displayPage.sub": "1–7 Auswahl · 9 Hauptmenü · 0 Fahrplan",
         "tsw.menu.systemPage.title": "Menü › System & Debug",
         "tsw.menu.systemPage.sub": "1–4 Auswahl · 9 Hauptmenü · 0 Fahrplan",
+        "tsw.menu.rowDistUnit.title": "Entfernungseinheit",
+        "tsw.menu.rowDistUnit.desc": "km / m oder mi / yd",
         "tsw.menu.rowDir.title": "Fahrtrichtung",
         "tsw.menu.rowDir.desc": "Buchfahrplan Hin- oder Rückrichtung",
         "tsw.menu.rowAutoPak.title": "Auto-PAK-Fahrplan",
@@ -649,9 +651,11 @@
         "tsw.menu.subSystem.title": "System & Debug ▸",
         "tsw.menu.subSystem.desc": "DEBUG mode, Auto-PAK, reconnect & API diagnostics",
         "tsw.menu.displayPage.title": "Menu › Display & Speedo",
-        "tsw.menu.displayPage.sub": "1–6 Select · 9 Main Menu · 0 Timetable",
+        "tsw.menu.displayPage.sub": "1–7 Select · 9 Main Menu · 0 Timetable",
         "tsw.menu.systemPage.title": "Menu › System & Debug",
         "tsw.menu.systemPage.sub": "1–4 Select · 9 Main Menu · 0 Timetable",
+        "tsw.menu.rowDistUnit.title": "Distance Unit",
+        "tsw.menu.rowDistUnit.desc": "km / m or mi / yd",
         "tsw.menu.rowDir.title": "Direction",
         "tsw.menu.rowDir.desc": "Timetable outbound or return direction",
         "tsw.menu.rowAutoPak.title": "Auto-PAK Timetable",
@@ -944,6 +948,7 @@
     hasTswApiKey: Boolean(state.config.hasTswApiKey),
     ebulaNightMode: state.config.ebulaNightMode !== false,
     ebulaUseMph: Boolean(state.config.ebulaUseMph),
+    ebulaUseMiles: Boolean(state.config.ebulaUseMiles),
     ebulaShowTacho: state.config.ebulaShowTacho !== false,
     ebulaSwapTacho: Boolean(state.config.ebulaSwapTacho),
     ebulaAlarmsEnabled: Boolean(state.config.ebulaAlarmsEnabled),
@@ -1091,11 +1096,11 @@
     return (typeof H.getLang === "function" && H.getLang() === "en") ? raw : raw.replace(".", ",");
   }
 
-  function fmtDist(meters, useMphOverride) {
+  function fmtDist(meters, useMilesOverride) {
     if (meters == null || meters < 0) return "--";
-    const useImp = typeof useMphOverride === "boolean"
-      ? useMphOverride
-      : Boolean(state.config && state.config.ebulaUseMph);
+    const useImp = typeof useMilesOverride === "boolean"
+      ? useMilesOverride
+      : Boolean(state.config && state.config.ebulaUseMiles);
     if (useImp) {
       const yd = Math.round(meters * 1.0936133);
       if (yd >= 880) return `${fmtDeNum(meters * 0.0006213712, 1)} mi`;

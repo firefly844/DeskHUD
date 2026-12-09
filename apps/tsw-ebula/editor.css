@@ -438,6 +438,46 @@ html, body {
   background: var(--accent-bg);
 }
 
+.ed-spd-switch-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 8px;
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border);
+}
+.ed-spd-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.ed-spd-btn {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+.ed-spd-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.ed-spd-btn.active[data-spd-sign="lf7"] {
+  background: rgba(248, 250, 252, 0.14);
+  border-color: #e2e8f0;
+  color: #f8fafc;
+}
+.ed-spd-btn.active[data-spd-sign="zs3"] {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: #fbbf24;
+  color: #fde68a;
+}
+
 .ed-form {
   display: flex;
   flex-direction: column;

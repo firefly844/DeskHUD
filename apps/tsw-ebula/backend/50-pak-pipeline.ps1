@@ -17,7 +17,9 @@ param(
     $finalEntries,
     [bool]$ormEnriched,
     [string]$sessPrefix,
-    $vzgSegments = @()
+    $vzgSegments = @(),
+    [bool]$isGntRoute = $false,
+    [string]$gntLabel = ""
 )
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $segPath = Join-Path $segmentsDir ($segId + ".json")
@@ -44,6 +46,8 @@ foreach ($e in $finalEntries) {
         if (-not $eref -and (& $dictHasKey $e "refCode")) { $eref = [string]$e["refCode"] }
         $eds = [string]$e["ds100"]; $elen = [double]$e["lengthM"]
         $ehp = [bool]$e["isHp"]; $epor = [bool]$e["isPortal"]; $ezs3 = [bool]$e["isZs3"]; $egrad = [double]$e["grad"]
+        $egnt = if (& $dictHasKey $e "isGnt") { [bool]$e["isGnt"] } else { $false }
+        $egntReg = if (& $dictHasKey $e "gntRegVmax") { [double]$e["gntRegVmax"] } else { 0.0 }
         $etime = [string]$e["time"]; $earr = [string]$e["arr"]; $edep = [string]$e["dep"]
         $edoor = [string]$e["door"]; $eplat = [string]$e["platform"]
         $esched = [bool]$e["isScheduledStop"]; $epass = [bool]$e["isPassingStation"]; $efin = [bool]$e["isFinalStop"]
@@ -57,6 +61,8 @@ foreach ($e in $finalEntries) {
         $edet = [string]$e.detail; $etag = [string]$e.tag; $edir = [string]$e.dir
         $eref = [string]$e.refCode; $eds = [string]$e.ds100; $elen = [double]$e.lengthM
         $ehp = [bool]$e.isHp; $epor = [bool]$e.isPortal; $ezs3 = [bool]$e.isZs3; $egrad = [double]$e.grad
+        $egnt = ($null -ne $e.PSObject.Properties["isGnt"] -and [bool]$e.isGnt)
+        $egntReg = if ($null -ne $e.PSObject.Properties["gntRegVmax"] -and $null -ne $e.gntRegVmax) { [double]$e.gntRegVmax } else { 0.0 }
         $etime = [string]$e.time; $earr = [string]$e.arr; $edep = [string]$e.dep
         $edoor = [string]$e.door; $eplat = [string]$e.platform
         $esched = [bool]$e.isScheduledStop; $epass = [bool]$e.isPassingStation; $efin = [bool]$e.isFinalStop
@@ -85,6 +91,8 @@ foreach ($e in $finalEntries) {
         isHp             = $ehp
         isPortal         = $epor
         isZs3            = $ezs3
+        isGnt            = $egnt
+        gntRegVmax       = [math]::Round($egntReg, 0)
         grad             = [math]::Round($egrad, 1)
         time             = $etime
         arr              = $earr
@@ -134,6 +142,7 @@ $segFileObj = [ordered]@{
     lengthKm    = $lenKm
     source      = "pak-extracted"
     ormEnriched = $ormEnriched
+    isGntRoute  = $isGntRoute
     entries     = $segOutEnts.ToArray()
     vzgSegments = $vzgOutList.ToArray()
     protZones   = @()
@@ -195,7 +204,9 @@ foreach ($ep in @(@($fromNode, $fromLat, $fromLon), @($toNode, $toLat, $toLon)))
     }
 }
 
+$gntTag = if ($isGntRoute) { if (-not [string]::IsNullOrWhiteSpace($gntLabel)) { $gntLabel.Trim().ToUpperInvariant() } else { "GNT" } } else { "" }
 $routeDisplay = if (-not [string]::IsNullOrWhiteSpace($viaStation)) { "$fromNode – $toNode (via $viaStation)" } else { "$fromNode – $toNode" }
+if ($isGntRoute -and $routeDisplay -notmatch "\($gntTag\)$") { $routeDisplay = "$routeDisplay ($gntTag)" }
 $effSvcCnt = [math]::Max(1, $serviceCount)
 $linesList.Add([ordered]@{
     id           = $lineId
@@ -205,7 +216,8 @@ $linesList.Add([ordered]@{
     name         = $routeDisplay
     route        = $routeDisplay
     trainNumber  = $trainNumber
-    br           = "PZB"
+    br           = if ($isGntRoute) { $gntTag } else { "PZB" }
+    isGntRoute   = $isGntRoute
     vmax         = $maxVmax
     serviceCount = $effSvcCnt
     ormEnriched  = $ormEnriched
@@ -321,7 +333,7 @@ try {
                     $resolvedDlc = [XeneonHud.TswPakExtractor]::ResolvePakDir($chosenPath)
                     $pakCount = 0
                     if (-not [string]::IsNullOrEmpty($resolvedDlc) -and (Test-Path -LiteralPath $resolvedDlc -PathType Container)) {
-                        $pakCount = @(Get-ChildItem -LiteralPath $resolvedDlc -Filter "*.pak" -File -ErrorAction SilentlyContinue).Count
+                        $pakCount = [XeneonHud.TswPakExtractor]::FindPakFiles($resolvedDlc).Length
                     }
                     if ($save) {
                         $script:Config.tswPakDir = $chosenPath
@@ -356,7 +368,7 @@ try {
                     $resolvedDlc = [XeneonHud.TswPakExtractor]::ResolvePakDir($newDir)
                     $pakCount = 0
                     if (-not [string]::IsNullOrEmpty($resolvedDlc) -and (Test-Path -LiteralPath $resolvedDlc -PathType Container)) {
-                        $pakCount = @(Get-ChildItem -LiteralPath $resolvedDlc -Filter "*.pak" -File -ErrorAction SilentlyContinue).Count
+                        $pakCount = [XeneonHud.TswPakExtractor]::FindPakFiles($resolvedDlc).Length
                     }
                     Send-Json $res ([ordered]@{
                         ok             = $true
@@ -563,6 +575,8 @@ try {
                             $oe.isHp = [bool]$e.isHp
                             $oe.isPortal = [bool]$e.isPortal
                             $oe.isZs3 = [bool]$e.isZs3
+                            $oe.isGnt = ($null -ne $e.PSObject.Properties["isGnt"] -and [bool]$e.isGnt)
+                            $oe.gntRegVmax = if ($null -ne $e.PSObject.Properties["gntRegVmax"] -and $null -ne $e.gntRegVmax) { [double]$e.gntRegVmax } else { 0.0 }
                             $oe.sigId = if ($e.sigId) { [string]$e.sigId } else { "" }
                             $oe.cls = if ($e.cls) { [string]$e.cls } else { "" }
                             $oe.source = if ($e.source) { [string]$e.source } else { "pak" }
@@ -623,6 +637,8 @@ try {
                                 isHp             = [bool]$e.isHp
                                 isPortal         = [bool]$e.isPortal
                                 isZs3            = [bool]$e.isZs3
+                                isGnt            = ($null -ne $e.PSObject.Properties["isGnt"] -and [bool]$e.isGnt)
+                                gntRegVmax       = if ($null -ne $e.PSObject.Properties["gntRegVmax"] -and $null -ne $e.gntRegVmax) { [double]$e.gntRegVmax } else { 0.0 }
                                 grad             = [math]::Round([double]$e.grad, 1)
                                 time             = if ($e.time) { [string]$e.time } else { "" }
                                 arr              = if ($e.arr) { [string]$e.arr } else { "" }
@@ -802,6 +818,7 @@ try {
                     $routeName = if ($null -ne $body -and $null -ne $body.routeName) { ([string]$body.routeName).Trim() } else { "" }
                     $forceRebuild = ($null -ne $body -and [bool]$body.forceRebuild)
                     $fallbackOnly = ($null -ne $body -and [bool]$body.fallbackOnly)
+                    $wantGnt = ($null -ne $body -and $null -ne $body.PSObject.Properties["isGnt"] -and [bool]$body.isGnt)
                     $aheadArr = @()
                     if ($null -ne $body -and $null -ne $body.aheadStations) {
                         $aheadArr = @($body.aheadStations | ForEach-Object { [string]$_ } | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
@@ -818,7 +835,8 @@ try {
                     }
 
                     $svcNormSig = ($serviceName.ToLowerInvariant() -replace '[^a-z0-9]+', '')
-                    $sigKey = if (-not $fallbackOnly -and $svcNormSig.Length -ge 2) {
+                    $gntTagSig = if ($wantGnt) { "|gnt" } else { "|reg" }
+                    $sigKey = (if (-not $fallbackOnly -and $svcNormSig.Length -ge 2) {
                         "svc:" + $svcNormSig + "|" + ([math]::Round($lat * 5.0)).ToString([System.Globalization.CultureInfo]::InvariantCulture) + "," + ([math]::Round($lon * 5.0)).ToString([System.Globalization.CultureInfo]::InvariantCulture)
                     } elseif (-not $fallbackOnly -and -not $isNoServiceName) {
                         $tmSig = if ($simTime -match '^(\d{1,2}:\d{2})') { $Matches[1] } else { "" }
@@ -826,7 +844,7 @@ try {
                     } else {
                         $ah0 = if ($aheadArr.Count -gt 0) { ($aheadArr[0].ToLowerInvariant() -replace '[^a-z0-9]+', '') } else { "" }
                         "fb:" + ([math]::Round($lat * 20.0)).ToString([System.Globalization.CultureInfo]::InvariantCulture) + "," + ([math]::Round($lon * 20.0)).ToString([System.Globalization.CultureInfo]::InvariantCulture) + "|" + $ah0
-                    }
+                    }) + $gntTagSig
 
                     if (-not $forceRebuild -and $script:PakAutoBuildBySig.ContainsKey($sigKey)) {
                         $prevId = [string]$script:PakAutoBuildBySig[$sigKey]
@@ -931,7 +949,8 @@ try {
                             [bool]$forceRebuild,
                             [bool]$fallbackOnly,
                             [string]$saveCorridorCode,
-                            [string]$explicitPakDir
+                            [string]$explicitPakDir,
+                            [bool]$wantGnt
                         )
                         try {
                             $cands = [XeneonHud.TswPakRouteExtractor]::FindCandidatePaksByGps($pakRoutesDir, $explicitPakDir, $lat, $lon)
@@ -1027,7 +1046,7 @@ try {
                                 for ($ci = 0; $ci -lt $maxCheck; $ci++) {
                                     $cand = $cands[$ci]
                                     $cDlc = [XeneonHud.TswGeoMapper]::SanitizeRouteId([string]$cand.key)
-                                    $fb = [XeneonHud.TswPakRouteExtractor]::MatchPrebuiltCorridorFallback($routesDir, $segmentsDir, $cDlc, $lat, $lon, $aheadList)
+                                    $fb = [XeneonHud.TswPakRouteExtractor]::MatchPrebuiltCorridorFallback($routesDir, $segmentsDir, $cDlc, $lat, $lon, $aheadList, $wantGnt)
                                     if ($null -eq $fb -or -not $fb.matched) { continue }
                                     $sc = [double]$fb.score - ([double]$cand.tileDistKm * 4.0)
                                     if ($routeNameNorm.Length -ge 4 -and ($routeNameNorm.Contains($cDlc) -or $cDlc.Contains($routeNameNorm))) {
@@ -1121,25 +1140,50 @@ try {
                                 } catch {}
 
                                 if (& $checkSegReusableFn $segPath $netPath $lineId) {
-                                    $exLen = 0.0; $exCnt = 0
-                                    try {
-                                        $exSegObj = ([System.IO.File]::ReadAllText($segPath, $utf8NoBom)) | ConvertFrom-Json
-                                        if ($null -ne $exSegObj.lengthKm) { $exLen = [double]$exSegObj.lengthKm }
-                                        if ($null -ne $exSegObj.entries)  { $exCnt = @($exSegObj.entries).Count }
-                                    } catch {}
-                                    $job["dlcId"]       = $dlcId
-                                    $job["segmentId"]   = $segId
-                                    $job["lineId"]      = $lineId
-                                    $job["serviceName"] = [string]$bestMatch.service.name
-                                    $job["fromNode"]    = $fromNode
-                                    $job["toNode"]      = $toNode
-                                    $job["reused"]      = $true
-                                    $job["entryCount"]  = $exCnt
-                                    $job["lengthKm"]    = $exLen
-                                    $job["phase"]       = "Bereit (Segment wiederverwendet)"
-                                    $job["status"]      = "ready"
-                                    $job["updatedUtc"]  = [DateTime]::UtcNow
-                                    return
+                                    $useSegId = $segId
+                                    $useLineId = $lineId
+                                    $useSegPath = $segPath
+                                    $needBuildMissingGnt = $false
+                                    if ($wantGnt -and $clsTag -ne "-frt" -and $clsTag -ne "-sbahn") {
+                                        $gntSegId = $segId + "-gnt"
+                                        $gntLineId = $lineId + "-gnt"
+                                        $gntSegPath = Join-Path $segmentsDir ($gntSegId + ".json")
+                                        if (& $checkSegReusableFn $gntSegPath $netPath $gntLineId) {
+                                            $useSegId = $gntSegId
+                                            $useLineId = $gntLineId
+                                            $useSegPath = $gntSegPath
+                                        } else {
+                                            try {
+                                                if ($null -eq $pakObj) { $pakObj = [XeneonHud.TswPakRouteExtractor]::LoadOrExtractRouteObject($pakRoutesDir, $dlcId, $explicitPakDir, $false) }
+                                                if ($null -ne $pakObj -and $null -ne $pakObj.speeds) {
+                                                    foreach ($spChk in $pakObj.speeds) {
+                                                        if ($spChk.gntKmh -ge 5) { $needBuildMissingGnt = $true; break }
+                                                    }
+                                                }
+                                            } catch {}
+                                        }
+                                    }
+                                    if (-not $needBuildMissingGnt) {
+                                        $exLen = 0.0; $exCnt = 0
+                                        try {
+                                            $exSegObj = ([System.IO.File]::ReadAllText($useSegPath, $utf8NoBom)) | ConvertFrom-Json
+                                            if ($null -ne $exSegObj.lengthKm) { $exLen = [double]$exSegObj.lengthKm }
+                                            if ($null -ne $exSegObj.entries)  { $exCnt = @($exSegObj.entries).Count }
+                                        } catch {}
+                                        $job["dlcId"]       = $dlcId
+                                        $job["segmentId"]   = $useSegId
+                                        $job["lineId"]      = $useLineId
+                                        $job["serviceName"] = [string]$bestMatch.service.name
+                                        $job["fromNode"]    = $fromNode
+                                        $job["toNode"]      = $toNode
+                                        $job["reused"]      = $true
+                                        $job["entryCount"]  = $exCnt
+                                        $job["lengthKm"]    = $exLen
+                                        $job["phase"]       = "Bereit (Segment wiederverwendet)"
+                                        $job["status"]      = "ready"
+                                        $job["updatedUtc"]  = [DateTime]::UtcNow
+                                        return
+                                    }
                                 }
                             }
 
@@ -1168,7 +1212,7 @@ try {
                                 if (-not [string]::IsNullOrWhiteSpace($toNode) -and $toNode -ne "Ziel" -and -not $fbList.Contains($toNode)) {
                                     [void]$fbList.Add($toNode)
                                 }
-                                $fbMatch = [XeneonHud.TswPakRouteExtractor]::MatchPrebuiltCorridorFallback($routesDir, $segmentsDir, $dlcId, $lat, $lon, $fbList)
+                                $fbMatch = [XeneonHud.TswPakRouteExtractor]::MatchPrebuiltCorridorFallback($routesDir, $segmentsDir, $dlcId, $lat, $lon, $fbList, $wantGnt)
                                 if ($null -ne $fbMatch -and $fbMatch.matched) {
                                     $job["dlcId"]            = [string]$fbMatch.dlcId
                                     $job["segmentId"]        = [string]$fbMatch.segmentId
@@ -1225,6 +1269,8 @@ try {
                                     $oe.isHp = [bool]$e.isHp
                                     $oe.isPortal = [bool]$e.isPortal
                                     $oe.isZs3 = [bool]$e.isZs3
+                                    $oe.isGnt = ($null -ne $e.PSObject.Properties["isGnt"] -and [bool]$e.isGnt)
+                                    $oe.gntRegVmax = if ($null -ne $e.PSObject.Properties["gntRegVmax"] -and $null -ne $e.gntRegVmax) { [double]$e.gntRegVmax } else { 0.0 }
                                     $oe.sigId = if ($e.sigId) { [string]$e.sigId } else { "" }
                                     $oe.cls = if ($e.cls) { [string]$e.cls } else { "" }
                                     $oe.source = if ($e.source) { [string]$e.source } else { "pak" }
@@ -1253,18 +1299,86 @@ try {
                             $job["updatedUtc"] = [DateTime]::UtcNow
                             $dlcLabel = if ($bestCand.name) { [string]$bestCand.name } else { $dlcId }
                             $saveFn = [scriptblock]::Create($saveCorridorCode)
-                            $saveInfo = & $saveFn $routesDir $segmentsDir $gpsTracksDir $dlcId $dlcLabel $segId $lineId $fromNode $toNode $viaStation ([string]$bestMatch.service.name) 1 $rRes $finalEntries $ormEnriched "pak-auto" $finalVzg
+                            $saveInfo = & $saveFn $routesDir $segmentsDir $gpsTracksDir $dlcId $dlcLabel $segId $lineId $fromNode $toNode $viaStation ([string]$bestMatch.service.name) 1 $rRes $finalEntries $ormEnriched "pak-auto" $finalVzg $false ""
+
+                            $outSegId = $segId
+                            $outLineId = $lineId
+                            $outSaveInfo = $saveInfo
+                            $outOrmEnriched = $ormEnriched
+                            if ($rRes.hasGntData -and $clsTag -ne "-frt" -and $clsTag -ne "-sbahn") {
+                                try {
+                                    $gntRes = [XeneonHud.TswPakRouteExtractor]::RouteServiceOnPakGraph($pakRoutesDir, $dlcId, $explicitPakDir, $bestMatch.service, $true, $false, $lat, $lon, $true)
+                                    if ($null -ne $gntRes -and $gntRes.ok -and $null -ne $gntRes.polyline -and $gntRes.polyline.Count -ge 2) {
+                                        $gntFinalEntries = @($gntRes.entries)
+                                        $gntOrmEnriched = $false
+                                        $gntVzg = @()
+                                        try {
+                                            $gOrmPoly = New-Object 'System.Collections.Generic.List[XeneonHud.OrmTrackNode]'
+                                            foreach ($pt in $gntRes.polyline) {
+                                                $nd = New-Object XeneonHud.OrmTrackNode
+                                                $nd.km = [double]$pt[0]; $nd.lat = [double]$pt[1]; $nd.lon = [double]$pt[2]
+                                                $gOrmPoly.Add($nd)
+                                            }
+                                            $gOrmEntsIn = New-Object 'System.Collections.Generic.List[XeneonHud.OrmEntry]'
+                                            foreach ($e in $gntRes.entries) {
+                                                $oe = New-Object XeneonHud.OrmEntry
+                                                $oe.km = [double]$e.km; $oe.lat = [double]$e.lat; $oe.lon = [double]$e.lon
+                                                $oe.ormLat = if ([math]::Abs([double]$e.ormLat) -gt 1.0) { [double]$e.ormLat } else { [double]$e.lat }
+                                                $oe.ormLon = if ([math]::Abs([double]$e.ormLon) -gt 1.0) { [double]$e.ormLon } else { [double]$e.lon }
+                                                $oe.vmax = [double]$e.vmax; $oe.grad = [double]$e.grad
+                                                $oe.kind = if ($e.kind) { [string]$e.kind } else { "" }
+                                                $oe.tag = if ($e.tag) { [string]$e.tag } else { "" }
+                                                $oe.label = if ($e.label) { [string]$e.label } else { "" }
+                                                $oe.detail = if ($e.detail) { [string]$e.detail } else { "" }
+                                                $oe.dir = if ($e.dir) { [string]$e.dir } else { "" }
+                                                $oe.refCode = if ($e.refCode) { [string]$e.refCode } else { "" }
+                                                $oe.ds100 = if ($e.ds100) { [string]$e.ds100 } else { "" }
+                                                $oe.lengthM = [double]$e.lengthM
+                                                $oe.isHp = [bool]$e.isHp; $oe.isPortal = [bool]$e.isPortal; $oe.isZs3 = [bool]$e.isZs3
+                                                $oe.sigId = if ($e.sigId) { [string]$e.sigId } else { "" }
+                                                $oe.cls = if ($e.cls) { [string]$e.cls } else { "" }
+                                                $oe.source = if ($e.source) { [string]$e.source } else { "pak" }
+                                                $oe.time = if ($e.time) { [string]$e.time } else { "" }
+                                                $oe.arr = if ($e.arr) { [string]$e.arr } else { "" }
+                                                $oe.dep = if ($e.dep) { [string]$e.dep } else { "" }
+                                                $oe.door = if ($e.door) { [string]$e.door } else { "" }
+                                                $oe.platform = if ($e.platform) { [string]$e.platform } else { "" }
+                                                $oe.isScheduledStop = [bool]$e.isScheduledStop; $oe.isPassingStation = [bool]$e.isPassingStation; $oe.isFinalStop = [bool]$e.isFinalStop
+                                                $oe.isTunnelExt = ($null -ne $e.PSObject.Properties["isTunnelExt"] -and [bool]$e.isTunnelExt)
+                                                $oe.tunnelOffsetMin = if ($null -ne $e.PSObject.Properties["tunnelOffsetMin"] -and $null -ne $e.tunnelOffsetMin) { [double]$e.tunnelOffsetMin } else { 0.0 }
+                                                $gOrmEntsIn.Add($oe)
+                                            }
+                                            $geRes = [XeneonHud.TswOrmRouter]::EnrichPakRouteWithOrm($gOrmPoly, $gOrmEntsIn, 10000)
+                                            if ($null -ne $geRes -and [bool]$geRes["ok"] -and $null -ne $geRes["entries"] -and @($geRes["entries"]).Count -gt 0) {
+                                                $gntFinalEntries = @($geRes["entries"])
+                                                $gntOrmEnriched = $true
+                                                if ($geRes.ContainsKey("vzgSegments") -and $null -ne $geRes["vzgSegments"]) { $gntVzg = @($geRes["vzgSegments"]) }
+                                            }
+                                        } catch {}
+                                        $gntLbl = if ($gntRes.gntLabel) { [string]$gntRes.gntLabel } elseif ($rRes.gntLabel) { [string]$rRes.gntLabel } else { "GNT" }
+                                        $gntSegId = $segId + "-gnt"
+                                        $gntLineId = $lineId + "-gnt"
+                                        $gntSaveInfo = & $saveFn $routesDir $segmentsDir $gpsTracksDir $dlcId $dlcLabel $gntSegId $gntLineId $fromNode $toNode $viaStation ([string]$bestMatch.service.name) 1 $gntRes $gntFinalEntries $gntOrmEnriched "pak-auto" $gntVzg $true $gntLbl
+                                        if ($wantGnt) {
+                                            $outSegId = $gntSegId
+                                            $outLineId = $gntLineId
+                                            $outSaveInfo = $gntSaveInfo
+                                            $outOrmEnriched = $gntOrmEnriched
+                                        }
+                                    }
+                                } catch {}
+                            }
 
                             $job["dlcId"]           = $dlcId
-                            $job["segmentId"]       = $segId
-                            $job["lineId"]          = $lineId
+                            $job["segmentId"]       = $outSegId
+                            $job["lineId"]          = $outLineId
                             $job["serviceName"]     = [string]$bestMatch.service.name
                             $job["fromNode"]        = $fromNode
                             $job["toNode"]          = $toNode
                             $job["reused"]          = $false
-                            $job["ormEnriched"]     = $ormEnriched
-                            $job["entryCount"]      = [int]$saveInfo["entryCount"]
-                            $job["lengthKm"]        = [double]$saveInfo["lengthKm"]
+                            $job["ormEnriched"]     = $outOrmEnriched
+                            $job["entryCount"]      = [int]$outSaveInfo["entryCount"]
+                            $job["lengthKm"]        = [double]$outSaveInfo["lengthKm"]
                             $job["needsRoutesBump"] = $true
                             $job["phase"]           = "Fertig"
                             $job["status"]          = "ready"
@@ -1293,6 +1407,7 @@ try {
                     $null = $ps.AddArgument($fallbackOnly)
                     $null = $ps.AddArgument($script:PakSaveCorridorCode)
                     $null = $ps.AddArgument((Get-ConfiguredTswPakDir))
+                    $null = $ps.AddArgument($wantGnt)
                     $asyncHandle = $ps.BeginInvoke()
                     $script:PakAutoBuildHandles[$jobId] = @{ ps = $ps; handle = $asyncHandle }
 
@@ -1591,6 +1706,8 @@ try {
                                         $oe.ds100 = if ($e.ds100) { [string]$e.ds100 } else { "" }
                                         $oe.lengthM = if ($null -ne $e.lengthM) { [double]$e.lengthM } else { 0.0 }
                                         $oe.isHp = [bool]$e.isHp; $oe.isPortal = [bool]$e.isPortal; $oe.isZs3 = [bool]$e.isZs3
+                                        $oe.isGnt = ($null -ne $e.PSObject.Properties["isGnt"] -and [bool]$e.isGnt)
+                                        $oe.gntRegVmax = if ($null -ne $e.PSObject.Properties["gntRegVmax"] -and $null -ne $e.gntRegVmax) { [double]$e.gntRegVmax } else { 0.0 }
                                         $oe.sigId = if ($null -ne $e.PSObject.Properties["sigId"] -and $e.sigId) { [string]$e.sigId } else { "" }
                                         $oe.cls = if ($null -ne $e.PSObject.Properties["cls"] -and $e.cls) { [string]$e.cls } else { "" }
                                         $oe.source = if ($null -ne $e.PSObject.Properties["source"] -and $e.source) { [string]$e.source } else { "pak" }
@@ -1622,6 +1739,8 @@ try {
                                             if (-not $eref -and (& $dictHasKeyFn $e "refCode")) { $eref = [string]$e["refCode"] }
                                             $eds = [string]$e["ds100"]; $elen = [double]$e["lengthM"]
                                             $ehp = [bool]$e["isHp"]; $epor = [bool]$e["isPortal"]; $ezs3 = [bool]$e["isZs3"]; $egrad = [double]$e["grad"]
+                                            $egnt = if (& $dictHasKeyFn $e "isGnt") { [bool]$e["isGnt"] } else { $false }
+                                            $egntReg = if (& $dictHasKeyFn $e "gntRegVmax") { [double]$e["gntRegVmax"] } else { 0.0 }
                                             $etime = [string]$e["time"]; $earr = [string]$e["arr"]; $edep = [string]$e["dep"]
                                             $edoor = [string]$e["door"]; $eplat = [string]$e["platform"]
                                             $esched = [bool]$e["isScheduledStop"]; $epass = [bool]$e["isPassingStation"]; $efin = [bool]$e["isFinalStop"]
@@ -1636,6 +1755,8 @@ try {
                                             $eref = if ($null -ne $e.PSObject.Properties["ref"] -and $e.ref) { [string]$e.ref } elseif ($null -ne $e.PSObject.Properties["refCode"] -and $e.refCode) { [string]$e.refCode } else { "" }
                                             $eds = [string]$e.ds100; $elen = [double]$e.lengthM
                                             $ehp = [bool]$e.isHp; $epor = [bool]$e.isPortal; $ezs3 = [bool]$e.isZs3; $egrad = [double]$e.grad
+                                            $egnt = ($null -ne $e.PSObject.Properties["isGnt"] -and [bool]$e.isGnt)
+                                            $egntReg = if ($null -ne $e.PSObject.Properties["gntRegVmax"] -and $null -ne $e.gntRegVmax) { [double]$e.gntRegVmax } else { 0.0 }
                                             $etime = [string]$e.time; $earr = [string]$e.arr; $edep = [string]$e.dep
                                             $edoor = [string]$e.door; $eplat = [string]$e.platform
                                             $esched = [bool]$e.isScheduledStop; $epass = [bool]$e.isPassingStation; $efin = [bool]$e.isFinalStop
@@ -1662,6 +1783,8 @@ try {
                                             isHp             = $ehp
                                             isPortal         = $epor
                                             isZs3            = $ezs3
+                                            isGnt            = $egnt
+                                            gntRegVmax       = [math]::Round($egntReg, 0)
                                             grad             = [math]::Round($egrad, 1)
                                             time             = $etime
                                             arr              = $earr
@@ -1940,12 +2063,47 @@ try {
                                             } catch {}
                                         }
 
-                                        $saveInfo = & $saveFn $routesDir $segmentsDir $gpsTracksDir $dlcId $dlcLabel $segId $lineId ([string]$plan.fromStation) ([string]$plan.toStation) ([string]$plan.viaStation) ([string]$plan.representative.name) ([int]$plan.serviceCount) $rRes $finalEntries $ormEnriched "pak-batch" $finalVzg
+                                        $saveInfo = & $saveFn $routesDir $segmentsDir $gpsTracksDir $dlcId $dlcLabel $segId $lineId ([string]$plan.fromStation) ([string]$plan.toStation) ([string]$plan.viaStation) ([string]$plan.representative.name) ([int]$plan.serviceCount) $rRes $finalEntries $ormEnriched "pak-batch" $finalVzg $false ""
                                         [void]$existingLines.Add($lineId)
                                         $job["created"] = [int]$job["created"] + 1
                                         $job["needsRoutesBump"] = $true
                                         $ormTag = if (-not $ormEnriched) { "" } elseif ($ormPartialNote) { $ormPartialNote } else { " +ORM" }
                                         & $pushLogFn "  ✓ $corrLabel ($($saveInfo['lengthKm']) km, $($saveInfo['entryCount']) Eintr., $($plan.serviceCount) Züge$ormTag)"
+
+                                        if ($rRes.hasGntData -and $plan.clsTag -ne "-frt" -and $plan.clsTag -ne "-sbahn") {
+                                            try {
+                                                $gntLbl = if ($rRes.gntLabel) { [string]$rRes.gntLabel } else { "GNT" }
+                                                $gntSegId = $segId + "-gnt"
+                                                $gntLineId = $lineId + "-gnt"
+                                                $gntRes = [XeneonHud.TswPakRouteExtractor]::RouteServiceOnPakGraph($pakRoutesDir, $dlcId, $explicitPakDir, $plan.representative, $true, $false, $true)
+                                                if ($null -ne $gntRes -and $gntRes.ok -and $null -ne $gntRes.polyline -and $gntRes.polyline.Count -ge 2) {
+                                                    $gntFinalEntries = @($gntRes.entries)
+                                                    $gntOrmEnriched = $false
+                                                    $gntVzg = @()
+                                                    if ($withOrm -and -not [string]::IsNullOrEmpty($curOsmJson2)) {
+                                                        try {
+                                                            $gOrmPoly = New-Object 'System.Collections.Generic.List[XeneonHud.OrmTrackNode]'
+                                                            foreach ($pt in $gntRes.polyline) {
+                                                                $nd = New-Object XeneonHud.OrmTrackNode
+                                                                $nd.km = [double]$pt[0]; $nd.lat = [double]$pt[1]; $nd.lon = [double]$pt[2]
+                                                                $gOrmPoly.Add($nd)
+                                                            }
+                                                            $gOrmEntsIn = & $buildOrmEntriesFn $gntRes.entries
+                                                            $geRes = [XeneonHud.TswOrmRouter]::EnrichPakRouteFromOsmJson($gOrmPoly, $gOrmEntsIn, $curOsmJson2, $true)
+                                                            if ($null -ne $geRes -and [bool]$geRes["ok"] -and $null -ne $geRes["entries"] -and @($geRes["entries"]).Count -gt 0) {
+                                                                $gntFinalEntries = @($geRes["entries"])
+                                                                $gntOrmEnriched = $true
+                                                                if ($geRes.ContainsKey("vzgSegments") -and $null -ne $geRes["vzgSegments"]) { $gntVzg = @($geRes["vzgSegments"]) }
+                                                            }
+                                                        } catch {}
+                                                    }
+                                                    $gntSaveInfo = & $saveFn $routesDir $segmentsDir $gpsTracksDir $dlcId $dlcLabel $gntSegId $gntLineId ([string]$plan.fromStation) ([string]$plan.toStation) ([string]$plan.viaStation) ([string]$plan.representative.name) ([int]$plan.serviceCount) $gntRes $gntFinalEntries $gntOrmEnriched "pak-batch" $gntVzg $true $gntLbl
+                                                    [void]$existingLines.Add($gntLineId)
+                                                    $job["created"] = [int]$job["created"] + 1
+                                                    & $pushLogFn "  ✓ $corrLabel ($gntLbl) ($($gntSaveInfo['lengthKm']) km, $($gntSaveInfo['entryCount']) Eintr.)"
+                                                }
+                                            } catch {}
+                                        }
                                     } catch {
                                         $job["failed"] = [int]$job["failed"] + 1
                                         & $pushLogFn "  ✗ $corrLabel ($($_.Exception.Message))"

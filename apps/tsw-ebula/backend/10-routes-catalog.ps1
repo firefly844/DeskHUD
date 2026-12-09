@@ -199,6 +199,8 @@ function Convert-JsonEntryToSegmentSpec($e) {
     $sp.isPortal = [bool]$e.isPortal
     $sp.isZs3 = [bool]$e.isZs3
     $sp.noZs3 = [bool]$e.noZs3
+    $sp.isGnt = [bool]$e.isGnt
+    $sp.gntRegVmax = if ($null -ne $e.gntRegVmax) { [double]$e.gntRegVmax } else { 0.0 }
     $sp.lengthM = if ($null -ne $e.lengthM) { [double]$e.lengthM } else { 0.0 }
     $sp.showVmax = [bool]$e.showVmax
     $sp.hiddenInTsw = [bool]$e.hiddenInTsw
@@ -240,6 +242,8 @@ function Convert-SegmentSpecToPSObject([XeneonHud.SegmentEntrySpec]$s) {
     if ($s.isPortal) { $o["isPortal"] = $true }
     if ($s.isZs3) { $o["isZs3"] = $true }
     if ($s.noZs3) { $o["noZs3"] = $true }
+    if ($s.isGnt) { $o["isGnt"] = $true }
+    if ($s.gntRegVmax -gt 0.0) { $o["gntRegVmax"] = $s.gntRegVmax }
     if ($s.lengthM -gt 0.0) { $o["lengthM"] = $s.lengthM }
     if ($s.showVmax) { $o["showVmax"] = $true }
     if ($s.hiddenInTsw) { $o["hiddenInTsw"] = $true }
@@ -465,6 +469,7 @@ function Build-StitchedRouteFromChain([string]$dlcId, $chainItems, $metaProps, $
         segmentSpans   = $outSpans.ToArray()
     }
     if ($null -ne $metaProps["ormEnriched"]) { $routeHash["ormEnriched"] = [bool]$metaProps["ormEnriched"] }
+    if ($null -ne $metaProps["isGntRoute"]) { $routeHash["isGntRoute"] = [bool]$metaProps["isGntRoute"] }
     if ($outPoly.Count -ge 2) { $routeHash["trackPoly"] = $outPoly.ToArray() }
     if ($outVarPolys.Count -gt 0) { $routeHash["trackPolys"] = $outVarPolys.ToArray() }
     if ($outDiscPolys.Count -gt 0) { $routeHash["discoveredPolys"] = $outDiscPolys.ToArray() }
@@ -548,6 +553,7 @@ function Ensure-RouteCatalogIndex {
                             year         = if ($null -ne $line.year) { [int]$line.year } else { 0 }
                             railType     = if ($line.railType) { [string]$line.railType } else { "" }
                             ormEnriched  = if ($null -ne $line.PSObject.Properties["ormEnriched"]) { $line.ormEnriched } else { $null }
+                            isGntRoute   = (($null -ne $line.PSObject.Properties["isGntRoute"] -and [bool]$line.isGntRoute) -or ($lid -match '-gnt$') -or ($line.br -match '^(GNT|EPS)$'))
                         }
 
                         $spansStub = New-Object System.Collections.Generic.List[object]
@@ -605,6 +611,7 @@ function Ensure-RouteCatalogIndex {
                             isStub         = $true
                         }
                         if ($null -ne $meta["ormEnriched"]) { $catHash["ormEnriched"] = [bool]$meta["ormEnriched"] }
+                        if ($meta["isGntRoute"]) { $catHash["isGntRoute"] = $true }
                         if ($null -ne $bbox) { $catHash["bbox"] = $bbox }
                         if ($meta["era"]) { $catHash["era"] = $meta["era"] }
                         if ($meta["year"]) { $catHash["year"] = [int]$meta["year"] }

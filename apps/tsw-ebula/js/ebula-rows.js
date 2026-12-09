@@ -7,6 +7,22 @@
   const fn = T.fn;
   const { $, state } = H;
 
+  function isTiltingGntMode(tsw, tswCfg) {
+    const cfg = tswCfg || (state.game && state.game.tsw) || {};
+    if (cfg.mfdSupMode === "gnt") return true;
+    if (cfg.mfdSupMode === "pzb") return false;
+    if (!tsw) return false;
+    if (tsw.gntActive || tsw.neitecActive || tsw.gntEnabled) return true;
+    const loco = String(tsw.locoName || "");
+    const form = Array.isArray(tsw.formation) ? tsw.formation.map((f) => String(f || "")).join(" ") : String(tsw.formation || "");
+    const isTiltTrain = /(?:BR|DB)[_\-\s]*(610|611|612|411|415|605)(?![0-9])|ice[_\-\s]*t(?![0-9a-z])|neitec|pendolino|class[_\-\s]*(390|221)(?![0-9])|voyager|rabde[_\-\s]*500|etr[_\-\s]*610|astoro/i.test(`${loco} ${form}`);
+    if (!isTiltTrain) return false;
+    if (tsw.boundEndpoints && tsw.boundEndpoints.gntEnabled && !tsw.gntEnabled && !tsw.gntActive && !tsw.neitecActive) {
+      return false;
+    }
+    return true;
+  }
+
   function buildUnifiedEbulaRows(tsw, selectedRoute, effectiveKm, direction, gpsMatched) {
     const curKm = Number(effectiveKm || 0);
     const curLimit = Number(tsw.speedLimitKmh || 0);
@@ -90,6 +106,7 @@
         // Directional entry support ("asc" | "desc") for asymmetric sections (e.g. Kopfbahnhöfe Wiesbaden Hbf / Frankfurt Hbf, asymmetric junction Lf 7s!)
         const entryDir = e.dir ? String(e.dir).trim().toLowerCase() : "";
         if (entryDir && entryDir !== (isDesc ? "desc" : "asc")) continue;
+        if (e.isGnt === true) continue;
 
         const tagLow = String(e.tag || "").trim().toLowerCase();
         const rawLabel = String(e.label || "").trim();
@@ -205,8 +222,8 @@
           sidingLenM: Number(e.sidingLenM || 0),
           isLa: Boolean(e.isLa),
           noZs3: Boolean(e.noZs3),
-          isZs3: Boolean(e.isZs3),
-          showVmax: Boolean(e.showVmax || e.isZs3),
+          isZs3: Boolean(e.isZs3) || /^zs\s*3$/i.test(String(e.tag || "").trim()),
+          showVmax: Boolean(e.showVmax || e.isZs3 || /^zs\s*3$/i.test(String(e.tag || "").trim())),
           isScheduledStop: Boolean(e.isScheduledStop),
           isPassingStation: Boolean(e.isPassingStation),
           isFinalStop: Boolean(e.isFinalStop),
@@ -629,6 +646,24 @@
 
   function computeCurrentLineLimit(tsw, activeRoute, activeDir, effectiveKm, isDemoMode) {
     // Derive active line Vmax from live TSW, or authentic route database (orm-ebula / orm-segment-stitch / pak / demo)
+    const isGntLine = Boolean(activeRoute && activeRoute.isGntRoute);
+    if ((isGntLine || tsw.gntActive) && tsw.gntActive && Number(tsw.gntPermittedSpeedKmh || 0) > 0) {
+      return Math.round(Number(tsw.gntPermittedSpeedKmh));
+    }
+    if (isGntLine && activeRoute && Array.isArray(activeRoute.entries)) {
+      const sortedEntries = activeDir === "desc"
+        ? activeRoute.entries.slice().reverse()
+        : activeRoute.entries;
+      let gntLim = 0;
+      for (const e of sortedEntries) {
+        if (!e || e.isGnt) continue;
+        if (e.dir && String(e.dir).trim().toLowerCase() !== activeDir) continue;
+        const behind = activeDir === "desc" ? (Number(e.km) >= effectiveKm) : (Number(e.km) <= effectiveKm);
+        if (behind && e.vmax) gntLim = Number(e.vmax);
+      }
+      if (gntLim > 0) return gntLim;
+    }
+
     let curLimit = Number(tsw.speedLimitKmh || 0);
     if (curLimit <= 0 && activeRoute && Array.isArray(activeRoute.entries)
       && (isDemoMode || activeRoute.source === "orm-ebula" || activeRoute.source === "orm-segment-stitch"
@@ -637,6 +672,7 @@
         ? activeRoute.entries.slice().reverse()
         : activeRoute.entries;
       for (const e of sortedEntries) {
+        if (!e || e.isGnt) continue;
         if (e.dir && String(e.dir).trim().toLowerCase() !== activeDir) continue;
         const behind = activeDir === "desc" ? (Number(e.km) >= effectiveKm) : (Number(e.km) <= effectiveKm);
         if (behind && e.vmax) curLimit = Number(e.vmax);
@@ -680,6 +716,7 @@
   }
 
   Object.assign(T.fn, {
+    isTiltingGntMode,
     buildUnifiedEbulaRows,
     resolveActiveRouteContext,
     computeRouteTitle,

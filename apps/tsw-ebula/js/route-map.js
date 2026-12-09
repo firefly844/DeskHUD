@@ -460,8 +460,8 @@
         tagEl.className = "row-tag " + tagCls;
       }
       if (nameEl) nameEl.textContent = selPt.label || "---";
-      const useMphMap = Boolean(state.config && state.config.ebulaUseMph);
-      if (kmEl) kmEl.textContent = `${useMphMap ? "mi" : "km"} ${fn.fmtDeNum(dispSelKm * (useMphMap ? 0.6213712 : 1), 1)}`;
+      const useMilesMap = Boolean(state.config && state.config.ebulaUseMiles);
+      if (kmEl) kmEl.textContent = `${useMilesMap ? "mi" : "km"} ${fn.fmtDeNum(dispSelKm * (useMilesMap ? 0.6213712 : 1), 1)}`;
       if (detEl) {
         const extraParts = [selPt.detail || ""];
         if (selPt.platformLenM > 0) extraParts.push(`Bstg ${selPt.platformLenM} m`);

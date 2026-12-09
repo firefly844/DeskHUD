@@ -135,6 +135,52 @@
     renderDlcSelect();
   }
 
+  function syncSpeedSignSwitch() {
+    const wrap = $("ed-speed-sign-wrap");
+    if (!wrap) return;
+    const tag = String($("f-tag") ? $("f-tag").value : "").trim();
+    const kind = String($("f-kind") ? $("f-kind").value : "").trim().toLowerCase();
+    const isSpeedForm = kind === "speed" || /^(lf\s*7?|zs\s*3)$/i.test(tag);
+    wrap.classList.toggle("hidden", !isSpeedForm);
+    const isZs3 = Boolean($("f-zs3") && $("f-zs3").checked) || /^zs\s*3$/i.test(tag);
+    if ($("btn-spd-lf7")) $("btn-spd-lf7").classList.toggle("active", isSpeedForm && !isZs3);
+    if ($("btn-spd-zs3")) $("btn-spd-zs3").classList.toggle("active", isSpeedForm && isZs3);
+  }
+
+  function applySpeedSignType(mode) {
+    const isZs3 = mode === "zs3";
+    if ($("f-tag")) $("f-tag").value = isZs3 ? "Zs 3" : "Lf 7";
+    if ($("f-kind")) $("f-kind").value = "speed";
+    if ($("f-zs3")) $("f-zs3").checked = isZs3;
+    const detEl = $("f-detail");
+    if (detEl) {
+      const det = detEl.value.trim();
+      if (isZs3 && (!det || /^lf\s*7\b/i.test(det))) {
+        detEl.value = fn.t("ed.preset.zs3Detail");
+      } else if (!isZs3 && (!det || /^(ortsfest|fixed\s*speed|zs\s*3\b)/i.test(det))) {
+        detEl.value = fn.t("ed.preset.lf7Detail");
+      }
+    }
+    const lblEl = $("f-label");
+    if (lblEl) {
+      const lbl = lblEl.value.trim();
+      const vm = Math.round(Number($("f-vmax") ? $("f-vmax").value : 0));
+      if (!isZs3 && (!lbl || /^zs\s*3\b/i.test(lbl))) {
+        lblEl.value = vm > 0 ? `Vmax ${vm}` : fn.t("ed.preset.lf7Label");
+      } else if (isZs3 && !lbl) {
+        lblEl.value = vm > 0 ? `Vmax ${vm}` : fn.t("ed.preset.zs3Label");
+      }
+    }
+    const chipsWrap = $("ed-type-chips");
+    if (chipsWrap) {
+      const wantTag = isZs3 ? "Zs 3" : "Lf 7";
+      chipsWrap.querySelectorAll(".ed-tchip").forEach((c) => {
+        c.classList.toggle("active", String(c.textContent || "").trim() === wantTag);
+      });
+    }
+    syncSpeedSignSwitch();
+  }
+
   function renderTypePresets() {
     const wrap = $("ed-type-chips");
     if (!wrap) return;
@@ -146,6 +192,10 @@
       btn.addEventListener("click", () => {
         const p = presets[Number(btn.dataset.preset)];
         if (!p) return;
+        if (p.tag === "Lf 7" || p.tag === "Zs 3") {
+          applySpeedSignType(p.tag === "Zs 3" ? "zs3" : "lf7");
+          return;
+        }
         $("f-tag").value = p.tag;
         $("f-kind").value = p.kind;
         if (!$("f-label").value.trim() || ed.mode === "add") {
@@ -157,6 +207,7 @@
         $("f-hp").checked = Boolean(p.isHp);
         $("f-zs3").checked = Boolean(p.isZs3);
         wrap.querySelectorAll(".ed-tchip").forEach((x) => x.classList.toggle("active", x === btn));
+        syncSpeedSignSwitch();
         $("f-label").focus();
       });
     });
@@ -214,6 +265,7 @@
     $("f-zs3").checked = false;
 
     applyLivePositionToForm(true);
+    syncSpeedSignSwitch();
     renderTable();
   }
 
@@ -238,7 +290,8 @@
     $("f-lon").value = String(Number(entry.lon || 0));
     $("f-hp").checked = Boolean(entry.isHp || entry.stationType === "Hp");
     $("f-portal").checked = Boolean(entry.isPortal);
-    $("f-zs3").checked = Boolean(entry.isZs3);
+    $("f-zs3").checked = Boolean(entry.isZs3 || /^zs\s*3$/i.test(String(entry.tag || "").trim()));
+    syncSpeedSignSwitch();
 
     const hidden = fn.isEntryHiddenOrDeleted(entry);
     const delBtn = $("btn-ed-form-del");
@@ -817,7 +870,7 @@
     const baseDs = $("f-ds100").value.trim();
     const baseHp = Boolean($("f-hp").checked);
     const basePortal = Boolean($("f-portal").checked);
-    const baseZs3 = Boolean($("f-zs3").checked);
+    const baseZs3 = Boolean($("f-zs3").checked) || /^zs\s*3$/i.test(baseTag);
 
     let okCnt = 0;
     let errCnt = 0;
@@ -876,6 +929,8 @@
   fn.renderDlcSelect = renderDlcSelect;
   fn.renderRouteSelect = renderRouteSelect;
   fn.renderTypePresets = renderTypePresets;
+  fn.syncSpeedSignSwitch = syncSpeedSignSwitch;
+  fn.applySpeedSignType = applySpeedSignType;
   fn.updateUndoBtn = updateUndoBtn;
   fn.refreshFormTexts = refreshFormTexts;
   fn.openAddForm = openAddForm;

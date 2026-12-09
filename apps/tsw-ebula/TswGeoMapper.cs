@@ -257,6 +257,8 @@ namespace XeneonHud
         public bool isPortal;
         public bool isZs3;
         public bool noZs3;
+        public bool isGnt;
+        public double gntRegVmax;
         public double lengthM;
         public bool showVmax;
         public bool hiddenInTsw;
@@ -3919,6 +3921,8 @@ namespace XeneonHud
             c.isPortal = s.isPortal;
             c.isZs3 = s.isZs3;
             c.noZs3 = s.noZs3;
+            c.isGnt = s.isGnt;
+            c.gntRegVmax = s.gntRegVmax;
             c.lengthM = s.lengthM;
             c.showVmax = s.showVmax;
             c.hiddenInTsw = s.hiddenInTsw;
