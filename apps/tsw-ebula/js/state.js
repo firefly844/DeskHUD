@@ -33,7 +33,9 @@
         "tsw.settings.hintHtml": "TSW 5/6/7 mit <code>-HTTPAPI</code> starten. <code>CommAPIKey.txt</code> wird automatisch im Ordner <code>Documents\\My Games\\TrainSimWorld*\\Saved\\Config</code> gefunden.",
         "tsw.settings.autoPakLabel": "Auto-PAK-Fahrplan",
         "tsw.settings.autoPakOn": "AN (Auto bei Spielstart)",
+        "tsw.settings.autoPakOnShort": "AN",
         "tsw.settings.autoPakOff": "AUS",
+        "tsw.settings.advancedApi": "HTTP-API & CommAPIKey (Erweitert)",
         "tsw.settings.swapTachoLabel": "Tacho-Position (eBuLa)",
         "tsw.settings.swapTachoRight": "Tacho rechts",
         "tsw.settings.swapTachoLeft": "Tacho links",
@@ -494,7 +496,9 @@
         "tsw.settings.hintHtml": "Launch TSW 5/6/7 with <code>-HTTPAPI</code>. <code>CommAPIKey.txt</code> is detected automatically in <code>Documents\\My Games\\TrainSimWorld*\\Saved\\Config</code>.",
         "tsw.settings.autoPakLabel": "Auto-PAK Timetable",
         "tsw.settings.autoPakOn": "ON (Auto on game start)",
+        "tsw.settings.autoPakOnShort": "ON",
         "tsw.settings.autoPakOff": "OFF",
+        "tsw.settings.advancedApi": "HTTP API & CommAPIKey (Advanced)",
         "tsw.settings.swapTachoLabel": "Speedometer Position (eBuLa)",
         "tsw.settings.swapTachoRight": "Speedo right",
         "tsw.settings.swapTachoLeft": "Speedo left",
@@ -1087,8 +1091,16 @@
     return (typeof H.getLang === "function" && H.getLang() === "en") ? raw : raw.replace(".", ",");
   }
 
-  function fmtDist(meters) {
+  function fmtDist(meters, useMphOverride) {
     if (meters == null || meters < 0) return "--";
+    const useImp = typeof useMphOverride === "boolean"
+      ? useMphOverride
+      : Boolean(state.config && state.config.ebulaUseMph);
+    if (useImp) {
+      const yd = Math.round(meters * 1.0936133);
+      if (yd >= 880) return `${fmtDeNum(meters * 0.0006213712, 1)} mi`;
+      return `${yd} yd`;
+    }
     const m = Math.round(meters);
     if (m >= 1000) return `${fmtDeNum(m / 1000, 1)} km`;
     return `${m} m`;

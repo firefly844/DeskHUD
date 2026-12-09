@@ -559,7 +559,10 @@
         document.querySelectorAll("#seg-ebula-alarms .seg-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const isOn = btn.dataset.alarms === "1";
-        if ($("ebula-alarm-options")) $("ebula-alarm-options").classList.toggle("is-muted", !isOn);
+        if ($("ebula-alarm-options")) {
+          $("ebula-alarm-options").classList.toggle("is-muted", !isOn);
+          $("ebula-alarm-options").classList.toggle("hidden", !isOn);
+        }
         if (isOn && typeof fn.unlockAlarmAudio === "function") fn.unlockAlarmAudio();
       });
     });
@@ -733,7 +736,13 @@
       document.querySelectorAll("#seg-ebula-alarms .seg-btn").forEach((b) => {
         b.classList.toggle("active", (b.dataset.alarms === "1") === alarmsOn);
       });
-      if ($("ebula-alarm-options")) $("ebula-alarm-options").classList.toggle("is-muted", !alarmsOn);
+      if ($("ebula-alarm-options")) {
+        $("ebula-alarm-options").classList.toggle("is-muted", !alarmsOn);
+        $("ebula-alarm-options").classList.toggle("hidden", !alarmsOn);
+      }
+      if ($("tsw-api-advanced")) {
+        $("tsw-api-advanced").open = Boolean(cfg.tswPort && Number(cfg.tswPort) !== 31270);
+      }
       const alarmVol = Math.max(0, Math.min(100, Number(cfg.ebulaAlarmVolume != null ? cfg.ebulaAlarmVolume : 70)));
       if ($("inp-ebula-alarm-vol")) $("inp-ebula-alarm-vol").value = String(alarmVol);
       if ($("ebula-alarm-vol-val")) $("ebula-alarm-vol-val").textContent = `${alarmVol}%`;

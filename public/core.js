@@ -683,6 +683,7 @@
         const branchVal = $("inp-catalog-branch") ? $("inp-catalog-branch").value.trim() : "main";
         const effectiveRepo = repoVal || (data && (data.repo || data.defaultRepo)) || "";
         if (!effectiveRepo) {
+          if ($("catalog-repo-details")) $("catalog-repo-details").open = true;
           renderAppCatalog(lastCatalogData, t("core.catalog.needRepo"));
           return;
         }
@@ -789,12 +790,38 @@
     }
   }
 
-  function openSettings() {
+  function syncAppsSettingsEmpty() {
+    const box = $("settings-apps-container");
+    const emptyEl = $("settings-apps-empty");
+    if (!box || !emptyEl) return;
+    const hasContent = box.children && box.children.length > 0;
+    emptyEl.classList.toggle("hidden", hasContent);
+  }
+
+  function setSettingsTab(tabName) {
+    const targetTab = tabName || "general";
+    document.querySelectorAll("#settings-drawer .settings-tab-btn").forEach((btn) => {
+      const isActive = btn.dataset.settingsTab === targetTab;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", isActive ? "true" : "false");
+    });
+    document.querySelectorAll("#settings-drawer .settings-tab-pane").forEach((pane) => {
+      pane.classList.toggle("hidden", pane.dataset.settingsPane !== targetTab);
+    });
+    if (targetTab === "apps") syncAppsSettingsEmpty();
+    const bodyEl = $("settings-drawer-body");
+    if (bodyEl) bodyEl.scrollTop = 0;
+  }
+
+  function openSettings(initialTab) {
     if ($("settings-backdrop")) $("settings-backdrop").classList.remove("hidden");
     if ($("settings-drawer")) {
       $("settings-drawer").classList.remove("hidden");
       $("settings-drawer").classList.add("open");
     }
+
+    syncAppsSettingsEmpty();
+    setSettingsTab(typeof initialTab === "string" && initialTab ? initialTab : "general");
 
     renderInstalledAppsSettings();
     if ($("inp-catalog-repo")) $("inp-catalog-repo").value = state.config.appsCatalogRepo || "";
@@ -804,7 +831,6 @@
     if ($("sel-language")) $("sel-language").value = state.config.language || i18n.getPref() || "auto";
     if ($("sel-date-locale")) $("sel-date-locale").value = state.config.dateLocale || "de-DE";
     if ($("chk-swap")) $("chk-swap").checked = Boolean(state.config.swapSides);
-    if ($("chk-demo")) $("chk-demo").checked = Boolean(state.config.demoMode);
     if ($("chk-lan-access")) $("chk-lan-access").checked = Boolean(state.config.lanAccess);
 
     loadNetworkInfo();
@@ -848,9 +874,14 @@
       });
     }
 
-    if ($("btn-settings")) $("btn-settings").addEventListener("click", openSettings);
+    if ($("btn-settings")) $("btn-settings").addEventListener("click", () => openSettings("general"));
     if ($("btn-close-settings")) $("btn-close-settings").addEventListener("click", closeSettings);
+    if ($("btn-cancel-settings")) $("btn-cancel-settings").addEventListener("click", closeSettings);
     if ($("settings-backdrop")) $("settings-backdrop").addEventListener("click", closeSettings);
+    if ($("btn-goto-modules-tab")) $("btn-goto-modules-tab").addEventListener("click", () => setSettingsTab("modules"));
+    document.querySelectorAll("#settings-drawer .settings-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setSettingsTab(btn.dataset.settingsTab || "general"));
+    });
 
     const fsBtn = $("btn-fullscreen");
     if (fsBtn) {
@@ -978,13 +1009,7 @@
     }
     if ($("btn-core-open-store")) {
       $("btn-core-open-store").addEventListener("click", () => {
-        openSettings();
-        setTimeout(() => {
-          const catSec = $("app-catalog-section");
-          if (catSec && typeof catSec.scrollIntoView === "function") {
-            catSec.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        }, 60);
+        openSettings("modules");
       });
     }
     if ($("btn-restart-server")) $("btn-restart-server").addEventListener("click", triggerServerRestart);
@@ -1081,7 +1106,7 @@
           clock24h: $("chk-24h") ? $("chk-24h").checked : true,
           dateLocale: $("sel-date-locale") ? $("sel-date-locale").value : (state.config.dateLocale || "de-DE"),
           language: $("sel-language") ? $("sel-language").value : (state.config.language || "auto"),
-          demoMode: $("chk-demo") ? $("chk-demo").checked : false,
+          demoMode: false,
           lanAccess: $("chk-lan-access") ? $("chk-lan-access").checked : false,
           accent: activeSwatch ? activeSwatch.dataset.accent : "cyan",
           appsCatalogRepo: $("inp-catalog-repo") ? $("inp-catalog-repo").value.trim() : (state.config.appsCatalogRepo || ""),

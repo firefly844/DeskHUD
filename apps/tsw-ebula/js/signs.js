@@ -92,56 +92,63 @@
     }
   }
 
-  function formatKzTen(vKmh) {
-    const vR = Math.round(Number(vKmh || 0));
-    if (vR <= 0) return { text: "--", html: "--", svgTxt: "--", wide: false, isSup5: false, tens: 0 };
-    if (vR % 10 === 5) {
-      const tens = Math.floor(vR / 10);
+  const SUP_DIGITS = ["\u2070", "\u00B9", "\u00B2", "\u00B3", "\u2074", "\u2075", "\u2076", "\u2077", "\u2078", "\u2079"];
+
+  function formatKzTen(val) {
+    const vR = Math.round(Number(val || 0));
+    if (vR <= 0) return { text: "--", html: "--", svgTxt: "--", wide: false, isSup: false, isSup5: false, tens: 0 };
+    const ones = vR % 10;
+    const tens = Math.floor(vR / 10);
+    if (ones > 0) {
+      const leadTxt = tens > 0 ? String(tens) : "0";
       const supSz = tens >= 10 ? "5.8" : "6.8";
       return {
-        text: `${tens}\u2075`,
-        html: `${tens}<sup class="lf7-sup5">5</sup>`,
-        svgTxt: `${tens}<tspan dy="-3.2" font-size="${supSz}">5</tspan>`,
+        text: `${leadTxt}${SUP_DIGITS[ones]}`,
+        html: `${leadTxt}<sup class="lf7-sup5">${ones}</sup>`,
+        svgTxt: `${leadTxt}<tspan dy="-3.2" font-size="${supSz}">${ones}</tspan>`,
         wide: tens >= 10,
-        isSup5: true,
+        isSup: true,
+        isSup5: ones === 5,
         tens,
       };
     }
-    const kz = vR / 10;
-    const text = Number.isInteger(kz) ? String(kz) : fn.fmtDeNum(kz, 1);
+    const text = String(tens);
     return {
       text,
       html: escapeHtml(text),
       svgTxt: escapeHtml(text),
       wide: text.length >= 3,
+      isSup: false,
       isSup5: false,
-      tens: Math.floor(vR / 10),
+      tens,
     };
   }
 
   function renderCountrySpeedSign(country, vmaxKmh, prevVmaxKmh, useMph) {
     const vR = Math.round(Number(vmaxKmh || 0));
     const mph = vR > 0 ? fn.convertSpeed(vR, true) : 0;
+    const dispVal = useMph ? mph : vR;
+    const unitTxt = useMph ? `${mph} mph / ${vR} km/h` : `${vR} km/h`;
 
     if (country === "CH") {
-      const lbl = vR > 0 ? String(vR) : "V";
+      const lbl = dispVal > 0 ? String(dispVal) : "V";
       const cls3 = lbl.length >= 3 ? " sig-3d" : "";
-      return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-ch-vmax${cls3}" title="SBB Geschwindigkeitstafel (${escapeHtml(lbl)} km/h)">${escapeHtml(lbl)}</span></span>`;
+      return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-ch-vmax${cls3}" title="SBB Geschwindigkeitstafel (${escapeHtml(unitTxt)})">${escapeHtml(lbl)}</span></span>`;
     }
     if (country === "AT") {
-      const kz = formatKzTen(vR);
+      const kz = formatKzTen(dispVal);
       const wideCls = kz.wide ? " lf7-wide" : "";
-      return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-at-vmax${wideCls}" title="ÖBB Geschwindigkeitstafel (Kz ${escapeHtml(kz.text)} = ${vR} km/h)">${kz.html}</span></span>`;
+      return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-at-vmax${wideCls}" title="ÖBB Geschwindigkeitstafel (Kz ${escapeHtml(kz.text)} = ${escapeHtml(unitTxt)})">${kz.html}</span></span>`;
     }
     if (country === "NL") {
       // Bijlage 4 Regeling spoorverkeer: Sein 314 (wit vierkant = plaatselijke snelheid / verlaging) & Sein 316 (groen rand/cijfer = verhoging)
-      const kz = formatKzTen(vR);
+      const kz = formatKzTen(dispVal);
       const isDrop = Number(prevVmaxKmh || 0) > 0 && vR > 0 && vR < Number(prevVmaxKmh);
       const wideCls = kz.wide ? " lf7-wide" : "";
       if (isDrop) {
-        return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-nl-drop-sq${wideCls}" title="NL Sein 314 · Snelheidsbord (${escapeHtml(kz.text)} = ${vR} km/h)">${kz.html}</span></span>`;
+        return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-nl-drop-sq${wideCls}" title="NL Sein 314 · Snelheidsbord (${escapeHtml(kz.text)} = ${escapeHtml(unitTxt)})">${kz.html}</span></span>`;
       }
-      return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-nl-raise${wideCls}" title="NL Sein 316 · Snelheidsverhoging (${escapeHtml(kz.text)} = ${vR} km/h)">${kz.html}</span></span>`;
+      return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-nl-raise${wideCls}" title="NL Sein 316 · Snelheidsverhoging (${escapeHtml(kz.text)} = ${escapeHtml(unitTxt)})">${kz.html}</span></span>`;
     }
     if (country === "UK") {
       const lbl = mph > 0 ? String(mph) : "--";
@@ -154,47 +161,44 @@
       return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-us-spd${cls3}" title="US Speed Board (${escapeHtml(lbl)} mph / ${vR} km/h)">${escapeHtml(lbl)}</span></span>`;
     }
     if (country === "FR") {
-      const lbl = vR > 0 ? String(vR) : "TIV";
+      const lbl = dispVal > 0 ? String(dispVal) : "TIV";
       const cls3 = lbl.length >= 3 ? " sig-3d" : "";
-      return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-fr-tiv${cls3}" title="SNCF TIV (${escapeHtml(lbl)} km/h)">${escapeHtml(lbl)}</span></span>`;
+      return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-fr-tiv${cls3}" title="SNCF TIV (${escapeHtml(unitTxt)})">${escapeHtml(lbl)}</span></span>`;
     }
 
     // Default: DE (DB Ril 301 Lf 7)
     let lf7Kz = "Lf";
     let lf7Html = "Lf";
     let lf7ExtraCls = "";
-    if (vR > 0) {
-      if (useMph) {
-        lf7Kz = String(mph);
-        lf7Html = escapeHtml(lf7Kz);
-      } else {
-        const kz = formatKzTen(vR);
-        lf7Kz = kz.text;
-        lf7Html = kz.html;
-        if (kz.wide) lf7ExtraCls = " lf7-wide";
-      }
+    if (dispVal > 0) {
+      const kz = formatKzTen(dispVal);
+      lf7Kz = kz.text;
+      lf7Html = kz.html;
+      if (kz.wide) lf7ExtraCls = " lf7-wide";
     }
-    return `<span class="row-spd-sign-cell"><span class="row-tag tag-lf7${lf7ExtraCls}" title="Lf 7 · Geschwindigkeitstafel (${escapeHtml(lf7Kz)} = ${vR} km/h)">${lf7Html}</span></span>`;
+    return `<span class="row-spd-sign-cell"><span class="row-tag tag-lf7${lf7ExtraCls}" title="Lf 7 · Geschwindigkeitstafel (${escapeHtml(lf7Kz)} = ${escapeHtml(unitTxt)})">${lf7Html}</span></span>`;
   }
 
   function renderCountrySignalSpeedSign(country, vmaxKmh, useMph) {
     const vR = Math.round(Number(vmaxKmh || 0));
     const mph = vR > 0 ? fn.convertSpeed(vR, true) : 0;
+    const dispVal = useMph ? mph : vR;
+    const unitTxt = useMph ? `${mph} mph / ${vR} km/h` : `${vR} km/h`;
 
     if (country === "CH") {
-      const kz = formatKzTen(vR);
+      const kz = formatKzTen(dispVal);
       const wideCls = kz.wide ? " lf7-wide" : "";
-      return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-ch-zs${wideCls}" title="SBB Geschwindigkeitsanzeiger (Kz ${escapeHtml(kz.text)} = ${vR} km/h)">${kz.html}</span></span>`;
+      return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-ch-zs${wideCls}" title="SBB Geschwindigkeitsanzeiger (Kz ${escapeHtml(kz.text)} = ${escapeHtml(unitTxt)})">${kz.html}</span></span>`;
     }
     if (country === "AT") {
-      const kz = formatKzTen(vR);
+      const kz = formatKzTen(dispVal);
       const wideCls = kz.wide ? " lf7-wide" : "";
-      return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-at-zs${wideCls}" title="ÖBB Geschwindigkeitsanzeiger (Kz ${escapeHtml(kz.text)} = ${vR} km/h)">${kz.html}</span></span>`;
+      return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-at-zs${wideCls}" title="ÖBB Geschwindigkeitsanzeiger (Kz ${escapeHtml(kz.text)} = ${escapeHtml(unitTxt)})">${kz.html}</span></span>`;
     }
     if (country === "NL") {
-      const kz = formatKzTen(vR);
+      const kz = formatKzTen(dispVal);
       const wideCls = kz.wide ? " lf7-wide" : "";
-      return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-nl-cijfer${wideCls}" title="NL Cijferbak (${escapeHtml(kz.text)} = ${vR} km/h)">${kz.html}</span></span>`;
+      return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-nl-cijfer${wideCls}" title="NL Cijferbak (${escapeHtml(kz.text)} = ${escapeHtml(unitTxt)})">${kz.html}</span></span>`;
     }
     if (country === "UK") {
       const lbl = mph > 0 ? String(mph) : "--";
@@ -207,26 +211,17 @@
       return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-us-cab${cls3}" title="US Signal Speed (${escapeHtml(lbl)} mph / ${vR} km/h)">${escapeHtml(lbl)}</span></span>`;
     }
     if (country === "FR") {
-      const lbl = vR > 0 ? String(vR) : "--";
+      const lbl = dispVal > 0 ? String(dispVal) : "--";
       const cls3 = lbl.length >= 3 ? " sig-3d" : "";
-      return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-fr-tivd${cls3}" title="SNCF TIV-D (${escapeHtml(lbl)} km/h)">${escapeHtml(lbl)}</span></span>`;
+      return `<span class="row-spd-sign-cell"><span class="row-tag tag-sig-fr-tivd${cls3}" title="SNCF TIV-D (${escapeHtml(unitTxt)})">${escapeHtml(lbl)}</span></span>`;
     }
 
     // Default: DE (DB Ril 301 Zs 3 triangular speed indicator)
-    let zs3Kz = "";
-    let zs3SvgTxt = "";
-    let zs3FontSz = "11.5";
-    if (useMph) {
-      zs3Kz = String(mph);
-      zs3FontSz = zs3Kz.length >= 3 ? "8.2" : (zs3Kz.length === 2 ? "9.5" : "11.5");
-      zs3SvgTxt = escapeHtml(zs3Kz);
-    } else {
-      const kz = formatKzTen(vR);
-      zs3Kz = kz.text;
-      zs3SvgTxt = kz.svgTxt;
-      zs3FontSz = kz.isSup5 ? (kz.tens >= 10 ? "8.4" : "10.2") : (zs3Kz.length >= 3 ? "8.2" : (zs3Kz.length === 2 ? "9.5" : "11.5"));
-    }
-    return `<span class="row-spd-sign-cell"><span class="row-tag tag-zs3" title="Zs 3 · Geschwindigkeitsanzeiger (Kz ${escapeHtml(zs3Kz)} = ${vR} km/h)"><svg class="zs3-tri-svg" viewBox="0 0 30 26" aria-hidden="true"><polygon points="15,1.6 28.4,24.4 1.6,24.4" fill="#05070b" stroke="#f8fafc" stroke-width="1.9" stroke-linejoin="round"/><text x="15" y="21.2" text-anchor="middle" fill="#ffffff" font-size="${zs3FontSz}" font-weight="900" font-family="Segoe UI, Arial, sans-serif">${zs3SvgTxt}</text></svg></span></span>`;
+    const kz = formatKzTen(dispVal);
+    const zs3Kz = kz.text;
+    const zs3SvgTxt = kz.svgTxt;
+    const zs3FontSz = kz.isSup ? (kz.tens >= 10 ? "8.4" : "10.2") : (zs3Kz.length >= 3 ? "8.2" : (zs3Kz.length === 2 ? "9.5" : "11.5"));
+    return `<span class="row-spd-sign-cell"><span class="row-tag tag-zs3" title="Zs 3 · Geschwindigkeitsanzeiger (Kz ${escapeHtml(zs3Kz)} = ${escapeHtml(unitTxt)})"><svg class="zs3-tri-svg" viewBox="0 0 30 26" aria-hidden="true"><polygon points="15,1.6 28.4,24.4 1.6,24.4" fill="#05070b" stroke="#f8fafc" stroke-width="1.9" stroke-linejoin="round"/><text x="15" y="21.2" text-anchor="middle" fill="#ffffff" font-size="${zs3FontSz}" font-weight="900" font-family="Segoe UI, Arial, sans-serif">${zs3SvgTxt}</text></svg></span></span>`;
   }
 
   function renderElSignSvg(tagStr, labelStr, detailStr) {

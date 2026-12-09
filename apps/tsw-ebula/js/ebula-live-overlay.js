@@ -528,7 +528,7 @@
               kind: "speed",
               speedKmh: scalarNextSpd,
               distanceM: scalarNextDist,
-              label: `Vmax ${Math.round(scalarNextSpd)} km/h`,
+              label: `Vmax ${fn.convertSpeed(scalarNextSpd, useMph)} ${useMph ? "mph" : "km/h"}`,
               detail: "TSW Live-Vmax",
             });
             rawLiveSpeeds.sort((a, b) => a.distanceM - b.distanceM);

@@ -112,6 +112,18 @@
       displayRows.push(passed[passed.length - 1]);
     }
 
+    const convertSpeedText = (txt) => {
+      if (!useMph || !txt) return String(txt || "");
+      return String(txt)
+        .replace(/(\d+)\s*(?:\u2192|->)\s*(\d+)\s*km\/h\b/gi, (_, a, b) => `${fn.convertSpeed(Number(a), true)} \u2192 ${fn.convertSpeed(Number(b), true)} mph`)
+        .replace(/(\d+)\s*km\/h\b/gi, (_, a) => `${fn.convertSpeed(Number(a), true)} mph`);
+    };
+    const kmHeadEl = document.querySelector(".ebula-table-head .col-km");
+    if (kmHeadEl) {
+      const wantKmHead = useMph ? "mi" : "km";
+      if (kmHeadEl.textContent !== wantKmHead) kmHeadEl.textContent = wantKmHead;
+    }
+
     const nextItem = filteredUpcoming[0] || null;
     const rowsEl = $("ebula-rows");
     const rowParams = [];
@@ -225,11 +237,14 @@
         }
       }
 
-      const kmTxt = fn.fmtDeNum(Math.abs(Number(r.km || 0)), 1);
+      const kmVal = Math.abs(Number(r.km || 0)) * (useMph ? 0.6213712 : 1);
+      const kmTxt = fn.fmtDeNum(kmVal, 1);
       const timeTxt = String(r.time || "--:--");
-      const distTxt = r.passed ? H.t("tsw.row.passed") : fn.fmtDist(r.distM);
-      rowStructKeys.push(`${rowCls}|${kmTxt}|${tagHtml}|${speedSignHtml}|${r.label || ""}|${detWithDs100}|${timeTxt}`);
-      rowParams.push({ rowCls, kmTxt, speedSignHtml, tagHtml, label: r.label, detWithDs100, timeTxt, distTxt });
+      const distTxt = r.passed ? H.t("tsw.row.passed") : fn.fmtDist(r.distM, useMph);
+      const rowLabel = useMph ? convertSpeedText(r.label || "") : (r.label || "");
+      if (useMph && detWithDs100) detWithDs100 = convertSpeedText(detWithDs100);
+      rowStructKeys.push(`${rowCls}|${kmTxt}|${tagHtml}|${speedSignHtml}|${rowLabel}|${detWithDs100}|${timeTxt}`);
+      rowParams.push({ rowCls, kmTxt, speedSignHtml, tagHtml, label: rowLabel, detWithDs100, timeTxt, distTxt });
     }
     // In-place per-slot DOM reconciliation (zero full-list innerHTML wipes, zero blank frames!)
     if (!Array.isArray(rowsEl._slotNodes) || !Array.isArray(rowsEl._slotSigs) || rowsEl.children.length !== rowsEl._slotNodes.length) {
@@ -318,9 +333,9 @@
     if (nextStationOrBf) {
       const isStopRow = Boolean(nextStationOrBf.isScheduledStop || nextStationOrBf.isLiveStop || nextStationOrBf.isFinalStop || (nextStationOrBf.time && nextStationOrBf.time !== "--:--"));
       const stPrefix = isStopRow ? H.t("tsw.cursor.nextStop") : H.t("tsw.cursor.nextStation");
-      stPart = `${stPrefix}: ${nextStationOrBf.label} (${fn.fmtDist(nextStationOrBf.distM)})`;
+      stPart = `${stPrefix}: ${nextStationOrBf.label} (${fn.fmtDist(nextStationOrBf.distM, useMph)})`;
     }
-    const tunPart = activeTunExitDistM > 0 ? `${H.t("tsw.cursor.tunnelExit")}: ${fn.fmtDist(activeTunExitDistM)}` : "";
+    const tunPart = activeTunExitDistM > 0 ? `${H.t("tsw.cursor.tunnelExit")}: ${fn.fmtDist(activeTunExitDistM, useMph)}` : "";
     let cursorText = H.t("tsw.cursor.trainPos");
     if (tunPart && stPart) {
       cursorText = nextStationOrBf.distM < activeTunExitDistM ? `${stPart} · ${tunPart}` : `${tunPart} · ${stPart}`;
@@ -330,7 +345,8 @@
       cursorText = stPart;
     }
 
-    $("ebula-cursor-km").textContent = `km ${fn.fmtDeNum(Math.abs(displayKm), 2)}`;
+    const dispPosVal = Math.abs(displayKm) * (useMph ? 0.6213712 : 1);
+    $("ebula-cursor-km").textContent = `${useMph ? "mi" : "km"} ${fn.fmtDeNum(dispPosVal, 2)}`;
     $("ebula-cursor-label").textContent = cursorText;
     const autoPakBusy = tswCfg._autoPakState && tswCfg._autoPakState.status === "building";
     $("ebula-cursor-source").textContent = autoPakBusy
@@ -372,7 +388,7 @@
     if ($("ebula-next-stop-lbl")) {
       $("ebula-next-stop-lbl").textContent = isConfirmedStop ? H.t("tsw.nextStop.confirmed") : H.t("tsw.nextStop.operatingPoint");
       $("ebula-next-stop-name").textContent = nextStop ? nextStop.label : "---";
-      $("ebula-next-stop-dist").textContent = nextStop ? fn.fmtDist(nextStop.distM) : "--";
+      $("ebula-next-stop-dist").textContent = nextStop ? fn.fmtDist(nextStop.distM, useMph) : "--";
       $("ebula-next-stop-time").textContent = nextStop && nextStop.time ? `${H.t("tsw.nextStop.plan")} ${nextStop.time}` : "";
     }
   }

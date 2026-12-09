@@ -76,11 +76,13 @@
                 ? H.t("tsw.route.calDesc")
                 : (r.calibrated ? H.t("tsw.route.calOne") : "")));
       const isThisDemo = tswCfg.routeDemoActive && tswCfg.routeDemoRouteId === r.id;
+      const useMph = Boolean(state.config.ebulaUseMph);
+      const vmaxDisp = r.vmax ? `${fn.convertSpeed(r.vmax, useMph)} ${useMph ? "mph" : "km/h"}` : `-- ${useMph ? "mph" : "km/h"}`;
       return `
         <div class="route-pick-row ${isAct ? "active" : ""}">
           <button type="button" class="route-pick-btn ${isAct ? "active" : ""}" data-rid="${escapeAttr(r.id)}">
             <span class="route-pick-title">${escapeHtml(r.name || r.route || r.id)}</span>
-            <span class="route-pick-meta">${eraBadge}${calBadge} · ${ptsTxt} · Vmax ${r.vmax || "--"} km/h</span>
+            <span class="route-pick-meta">${eraBadge}${calBadge} · ${ptsTxt} · Vmax ${vmaxDisp}</span>
           </button>
           <div class="route-pick-actions">
             <button type="button" class="route-act-btn route-act-demo ${isThisDemo ? "active" : ""}" data-demo-rid="${escapeAttr(r.id)}" title="${escapeAttr(H.t("tsw.route.demoTitle", { mult: demoMult }))}">&#9654; ${demoMult}&times;</button>
@@ -458,7 +460,8 @@
         tagEl.className = "row-tag " + tagCls;
       }
       if (nameEl) nameEl.textContent = selPt.label || "---";
-      if (kmEl) kmEl.textContent = `km ${fn.fmtDeNum(dispSelKm, 1)}`;
+      const useMphMap = Boolean(state.config && state.config.ebulaUseMph);
+      if (kmEl) kmEl.textContent = `${useMphMap ? "mi" : "km"} ${fn.fmtDeNum(dispSelKm * (useMphMap ? 0.6213712 : 1), 1)}`;
       if (detEl) {
         const extraParts = [selPt.detail || ""];
         if (selPt.platformLenM > 0) extraParts.push(`Bstg ${selPt.platformLenM} m`);

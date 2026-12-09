@@ -1,40 +1,49 @@
         <div class="setting-group">
-          <label class="setting-label" data-i18n="tsw.settings.title">TSW Companion &middot; Train Sim World (eBuLa &amp; MFD)</label>
+          <div class="setting-card-head">
+            <label class="setting-label" data-i18n="tsw.settings.title">TSW Companion &middot; Train Sim World (eBuLa &amp; MFD)</label>
+            <div id="tsw-status-line" class="rpc-status-line tsw-status-pill" data-i18n="tsw.settings.statusWaiting">TSW Status: Warte auf Spiel</div>
+          </div>
+
           <div class="seg-control seg-3" id="seg-game-mode">
             <button type="button" data-gmode="auto" class="seg-btn active" data-i18n="tsw.settings.modeAuto">Auto (bei Spielstart)</button>
             <button type="button" data-gmode="tsw" class="seg-btn" data-i18n="tsw.settings.modeOn">TSW Companion an</button>
             <button type="button" data-gmode="off" class="seg-btn" data-i18n="tsw.settings.modeOff">Aus</button>
           </div>
-          <div class="input-row">
-            <input id="inp-tsw-port" class="text-input" type="number" min="1" max="65535" placeholder="31270" />
-            <div class="input-with-btn">
-              <input id="inp-tsw-key" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="CommAPIKey (leer = Auto)" data-i18n-placeholder="tsw.settings.keyPlaceholder" />
-              <button type="button" class="paste-btn" data-paste-target="inp-tsw-key" title="TSW API Key aus Zwischenablage einfügen" data-i18n="tsw.settings.paste" data-i18n-title="tsw.settings.pasteTitle">Einfügen</button>
-            </div>
-          </div>
-          <div class="setting-hint" data-i18n-html="tsw.settings.hintHtml">TSW 5/6/7 mit <code>-HTTPAPI</code> starten. <code>CommAPIKey.txt</code> wird automatisch im Ordner <code>Documents\My Games\TrainSimWorld*\Saved\Config</code> gefunden.</div>
-          <div class="input-row" style="margin-top:8px;align-items:center;">
-            <span class="setting-label" style="margin:0;" data-i18n="tsw.settings.autoPakLabel">Auto-PAK-Fahrplan</span>
-            <div class="seg-control" id="seg-ebula-autopak" style="grid-template-columns:repeat(2,1fr);">
-              <button type="button" data-autopak="1" class="seg-btn active" data-i18n="tsw.settings.autoPakOn">AN (Auto bei Spielstart)</button>
+
+          <div class="setting-row">
+            <span class="setting-sublabel" data-i18n="tsw.settings.autoPakLabel">Auto-PAK-Fahrplan</span>
+            <div class="seg-control seg-2" id="seg-ebula-autopak">
+              <button type="button" data-autopak="1" class="seg-btn active" data-i18n="tsw.settings.autoPakOnShort">AN</button>
               <button type="button" data-autopak="0" class="seg-btn" data-i18n="tsw.settings.autoPakOff">AUS</button>
             </div>
           </div>
-          <div class="input-row" style="margin-top:8px;align-items:center;">
-            <span class="setting-label" style="margin:0;" data-i18n="tsw.settings.swapTachoLabel">Tacho-Position (eBuLa)</span>
-            <div class="seg-control" id="seg-ebula-swap-tacho" style="grid-template-columns:repeat(2,1fr);">
+
+          <div class="setting-row">
+            <span class="setting-sublabel" data-i18n="tsw.settings.swapTachoLabel">Tacho-Position (eBuLa)</span>
+            <div class="seg-control seg-2" id="seg-ebula-swap-tacho">
               <button type="button" data-swaptacho="0" class="seg-btn active" data-i18n="tsw.settings.swapTachoRight">Tacho rechts</button>
               <button type="button" data-swaptacho="1" class="seg-btn" data-i18n="tsw.settings.swapTachoLeft">Tacho links</button>
             </div>
           </div>
-          <div class="input-row" style="margin-top:8px;align-items:center;">
-            <span class="setting-label" style="margin:0;" data-i18n="tsw.settings.alarmsLabel">Warnsounds (optional)</span>
-            <div class="seg-control" id="seg-ebula-alarms" style="grid-template-columns:repeat(2,1fr);">
-              <button type="button" data-alarms="0" class="seg-btn active" data-i18n="tsw.common.off">Aus</button>
-              <button type="button" data-alarms="1" class="seg-btn" data-i18n="tsw.common.on">An</button>
+
+          <div class="input-stack">
+            <span class="setting-sublabel" data-i18n="tsw.settings.pakDirLabel">PAK-Speicherort (TSW / DLC)</span>
+            <div class="input-with-btn">
+              <input id="inp-tsw-pak-dir" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="Automatisch erkennen (TSW- oder DLC-Ordner)" data-i18n-placeholder="tsw.settings.pakDirPlaceholder" />
+              <button type="button" id="btn-tsw-pak-browse" class="paste-btn" title="TSW- oder PAK-Ordner manuell auswählen" data-i18n="tsw.settings.pakDirBrowse" data-i18n-title="tsw.settings.pakDirBrowseTitle">Ordner&hellip;</button>
+              <button type="button" id="btn-tsw-pak-reset" class="paste-btn" title="Auf automatische Erkennung zurücksetzen" data-i18n="tsw.settings.pakDirAuto" data-i18n-title="tsw.settings.pakDirAutoTitle">Auto</button>
+            </div>
+            <div id="tsw-pak-dir-hint" class="setting-hint" data-i18n="tsw.settings.pakDirHint">Leer = Auto-Erkennung. Akzeptiert den TSW-Ordner oder direkt den DLC-/PAK-Ordner.</div>
+          </div>
+
+          <div class="setting-row">
+            <span class="setting-sublabel" data-i18n="tsw.settings.alarmsLabel">Warnsounds (optional)</span>
+            <div class="seg-control seg-2" id="seg-ebula-alarms">
+              <button type="button" data-alarms="0" class="seg-btn active" data-i18n="tsw.common.off">AUS</button>
+              <button type="button" data-alarms="1" class="seg-btn" data-i18n="tsw.common.on">AN</button>
             </div>
           </div>
-          <div id="ebula-alarm-options" class="alarm-settings-box is-muted">
+          <div id="ebula-alarm-options" class="alarm-settings-box is-muted hidden">
             <div class="alarm-vol-row">
               <span class="alarm-vol-lbl" data-i18n="tsw.settings.alarmVolLabel">Lautstärke</span>
               <input id="inp-ebula-alarm-vol" class="alarm-vol-range" type="range" min="0" max="100" step="5" value="70" />
@@ -63,14 +72,18 @@
               </div>
             </div>
           </div>
-          <div class="input-stack" style="margin-top:8px;">
-            <span class="setting-label" style="margin:0;" data-i18n="tsw.settings.pakDirLabel">PAK-Speicherort (TSW / DLC)</span>
-            <div class="input-with-btn">
-              <input id="inp-tsw-pak-dir" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="Automatisch erkennen (TSW- oder DLC-Ordner)" data-i18n-placeholder="tsw.settings.pakDirPlaceholder" />
-              <button type="button" id="btn-tsw-pak-browse" class="paste-btn" title="TSW- oder PAK-Ordner manuell auswählen" data-i18n="tsw.settings.pakDirBrowse" data-i18n-title="tsw.settings.pakDirBrowseTitle">Ordner…</button>
-              <button type="button" id="btn-tsw-pak-reset" class="paste-btn" title="Auf automatische Erkennung zurücksetzen" data-i18n="tsw.settings.pakDirAuto" data-i18n-title="tsw.settings.pakDirAutoTitle">Auto</button>
+
+          <details id="tsw-api-advanced" class="setting-details">
+            <summary data-i18n="tsw.settings.advancedApi">HTTP-API &amp; CommAPIKey (Erweitert)</summary>
+            <div class="setting-details-body">
+              <div class="input-row">
+                <input id="inp-tsw-port" class="text-input" type="number" min="1" max="65535" placeholder="31270" />
+                <div class="input-with-btn">
+                  <input id="inp-tsw-key" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="CommAPIKey (leer = Auto)" data-i18n-placeholder="tsw.settings.keyPlaceholder" />
+                  <button type="button" class="paste-btn" data-paste-target="inp-tsw-key" title="TSW API Key aus Zwischenablage einfügen" data-i18n="tsw.settings.paste" data-i18n-title="tsw.settings.pasteTitle">Einfügen</button>
+                </div>
+              </div>
+              <div class="setting-hint" data-i18n-html="tsw.settings.hintHtml">TSW 5/6/7 mit <code>-HTTPAPI</code> starten. <code>CommAPIKey.txt</code> wird automatisch im Ordner <code>Documents\My Games\TrainSimWorld*\Saved\Config</code> gefunden.</div>
             </div>
-            <div id="tsw-pak-dir-hint" class="setting-hint" data-i18n="tsw.settings.pakDirHint">Leer = Auto-Erkennung. Akzeptiert den TSW-Ordner oder direkt den DLC-/PAK-Ordner.</div>
-          </div>
-          <div id="tsw-status-line" class="rpc-status-line" data-i18n="tsw.settings.statusWaiting">TSW Status: Warte auf Spiel</div>
+          </details>
         </div>
