@@ -82,6 +82,13 @@
                       "lat":  51.23194,
                       "lon":  7.86872,
                       "radiusM":  400
+                  },
+                  {
+                      "id":  "Hohenlimburg",
+                      "label":  "Hohenlimburg",
+                      "lat":  51.34863,
+                      "lon":  7.57299,
+                      "radiusM":  400
                   }
               ],
     "segments":  [

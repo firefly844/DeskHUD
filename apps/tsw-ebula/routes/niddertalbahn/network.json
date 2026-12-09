@@ -89,6 +89,20 @@
                       "lat":  50.19338,
                       "lon":  8.81066,
                       "radiusM":  400
+                  },
+                  {
+                      "id":  "Eichen",
+                      "label":  "Eichen",
+                      "lat":  50.2565,
+                      "lon":  8.91815,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Windecken--Kr-Hanau",
+                      "label":  "Windecken (Kr Hanau)",
+                      "lat":  50.2249,
+                      "lon":  8.87328,
+                      "radiusM":  400
                   }
               ],
     "segments":  [

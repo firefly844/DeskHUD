@@ -1062,11 +1062,22 @@ try {
                             }
 
                             $dlcId = [XeneonHud.TswGeoMapper]::SanitizeRouteId([string]$bestCand.key)
-                            $fromNode = if ($bestMatch.fromStation) { [string]$bestMatch.fromStation } else { "Start" }
-                            $toNode   = if ($bestMatch.toStation)   { [string]$bestMatch.toStation }   else { "Ziel" }
+                            $pakObj = $null
+                            $fromNode = if (-not [string]::IsNullOrWhiteSpace($bestMatch.fromStation)) { [string]$bestMatch.fromStation } else { "" }
+                            $toNode   = if (-not [string]::IsNullOrWhiteSpace($bestMatch.toStation))   { [string]$bestMatch.toStation }   else { "Ziel" }
+                            if ([string]::IsNullOrWhiteSpace($fromNode)) {
+                                try {
+                                    $pakObj = [XeneonHud.TswPakRouteExtractor]::LoadOrExtractRouteObject($pakRoutesDir, $dlcId, $explicitPakDir, $false)
+                                    if ($null -ne $pakObj -and $pakObj.ok) {
+                                        $fromNode = [XeneonHud.TswPakRouteExtractor]::FindNearestMarkerStationName($pakObj, $lat, $lon, 4500.0)
+                                    }
+                                } catch {}
+                                if ([string]::IsNullOrWhiteSpace($fromNode)) { $fromNode = "Start" }
+                            }
                             $fromSlug = [XeneonHud.TswPakRouteExtractor]::FoldSlug($fromNode, 22)
                             $toSlug   = [XeneonHud.TswPakRouteExtractor]::FoldSlug($toNode, 22)
                             $clsTag   = [XeneonHud.TswPakRouteExtractor]::ClassifyServiceTag($bestMatch.service)
+                            if (-not $clsTag -and $null -ne $bestMatch.service -and [string]$bestMatch.service.serviceClass -ieq "freight") { $clsTag = "-frt" }
                             if (-not $clsTag -and $serviceName -match '^\s*S\s*-?\s*\d+') { $clsTag = "-sbahn" }
                             elseif (-not $clsTag -and $serviceName -match '^\s*(ICE|IC|EC|ECE|RJ|RJX|TGV|NJ|EN|FLX|THA|EST|AVE|WB|IR)(?=$|[\s\-\d])') { $clsTag = "-fv" }
                             $segId    = [XeneonHud.TswGeoMapper]::SanitizeRouteId("seg-pak-" + $dlcId + "-" + $fromSlug + "-" + $toSlug + $clsTag)
@@ -1077,7 +1088,6 @@ try {
                             $netDir  = Join-Path $routesDir $dlcId
                             $netPath = Join-Path $netDir "network.json"
 
-                            $pakObj = $null
                             $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
                             $checkSegReusableFn = {
@@ -1147,8 +1157,34 @@ try {
 
                             $job["phase"] = "Route Fahrweg…"
                             $job["updatedUtc"] = [DateTime]::UtcNow
-                            $rRes = [XeneonHud.TswPakRouteExtractor]::RouteServiceOnPakGraph($pakRoutesDir, $dlcId, $explicitPakDir, $bestMatch.service, $true, $false)
+                            $rRes = [XeneonHud.TswPakRouteExtractor]::RouteServiceOnPakGraph($pakRoutesDir, $dlcId, $explicitPakDir, $bestMatch.service, $true, $false, $lat, $lon)
                             if ($null -eq $rRes -or -not $rRes.ok -or $null -eq $rRes.polyline -or $rRes.polyline.Count -lt 2) {
+                                $fbList = New-Object 'System.Collections.Generic.List[string]'
+                                if ($null -ne $aheadList) {
+                                    foreach ($ahItem in $aheadList) {
+                                        if (-not [string]::IsNullOrWhiteSpace([string]$ahItem)) { [void]$fbList.Add([string]$ahItem) }
+                                    }
+                                }
+                                if (-not [string]::IsNullOrWhiteSpace($toNode) -and $toNode -ne "Ziel" -and -not $fbList.Contains($toNode)) {
+                                    [void]$fbList.Add($toNode)
+                                }
+                                $fbMatch = [XeneonHud.TswPakRouteExtractor]::MatchPrebuiltCorridorFallback($routesDir, $segmentsDir, $dlcId, $lat, $lon, $fbList)
+                                if ($null -ne $fbMatch -and $fbMatch.matched) {
+                                    $job["dlcId"]            = [string]$fbMatch.dlcId
+                                    $job["segmentId"]        = [string]$fbMatch.segmentId
+                                    $job["lineId"]           = [string]$fbMatch.lineId
+                                    $job["serviceName"]      = if ($serviceName) { $serviceName } else { [string]$bestMatch.service.name }
+                                    $job["fromNode"]         = [string]$fbMatch.fromNode
+                                    $job["toNode"]           = [string]$fbMatch.toNode
+                                    $job["reused"]           = $true
+                                    $job["scenarioFallback"] = $true
+                                    $job["entryCount"]       = [int]$fbMatch.entryCount
+                                    $job["lengthKm"]         = [double]$fbMatch.lengthKm
+                                    $job["phase"]            = "Bereit (Korridor-Fallback)"
+                                    $job["status"]           = "ready"
+                                    $job["updatedUtc"]       = [DateTime]::UtcNow
+                                    return
+                                }
                                 $job["status"] = "error"
                                 $job["error"] = if ($rRes -and $rRes.error) { [string]$rRes.error } else { "PAK-Routing fehlgeschlagen." }
                                 $job["updatedUtc"] = [DateTime]::UtcNow
@@ -1832,6 +1868,26 @@ try {
                                         $job["phase"] = "Route ${dlcLabel}: $corrLabel…"
                                         $job["updatedUtc"] = [DateTime]::UtcNow
                                         $rRes = [XeneonHud.TswPakRouteExtractor]::RouteServiceOnPakGraph($pakRoutesDir, $dlcId, $explicitPakDir, $plan.representative, $true, $false)
+                                        if (($null -eq $rRes -or -not $rRes.ok -or $null -eq $rRes.polyline -or $rRes.polyline.Count -lt 2) -and $null -ne $plan.memberServices -and $plan.memberServices.Count -gt 1) {
+                                            $triedSigs = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+                                            $repSig = ((@($plan.representative.stops | ForEach-Object { if ($_.station) { $_.station } else { $_.name } })) -join '|')
+                                            [void]$triedSigs.Add($repSig)
+                                            $altCount = 0
+                                            foreach ($altSvc in $plan.memberServices) {
+                                                if ([bool]$job["cancelRequested"]) { break }
+                                                if ($null -eq $altSvc -or $null -eq $altSvc.stops -or $altSvc.stops.Count -lt 2) { continue }
+                                                $altSig = ((@($altSvc.stops | ForEach-Object { if ($_.station) { $_.station } else { $_.name } })) -join '|')
+                                                if (-not $triedSigs.Add($altSig)) { continue }
+                                                $altCount++
+                                                if ($altCount -gt 6) { break }
+                                                $altRes = [XeneonHud.TswPakRouteExtractor]::RouteServiceOnPakGraph($pakRoutesDir, $dlcId, $explicitPakDir, $altSvc, $true, $false)
+                                                if ($null -ne $altRes -and $altRes.ok -and $null -ne $altRes.polyline -and $altRes.polyline.Count -ge 2) {
+                                                    $rRes = $altRes
+                                                    $plan.representative = $altSvc
+                                                    break
+                                                }
+                                            }
+                                        }
                                         if ($null -eq $rRes -or -not $rRes.ok -or $null -eq $rRes.polyline -or $rRes.polyline.Count -lt 2) {
                                             $job["failed"] = [int]$job["failed"] + 1
                                             $errTxt = if ($rRes -and $rRes.error) { [string]$rRes.error } else { "Routing fehlgeschlagen" }

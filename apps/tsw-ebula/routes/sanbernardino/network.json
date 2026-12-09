@@ -145,6 +145,41 @@
                       "lat":  34.09405,
                       "lon":  -117.7433,
                       "radiusM":  400
+                  },
+                  {
+                      "id":  "San-Bernardino-Metro-Maintenance-Yard--03",
+                      "label":  "San Bernardino Metro Maintenance Yard #03",
+                      "lat":  34.08787,
+                      "lon":  -117.32021,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "San-Bernardino-Maintenance-Setout--0132",
+                      "label":  "San Bernardino Maintenance Setout #0132",
+                      "lat":  34.1042,
+                      "lon":  -117.32675,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "San-Bernardino-Engine-Tie-Up--0130",
+                      "label":  "San Bernardino Engine Tie-Up #0130",
+                      "lat":  34.1042,
+                      "lon":  -117.32645,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "San-Bernardino-B-Yard--0653",
+                      "label":  "San Bernardino B Yard #0653",
+                      "lat":  34.09441,
+                      "lon":  -117.32374,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Kaiser-Yard",
+                      "label":  "Kaiser Yard",
+                      "lat":  34.0943,
+                      "lon":  -117.48142,
+                      "radiusM":  400
                   }
               ],
     "segments":  [

@@ -159,6 +159,27 @@
                       "lat":  49.69664,
                       "lon":  10.25557,
                       "radiusM":  400
+                  },
+                  {
+                      "id":  "Nuernberg-Steinbuehl",
+                      "label":  "Nuernberg-Steinbuehl",
+                      "lat":  49.44284,
+                      "lon":  11.06849,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Neustadt--Aisch--Mitte",
+                      "label":  "Neustadt (Aisch) Mitte",
+                      "lat":  49.57428,
+                      "lon":  10.60975,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Iphofen-Construction-Material-Factory",
+                      "label":  "Iphofen Construction Material Factory",
+                      "lat":  49.69675,
+                      "lon":  10.25488,
+                      "radiusM":  400
                   }
               ],
     "segments":  [

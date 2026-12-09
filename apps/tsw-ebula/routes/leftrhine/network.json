@@ -145,6 +145,20 @@
                       "lat":  49.96904,
                       "lon":  7.88323,
                       "radiusM":  400
+                  },
+                  {
+                      "id":  "Mainz",
+                      "label":  "Mainz",
+                      "lat":  50.0021,
+                      "lon":  8.25787,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Mainz-Mombach",
+                      "label":  "Mainz-Mombach",
+                      "lat":  50.02279,
+                      "lon":  8.22971,
+                      "radiusM":  400
                   }
               ],
     "segments":  [

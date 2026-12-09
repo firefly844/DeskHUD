@@ -68,6 +68,83 @@
                       "lat":  42.35721,
                       "lon":  -71.13965,
                       "radiusM":  400
+                  },
+                  {
+                      "id":  "Amtrak-Runner",
+                      "label":  "Amtrak Runner",
+                      "lat":  42.33877,
+                      "lon":  -71.05996,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Worcester-Yard",
+                      "label":  "Worcester Yard",
+                      "lat":  42.26175,
+                      "lon":  -71.79223,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Grafton",
+                      "label":  "Grafton",
+                      "lat":  42.2464,
+                      "lon":  -71.68578,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Southampton-Street-Yard",
+                      "label":  "Southampton Street Yard",
+                      "lat":  42.33407,
+                      "lon":  -71.06038,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Front-Yard",
+                      "label":  "Front Yard",
+                      "lat":  42.33365,
+                      "lon":  -71.06205,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "MBTA-Service---Inspection",
+                      "label":  "MBTA Service \u0026 Inspection",
+                      "lat":  42.33922,
+                      "lon":  -71.06012,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "North-Framingham-Yard",
+                      "label":  "North Framingham Yard",
+                      "lat":  42.28076,
+                      "lon":  -71.42161,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Southampton",
+                      "label":  "Southampton",
+                      "lat":  42.33353,
+                      "lon":  -71.05987,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Westboro-Transflow-East-Lead",
+                      "label":  "Westboro Transflow East Lead",
+                      "lat":  42.26892,
+                      "lon":  -71.5652,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Nevins-Yard",
+                      "label":  "Nevins Yard",
+                      "lat":  42.27472,
+                      "lon":  -71.43555,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Westboro-Transflow",
+                      "label":  "Westboro Transflow",
+                      "lat":  42.27245,
+                      "lon":  -71.44274,
+                      "radiusM":  400
                   }
               ],
     "segments":  [

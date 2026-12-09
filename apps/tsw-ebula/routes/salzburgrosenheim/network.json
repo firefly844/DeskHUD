@@ -117,6 +117,34 @@
                       "lat":  47.82212,
                       "lon":  12.48518,
                       "radiusM":  400
+                  },
+                  {
+                      "id":  "Salzburg",
+                      "label":  "Salzburg",
+                      "lat":  47.81183,
+                      "lon":  13.04493,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Rimsting",
+                      "label":  "Rimsting",
+                      "lat":  47.84973,
+                      "lon":  12.12049,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Salzburg-Muelln-Altstadt",
+                      "label":  "Salzburg Muelln-Altstadt",
+                      "lat":  47.80845,
+                      "lon":  13.03428,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Traunstein-South",
+                      "label":  "Traunstein South",
+                      "lat":  47.86618,
+                      "lon":  12.63076,
+                      "radiusM":  400
                   }
               ],
     "segments":  [

@@ -203,7 +203,7 @@
                 : (st.dep || st.arr || bestRow.time);
               bestRow.door = st.door || "";
               const doorTag = st.door === "left" ? H.t("tsw.row.doorL") : (st.door === "right" ? H.t("tsw.row.doorR") : "");
-              const platMatch = String(st.name || "").match(/\b(?:Platform|Bahnsteig|Bstg|Pl\.?|Gl\.?)\s+([A-Za-z0-9\-/]+)/i);
+              const platMatch = String(st.name || "").match(/\b(?:Platform|Bahnsteig|Bstg|Pl\.?|Gl\.?|Gleis|Track|Siding)\s+([A-Za-z0-9\-/]+)/i);
               const platTag = platMatch ? `${H.t("tsw.row.platformShort")} ${platMatch[1]}` : "";
               const extras = [isFinal ? H.t("tsw.row.terminus") : "", platTag, doorTag].filter(Boolean).join(" · ");
               bestRow.detail = extras || (stIdx === 0 ? H.t("tsw.row.departure") : H.t("tsw.row.scheduledStop"));

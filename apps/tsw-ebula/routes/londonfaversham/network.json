@@ -131,6 +131,41 @@
                       "lat":  51.4266,
                       "lon":  0.46648,
                       "radiusM":  400
+                  },
+                  {
+                      "id":  "Hoo-Junction",
+                      "label":  "Hoo Junction",
+                      "lat":  51.43586,
+                      "lon":  0.44649,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Dartford-Up",
+                      "label":  "Dartford Up",
+                      "lat":  51.44732,
+                      "lon":  0.22789,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Sittingbourne-Up-Goods",
+                      "label":  "Sittingbourne Up Goods",
+                      "lat":  51.34223,
+                      "lon":  0.73506,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Down-Gillingham",
+                      "label":  "Down Gillingham",
+                      "lat":  51.38725,
+                      "lon":  0.55553,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Singlewell-Country-End",
+                      "label":  "Singlewell Country End",
+                      "lat":  51.40804,
+                      "lon":  0.38004,
+                      "radiusM":  400
                   }
               ],
     "segments":  [

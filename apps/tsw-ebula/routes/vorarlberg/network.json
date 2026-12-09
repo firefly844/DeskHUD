@@ -152,6 +152,62 @@
                       "lat":  47.24177,
                       "lon":  9.60512,
                       "radiusM":  400
+                  },
+                  {
+                      "id":  "Klaus",
+                      "label":  "Klaus",
+                      "lat":  47.30811,
+                      "lon":  9.62486,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "DornbirnQuarry",
+                      "label":  "DornbirnQuarry",
+                      "lat":  47.36554,
+                      "lon":  9.68203,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Wolfurt-Yard",
+                      "label":  "Wolfurt Yard",
+                      "lat":  47.45755,
+                      "lon":  9.74012,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Dornbirn-Quarry",
+                      "label":  "Dornbirn Quarry",
+                      "lat":  47.41675,
+                      "lon":  9.73641,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Bregenz-Riedenburg",
+                      "label":  "Bregenz-Riedenburg",
+                      "lat":  47.49344,
+                      "lon":  9.72116,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Dornbirn-Schoren",
+                      "label":  "Dornbirn-Schoren",
+                      "lat":  47.41342,
+                      "lon":  9.72712,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Feldkirch-Amberg",
+                      "label":  "Feldkirch-Amberg",
+                      "lat":  47.25614,
+                      "lon":  9.62213,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Wolfurt-South",
+                      "label":  "Wolfurt South",
+                      "lat":  47.45584,
+                      "lon":  9.74372,
+                      "radiusM":  400
                   }
               ],
     "segments":  [

@@ -68,6 +68,27 @@
                       "lat":  53.09894,
                       "lon":  8.53421,
                       "radiusM":  400
+                  },
+                  {
+                      "id":  "Bremen-Grolland",
+                      "label":  "Bremen Grolland",
+                      "lat":  53.06681,
+                      "lon":  8.7486,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Bremen-Huchting",
+                      "label":  "Bremen Huchting",
+                      "lat":  53.06095,
+                      "lon":  8.72653,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Heidkrug",
+                      "label":  "Heidkrug",
+                      "lat":  53.05705,
+                      "lon":  8.67983,
+                      "radiusM":  400
                   }
               ],
     "segments":  [

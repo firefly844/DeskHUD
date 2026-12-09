@@ -82,6 +82,13 @@
                       "lat":  49.84034,
                       "lon":  9.15416,
                       "radiusM":  400
+                  },
+                  {
+                      "id":  "Aschaffenburg-Hochschule",
+                      "label":  "Aschaffenburg Hochschule",
+                      "lat":  49.97423,
+                      "lon":  9.16035,
+                      "radiusM":  400
                   }
               ],
     "segments":  [

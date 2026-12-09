@@ -75,6 +75,20 @@
                       "lat":  51.04128,
                       "lon":  13.71213,
                       "radiusM":  400
+                  },
+                  {
+                      "id":  "Dresden-Plauen",
+                      "label":  "Dresden-Plauen",
+                      "lat":  51.02914,
+                      "lon":  13.70261,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Chemnitz-Hilbersdorf",
+                      "label":  "Chemnitz-Hilbersdorf",
+                      "lat":  50.86196,
+                      "lon":  12.95384,
+                      "radiusM":  400
                   }
               ],
     "segments":  [

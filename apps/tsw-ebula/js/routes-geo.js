@@ -873,7 +873,7 @@
     const svcNorm = liveSvcRaw.toLowerCase().replace(/[^a-z0-9]+/g, "");
     if (svcNorm.length >= 3) {
       const cands = services.filter((s) => {
-        if (!Array.isArray(s.stops) || s.stops.length < 2) return false;
+        if (!Array.isArray(s.stops) || s.stops.length < 1) return false;
         return matchesServiceCode(s.name, liveSvcRaw)
           || matchesServiceCode(s.id, liveSvcRaw)
           || matchesServiceCode(s.title, liveSvcRaw);
@@ -913,7 +913,8 @@
             if (bestIdx === s.stops.length - 1 && lastMin != null) {
               let pastMin = simMin - lastMin;
               if (pastMin < -720) pastMin += 1440;
-              if (cands.length > 1 && pastMin > 2 && !(nearOrigin && !nearTerm)) score -= 60;
+              const graceMin = s.stops.length === 1 ? 15 : 2;
+              if (cands.length > 1 && pastMin > graceMin && !(nearOrigin && !nearTerm)) score -= 60;
             } else if (bestIdx < s.stops.length - 1) {
               score += 30;
             }

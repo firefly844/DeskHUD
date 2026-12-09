@@ -82,6 +82,34 @@
                       "lat":  47.26029,
                       "lon":  11.37415,
                       "radiusM":  400
+                  },
+                  {
+                      "id":  "InnsbruckGbf",
+                      "label":  "InnsbruckGbf",
+                      "lat":  47.26253,
+                      "lon":  11.40084,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Innsbruck-Westbf",
+                      "label":  "Innsbruck Westbf",
+                      "lat":  47.25497,
+                      "lon":  11.39996,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "InnsbruckHoetting",
+                      "label":  "InnsbruckHoetting",
+                      "lat":  47.26079,
+                      "lon":  11.37394,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Innsbruck-Westbahnhof",
+                      "label":  "Innsbruck Westbahnhof",
+                      "lat":  47.25553,
+                      "lon":  11.39081,
+                      "radiusM":  400
                   }
               ],
     "segments":  [

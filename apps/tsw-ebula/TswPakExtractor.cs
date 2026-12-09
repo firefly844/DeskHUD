@@ -168,9 +168,18 @@ namespace XeneonHud
         private static string CleanStationName(string raw)
         {
             if (string.IsNullOrEmpty(raw)) return "";
-            string s = Regex.Replace(raw, @"\s+(Platform|Bahnsteig|Bstg|Track|Gleis|Siding|Loop|Bay|Sidings|Stabling)\b.*$", "", RegexOptions.IgnoreCase).Trim();
-            s = Regex.Replace(s, @"\s+\d+[A-Za-z]?$", "").Trim();
+            string s = Regex.Replace(raw, @"\s+(Platform|Bahnsteig|Bstg|Pl|Track|Gleis|Siding|Sidings|Stabling|Passing\s+Loop|Loop|Bay|Abst\.?|Abstellgleis|Abstellgruppe|Abstellbahnhof|Abstellbf|Nebengleis|Ladegleis|Ausziehgleis|Loading)\b.*$", "", RegexOptions.IgnoreCase).Trim();
+            s = Regex.Replace(s, @"\s+\d+[A-Za-z]?(?:[\-/]\d+[A-Za-z]?)?$", "").Trim();
             return string.IsNullOrEmpty(s) ? raw.Trim() : s;
+        }
+
+        private static string StripPortalMarker(string raw)
+        {
+            if (string.IsNullOrEmpty(raw)) return "";
+            string s = Regex.Replace(raw, @"^\s*portal\s*[-:\u2013\u2014]?\s*", "", RegexOptions.IgnoreCase);
+            s = Regex.Replace(s, @"\s*[-:\u2013\u2014]?\s*portal\s*$", "", RegexOptions.IgnoreCase).Trim();
+            if (string.IsNullOrEmpty(s) || string.Equals(s, "none", StringComparison.OrdinalIgnoreCase)) return "";
+            return s;
         }
 
         private static bool IsPortalStop(string name)
@@ -178,6 +187,34 @@ namespace XeneonHud
             if (string.IsNullOrEmpty(name)) return true;
             string low = name.ToLowerInvariant();
             return low.StartsWith("portal") || low.Contains(" portal") || low.Contains("portal -") || low == "none";
+        }
+
+        private static string NormStopCmp(string raw)
+        {
+            if (string.IsNullOrEmpty(raw)) return "";
+            string s = Regex.Replace(raw, @"([a-zäöüß])([A-ZÄÖÜ])", "$1 $2");
+            s = Regex.Replace(s, @"\(.*?\)", " ");
+            s = CleanStationName(s).ToLowerInvariant()
+                .Replace("ä", "a").Replace("ö", "o").Replace("ü", "u").Replace("ß", "ss")
+                .Replace("ae", "a").Replace("oe", "o").Replace("ue", "u");
+            s = Regex.Replace(s, @"\b(bf|bhf|hbf|hauptbahnhof|hp|pbf|gbf|hgbf|rbf|vbf)\b", " ");
+            return Regex.Replace(s, @"[^a-z0-9]+", "");
+        }
+
+        private static bool StopsContainNorm(List<PakExtractedStop> stops, string norm, int startIdx)
+        {
+            if (stops == null || string.IsNullOrEmpty(norm) || norm.Length < 4) return false;
+            for (int i = Math.Max(0, startIdx); i < stops.Count; i++)
+            {
+                string rawSt = !string.IsNullOrEmpty(stops[i].station) ? stops[i].station : stops[i].name;
+                string sn = NormStopCmp(rawSt);
+                if (string.IsNullOrEmpty(sn)) sn = NormStopCmp(stops[i].name);
+                if (string.IsNullOrEmpty(sn)) continue;
+                if (string.Equals(sn, norm, StringComparison.Ordinal)) return true;
+                int minLen = Math.Min(sn.Length, norm.Length);
+                if (minLen >= 5 && (sn.Contains(norm) || norm.Contains(sn))) return true;
+            }
+            return false;
         }
 
         private static PakExtractedStop ReadInstruction(BinaryReader br, string[] names)
@@ -239,7 +276,7 @@ namespace XeneonHud
             return st;
         }
 
-        private static PakExtractedService ReadService(BinaryReader br, string[] names, out bool? playerDrivableFlag)
+        private static PakExtractedService ReadService(BinaryReader br, string[] names, out bool? playerDrivableFlag, out bool usedPortalBoundary)
         {
             PakExtractedService svc = new PakExtractedService
             {
@@ -248,6 +285,7 @@ namespace XeneonHud
                 stops = new List<PakExtractedStop>()
             };
             playerDrivableFlag = null;
+            usedPortalBoundary = false;
             string pn, pt, sn, it; int sz; bool bv;
             long startTicks = 0;
 
@@ -316,7 +354,7 @@ namespace XeneonHud
                                     svc.stops.Add(st);
                                 }
                             }
-                            else if (!isNoneLoc && (st.kind.Contains("LoadUnload") || st.kind.Contains("GoTo") || !string.IsNullOrEmpty(st.arr) || !string.IsNullOrEmpty(st.dep)))
+                            else if (!isNoneLoc && (st.kind.Contains("LoadUnload") || st.kind.Contains("GoTo") || st.kind.Contains("StopAt") || st.kind.Contains("GoVia") || st.kind.Contains("Wait") || st.kind.Contains("Portal") || !string.IsNullOrEmpty(st.arr) || !string.IsNullOrEmpty(st.dep)))
                             {
                                 if (svc.stops.Count > 0 && svc.stops[svc.stops.Count - 1].name == st.name)
                                 {
@@ -340,33 +378,125 @@ namespace XeneonHud
             svc.startTime = FormatTicksHHMM(startTicks);
             if (svc.stops.Count > 0 && (svc.stops[0].name == "None" || string.IsNullOrEmpty(svc.stops[0].name)) && !string.IsNullOrEmpty(svc.startPoint))
             {
-                svc.stops[0].name = svc.startPoint;
-                svc.stops[0].station = svc.startPoint;
+                string spNorm0 = NormStopCmp(svc.startPoint);
+                bool spInRest = svc.stops.Count >= 2 && !string.IsNullOrEmpty(spNorm0) && StopsContainNorm(svc.stops, spNorm0, 1);
+                if (!spInRest || IsPortalStop(svc.startPoint))
+                {
+                    svc.stops[0].name = svc.startPoint;
+                    svc.stops[0].station = CleanStationName(svc.startPoint);
+                }
+                else
+                {
+                    string epNorm0 = NormStopCmp(svc.endPoint);
+                    if (!string.IsNullOrEmpty(svc.endPoint) && !IsPortalStop(svc.endPoint) && !StopsContainNorm(svc.stops, epNorm0, 1))
+                    {
+                        svc.stops[0].name = svc.endPoint;
+                        svc.stops[0].station = CleanStationName(svc.endPoint);
+                    }
+                }
             }
-            // Strip pure off-map Portal entries if we still have >= 2 real stops
+            // Strip empty / "None" stops unconditionally
+            List<PakExtractedStop> nonEmptyStops = new List<PakExtractedStop>();
+            foreach (PakExtractedStop st in svc.stops)
+            {
+                if (!string.IsNullOrEmpty(st.name) && !string.Equals(st.name, "None", StringComparison.OrdinalIgnoreCase))
+                {
+                    nonEmptyStops.Add(st);
+                }
+            }
+            svc.stops = nonEmptyStops;
+
+            // Strip pure off-map Portal entries unconditionally; track whether a portal was stripped
+            bool hadPortalInStops = false;
             List<PakExtractedStop> realStops = new List<PakExtractedStop>();
             foreach (PakExtractedStop st in svc.stops)
             {
-                if (!IsPortalStop(st.name) && !IsPortalStop(st.station)) realStops.Add(st);
+                if (IsPortalStop(st.name) || IsPortalStop(st.station))
+                {
+                    hadPortalInStops = true;
+                }
+                else
+                {
+                    realStops.Add(st);
+                }
             }
-            if (realStops.Count >= 1) svc.stops = realStops;
+            svc.stops = realStops;
 
-            if (!string.IsNullOrEmpty(svc.startPoint) && !IsPortalStop(svc.startPoint) && svc.stops.Count > 0)
+            if (!string.IsNullOrEmpty(svc.startPoint) && !IsPortalStop(svc.startPoint))
             {
-                string firstSt = (svc.stops[0].station ?? "").ToLowerInvariant().Replace(" ", "");
-                string startNorm = svc.startPoint.ToLowerInvariant().Replace(" ", "");
-                if (startNorm.Length >= 4 && !firstSt.Contains(startNorm) && !startNorm.Contains(firstSt))
+                string startNorm = NormStopCmp(svc.startPoint);
+                if (svc.stops.Count == 0 || (startNorm.Length >= 4 && !StopsContainNorm(svc.stops, startNorm, 0)))
                 {
                     svc.stops.Insert(0, new PakExtractedStop
                     {
                         name = svc.startPoint,
-                        station = svc.startPoint,
+                        station = CleanStationName(svc.startPoint),
                         arr = svc.startTime,
                         dep = svc.startTime,
                         door = "",
                         kind = "Start"
                     });
                 }
+            }
+
+            // Only append MapPointB when fewer than 2 real timetable stops exist (never tack stale UI pins onto complete services)
+            if (svc.stops.Count < 2 && !string.IsNullOrEmpty(svc.endPoint) && !IsPortalStop(svc.endPoint))
+            {
+                string endNorm = NormStopCmp(svc.endPoint);
+                if (svc.stops.Count == 0 || (endNorm.Length >= 4 && !StopsContainNorm(svc.stops, endNorm, 0)))
+                {
+                    svc.stops.Add(new PakExtractedStop
+                    {
+                        name = svc.endPoint,
+                        station = CleanStationName(svc.endPoint),
+                        arr = "",
+                        dep = "",
+                        door = "",
+                        kind = "End"
+                    });
+                }
+            }
+
+            if (svc.stops.Count == 1 && playerDrivableFlag == true)
+            {
+                string singleNorm = (svc.stops[0].station ?? svc.stops[0].name ?? "").ToLowerInvariant().Replace(" ", "");
+                string spCand = StripPortalMarker(svc.startPoint);
+                string spNorm = spCand.ToLowerInvariant().Replace(" ", "");
+                if (spNorm.Length >= 4 && !singleNorm.Contains(spNorm) && !spNorm.Contains(singleNorm))
+                {
+                    svc.stops.Insert(0, new PakExtractedStop
+                    {
+                        name = spCand,
+                        station = CleanStationName(spCand),
+                        arr = svc.startTime,
+                        dep = svc.startTime,
+                        door = "",
+                        kind = "Start"
+                    });
+                    usedPortalBoundary = true;
+                }
+                else
+                {
+                    string epCand = StripPortalMarker(svc.endPoint);
+                    string epNorm = epCand.ToLowerInvariant().Replace(" ", "");
+                    if (epNorm.Length >= 4 && !singleNorm.Contains(epNorm) && !epNorm.Contains(singleNorm))
+                    {
+                        svc.stops.Add(new PakExtractedStop
+                        {
+                            name = epCand,
+                            station = CleanStationName(epCand),
+                            arr = "",
+                            dep = "",
+                            door = "",
+                            kind = "End"
+                        });
+                        usedPortalBoundary = true;
+                    }
+                }
+            }
+            if (hadPortalInStops && svc.stops.Count <= 1)
+            {
+                usedPortalBoundary = true;
             }
 
             // Prefer exact TSW service ID (e.g. "KGAG-42218" / "RJ-72") if ServiceNumber is empty
@@ -409,6 +539,8 @@ namespace XeneonHud
             int idxServices = Array.IndexOf(names, "Services");
             int idxArrayProp = Array.IndexOf(names, "ArrayProperty");
             if (idxServices < 0 || idxArrayProp < 0) return result;
+            bool hasDrivablePropInAsset = Array.IndexOf(names, "bIsPlayerDrivable") >= 0;
+            Regex aiOnlyRx = new Regex(@"(?:^|[_\s\-])AI(?:[_\s\-]|$|Only|Service|Traffic)|Portal\s+to\s+Portal", RegexOptions.IgnoreCase);
 
             for (int pos = 0; pos <= uexp.Length - 32; pos++)
             {
@@ -436,15 +568,24 @@ namespace XeneonHud
                                     for (int i = 0; i < count; i++)
                                     {
                                         bool? drvFlag;
-                                        PakExtractedService svc = ReadService(br, names, out drvFlag);
+                                        bool usedPortalBoundary;
+                                        PakExtractedService svc = ReadService(br, names, out drvFlag, out usedPortalBoundary);
                                         if (drvFlag.HasValue) anyExplicitDrivable = true;
-                                        if (!string.IsNullOrEmpty(svc.name) && svc.stops.Count >= 2)
+                                        if (string.IsNullOrEmpty(svc.name) || svc.stops.Count == 0) continue;
+                                        if (aiOnlyRx.IsMatch(svc.id ?? "") || aiOnlyRx.IsMatch(svc.name ?? "") || aiOnlyRx.IsMatch(svc.title ?? "")) continue;
+                                        if (usedPortalBoundary && drvFlag != true) continue;
+
+                                        bool isFrtSvc = (svc.serviceClass ?? "").IndexOf("Freight", StringComparison.OrdinalIgnoreCase) >= 0;
+                                        bool oneStopAllowed = (svc.stops.Count == 1)
+                                            && (drvFlag == true || (!hasDrivablePropInAsset && drvFlag != false))
+                                            && (isFrtSvc || Regex.IsMatch(svc.name, @"\d"));
+                                        if (svc.stops.Count >= 2 || oneStopAllowed)
                                         {
                                             batchAll.Add(svc);
                                             if (drvFlag == true) batchDrivable.Add(svc);
                                         }
                                     }
-                                    result.AddRange(anyExplicitDrivable ? batchDrivable : batchAll);
+                                    result.AddRange((hasDrivablePropInAsset || anyExplicitDrivable) ? batchDrivable : batchAll);
                                     pos = (int)br.BaseStream.Position - 1;
                                 }
                             }
@@ -893,6 +1034,8 @@ namespace XeneonHud
                             { "name", s.name ?? "" },
                             { "title", s.title ?? "" },
                             { "serviceClass", isFrt ? "freight" : "passenger" },
+                            { "startPoint", s.startPoint ?? "" },
+                            { "endPoint", s.endPoint ?? "" },
                             { "stops", stList }
                         });
                     }

@@ -47,6 +47,20 @@
                       "lat":  46.37464,
                       "lon":  10.03137,
                       "radiusM":  400
+                  },
+                  {
+                      "id":  "Poschiavo-Passing",
+                      "label":  "Poschiavo Passing",
+                      "lat":  46.32155,
+                      "lon":  10.05572,
+                      "radiusM":  400
+                  },
+                  {
+                      "id":  "Poschaivo",
+                      "label":  "Poschaivo",
+                      "lat":  46.32452,
+                      "lon":  10.05438,
+                      "radiusM":  400
                   }
               ],
     "segments":  [

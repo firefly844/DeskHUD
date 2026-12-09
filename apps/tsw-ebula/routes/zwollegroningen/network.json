@@ -61,6 +61,13 @@
                       "lat":  53.20594,
                       "lon":  6.58326,
                       "radiusM":  400
+                  },
+                  {
+                      "id":  "Groningen-Europapark",
+                      "label":  "Groningen Europapark",
+                      "lat":  53.2043,
+                      "lon":  6.5862,
+                      "radiusM":  400
                   }
               ],
     "segments":  [

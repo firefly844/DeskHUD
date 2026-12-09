@@ -116,6 +116,7 @@ namespace XeneonHud
         public double lat;
         public double lon;
         public List<int> candidateRibbonIds;
+        public bool allowReverse;
     }
 
     public class PakRoutedEntry
@@ -273,7 +274,7 @@ namespace XeneonHud
 
     public static class TswPakRouteExtractor
     {
-        private const int CurrentRouteSchemaVersion = 3;
+        private const int CurrentRouteSchemaVersion = 4;
         private static readonly object _pakFilterLock = new object();
         private static readonly Dictionary<string, bool> _hasTrackTilesCache = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
         private static readonly object _routeObjLock = new object();
@@ -670,19 +671,20 @@ namespace XeneonHud
 
                 long offset = isOffset32 ? (long)ebr.ReadUInt32() : ebr.ReadInt64();
                 long uncompSize = isUncomp32 ? (long)ebr.ReadUInt32() : ebr.ReadInt64();
-                if (uncompSize <= 0 || uncompSize > 220 * 1024 * 1024) return null;
+                if (uncompSize <= 0 || uncompSize > 1024L * 1024L * 1024L) return null;
 
                 fs.Seek(offset, SeekOrigin.Begin);
                 br.ReadInt64(); // dummy offset
                 br.ReadInt64(); // compSize
                 long hUncomp = br.ReadInt64();
+                if (hUncomp <= 0 || hUncomp > 1024L * 1024L * 1024L) return null;
                 int hCompMethod = br.ReadInt32();
                 br.ReadBytes(20); // sha1
                 List<long[]> blocks = new List<long[]>();
                 if (hCompMethod != 0)
                 {
                     int bCnt = br.ReadInt32();
-                    if (bCnt <= 0 || bCnt > 40000) return null;
+                    if (bCnt <= 0 || bCnt > 65536) return null;
                     for (int i = 0; i < bCnt; i++)
                     {
                         long s = br.ReadInt64();
@@ -702,7 +704,8 @@ namespace XeneonHud
                 string mName = (hCompMethod >= 1 && hCompMethod <= compNames.Length) ? compNames[hCompMethod - 1] : "";
                 if (!mName.Equals("Zlib", StringComparison.OrdinalIgnoreCase)) return null;
 
-                using (MemoryStream outMs = new MemoryStream((int)hUncomp))
+                byte[] outBuf = new byte[(int)hUncomp];
+                using (MemoryStream outMs = new MemoryStream(outBuf, 0, outBuf.Length, true))
                 {
                     foreach (long[] b in blocks)
                     {
@@ -716,7 +719,7 @@ namespace XeneonHud
                             ds.CopyTo(outMs);
                         }
                     }
-                    return outMs.ToArray();
+                    return outBuf;
                 }
             }
         }
@@ -1565,7 +1568,7 @@ namespace XeneonHud
                                     {
                                         data.sidingCount++;
                                     }
-                                    else if (!string.IsNullOrEmpty(mk.name))
+                                    if (!string.IsNullOrEmpty(mk.name))
                                     {
                                         tileMarkers[expRef] = mk;
                                     }
@@ -1900,7 +1903,7 @@ namespace XeneonHud
                     using (StreamReader sr = new StreamReader(gzs, Encoding.UTF8))
                     {
                         string cachedJson = sr.ReadToEnd();
-                        if (cachedJson.IndexOf("\"schemaVersion\":3", StringComparison.Ordinal) >= 0)
+                        if (cachedJson.IndexOf("\"schemaVersion\":" + CurrentRouteSchemaVersion.ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal) >= 0)
                         {
                             return cachedJson;
                         }
@@ -1925,7 +1928,7 @@ namespace XeneonHud
                     using (StreamReader sr = new StreamReader(gzs, Encoding.UTF8))
                     {
                         string cachedJson = sr.ReadToEnd();
-                        if (cachedJson.IndexOf("\"schemaVersion\":3", StringComparison.Ordinal) >= 0)
+                        if (cachedJson.IndexOf("\"schemaVersion\":" + CurrentRouteSchemaVersion.ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal) >= 0)
                         {
                             return cachedJson;
                         }
@@ -2267,8 +2270,8 @@ namespace XeneonHud
         private static string CleanPakStationName(string raw)
         {
             if (string.IsNullOrEmpty(raw)) return "";
-            string s = Regex.Replace(raw, @"\s+(Platform|Bahnsteig|Bstg|Pl|Track|Gleis|Siding|Loop|Bay)\b.*$", "", RegexOptions.IgnoreCase).Trim();
-            s = Regex.Replace(s, @"\s+\d+[A-Za-z]?$", "").Trim();
+            string s = Regex.Replace(raw, @"\s+(Platform|Bahnsteig|Bstg|Pl|Track|Gleis|Siding|Sidings|Stabling|Passing\s+Loop|Loop|Bay|Abst\.?|Abstellgleis|Abstellgruppe|Abstellbahnhof|Abstellbf|Nebengleis|Ladegleis|Ausziehgleis|Loading)\b.*$", "", RegexOptions.IgnoreCase).Trim();
+            s = Regex.Replace(s, @"\s+\d+[A-Za-z]?(?:[\-/]\d+[A-Za-z]?)?$", "").Trim();
             s = Regex.Replace(s, @"[\s\-\u2013\u2014]+$", "").Trim();
             return string.IsNullOrEmpty(s) ? raw.Trim() : s;
         }
@@ -2916,15 +2919,22 @@ namespace XeneonHud
                 Dictionary<int, PakSnapCand> usedEndCandMap = null;
                 double legCrowM = HaversineM(waypoints[leg].lat, waypoints[leg].lon, waypoints[leg + 1].lat, waypoints[leg + 1].lon);
                 string detourRejectedMsg = "";
+                bool didReverseLeg = false;
+                int maxAttempts = (leg > 0 && waypoints[leg].allowReverse) ? 4 : 2;
 
-                for (int attempt = 0; attempt < 2 && bestTargetEdge < 0; attempt++)
+                for (int attempt = 0; attempt < maxAttempts && bestTargetEdge < 0; attempt++)
                 {
+                    bool isRevAttempt = (attempt >= 2);
                     if (attempt == 1 && wpSnaps[leg + 1] == wpFallbackSnaps[leg + 1] && (leg > 0 || wpSnaps[0] == wpFallbackSnaps[0]))
+                    {
+                        continue;
+                    }
+                    if (attempt == 3 && wpSnaps[leg + 1] == wpFallbackSnaps[leg + 1])
                     {
                         break;
                     }
-                    List<PakSnapCand> curStartSnaps = (attempt == 0) ? wpSnaps[leg] : wpFallbackSnaps[leg];
-                    List<PakSnapCand> curEndSnaps = (attempt == 0) ? wpSnaps[leg + 1] : wpFallbackSnaps[leg + 1];
+                    List<PakSnapCand> curStartSnaps = (attempt == 0 || attempt == 2) ? wpSnaps[leg] : wpFallbackSnaps[leg];
+                    List<PakSnapCand> curEndSnaps = (attempt == 0 || attempt == 2) ? wpSnaps[leg + 1] : wpFallbackSnaps[leg + 1];
 
                     for (int i = 0; i < edges.Count; i++)
                     {
@@ -2958,8 +2968,9 @@ namespace XeneonHud
                     }
                     else
                     {
-                        distArr[prevEndEdge] = 0.0;
-                        heap.Push(prevEndEdge, 0.0);
+                        int seedEdge = isRevAttempt ? ((prevEndEdge % 2 == 0) ? (prevEndEdge + 1) : (prevEndEdge - 1)) : prevEndEdge;
+                        distArr[seedEdge] = 0.0;
+                        heap.Push(seedEdge, 0.0);
                     }
 
                     foreach (PakSnapCand ec in curEndSnaps)
@@ -3019,7 +3030,7 @@ namespace XeneonHud
                                         hops++;
                                     }
                                     if (p >= 0 && edges[p].hasBearing) effExitBrg = edges[p].exitBrg;
-                                    else if (leg > 0 && prevLegRealExitBrg >= 0.0) effExitBrg = prevLegRealExitBrg;
+                                    else if (leg > 0 && !isRevAttempt && prevLegRealExitBrg >= 0.0) effExitBrg = prevLegRealExitBrg;
                                 }
                                 if (effExitBrg >= 0.0)
                                 {
@@ -3075,7 +3086,8 @@ namespace XeneonHud
                                     }
                                     else if (leg > 0)
                                     {
-                                        eLen *= Math.Max(0.0, Math.Min(1.0, 1.0 - prevLegEndFrac));
+                                        double fUsed = isRevAttempt ? prevLegEndFrac : (1.0 - prevLegEndFrac);
+                                        eLen *= Math.Max(0.0, Math.Min(1.0, fUsed));
                                     }
                                 }
                                 else if (ei == bestLegEdges.Count - 1)
@@ -3105,6 +3117,7 @@ namespace XeneonHud
                         {
                             usedStartCandMap = startCandMap;
                             usedEndCandMap = endCandMap;
+                            didReverseLeg = isRevAttempt;
                         }
                     }
                 }
@@ -3135,7 +3148,8 @@ namespace XeneonHud
                     }
                 }
 
-                for (int i = (leg == 0 ? 0 : 1); i < bestLegEdges.Count; i++)
+                int stitchStartIdx = (leg == 0 || didReverseLeg) ? 0 : 1;
+                for (int i = stitchStartIdx; i < bestLegEdges.Count; i++)
                 {
                     fullEdgePath.Add(bestLegEdges[i]);
                 }
@@ -3557,7 +3571,7 @@ namespace XeneonHud
             string cleaned = CleanPakStationName(Regex.Replace(s ?? "", @"([a-zäöüß])([A-ZÄÖÜ])", "$1 $2"));
             string f = FoldAsciiTokens(cleaned);
             f = Regex.Replace(f, @"\bpl\b.*$", "").Trim();
-            f = Regex.Replace(f, @"\b(bf|hp|pbf|gbf)\b", " ");
+            f = Regex.Replace(f, @"\b(bf|bhf|hp|pbf|gbf|hgbf|rbf|vbf|a|b|d|i|v|ehem)\b", " ");
             f = Regex.Replace(f, @"\s+", " ").Trim();
             return f;
         }
@@ -3590,6 +3604,105 @@ namespace XeneonHud
             return diffs == 1;
         }
 
+        private static bool IsWithinOneEdit(string a, string b)
+        {
+            if (string.IsNullOrEmpty(a) || string.IsNullOrEmpty(b)) return false;
+            int la = a.Length, lb = b.Length;
+            if (Math.Min(la, lb) < 8 || Math.Abs(la - lb) > 1 || a[0] != b[0]) return false;
+            if (la == lb)
+            {
+                int diffs = 0;
+                for (int i = 0; i < la; i++)
+                {
+                    if (a[i] != b[i])
+                    {
+                        diffs++;
+                        if (diffs > 1) return false;
+                    }
+                }
+                return diffs == 1;
+            }
+            string sh = la < lb ? a : b;
+            string lg = la < lb ? b : a;
+            int si = 0, li = 0;
+            bool skipped = false;
+            while (si < sh.Length && li < lg.Length)
+            {
+                if (sh[si] == lg[li]) { si++; li++; continue; }
+                if (skipped) return false;
+                skipped = true;
+                li++;
+            }
+            return true;
+        }
+
+        private static string[] FoldTokensKeepParens(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return new string[0];
+            string spaced = CleanPakStationName(Regex.Replace(s, @"([a-zäöüß])([A-ZÄÖÜ])", "$1 $2")).Replace("(", " ").Replace(")", " ");
+            string low = FoldUmlautDigraphs(spaced.ToLowerInvariant()
+                .Replace("ä", "a").Replace("ö", "o").Replace("ü", "u").Replace("ß", "ss")
+                .Replace("hauptbahnhof", "hbf"));
+            low = Regex.Replace(low, @"\b(platform|bahnsteig|bstg|gleis|gl|pl)\b.*$", " ");
+            low = Regex.Replace(low, @"\b(bf|bhf|hbf|hp|pbf|gbf|hgbf|rbf|vbf|a|b|d|i|v|ehem)\b", " ");
+            low = Regex.Replace(low, @"[^a-z0-9]+", " ").Trim();
+            string[] parts = low.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            List<string> toks = new List<string>();
+            for (int i = 0; i < parts.Length; i++)
+            {
+                if (parts[i].Length >= 2 && !toks.Contains(parts[i])) toks.Add(parts[i]);
+            }
+            toks.Sort(StringComparer.Ordinal);
+            return toks.ToArray();
+        }
+
+        private static bool AreParenTokenSetsEqual(string rawA, string rawB)
+        {
+            if (string.IsNullOrEmpty(rawA) || string.IsNullOrEmpty(rawB)) return false;
+            if (rawA.IndexOf('(') < 0 && rawB.IndexOf('(') < 0) return false;
+            string[] ta = FoldTokensKeepParens(rawA);
+            string[] tb = FoldTokensKeepParens(rawB);
+            if (ta.Length < 2 || ta.Length != tb.Length) return false;
+            for (int i = 0; i < ta.Length; i++)
+            {
+                if (!string.Equals(ta[i], tb[i], StringComparison.Ordinal)) return false;
+            }
+            return true;
+        }
+
+        private static string StripTrailingYardPhrase(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return "";
+            return Regex.Replace(s, @"\s+(?:(?:freight|wagon|goods|rail|container|port|marshalling|classification|log\s+storage)\s+)?yard$", "").Trim();
+        }
+
+        private static double ScorePrefixSuffix(string sA, string sB)
+        {
+            string shorter = sA.Length <= sB.Length ? sA : sB;
+            string longer = sA.Length <= sB.Length ? sB : sA;
+            if (longer.StartsWith(shorter + " ", StringComparison.Ordinal) && shorter.Length >= 4)
+            {
+                string suffix = longer.Substring(shorter.Length + 1).Trim();
+                if (Regex.IsMatch(suffix, @"^(hbf|hauptbahnhof|bhf|tgv|station|bahnhof|fernbahnhof|regionalbahnhof|central|centraal)$", RegexOptions.IgnoreCase))
+                {
+                    return 88.0;
+                }
+                if (Regex.IsMatch(suffix, @"^(insel|stadt|mitte|zentrum|altstadt|ort|dorf|markt)$", RegexOptions.IgnoreCase))
+                {
+                    return 82.0;
+                }
+                if (shorter.Length >= 5 && Regex.IsMatch(suffix, @"^(?:an\s+der|am|im|in\s+der|bei|ob\s+der|vor\s+de[mr]|unter\s+de[mr]|auf\s+der|sur|sous|on|upon)\b", RegexOptions.IgnoreCase))
+                {
+                    return 82.0;
+                }
+                if (Regex.IsMatch(suffix, @"^(?:[a-z]+\s+){0,3}(?:freight\s+yard|wagon\s+yard|goods\s+yard|rail\s+yard|container\s+yard|port\s+yard|marshalling\s+yard|yard|gbf|hgbf|rbf|vbf|gueterbahnhof|rangierbahnhof|depot|sidings?|loading|abst|abstell\w*|industry|industrial(?:\s+estate)?|quarry|works|plant|factory|mill|port|terminal|entry|headshunt|refinery|chemical|steel|cement)$", RegexOptions.IgnoreCase))
+                {
+                    return 78.0;
+                }
+            }
+            return 0.0;
+        }
+
         private static double ScoreStationMatch(string aBase, string bBase)
         {
             if (string.IsNullOrEmpty(aBase) || string.IsNullOrEmpty(bBase)) return 0.0;
@@ -3605,6 +3718,15 @@ namespace XeneonHud
             string bUmlC = bUml.Replace(" ", "");
             if (aUmlC.Length >= 4 && bUmlC.Length >= 4 && string.Equals(aUmlC, bUmlC, StringComparison.Ordinal)) return 93.0;
             if (IsSingleAdjacentTransposition(aUmlC, bUmlC)) return 86.0;
+            if (IsWithinOneEdit(aUmlC, bUmlC)) return 89.0;
+
+            string aYardCore = StripTrailingYardPhrase(aUml);
+            string bYardCore = StripTrailingYardPhrase(bUml);
+            if (aYardCore.Length >= 4 && (!string.Equals(aYardCore, aUml, StringComparison.Ordinal) || !string.Equals(bYardCore, bUml, StringComparison.Ordinal)) &&
+                string.Equals(aYardCore, bYardCore, StringComparison.Ordinal))
+            {
+                return 86.0;
+            }
 
             string shorter = aBase.Length <= bBase.Length ? aBase : bBase;
             string longer = aBase.Length <= bBase.Length ? bBase : aBase;
@@ -3619,18 +3741,9 @@ namespace XeneonHud
                 }
             }
 
-            if (longer.StartsWith(shorter + " ", StringComparison.Ordinal) && shorter.Length >= 4)
-            {
-                string suffix = longer.Substring(shorter.Length + 1).Trim();
-                if (Regex.IsMatch(suffix, @"^(hbf|hauptbahnhof|tgv|station|bahnhof|fernbahnhof|regionalbahnhof|central|centraal)$", RegexOptions.IgnoreCase))
-                {
-                    return 88.0;
-                }
-                if (Regex.IsMatch(suffix, @"^(freight yard|yard|gbf|gueterbahnhof|depot|sidings?)$", RegexOptions.IgnoreCase))
-                {
-                    return 78.0;
-                }
-            }
+            double ps = ScorePrefixSuffix(aBase, bBase);
+            if (ps <= 0.0) ps = ScorePrefixSuffix(aUml, bUml);
+            if (ps > 0.0) return ps;
 
             string shorterCompact = aCompact.Length <= bCompact.Length ? aCompact : bCompact;
             string longerCompact = aCompact.Length <= bCompact.Length ? bCompact : aCompact;
@@ -3691,12 +3804,14 @@ namespace XeneonHud
             string stopBase = NormBaseStationName(rawName);
             if (string.IsNullOrEmpty(stopBase)) stopBase = NormBaseStationName(rawStation);
             if (string.IsNullOrEmpty(stopBase)) return false;
+            bool isYardOrSidingStop = Regex.IsMatch(rawName + " " + rawStation, @"\b(gbf|hgbf|rbf|vbf|yard|siding|sidings|track|gleis|depot|abstell\w*|loading|chemical|factory|works|quarry|industry|industrial|harbour|harbor|port|terminal)\b", RegexOptions.IgnoreCase);
 
-            // Pass 1: exact normalized platform string match (collect all ribbons matching that exact platform)
+            // Pass 1: exact normalized platform/siding string match (collect all ribbons matching that exact track)
             if (!string.IsNullOrEmpty(stopNormFull))
             {
                 List<PakRouteMarker> platExact = new List<PakRouteMarker>();
                 List<PakRouteMarker> destExact = new List<PakRouteMarker>();
+                List<PakRouteMarker> sidingExact = new List<PakRouteMarker>();
                 foreach (PakRouteMarker m in markers)
                 {
                     if (m.type == "tunnel") continue;
@@ -3704,10 +3819,19 @@ namespace XeneonHud
                     if (mn == stopNormFull)
                     {
                         if (m.type == "platform") platExact.Add(m);
+                        else if (m.type == "siding") sidingExact.Add(m);
                         else destExact.Add(m);
                     }
                 }
-                List<PakRouteMarker> exactWin = platExact.Count > 0 ? platExact : destExact;
+                List<PakRouteMarker> exactWin;
+                if (isYardOrSidingStop)
+                {
+                    exactWin = sidingExact.Count > 0 ? sidingExact : (destExact.Count > 0 ? destExact : platExact);
+                }
+                else
+                {
+                    exactWin = platExact.Count > 0 ? platExact : (destExact.Count > 0 ? destExact : sidingExact);
+                }
                 if (exactWin.Count > 0)
                 {
                     double wLatSum = 0.0, wLonSum = 0.0, wTot = 0.0;
@@ -3730,7 +3854,7 @@ namespace XeneonHud
                 }
             }
 
-            // Pass 2: best station base + exact platform number match (collect all ribbons of the matched platform)
+            // Pass 2: best station base + exact platform/track number match (collect all ribbons of the matched platform/track)
             if (!string.IsNullOrEmpty(stopPlat))
             {
                 double bestSc = 0.0;
@@ -3744,9 +3868,12 @@ namespace XeneonHud
                     if (!string.Equals(mp, stopPlat, StringComparison.OrdinalIgnoreCase)) continue;
                     string mb = NormBaseStationName(m.name);
                     double sc = ScoreStationMatch(stopBase, mb);
+                    if (sc < 92.0 && (AreParenTokenSetsEqual(rawName, m.name) || AreParenTokenSetsEqual(rawStation, m.name))) sc = 92.0;
                     if (sc >= 70.0)
                     {
-                        double bonus = (m.type == "platform") ? 15.0 : 0.0;
+                        double bonus = isYardOrSidingStop
+                            ? ((m.type == "siding") ? 12.0 : ((m.type == "destination") ? 8.0 : 0.0))
+                            : ((m.type == "platform") ? 15.0 : ((m.type == "destination") ? 5.0 : 0.0));
                         double totSc = sc + bonus;
                         pass2Cands.Add(m);
                         pass2Scores.Add(totSc);
@@ -3782,48 +3909,51 @@ namespace XeneonHud
                 }
             }
 
-            // Pass 3: station centroid across matching platform markers (and collect all station platform ribbons)
+            // Pass 3: station centroid across matching platform/destination/siding markers
             double sumLat = 0.0, sumLon = 0.0, sumW = 0.0;
             double topSc = 0.0;
             List<PakRouteMarker> topPlatforms = new List<PakRouteMarker>();
             List<PakRouteMarker> topDests = new List<PakRouteMarker>();
             double topDestSc = 0.0;
+            List<PakRouteMarker> topSidings = new List<PakRouteMarker>();
+            double topSidingSc = 0.0;
             foreach (PakRouteMarker m in markers)
             {
                 if (m.type == "tunnel") continue;
                 string mb = NormBaseStationName(m.name);
                 double sc = ScoreStationMatch(stopBase, mb);
+                if (sc < 92.0 && (AreParenTokenSetsEqual(rawName, m.name) || AreParenTokenSetsEqual(rawStation, m.name))) sc = 92.0;
                 if (sc >= 65.0)
                 {
                     if (m.type == "platform")
                     {
-                        if (sc > topSc + 5.0)
-                        {
-                            topSc = sc;
-                            topPlatforms.Clear();
-                            topPlatforms.Add(m);
-                        }
-                        else if (Math.Abs(sc - topSc) <= 5.0)
-                        {
-                            topPlatforms.Add(m);
-                        }
+                        if (sc > topSc + 5.0) { topSc = sc; topPlatforms.Clear(); topPlatforms.Add(m); }
+                        else if (Math.Abs(sc - topSc) <= 5.0) { topPlatforms.Add(m); }
+                    }
+                    else if (m.type == "siding")
+                    {
+                        if (sc > topSidingSc + 5.0) { topSidingSc = sc; topSidings.Clear(); topSidings.Add(m); }
+                        else if (Math.Abs(sc - topSidingSc) <= 5.0) { topSidings.Add(m); }
                     }
                     else
                     {
-                        if (sc > topDestSc + 5.0)
-                        {
-                            topDestSc = sc;
-                            topDests.Clear();
-                            topDests.Add(m);
-                        }
-                        else if (Math.Abs(sc - topDestSc) <= 5.0)
-                        {
-                            topDests.Add(m);
-                        }
+                        if (sc > topDestSc + 5.0) { topDestSc = sc; topDests.Clear(); topDests.Add(m); }
+                        else if (Math.Abs(sc - topDestSc) <= 5.0) { topDests.Add(m); }
                     }
                 }
             }
-            List<PakRouteMarker> topMarkers = topPlatforms.Count > 0 ? topPlatforms : topDests;
+            List<PakRouteMarker> topMarkers;
+            if (isYardOrSidingStop)
+            {
+                if (topSidings.Count > 0 && topSidingSc >= Math.Max(topSc, topDestSc) - 5.0) topMarkers = topSidings;
+                else if (topDests.Count > 0 && (topPlatforms.Count == 0 || topDestSc >= topSc - 5.0)) topMarkers = topDests;
+                else topMarkers = topPlatforms.Count > 0 ? topPlatforms : (topDests.Count > 0 ? topDests : topSidings);
+            }
+            else
+            {
+                if (topDests.Count > 0 && (topPlatforms.Count == 0 || topDestSc >= topSc + 8.0)) topMarkers = topDests;
+                else topMarkers = topPlatforms.Count > 0 ? topPlatforms : (topDests.Count > 0 ? topDests : topSidings);
+            }
             if (topMarkers.Count > 0)
             {
                 foreach (PakRouteMarker m in topMarkers)
@@ -3976,10 +4106,25 @@ namespace XeneonHud
             {
                 if (StopsContainAny(service.stops, "Marktplatz", "Ledermuseum", "Kaiserlei", "Taunusanlage", "Hauptwache")) return service;
 
-                if (lastName.IndexOf("Offenbach Ost", StringComparison.OrdinalIgnoreCase) >= 0)
+                bool hasOffenbachOst = lastName.IndexOf("Offenbach Ost", StringComparison.OrdinalIgnoreCase) >= 0;
+                bool trimLastUntimed = false;
+                if (!hasOffenbachOst && service.stops.Count >= 3)
+                {
+                    PakTimetableStop sLast = service.stops[service.stops.Count - 1];
+                    PakTimetableStop sPrev = service.stops[service.stops.Count - 2];
+                    string prevName = !string.IsNullOrEmpty(sPrev.station) ? sPrev.station : (sPrev.name ?? "");
+                    if (string.IsNullOrEmpty(sLast.arr) && string.IsNullOrEmpty(sLast.dep) &&
+                        prevName.IndexOf("Offenbach Ost", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        hasOffenbachOst = true;
+                        trimLastUntimed = true;
+                    }
+                }
+                if (hasOffenbachOst)
                 {
                     PakTimetableService aug = CloneServiceShell(service);
-                    aug.stops.AddRange(service.stops);
+                    int keepCount = trimLastUntimed ? (service.stops.Count - 1) : service.stops.Count;
+                    for (int si = 0; si < keepCount; si++) aug.stops.Add(service.stops[si]);
                     aug.stops.Add(new PakTimetableStop { name = "Offenbach Marktplatz Pl 2", station = "Offenbach Marktplatz", isTunnelExt = true, tunnelOffsetMin = 2.0 });
                     aug.stops.Add(new PakTimetableStop { name = "Offenbach Ledermuseum Pl 2", station = "Offenbach Ledermuseum", isTunnelExt = true, tunnelOffsetMin = 3.5 });
                     aug.stops.Add(new PakTimetableStop { name = "Offenbach Kaiserlei Pl 2", station = "Offenbach Kaiserlei", isTunnelExt = true, tunnelOffsetMin = 5.5 });
@@ -4022,6 +4167,48 @@ namespace XeneonHud
             return service;
         }
 
+        public static string FindNearestMarkerStationName(
+            PakRouteData data,
+            double lat,
+            double lon,
+            double maxDistM)
+        {
+            if (data == null || data.markers == null || data.markers.Count == 0) return "";
+            if (Math.Abs(lat) <= 1.0 && Math.Abs(lon) <= 1.0) return "";
+
+            double bestAnyDist = double.MaxValue;
+            string bestAnyName = "";
+            double bestPrefDist = double.MaxValue;
+            string bestPrefName = "";
+
+            for (int i = 0; i < data.markers.Count; i++)
+            {
+                PakRouteMarker m = data.markers[i];
+                if (m == null || string.IsNullOrEmpty(m.name)) continue;
+                if (Math.Abs(m.lat) <= 1.0 && Math.Abs(m.lon) <= 1.0) continue;
+                double d = HaversineM(lat, lon, m.lat, m.lon);
+                if (d > maxDistM) continue;
+                string cleaned = CleanPakStationName(m.name);
+                if (string.IsNullOrEmpty(cleaned)) continue;
+                if (d < bestAnyDist)
+                {
+                    bestAnyDist = d;
+                    bestAnyName = cleaned;
+                }
+                string mt = (m.type ?? "").ToLowerInvariant();
+                if ((mt == "station" || mt == "platform") && d < bestPrefDist)
+                {
+                    bestPrefDist = d;
+                    bestPrefName = cleaned;
+                }
+            }
+            if (!string.IsNullOrEmpty(bestPrefName) && bestPrefDist <= bestAnyDist + 800.0)
+            {
+                return bestPrefName;
+            }
+            return bestAnyName;
+        }
+
         public static PakRoutePathResult RouteServiceOnPakGraph(
             string pakRoutesDir,
             string keyOrPak,
@@ -4030,6 +4217,86 @@ namespace XeneonHud
             bool includeBothDirs,
             bool includeShuntSignals)
         {
+            return RouteServiceOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, service, includeBothDirs, includeShuntSignals, 0.0, 0.0);
+        }
+
+        private static string CoreStationForShunt(string raw)
+        {
+            string b = StripTrailingYardPhrase(FoldAsciiUmlauts(NormBaseStationName(raw ?? "")));
+            b = Regex.Replace(b, @"\b(hbf|hauptbahnhof)\b", " ");
+            return Regex.Replace(b, @"\s+", " ").Trim();
+        }
+
+        private static bool TryRouteWithEndpointRetries(
+            string pakRoutesDir,
+            string keyOrPak,
+            string explicitTswDir,
+            List<PakWaypoint> wps,
+            List<bool> wpUntimed,
+            List<bool> wpBare,
+            List<string> wpCoreBase,
+            bool includeBothDirs,
+            bool includeShuntSignals,
+            out PakRoutePathResult res,
+            out List<PakWaypoint> usedWps)
+        {
+            usedWps = wps;
+            res = RouteOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, wps, includeBothDirs, includeShuntSignals);
+            if (res.ok) return true;
+
+            int n = wps.Count;
+            if (n >= 3 && wpUntimed[n - 1] && !string.IsNullOrEmpty(res.error) &&
+                (res.error.IndexOf("Wegpunkt " + (n - 1).ToString(CultureInfo.InvariantCulture) + " und " + n.ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal) >= 0 ||
+                 res.error.IndexOf("Wendeschleife", StringComparison.Ordinal) >= 0))
+            {
+                List<PakWaypoint> trimTail = wps.GetRange(0, n - 1);
+                PakRoutePathResult rTail = RouteOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, trimTail, includeBothDirs, includeShuntSignals);
+                if (rTail.ok) { res = rTail; usedWps = trimTail; return true; }
+            }
+
+            if (n >= 4 && wpBare[0])
+            {
+                bool headDup = false;
+                if (!string.IsNullOrEmpty(wpCoreBase[0]))
+                {
+                    for (int k = 2; k < n; k++)
+                    {
+                        if (string.Equals(wpCoreBase[0], wpCoreBase[k], StringComparison.Ordinal)) { headDup = true; break; }
+                    }
+                }
+                double b01 = BearingDeg(wps[0].lat, wps[0].lon, wps[1].lat, wps[1].lon);
+                double b12 = BearingDeg(wps[1].lat, wps[1].lon, wps[2].lat, wps[2].lon);
+                double brgTurn = TurnAngleDeg(b01, b12);
+                if (headDup || brgTurn > 120.0)
+                {
+                    List<PakWaypoint> trimHead = wps.GetRange(1, n - 1);
+                    PakRoutePathResult rHead = RouteOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, trimHead, includeBothDirs, includeShuntSignals);
+                    if (rHead.ok) { res = rHead; usedWps = trimHead; return true; }
+
+                    int hn = trimHead.Count;
+                    if (hn >= 3 && wpUntimed[n - 1] && !string.IsNullOrEmpty(rHead.error) &&
+                        (rHead.error.IndexOf("Wegpunkt " + (hn - 1).ToString(CultureInfo.InvariantCulture) + " und " + hn.ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal) >= 0 ||
+                         rHead.error.IndexOf("Wendeschleife", StringComparison.Ordinal) >= 0))
+                    {
+                        List<PakWaypoint> trimBoth = trimHead.GetRange(0, hn - 1);
+                        PakRoutePathResult rBoth = RouteOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, trimBoth, includeBothDirs, includeShuntSignals);
+                        if (rBoth.ok) { res = rBoth; usedWps = trimBoth; return true; }
+                    }
+                }
+            }
+            return false;
+        }
+
+        public static PakRoutePathResult RouteServiceOnPakGraph(
+            string pakRoutesDir,
+            string keyOrPak,
+            string explicitTswDir,
+            PakTimetableService service,
+            bool includeBothDirs,
+            bool includeShuntSignals,
+            double startLat,
+            double startLon)
+        {
             PakRoutePathResult errRes = new PakRoutePathResult
             {
                 ok = false,
@@ -4037,7 +4304,8 @@ namespace XeneonHud
                 unmatchedStops = new List<string>(),
                 resolvedWaypoints = new List<PakWaypoint>()
             };
-            if (service == null || service.stops == null || service.stops.Count < 2)
+            bool hasStartGps = (Math.Abs(startLat) > 1.0 || Math.Abs(startLon) > 1.0);
+            if (service == null || service.stops == null || service.stops.Count == 0 || (service.stops.Count < 2 && !hasStartGps))
             {
                 errRes.error = "Dienst hat weniger als 2 Halte.";
                 return errRes;
@@ -4058,7 +4326,12 @@ namespace XeneonHud
             List<string> stopMatchedMarker = new List<string>();
             List<string> unmatched = new List<string>();
             List<PakWaypoint> wps = new List<PakWaypoint>();
+            List<bool> wpUntimed = new List<bool>();
+            List<bool> wpBare = new List<bool>();
+            List<string> wpCoreBase = new List<string>();
             string lastWpBaseStation = "";
+            bool lastWpIsYard = false;
+            Regex yardShuntRx = new Regex(@"\b(gbf|hgbf|rbf|vbf|yard|siding|sidings|track|gleis|depot|abstell\w*)\b", RegexOptions.IgnoreCase);
 
             for (int i = 0; i < effService.stops.Count; i++)
             {
@@ -4072,20 +4345,39 @@ namespace XeneonHud
                     stopLatList.Add(sLat);
                     stopLonList.Add(sLon);
                     stopMatchedMarker.Add(mName);
-                    string curBase = FoldAsciiUmlauts(NormBaseStationName(CleanPakStationName(!string.IsNullOrEmpty(st.station) ? st.station : st.name)));
+                    string rawLbl = !string.IsNullOrEmpty(st.station) ? st.station : st.name;
+                    string curBase = CoreStationForShunt(CleanPakStationName(rawLbl));
+                    bool isYardCur = yardShuntRx.IsMatch((st.name ?? "") + " " + (st.station ?? ""));
+                    bool isUntimedCur = string.IsNullOrEmpty(st.arr) && string.IsNullOrEmpty(st.dep) && !st.isTunnelExt;
+                    bool isBareCur = !Regex.IsMatch(st.name ?? "", @"\d");
                     double distPrev = (wps.Count > 0) ? HaversineM(wps[wps.Count - 1].lat, wps[wps.Count - 1].lon, sLat, sLon) : double.MaxValue;
+                    double shuntCap = ((isYardCur && lastWpIsYard) || isUntimedCur) ? 2800.0 : 1500.0;
                     bool sameStationShunt = (wps.Count > 0 && !string.IsNullOrEmpty(curBase) &&
-                        string.Equals(curBase, lastWpBaseStation, StringComparison.Ordinal) && distPrev < 1500.0);
+                        string.Equals(curBase, lastWpBaseStation, StringComparison.Ordinal) && distPrev < shuntCap);
                     if (wps.Count == 0 || (distPrev >= 80.0 && !sameStationShunt))
                     {
-                        wps.Add(new PakWaypoint { lat = sLat, lon = sLon, candidateRibbonIds = mRids });
+                        wps.Add(new PakWaypoint { lat = sLat, lon = sLon, candidateRibbonIds = mRids, allowReverse = (!isUntimedCur) });
+                        wpUntimed.Add(isUntimedCur);
+                        wpBare.Add(isBareCur);
+                        wpCoreBase.Add(curBase);
                         lastWpBaseStation = curBase;
+                        lastWpIsYard = isYardCur;
                     }
                 }
                 else
                 {
                     unmatched.Add(!string.IsNullOrEmpty(st.station) ? st.station : (st.name ?? ""));
                 }
+            }
+
+            if (wps.Count == 1 && hasStartGps &&
+                HaversineM(startLat, startLon, wps[0].lat, wps[0].lon) >= 150.0 &&
+                (effService.stops.Count == 1 || stopIdxList[0] == effService.stops.Count - 1))
+            {
+                wps.Insert(0, new PakWaypoint { lat = startLat, lon = startLon, candidateRibbonIds = null, allowReverse = false });
+                wpUntimed.Insert(0, false);
+                wpBare.Insert(0, false);
+                wpCoreBase.Insert(0, "");
             }
 
             if (wps.Count < 2)
@@ -4098,14 +4390,16 @@ namespace XeneonHud
                 return errRes;
             }
 
-            PakRoutePathResult res = RouteOnPakGraph(pakRoutesDir, keyOrPak, explicitTswDir, wps, includeBothDirs, includeShuntSignals);
+            PakRoutePathResult res;
+            List<PakWaypoint> usedWps;
+            TryRouteWithEndpointRetries(pakRoutesDir, keyOrPak, explicitTswDir, wps, wpUntimed, wpBare, wpCoreBase, includeBothDirs, includeShuntSignals, out res, out usedWps);
             res.serviceName = effService.name ?? "";
             res.serviceTitle = effService.title ?? "";
             res.serviceClass = effService.serviceClass ?? "passenger";
             res.totalStops = effService.stops.Count;
             res.matchedStops = stopIdxList.Count;
             res.unmatchedStops = unmatched;
-            res.resolvedWaypoints = wps;
+            res.resolvedWaypoints = usedWps;
             if (!res.ok || res.entries == null) return res;
 
             // Default all stations along route to passing ("Durchfahrt")
@@ -4892,7 +5186,7 @@ namespace XeneonHud
                                 });
                             }
                         }
-                        if (stops.Count < 2) continue;
+                        if (stops.Count < 1) continue;
                         services.Add(new PakTimetableService
                         {
                             id = DictStr(sd, "id"),
@@ -4912,7 +5206,7 @@ namespace XeneonHud
 
             if (services.Count == 0)
             {
-                res.error = "Keine Dienste mit >= 2 Halten.";
+                res.error = "Keine Dienste mit Halten.";
                 return res;
             }
 
@@ -4980,7 +5274,7 @@ namespace XeneonHud
                             {
                                 int pastMin = simMin - lastMin;
                                 if (pastMin < -720) pastMin += 1440;
-                                if (pastMin > 2) sc -= 60.0;
+                                if (pastMin > (s.stops.Count == 1 ? 15 : 2)) sc -= 60.0;
                             }
                             else if (bIdx < s.stops.Count - 1)
                             {
@@ -5019,14 +5313,23 @@ namespace XeneonHud
                     if (bestSvc != null)
                     {
                         EnrichOriginPlatformFromTimetable(services, bestSvc);
-                        PakTimetableStop s0 = bestSvc.stops[0];
-                        PakTimetableStop sN = bestSvc.stops[bestSvc.stops.Count - 1];
+                        if (bestSvc.stops.Count == 1)
+                        {
+                            PakTimetableStop s0 = bestSvc.stops[0];
+                            res.fromStation = "";
+                            res.toStation = CleanPakStationName(!string.IsNullOrEmpty(s0.station) ? s0.station : s0.name);
+                        }
+                        else
+                        {
+                            PakTimetableStop s0 = bestSvc.stops[0];
+                            PakTimetableStop sN = bestSvc.stops[bestSvc.stops.Count - 1];
+                            res.fromStation = CleanPakStationName(!string.IsNullOrEmpty(s0.station) ? s0.station : s0.name);
+                            res.toStation = CleanPakStationName(!string.IsNullOrEmpty(sN.station) ? sN.station : sN.name);
+                        }
                         res.matched = true;
                         res.score = Math.Round(bestScore, 1);
                         res.stopIdx = bestIdx;
                         res.service = bestSvc;
-                        res.fromStation = CleanPakStationName(!string.IsNullOrEmpty(s0.station) ? s0.station : s0.name);
-                        res.toStation = CleanPakStationName(!string.IsNullOrEmpty(sN.station) ? sN.station : sN.name);
                         return res;
                     }
                 }
@@ -5046,6 +5349,7 @@ namespace XeneonHud
 
                 foreach (PakTimetableService s in services)
                 {
+                    if (s == null || s.stops == null || s.stops.Count < 2) continue;
                     for (int i = 0; i < s.stops.Count; i++)
                     {
                         PakTimetableStop st = s.stops[i];
@@ -5237,7 +5541,7 @@ namespace XeneonHud
                                 });
                             }
                         }
-                        if (stops.Count < 2) continue;
+                        if (stops.Count < 1) continue;
                         services.Add(new PakTimetableService
                         {
                             id = DictStr(sd, "id"),
@@ -5268,11 +5572,17 @@ namespace XeneonHud
 
         private static int CompareCorridorRepresentatives(PakTimetableService a, PakTimetableService b)
         {
+            Regex sidingEndRx = new Regex(@"\b(siding|sidings|stabling|abstell\w*)\b", RegexOptions.IgnoreCase);
+            bool endSidA = (a != null && a.stops != null && a.stops.Count > 0) && sidingEndRx.IsMatch(a.stops[a.stops.Count - 1].name ?? "");
+            bool endSidB = (b != null && b.stops != null && b.stops.Count > 0) && sidingEndRx.IsMatch(b.stops[b.stops.Count - 1].name ?? "");
+            bool frtA = (a != null && (a.serviceClass ?? "").IndexOf("Freight", StringComparison.OrdinalIgnoreCase) >= 0);
+            if (!frtA && endSidA != endSidB) return endSidA ? 1 : -1;
+
             int stopsA = (a != null && a.stops != null) ? a.stops.Count : 0;
             int stopsB = (b != null && b.stops != null) ? b.stops.Count : 0;
             if (stopsA != stopsB) return stopsB.CompareTo(stopsA);
 
-            Regex shuntRx = new Regex(@"\b(shunting|rangier|depot|abstell|ecs|light|empty|part\s*\d+)\b", RegexOptions.IgnoreCase);
+            Regex shuntRx = new Regex(@"\b(shunt|shunter|shunting|rangier|depot|abstell|ecs|light|empty|beginshutdown|part\s*\d+)\b|train\s*prep|preperation|runaround|shunter", RegexOptions.IgnoreCase);
             bool shA = shuntRx.IsMatch((a != null ? a.name : "") ?? "") || shuntRx.IsMatch((a != null ? a.title : "") ?? "");
             bool shB = shuntRx.IsMatch((b != null ? b.name : "") ?? "") || shuntRx.IsMatch((b != null ? b.title : "") ?? "");
             if (shA != shB) return shA ? 1 : -1;
@@ -5285,6 +5595,14 @@ namespace XeneonHud
             string nb = (b != null && b.name != null) ? b.name : "";
             if (na.Length != nb.Length) return na.Length.CompareTo(nb.Length);
             return string.Compare(na, nb, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static string CoreTownKey(string raw)
+        {
+            string f = FoldAsciiUmlauts(NormBaseStationName(raw ?? ""));
+            f = Regex.Replace(f, @"\s+(?:(?:freight|wagon|lumber|goods|rail|container|port|marshalling|classification|log\s+storage)\s+yard|yard|chemical\s+entry|chemical\s+works|industrial\s+estate|works|factory|quarry|depot|abstell\w*)$", "").Trim();
+            f = Regex.Replace(f, @"\b(hbf|hauptbahnhof)\b", " ");
+            return Regex.Replace(f, @"\s+", " ").Trim();
         }
 
         public static List<PakCorridorPlan> PlanCorridorsFromLocalJson(
@@ -5300,8 +5618,9 @@ namespace XeneonHud
             string cleanDlcId = SanitizeRouteId(dlcId ?? "");
             if (string.IsNullOrEmpty(cleanDlcId)) cleanDlcId = "pak";
 
-            Regex shuntNameRx = new Regex(@"\b(shunting|switching|rangier|depot|abstell|ecs|light\s+loco|empty\s+stock)\b", RegexOptions.IgnoreCase);
-            Regex depotEndRx = new Regex(@"\b(depot|siding|sidings|abstell)\b", RegexOptions.IgnoreCase);
+            Regex portalOrNoneRx = new Regex(@"^(?:none$|portal\b)|(?:\s+portal\b|portal\s*-)", RegexOptions.IgnoreCase);
+            Regex shuntNameRx = new Regex(@"\b(shunt|shunter|shunting|switching|rangier|depot|abstell|ecs|light\s*loco|empty\s+stock|beginshutdown|run\s*around|turnaround|berthing|stabling)\b|train\s*prep(?:aration|eration)?|preperation|shunt(?:er|run|waggons?|wagons?|_\d|\d)|^sh\d+_?p?$", RegexOptions.IgnoreCase);
+            Regex depotEndRx = new Regex(@"\b(depot|siding|sidings|stabling|abstell|carriage\s+washer|wash\s+road|layover|headshunt|bunker\s+line|bw|tmd|fuel\s+siding|rail\s+yard|container\s+yard|port\s+yard|wagon\s+yard|lumber\s+yard)\b", RegexOptions.IgnoreCase);
 
             Dictionary<string, PakCorridorPlan> byKey = new Dictionary<string, PakCorridorPlan>(StringComparer.Ordinal);
             foreach (PakTimetableService svc in services)
@@ -5314,11 +5633,15 @@ namespace XeneonHud
                 string fromSt = CleanPakStationName(raw0);
                 string toSt = CleanPakStationName(rawN);
                 if (string.IsNullOrEmpty(fromSt) || string.IsNullOrEmpty(toSt)) continue;
+                if (portalOrNoneRx.IsMatch(raw0 ?? "") || portalOrNoneRx.IsMatch(rawN ?? "") || portalOrNoneRx.IsMatch(fromSt) || portalOrNoneRx.IsMatch(toSt)) continue;
 
                 string fromNorm = FoldAsciiUmlauts(NormBaseStationName(fromSt));
                 string toNorm = FoldAsciiUmlauts(NormBaseStationName(toSt));
+                string fromTown = CoreTownKey(fromSt);
+                string toTown = CoreTownKey(toSt);
                 if (!includeDepotShunting && (string.Equals(fromNorm, toNorm, StringComparison.Ordinal) ||
-                    shuntNameRx.IsMatch(svc.name ?? "") || shuntNameRx.IsMatch(svc.title ?? "") ||
+                    (!string.IsNullOrEmpty(fromTown) && string.Equals(fromTown, toTown, StringComparison.Ordinal)) ||
+                    shuntNameRx.IsMatch(svc.id ?? "") || shuntNameRx.IsMatch(svc.name ?? "") || shuntNameRx.IsMatch(svc.title ?? "") ||
                     depotEndRx.IsMatch(raw0 ?? "") || depotEndRx.IsMatch(rawN ?? "")))
                 {
                     continue;
