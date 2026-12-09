@@ -242,53 +242,69 @@
 .ebula-shell.ebula-day .ebula-conn-dot.freecam { background: #dc2626; }
 
 .ebula-setup-banner {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 14px;
-  background: rgba(245, 158, 11, 0.13);
-  border-bottom: 1px solid rgba(245, 158, 11, 0.38);
+  gap: 7px;
+  height: 32px;
+  padding: 0 4px 0 9px;
+  border-radius: 9px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  color: #fef3c7;
+  max-width: 100%;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.ebula-setup-banner.hidden {
+  display: none !important;
+}
+
+.ebula-setup-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f59e0b;
   flex-shrink: 0;
 }
 
-.ebula-setup-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 12px;
-  line-height: 1.35;
-}
-
-.ebula-setup-text code {
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.28);
+.ebula-setup-title {
+  font-size: 11.5px;
   font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 210px;
 }
 
 .ebula-setup-actions {
-  display: flex;
-  gap: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   flex-shrink: 0;
 }
 
 .ebula-banner-btn {
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 8px;
-  border: 1px solid var(--eb-border);
-  background: var(--eb-card);
-  color: var(--eb-text);
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.16));
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text, #e8eef7);
   font-family: inherit;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
 }
 
+.ebula-banner-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
 .ebula-banner-btn.primary {
-  background: var(--eb-accent);
-  color: #ffffff;
+  background: var(--accent, #38bdf8);
+  color: #031122;
   border-color: transparent;
 }
 
@@ -297,6 +313,12 @@
   color: #ffffff;
   border-color: #67e8f9;
   box-shadow: 0 0 10px rgba(6, 182, 212, 0.45);
+}
+
+@media (max-width: 900px) {
+  .ebula-setup-title {
+    display: none;
+  }
 }
 
 /* Body 2-Column Layout */

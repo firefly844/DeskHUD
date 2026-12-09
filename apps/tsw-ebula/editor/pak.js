@@ -135,6 +135,40 @@
     }
   }
 
+  async function scanLocalPaks() {
+    const stats = $("ed-pak-stats");
+    const scanBtn = $("btn-pak-scan");
+    if (scanBtn) scanBtn.disabled = true;
+    fn.setStatus(fn.t("ed.pak.scanRunning"));
+    if (stats) stats.textContent = fn.t("ed.pak.scanRunning");
+    try {
+      const resp = await fn.apiPost("/api/tsw/scan-paks", {});
+      if (resp && resp.ok) {
+        const msg = fn.t("ed.pak.scanDone", {
+          routes: Number(resp.routesExtracted || 0),
+          services: Number(resp.totalServices || 0),
+          freight: Number(resp.freightServices || 0),
+          sec: (Number(resp.elapsedMs || 0) / 1000).toFixed(1),
+        });
+        fn.setStatus(msg, "ok");
+        await loadPakRouteList(true);
+        if (ed.pakData && ed.pakData.key) {
+          await loadPakServices(ed.pakData.key);
+        }
+        if (stats) stats.textContent = msg;
+      } else {
+        const err = (resp && resp.error) || fn.t("ed.pak.scanFailed");
+        fn.setStatus(err, "err");
+        if (stats) stats.textContent = err;
+      }
+    } catch {
+      fn.setStatus(fn.t("ed.pak.scanFailed"), "err");
+      if (stats) stats.textContent = fn.t("ed.pak.scanFailed");
+    } finally {
+      if (scanBtn) scanBtn.disabled = false;
+    }
+  }
+
   async function setPakBarOpen(open) {
     ed.pakBarOpen = Boolean(open);
     const bar = $("ed-pak-bar");
@@ -808,6 +842,7 @@
   fn.renderPakSelectOptions = renderPakSelectOptions;
   fn.loadPakRouteList = loadPakRouteList;
   fn.browsePakDir = browsePakDir;
+  fn.scanLocalPaks = scanLocalPaks;
   fn.setPakBarOpen = setPakBarOpen;
   fn.togglePakBatchPanel = togglePakBatchPanel;
   fn.renderPakBatchStatus = renderPakBatchStatus;

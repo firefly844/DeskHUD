@@ -1,10 +1,5 @@
 /* TSW Companion FIS (Fahrgastinformationssystem) Styles & Day-Theme Overrides */
 
-/* Update DB MFD Menu Grid to accommodate 10 rows (1-9 + F for FIS) */
-.ebula-menu-list {
-  grid-template-rows: repeat(10, minmax(0, 1fr));
-}
-
 /* FIS Left Page Panel */
 #ebula-page-fis .ebula-page-sub.is-live {
   color: #34d399;

@@ -1,4 +1,4 @@
-# TSW Companion Backend Module 00: Init, State, Config & C# Bridges
+﻿# TSW Companion Backend Module 00: Init, State, Config & C# Bridges
 $script:TswAppDir = ""
 $script:TswBridge = $null
 $script:GpsTracksDir = ""
@@ -129,6 +129,7 @@ function Initialize-App_tsw_ebula([string]$appDir) {
     if (-not $script:Config.Contains("ebulaRouteId"))   { $script:Config["ebulaRouteId"]   = "" }
     if (-not $script:Config.Contains("ebulaAutoSifa"))  { $script:Config["ebulaAutoSifa"]  = $false }
     if (-not $script:Config.Contains("ebulaAutoPak"))   { $script:Config["ebulaAutoPak"]   = $true }
+    if (-not $script:Config.Contains("ebulaDebugMode")) { $script:Config["ebulaDebugMode"] = $false }
     if (-not $script:Config.Contains("tswPakDir"))      { $script:Config["tswPakDir"]      = "" }
     $defFisAutoTrigger = $true
     $defFisGong = "auto"
@@ -377,6 +378,7 @@ function Apply-AppConfig_tsw_ebula($body) {
         if ($null -ne $script:TswBridge) { $script:TswBridge.SetAutoSifa($script:Config.ebulaAutoSifa) }
     }
     if ($null -ne $body.PSObject.Properties["ebulaAutoPak"])   { $script:Config.ebulaAutoPak   = [bool]$body.ebulaAutoPak }
+    if ($null -ne $body.PSObject.Properties["ebulaDebugMode"]) { $script:Config.ebulaDebugMode = [bool]$body.ebulaDebugMode }
     if ($null -ne $body.PSObject.Properties["tswPakDir"]) {
         $newPakDir = ([string]$body.tswPakDir).Trim().Trim('"')
         if ($newPakDir -ne [string]$script:Config.tswPakDir) {
@@ -449,6 +451,7 @@ function Get-AppPublicConfig_tsw_ebula($pubCfg) {
     $pubCfg["ebulaRouteId"]   = [string]$script:Config.ebulaRouteId
     $pubCfg["ebulaAutoSifa"]  = [bool]$script:Config.ebulaAutoSifa
     $pubCfg["ebulaAutoPak"]   = [bool]$script:Config.ebulaAutoPak
+    $pubCfg["ebulaDebugMode"] = [bool]$script:Config.ebulaDebugMode
     $pubCfg["tswPakDir"]      = [string]$script:Config.tswPakDir
     $pubCfg["fisEnabled"]           = [bool]$script:Config.fisEnabled
     $pubCfg["fisAutoTrigger"]       = [bool]$script:Config.fisAutoTrigger

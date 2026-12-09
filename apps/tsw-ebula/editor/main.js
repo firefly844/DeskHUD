@@ -436,6 +436,7 @@
     $("btn-pak-load").addEventListener("click", () => fn.loadPakRouteOnMap(false));
     $("btn-pak-refresh").addEventListener("click", () => fn.loadPakRouteOnMap(true));
     if ($("btn-pak-dir")) $("btn-pak-dir").addEventListener("click", () => fn.browsePakDir());
+    if ($("btn-pak-scan")) $("btn-pak-scan").addEventListener("click", () => fn.scanLocalPaks());
     $("btn-pak-fit").addEventListener("click", () => {
       if (ed.editorMode === "calib" && ed.calibMap) ed.calibMap.fitToPakBounds();
       else if (ed.inlineMap) ed.inlineMap.fitToPakBounds();
@@ -699,12 +700,16 @@
     }
 
     await pollLive();
+    syncDebugModeFromState();
     fn.fetchPendingSummary();
     fn.pollPakBatchStatus();
     ed.lastPendingPollMs = Date.now();
     setInterval(pollLive, 1500);
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) pollLive();
+      if (!document.hidden) {
+        pollLive();
+        syncDebugModeFromState();
+      }
     });
 
     const params = new URLSearchParams(window.location.search);
@@ -728,6 +733,15 @@
     } else if (initRid) {
       await loadRoute(initRid);
     }
+  }
+
+  async function syncDebugModeFromState() {
+    try {
+      const st = await fn.apiGet("/api/state");
+      const debugOn = Boolean(st && st.config && st.config.ebulaDebugMode);
+      const calibBtn = $("btn-mode-calib");
+      if (calibBtn) calibBtn.classList.toggle("hidden", !debugOn && ed.editorMode !== "calib");
+    } catch {}
   }
 
   fn.loadSegment = loadSegment;

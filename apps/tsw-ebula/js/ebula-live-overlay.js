@@ -1028,8 +1028,8 @@
         }
       };
       stabilizeCoLocatedRows(rows);
-      // Silently record live drive calibration points only for non-PAK routes; PAK-extracted timetable routes skip Messfahrt entirely
-      if (activeRoute && !fn.isPakGeneratedRoute(activeRoute)) {
+      // Silently record live drive calibration points only when DEBUG mode is enabled and not on a PAK-generated route
+      if (state.config.ebulaDebugMode === true && activeRoute && !fn.isPakGeneratedRoute(activeRoute)) {
         fn.recordCalibrationSample(tsw, activeRoute, effectiveKm, activeDir, rows);
         if (!isDemoMode) {
           fn.autoCommitCalibration(tsw, activeRoute, effectiveKm, activeDir, false);

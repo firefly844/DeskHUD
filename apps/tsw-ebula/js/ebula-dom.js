@@ -58,7 +58,7 @@
       if (setupBanner) setupBanner.classList.add("hidden");
     } else if (tsw.apiConnected && effectiveInCab) {
       dotState = "live";
-      const pendFiles = tsw.pendingCalib ? Number(tsw.pendingCalib.totalFiles || 0) : 0;
+      const pendFiles = (state.config.ebulaDebugMode && tsw.pendingCalib) ? Number(tsw.pendingCalib.totalFiles || 0) : 0;
       dotTitle = pendFiles > 0 ? H.t("tsw.conn.liveDrafts", { count: pendFiles }) : H.t("tsw.conn.live");
       if (setupBanner) setupBanner.classList.add("hidden");
     } else if (tsw.apiConnected) {
@@ -69,16 +69,18 @@
       dotState = "waiting";
       dotTitle = tsw.gameRunning ? H.t("tsw.conn.apiOff") : H.t("tsw.conn.waitingShort");
       if (setupBanner) setupBanner.classList.remove("hidden");
+      let hintHtml = H.t("tsw.setup.notRunningSubHtml");
       if (tsw.status === "key_missing") {
-        $("ebula-setup-title").textContent = H.t("tsw.setup.keyMissingTitle");
-        $("ebula-setup-sub").innerHTML = H.t("tsw.setup.keyMissingSubHtml");
+        if ($("ebula-setup-title")) $("ebula-setup-title").textContent = H.t("tsw.setup.keyMissingTitle");
+        hintHtml = H.t("tsw.setup.keyMissingSubHtml");
       } else if (tsw.status === "httpapi_disabled") {
-        $("ebula-setup-title").textContent = H.t("tsw.setup.httpDisabledTitle");
-        $("ebula-setup-sub").innerHTML = H.t("tsw.setup.httpDisabledSubHtml");
+        if ($("ebula-setup-title")) $("ebula-setup-title").textContent = H.t("tsw.setup.httpDisabledTitle");
+        hintHtml = H.t("tsw.setup.httpDisabledSubHtml");
       } else {
-        $("ebula-setup-title").textContent = H.t("tsw.setup.notRunningTitle");
-        $("ebula-setup-sub").innerHTML = H.t("tsw.setup.notRunningSubHtml");
+        if ($("ebula-setup-title")) $("ebula-setup-title").textContent = H.t("tsw.setup.notRunningTitle");
       }
+      if ($("ebula-setup-sub")) $("ebula-setup-sub").innerHTML = hintHtml;
+      if (setupBanner) setupBanner.title = String(hintHtml || "").replace(/<[^>]+>/g, "");
     }
     if (badge) {
       badge.textContent = "";
@@ -391,11 +393,17 @@
     nightMode,
     useMph,
   }) {
-    // Sync inline left-column page visibility (Fahrplan / Menü / ZDE / Strecke / API)
+    // Sync inline left-column page visibility (Fahrplan / Menü / Submenüs / ZDE / Strecke / API)
+    const debugOn = Boolean(state.config.ebulaDebugMode);
+    if (!debugOn && tswCfg.leftPage === "api") {
+      tswCfg.leftPage = "menu-system";
+    }
     const curPage = tswCfg.leftPage || "fahrplan";
     const pageMap = {
       fahrplan: "ebula-page-fahrplan",
       menu: "ebula-page-menu",
+      "menu-display": "ebula-page-menu-display",
+      "menu-system": "ebula-page-menu-system",
       zde: "ebula-page-zde",
       route: "ebula-page-route",
       api: "ebula-page-api",
@@ -479,13 +487,44 @@
       mTacho.className = `menu-val ${showTacho ? "is-accent" : ""}`;
     }
     const pendCnt = (rawTsw && rawTsw.pendingCalib) ? Number(rawTsw.pendingCalib.totalFiles || 0) : 0;
+    const mEdTitle = $("menu-title-editor");
+    if (mEdTitle) mEdTitle.textContent = debugOn ? H.t("tsw.menu.row7.title") : H.t("tsw.menu.row7.titleNoDebug");
+    const mEdDesc = $("menu-desc-editor");
+    if (mEdDesc) mEdDesc.textContent = debugOn ? H.t("tsw.menu.row7.desc") : H.t("tsw.menu.row7.descNoDebug");
+    const apiRow = $("btn-menu-api");
+    if (apiRow) apiRow.classList.toggle("hidden", !debugOn);
     const mEd = $("menu-val-editor");
     if (mEd) {
-      mEd.textContent = pendCnt > 0 ? `● ${pendCnt} ${H.t("tsw.menu.draftsShort")}` : H.t("tsw.menu.open");
-      mEd.className = `menu-val ${pendCnt > 0 ? "is-pending" : "is-accent"}`;
+      mEd.textContent = (debugOn && pendCnt > 0) ? `● ${pendCnt} ${H.t("tsw.menu.draftsShort")}` : H.t("tsw.menu.open");
+      mEd.className = `menu-val ${(debugOn && pendCnt > 0) ? "is-pending" : "is-accent"}`;
     }
     const mApi = $("menu-val-api");
     if (mApi) mApi.textContent = rawTsw?.apiConnected ? "LIVE · API" : H.t("tsw.menu.waiting");
+    const mDebug = $("menu-val-debug");
+    if (mDebug) {
+      mDebug.textContent = debugOn ? H.t("tsw.common.on") : H.t("tsw.common.off");
+      mDebug.className = `menu-val ${debugOn ? "is-on" : ""}`;
+    }
+    const autoPakOn = state.config.ebulaAutoPak !== false;
+    const mAutoPak = $("menu-val-autopak");
+    if (mAutoPak) {
+      mAutoPak.textContent = autoPakOn ? H.t("tsw.common.on") : H.t("tsw.common.off");
+      mAutoPak.className = `menu-val ${autoPakOn ? "is-accent" : ""}`;
+    }
+    const mReconnect = $("menu-val-reconnect");
+    if (mReconnect) {
+      mReconnect.textContent = rawTsw?.apiConnected ? "LIVE" : H.t("tsw.menu.waiting");
+      mReconnect.className = `menu-val ${rawTsw?.apiConnected ? "is-accent" : ""}`;
+    }
+    const mSubDisp = $("menu-val-sub-display");
+    if (mSubDisp) {
+      mSubDisp.textContent = `${nightMode ? H.t("tsw.sk.night") : H.t("tsw.sk.day")} · ${useMph ? "mph" : "km/h"}`;
+    }
+    const mSubSys = $("menu-val-sub-system");
+    if (mSubSys) {
+      mSubSys.textContent = `DEBUG ${debugOn ? H.t("tsw.common.on") : H.t("tsw.common.off")}`;
+      mSubSys.className = `menu-val ${debugOn ? "is-on" : ""}`;
+    }
     const fisOn = state.config.fisEnabled !== false;
     const fisAutoOn = fisOn && state.config.fisAutoTrigger !== false;
     const fisPlaying = Boolean(rawTsw && rawTsw.fis && rawTsw.fis.isPlaying);
@@ -538,15 +577,37 @@
       setSk(9, H.t("tsw.sk.menu"));
       setSk(0, H.t("tsw.sk.close"), "sk-danger");
     } else if (curPage === "menu") {
+      setSk(1, H.t("tsw.sk.route"));
+      setSk(2, H.t("tsw.sk.zde"));
+      setSk(3, fisPlaying ? H.t("tsw.sk.fisLive") : H.t("tsw.sk.fis"), fisPlaying ? "sk-green" : (fisAutoOn ? "sk-cyan" : ""));
+      setSk(4, "Auto-Sifa", autoSifaOn ? "sk-cyan" : "");
+      setSk(5, H.t("tsw.sk.sounds"), alarmsOn ? "sk-cyan" : "");
+      setSk(6, (debugOn && pendCnt > 0) ? `${H.t("tsw.sk.editor")} (${pendCnt})` : H.t("tsw.sk.editor"), (debugOn && pendCnt > 0) ? "sk-cyan" : "");
+      setSk(7, H.t("tsw.sk.displaySub"));
+      setSk(8, H.t("tsw.sk.systemSub"), debugOn ? "sk-cyan" : "");
+      setSk(9, "");
+      setSk(0, H.t("tsw.sk.timetable"), "active");
+    } else if (curPage === "menu-display") {
       setSk(1, nightMode ? H.t("tsw.sk.day") : H.t("tsw.sk.night"), !nightMode ? "active" : "");
-      setSk(2, "Auto-Sifa", autoSifaOn ? "sk-cyan" : "");
-      setSk(3, H.t("tsw.sk.zde"));
-      setSk(4, H.t("tsw.sk.route"));
-      setSk(5, supLbl === "AUTO" ? H.t("tsw.sk.autoTrain") : supLbl);
-      setSk(6, showTacho ? H.t("tsw.sk.tachoOn") : H.t("tsw.sk.tachoOff"), showTacho ? "active" : "");
-      setSk(7, pendCnt > 0 ? `${H.t("tsw.sk.editor")} (${pendCnt})` : H.t("tsw.sk.editor"), pendCnt > 0 ? "sk-cyan" : "");
-      setSk(8, useMph ? "mph" : "km/h");
-      setSk(9, "API");
+      setSk(2, showTacho ? H.t("tsw.sk.tachoOn") : H.t("tsw.sk.tachoOff"), showTacho ? "active" : "");
+      setSk(3, H.t("tsw.sk.swapTacho"), swapTacho ? "active" : "");
+      setSk(4, supLbl === "AUTO" ? H.t("tsw.sk.autoTrain") : supLbl, supLbl !== "AUTO" ? "active" : "");
+      setSk(5, useMph ? "mph" : "km/h");
+      setSk(6, activeDir === "desc" ? H.t("tsw.sk.dirReturn") : H.t("tsw.sk.dirOut"));
+      setSk(7, "");
+      setSk(8, "");
+      setSk(9, H.t("tsw.sk.menu"));
+      setSk(0, H.t("tsw.sk.timetable"), "active");
+    } else if (curPage === "menu-system") {
+      setSk(1, "DEBUG", debugOn ? "sk-cyan" : "");
+      setSk(2, H.t("tsw.sk.autoPak"), autoPakOn ? "active" : "");
+      setSk(3, H.t("tsw.sk.reconnect"));
+      setSk(4, debugOn ? "API" : "");
+      setSk(5, "");
+      setSk(6, "");
+      setSk(7, "");
+      setSk(8, "");
+      setSk(9, H.t("tsw.sk.menu"));
       setSk(0, H.t("tsw.sk.timetable"), "active");
     } else if (curPage === "zde") {
       fn.renderZdeVmaxBar(rawTsw);
@@ -567,7 +628,7 @@
           ? String(tswCfg.routeExportStatus).replace(/^Exportiere\.\.\.$/, "Exporting...")
           : tswCfg.routeExportStatus;
         routeSubEl.textContent = expSt
-          || (pendCnt > 0
+          || ((debugOn && pendCnt > 0)
               ? H.t("tsw.route.subDrafts", { count: pendCnt })
               : H.t("tsw.route.subDefault"));
       }
@@ -577,7 +638,7 @@
       setSk(4, H.t("tsw.sk.routeDemo"), tswCfg.routeDemoActive ? "sk-cyan" : "");
       setSk(5, H.t("tsw.sk.speedMult", { mult: tswCfg.routeDemoSpeedMult || 8 }));
       setSk(6, H.t("tsw.sk.exportTxt"));
-      setSk(7, pendCnt > 0 ? `${H.t("tsw.sk.editor")} (${pendCnt})` : H.t("tsw.sk.editor"), pendCnt > 0 ? "sk-cyan" : "");
+      setSk(7, (debugOn && pendCnt > 0) ? `${H.t("tsw.sk.editor")} (${pendCnt})` : H.t("tsw.sk.editor"), (debugOn && pendCnt > 0) ? "sk-cyan" : "");
       setSk(8, "");
       setSk(9, H.t("tsw.sk.menu"));
       setSk(0, H.t("tsw.sk.timetable"), "active");

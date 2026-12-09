@@ -88,6 +88,8 @@
 
     if (isGameActive) {
       fn.renderTswEbula(tsw);
+    } else if ($("ebula-setup-banner")) {
+      $("ebula-setup-banner").classList.add("hidden");
     }
   }
 
@@ -147,6 +149,26 @@
         fn.playAlarmTone("confirm");
       }
       fn.renderTswEbula(state.data && state.data.games && state.data.games.tsw);
+    };
+
+    const doToggleDebug = () => {
+      state.config.ebulaDebugMode = !Boolean(state.config.ebulaDebugMode);
+      if (!state.config.ebulaDebugMode && state.game.tsw.leftPage === "api") {
+        state.game.tsw.leftPage = "menu-system";
+      }
+      apiPost("/api/config", { ebulaDebugMode: state.config.ebulaDebugMode });
+      fn.renderTswEbula(state.data && state.data.games && state.data.games.tsw);
+    };
+
+    const doToggleAutoPak = () => {
+      state.config.ebulaAutoPak = state.config.ebulaAutoPak === false;
+      apiPost("/api/config", { ebulaAutoPak: state.config.ebulaAutoPak });
+      fn.renderTswEbula(state.data && state.data.games && state.data.games.tsw);
+    };
+
+    const doReconnectTsw = () => {
+      fn.loadTrainVmaxLib(true);
+      apiPost("/api/tsw/action", { action: "reconnect" }).then(() => setTimeout(pollState, 350));
     };
 
     const doToggleDir = () => {
@@ -250,17 +272,8 @@
       fn.renderTswEbula(state.data && state.data.games && state.data.games.tsw);
     };
 
-    if ($("btn-menu-fis")) {
-      $("btn-menu-fis").addEventListener("click", () => openLeftPage("fis"));
-    }
     if ($("btn-ebula-swap-tacho")) {
       $("btn-ebula-swap-tacho").addEventListener("click", doToggleSwapTacho);
-    }
-    if ($("btn-menu-swap")) {
-      $("btn-menu-swap").addEventListener("click", doToggleSwapTacho);
-    }
-    if ($("btn-menu-alarms")) {
-      $("btn-menu-alarms").addEventListener("click", doToggleAlarms);
     }
 
     $("btn-mfd-sup-mode").addEventListener("click", doCycleSupMode);
@@ -399,15 +412,30 @@
           doExitEbula();
         }
       } else if (page === "menu") {
+        if (keyNum === 1) openLeftPage("route");
+        else if (keyNum === 2) openLeftPage("zde");
+        else if (keyNum === 3) openLeftPage("fis");
+        else if (keyNum === 4) doToggleAutoSifa();
+        else if (keyNum === 5) doToggleAlarms();
+        else if (keyNum === 6) openElementEditor();
+        else if (keyNum === 7) openLeftPage("menu-display");
+        else if (keyNum === 8) openLeftPage("menu-system");
+        else if (keyNum === 0) openLeftPage("fahrplan");
+      } else if (page === "menu-display") {
         if (keyNum === 1) doToggleTheme();
-        else if (keyNum === 2) doToggleAutoSifa();
-        else if (keyNum === 3) openLeftPage("zde");
-        else if (keyNum === 4) openLeftPage("route");
-        else if (keyNum === 5) doCycleSupMode();
-        else if (keyNum === 6) doToggleTacho();
-        else if (keyNum === 7) openElementEditor();
-        else if (keyNum === 8) doToggleUnit();
-        else if (keyNum === 9) { fn.loadTrainVmaxLib(true); openLeftPage("api"); }
+        else if (keyNum === 2) doToggleTacho();
+        else if (keyNum === 3) doToggleSwapTacho();
+        else if (keyNum === 4) doCycleSupMode();
+        else if (keyNum === 5) doToggleUnit();
+        else if (keyNum === 6) doToggleDir();
+        else if (keyNum === 9) openLeftPage("menu");
+        else if (keyNum === 0) openLeftPage("fahrplan");
+      } else if (page === "menu-system") {
+        if (keyNum === 1) doToggleDebug();
+        else if (keyNum === 2) doToggleAutoPak();
+        else if (keyNum === 3) doReconnectTsw();
+        else if (keyNum === 4) { if (state.config.ebulaDebugMode) { fn.loadTrainVmaxLib(true); openLeftPage("api"); } }
+        else if (keyNum === 9) openLeftPage("menu");
         else if (keyNum === 0) openLeftPage("fahrplan");
       } else if (page === "zde") {
         if (keyNum === 1) { T.state.zde.bmode = "R+Mg"; fn.applyConsistToZde(true); fn.renderZdeCalculator(); fn.renderTswEbula(state.data?.games?.tsw); }
@@ -458,7 +486,7 @@
         }
       } else if (page === "api") {
         if (keyNum === 1) doExportApi();
-        else if (keyNum === 2) { fn.loadTrainVmaxLib(true); apiPost("/api/tsw/action", { action: "reconnect" }).then(() => setTimeout(pollState, 350)); }
+        else if (keyNum === 2) doReconnectTsw();
         else if (keyNum === 3) doScanLocalPaks();
         else if (keyNum === 4) openElementEditor();
         else if (keyNum === 5) doToggleAutoSifa();
@@ -478,7 +506,7 @@
       if (btn) btn.addEventListener("click", () => handleEbulaSoftkey(n));
     });
 
-    document.querySelectorAll("#ebula-menu-list .ebula-menu-row").forEach((row) => {
+    document.querySelectorAll(".ebula-menu-list .ebula-menu-row").forEach((row) => {
       row.addEventListener("click", () => {
         const k = Number(row.dataset.menuKey || 0);
         if (k >= 1 && k <= 9) handleEbulaSoftkey(k);
@@ -488,17 +516,21 @@
     fn.wireZdeEvents();
     if (typeof fn.wireFisEvents === "function") fn.wireFisEvents();
 
-    $("btn-ebula-sim-demo").addEventListener("click", () => {
-      state.game.tsw.routeMode = "demo";
-      state.game.tsw.mfdSupMode = "auto";
-      state.game.tsw.demoStartAt = performance.now();
-      state.game.tsw.demoTickAt = performance.now();
-      fn.renderTswEbula(null);
-    });
+    if ($("btn-ebula-sim-demo")) {
+      $("btn-ebula-sim-demo").addEventListener("click", () => {
+        state.game.tsw.routeMode = "demo";
+        state.game.tsw.mfdSupMode = "auto";
+        state.game.tsw.demoStartAt = performance.now();
+        state.game.tsw.demoTickAt = performance.now();
+        fn.renderTswEbula(null);
+      });
+    }
 
-    $("btn-ebula-retry").addEventListener("click", () => {
-      apiPost("/api/tsw/action", { action: "reconnect" }).then(() => setTimeout(pollState, 350));
-    });
+    if ($("btn-ebula-retry")) {
+      $("btn-ebula-retry").addEventListener("click", () => {
+        apiPost("/api/tsw/action", { action: "reconnect" }).then(() => setTimeout(pollState, 350));
+      });
+    }
 
 
     document.querySelectorAll("#seg-game-mode .seg-btn").forEach((btn) => {
@@ -620,6 +652,7 @@
           state.game.dismissedAuto = true;
           const tsw = state.data && state.data.games && state.data.games.tsw;
           const tswDetected = Boolean(tsw && (tsw.apiConnected || tsw.gameRunning));
+          if ($("ebula-setup-banner")) $("ebula-setup-banner").classList.add("hidden");
           syncTswTopbarBtn(false, tswDetected, !H.hasMainApps());
         },
       });

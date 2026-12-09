@@ -3,7 +3,7 @@
   "id": "tsw-ebula",
   "name": "TSW Companion",
   "description": "Train Sim World 5/6/7 Companion — DB eBuLa, ETCS/LZB/GNT/PZB Tacho, Auto-Sifa, ZDE-Rechner & Strecken-Kalibrator",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "order": 10,
   "slot": "stage",
   "capabilities": ["stage"],

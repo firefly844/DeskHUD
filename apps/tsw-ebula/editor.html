@@ -15,7 +15,7 @@
         <div class="ed-mode-switch" role="group" aria-label="Editor-Modus" data-i18n-aria="ed.mode.aria">
           <button id="btn-mode-routes" class="ed-mode-btn active" type="button" data-i18n="ed.mode.routes">Linien</button>
           <button id="btn-mode-segments" class="ed-mode-btn" type="button" data-i18n="ed.mode.segments">Segmente</button>
-          <button id="btn-mode-calib" class="ed-mode-btn" type="button"><span data-i18n="ed.mode.calib">Messfahrten</span> <span id="ed-calib-badge" class="ed-calib-badge hidden">0</span></button>
+          <button id="btn-mode-calib" class="ed-mode-btn hidden" type="button"><span data-i18n="ed.mode.calib">Messfahrten</span> <span id="ed-calib-badge" class="ed-calib-badge hidden">0</span></button>
         </div>
         <input id="ed-route-search" class="ed-input ed-route-search" type="text" placeholder="Strecke/Segment filtern…" autocomplete="off" title="Auswahl nach Name/ID filtern" data-i18n-placeholder="ed.routeSearch.placeholder" data-i18n-title="ed.routeSearch.title" />
         <select id="ed-route-select" class="ed-route-select" title="Strecke oder Segment auswählen" data-i18n-title="ed.routeSelect.title"></select>
@@ -87,6 +87,7 @@
         <button id="btn-pak-load" class="ed-btn primary sm" type="button" data-i18n="ed.pak.loadBtn">Auf Karte laden</button>
         <button id="btn-pak-refresh" class="ed-btn sm" type="button" title="Neu aus .pak einlesen (Cache ignorieren)" data-i18n-title="ed.pak.refreshTitle" data-i18n-html="ed.pak.refreshHtml">&#8635; Neu lesen</button>
         <button id="btn-pak-dir" class="ed-btn sm" type="button" title="TSW- oder PAK-Ordner manuell festlegen" data-i18n-title="ed.pak.dirTitle" data-i18n-html="ed.pak.dirBtnHtml">&#128193; PAK-Ordner</button>
+        <button id="btn-pak-scan" class="ed-btn sm" type="button" title="Lokale TSW-DLC-.pak-Fahrpläne für alle installierten Strecken scannen" data-i18n-title="ed.pak.scanTitle" data-i18n-html="ed.pak.scanBtnHtml">&#128269; Pak-Scan</button>
         <button id="btn-pak-fit" class="ed-btn sm" type="button" disabled title="Kartenansicht auf geladenes PAK-Netz einpassen" data-i18n-title="ed.pak.fitTitle" data-i18n="ed.pak.fitBtn">Auf PAK zoomen</button>
         <button id="btn-pak-route-toggle" class="ed-btn sm" type="button" disabled title="Fahrweg direkt auf dem PAK-Gleisnetz routen &amp; als Segment speichern" data-i18n-title="ed.pak.routeTitle" data-i18n-html="ed.pak.routeHtml">&#128740; PAK-Routing</button>
         <button id="btn-pak-batch-toggle" class="ed-btn sm" type="button" title="Korridor-Fahrpläne für eine oder alle lokalen TSW-Strecken vorbauen" data-i18n-title="ed.pak.batchTitle" data-i18n-html="ed.pak.batchHtml">&#9889; Vorbauen</button>

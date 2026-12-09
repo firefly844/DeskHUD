@@ -18,18 +18,6 @@
             </div>
           </div>
 
-          <!-- Optional Setup / Status Banner when TSW isn't connected yet -->
-          <div id="ebula-setup-banner" class="ebula-setup-banner hidden">
-            <div class="ebula-setup-text">
-              <strong id="ebula-setup-title" data-i18n="tsw.setup.waitingTitle">Train Sim World HTTP API wartet</strong>
-              <span id="ebula-setup-sub" data-i18n-html="tsw.setup.waitingSubHtml">Starte TSW 5/6/7 mit Startoption <code>-HTTPAPI</code> (Steam &rarr; Eigenschaften &rarr; Startoptionen). Port <code>31270</code> &amp; <code>CommAPIKey.txt</code> werden automatisch erkannt.</span>
-            </div>
-            <div class="ebula-setup-actions">
-              <button id="btn-ebula-sim-demo" class="ebula-banner-btn primary" type="button" data-i18n="tsw.setup.demoBtn">Demo-Fahrt testen</button>
-              <button id="btn-ebula-retry" class="ebula-banner-btn" type="button" data-i18n="tsw.setup.retryBtn">Neu prüfen</button>
-            </div>
-          </div>
-
           <!-- Main Body: Left Buchfahrplan Table + Right Telemetry Rail -->
           <div class="ebula-body">
             <!-- Left DB MFD / eBuLa Display Area (switches inline between Fahrplan / Menü / ZDE / Strecke / API while Tacho stays live!) -->
@@ -53,13 +41,63 @@
                 </div>
               </div>
 
-              <!-- Page 2: DB MFD Hauptmenü (replaces Streckenplan; selectable via row tap OR softkeys 1-0!) -->
+              <!-- Page 2: DB MFD Hauptmenü (compact 8-tile root + 2 submenus; every entry maps 1:1 to Softkeys 1-8!) -->
               <div id="ebula-page-menu" class="ebula-left-page hidden">
                 <div class="ebula-page-head">
-                  <strong data-i18n="tsw.menu.title">Hauptmenü &middot; Funktionen (Tasten 1&ndash;0)</strong>
-                  <span class="ebula-page-sub" data-i18n="tsw.menu.sub">Auswahl über Liste oder Softkeys 1&ndash;0</span>
+                  <strong data-i18n="tsw.menu.title">Hauptmenü &middot; Funktionen (Tasten 1&ndash;8)</strong>
+                  <span class="ebula-page-sub" data-i18n="tsw.menu.sub">Auswahl über Liste oder Softkeys 1&ndash;8 &middot; 0 Fahrplan</span>
                 </div>
                 <div id="ebula-menu-list" class="ebula-menu-list">
+                  <button class="ebula-menu-row" type="button" data-menu-key="1">
+                    <span class="menu-key">1</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.row4.title">Streckenwahl / DLC</strong><span data-i18n="tsw.menu.row4.desc">GPS-Auto, DLC oder Demo-Fahrt</span></span>
+                    <span id="menu-val-route" class="menu-val">GPS-Auto</span>
+                  </button>
+                  <button class="ebula-menu-row" type="button" data-menu-key="2">
+                    <span class="menu-key">2</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.row3.title">Zugdaten-Rechner (ZDE)</strong><span data-i18n="tsw.menu.row3.desc">BRA, BRH, ZL, VMZ &amp; Zugart</span></span>
+                    <span id="menu-val-zde" class="menu-val">BRA 9 &middot; BRH 189</span>
+                  </button>
+                  <button id="btn-menu-fis" class="ebula-menu-row" type="button" data-menu-key="3">
+                    <span class="menu-key">3</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.rowF.title">FIS &middot; Zugansagen</strong><span data-i18n="tsw.menu.rowF.desc">Auto-Ansagen, Soundpacks, Gong &amp; Endhalt-Schutz</span></span>
+                    <span id="menu-val-fis" class="menu-val" data-i18n="tsw.common.auto">Auto</span>
+                  </button>
+                  <button class="ebula-menu-row" type="button" data-menu-key="4">
+                    <span class="menu-key">4</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.row2.title">Auto-Sifa</strong><span data-i18n="tsw.menu.row2.desc">Automatische Sifa-Quittierung</span></span>
+                    <span id="menu-val-sifa" class="menu-val" data-i18n="tsw.common.off">AUS</span>
+                  </button>
+                  <button id="btn-menu-alarms" class="ebula-menu-row" type="button" data-menu-key="5">
+                    <span class="menu-key">5</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.rowAlarms.title">Warnsounds (akustisch)</strong><span data-i18n="tsw.menu.rowAlarms.desc">Vmax, Signalbegriff, Türen, PZB/LZB/Sifa &amp; Lf 6</span></span>
+                    <span id="menu-val-alarms" class="menu-val" data-i18n="tsw.common.off">AUS</span>
+                  </button>
+                  <button id="btn-menu-editor" class="ebula-menu-row" type="button" data-menu-key="6">
+                    <span class="menu-key">6</span>
+                    <span class="menu-info"><strong id="menu-title-editor" data-i18n="tsw.menu.row7.titleNoDebug">Strecken-Editor</strong><span id="menu-desc-editor" data-i18n="tsw.menu.row7.descNoDebug">Signale, Elemente, Pak-Scan &amp; Vorbau</span></span>
+                    <span id="menu-val-editor" class="menu-val is-accent" data-i18n="tsw.menu.open">Öffnen</span>
+                  </button>
+                  <button id="btn-menu-sub-display" class="ebula-menu-row is-submenu" type="button" data-menu-key="7">
+                    <span class="menu-key">7</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.subDisplay.title">Anzeige &amp; Tacho &#9656;</strong><span data-i18n="tsw.menu.subDisplay.desc">Tag/Nacht, Tacho, Tauschen, Zugsicherung, Einheit &amp; Richtung</span></span>
+                    <span id="menu-val-sub-display" class="menu-val">Nacht &middot; km/h</span>
+                  </button>
+                  <button id="btn-menu-sub-system" class="ebula-menu-row is-submenu" type="button" data-menu-key="8">
+                    <span class="menu-key">8</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.subSystem.title">System &amp; Debug &#9656;</strong><span data-i18n="tsw.menu.subSystem.desc">DEBUG-Modus, Auto-PAK, Verbindung &amp; API-Diagnose</span></span>
+                    <span id="menu-val-sub-system" class="menu-val">DEBUG AUS</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Submenu 7: Anzeige & Tacho -->
+              <div id="ebula-page-menu-display" class="ebula-left-page hidden">
+                <div class="ebula-page-head">
+                  <strong data-i18n="tsw.menu.displayPage.title">Menü &rsaquo; Anzeige &amp; Tacho</strong>
+                  <span class="ebula-page-sub" data-i18n="tsw.menu.displayPage.sub">1&ndash;6 Auswahl &middot; 9 Hauptmenü &middot; 0 Fahrplan</span>
+                </div>
+                <div id="ebula-menu-display-list" class="ebula-menu-list">
                   <button class="ebula-menu-row" type="button" data-menu-key="1">
                     <span class="menu-key">1</span>
                     <span class="menu-info"><strong data-i18n="tsw.menu.row1.title">Tag / Nacht-Modus</strong><span data-i18n="tsw.menu.row1.desc">Nacht- und Tagdesign umschalten</span></span>
@@ -67,58 +105,58 @@
                   </button>
                   <button class="ebula-menu-row" type="button" data-menu-key="2">
                     <span class="menu-key">2</span>
-                    <span class="menu-info"><strong data-i18n="tsw.menu.row2.title">Auto-Sifa</strong><span data-i18n="tsw.menu.row2.desc">Automatische Sifa-Quittierung</span></span>
-                    <span id="menu-val-sifa" class="menu-val" data-i18n="tsw.common.off">AUS</span>
-                  </button>
-                  <button class="ebula-menu-row" type="button" data-menu-key="3">
-                    <span class="menu-key">3</span>
-                    <span class="menu-info"><strong data-i18n="tsw.menu.row3.title">Zugdaten-Rechner (ZDE)</strong><span data-i18n="tsw.menu.row3.desc">BRA, BRH, ZL, VMZ &amp; Zugart</span></span>
-                    <span id="menu-val-zde" class="menu-val">BRA 9 &middot; BRH 189</span>
-                  </button>
-                  <button class="ebula-menu-row" type="button" data-menu-key="4">
-                    <span class="menu-key">4</span>
-                    <span class="menu-info"><strong data-i18n="tsw.menu.row4.title">Streckenwahl / DLC</strong><span data-i18n="tsw.menu.row4.desc">GPS-Auto, DLC oder Demo-Fahrt</span></span>
-                    <span id="menu-val-route" class="menu-val">GPS-Auto</span>
-                  </button>
-                  <button class="ebula-menu-row" type="button" data-menu-key="5">
-                    <span class="menu-key">5</span>
-                    <span class="menu-info"><strong data-i18n="tsw.menu.row5.title">Zugsicherung (Tacho-Modus)</strong><span data-i18n="tsw.menu.row5.desc">Auto / PZB / GNT / LZB / ETCS</span></span>
-                    <span id="menu-val-sup" class="menu-val" data-i18n="tsw.common.auto">Auto</span>
-                  </button>
-                  <button class="ebula-menu-row" type="button" data-menu-key="6">
-                    <span class="menu-key">6</span>
                     <span class="menu-info"><strong data-i18n="tsw.menu.row6.title">Tacho-Anzeige</strong><span data-i18n="tsw.menu.row6.desc">Rechten MFD-Tacho ein-/ausblenden</span></span>
                     <span id="menu-val-tacho" class="menu-val" data-i18n="tsw.common.on">AN</span>
                   </button>
-                  <button class="ebula-menu-row" type="button" data-menu-key="7">
-                    <span class="menu-key">7</span>
-                    <span class="menu-info"><strong data-i18n="tsw.menu.row7.title">Strecken-Editor &amp; Messfahrten</strong><span data-i18n="tsw.menu.row7.desc">Signale, Elemente &amp; Entwürfe prüfen</span></span>
-                    <span id="menu-val-editor" class="menu-val is-accent" data-i18n="tsw.menu.open">Öffnen</span>
-                  </button>
-                  <button class="ebula-menu-row" type="button" data-menu-key="8">
-                    <span class="menu-key">8</span>
-                    <span class="menu-info"><strong data-i18n="tsw.menu.row8.title">Geschwindigkeitseinheit</strong><span data-i18n="tsw.menu.row8.desc">km/h oder mph</span></span>
-                    <span id="menu-val-unit" class="menu-val">km/h</span>
-                  </button>
-                  <button class="ebula-menu-row" type="button" data-menu-key="9">
-                    <span class="menu-key">9</span>
-                    <span class="menu-info"><strong data-i18n="tsw.menu.row9.title">TSW HTTP API &amp; Diagnose</strong><span data-i18n="tsw.menu.row9.desc">Live-Endpoints, Reconnect &amp; Pak-Scan</span></span>
-                    <span id="menu-val-api" class="menu-val">LIVE</span>
-                  </button>
-                  <button id="btn-menu-fis" class="ebula-menu-row" type="button" data-menu-key="F">
-                    <span class="menu-key">F</span>
-                    <span class="menu-info"><strong data-i18n="tsw.menu.rowF.title">FIS &middot; Zugansagen</strong><span data-i18n="tsw.menu.rowF.desc">Auto-Ansagen, Soundpacks, Gong &amp; Endhalt-Schutz</span></span>
-                    <span id="menu-val-fis" class="menu-val" data-i18n="tsw.common.auto">Auto</span>
-                  </button>
-                  <button id="btn-menu-swap" class="ebula-menu-row" type="button" data-menu-key="S">
-                    <span class="menu-key">&#8644;</span>
+                  <button id="btn-menu-swap" class="ebula-menu-row" type="button" data-menu-key="3">
+                    <span class="menu-key">3</span>
                     <span class="menu-info"><strong data-i18n="tsw.menu.rowSwap.title">Tacho / eBuLa tauschen</strong><span data-i18n="tsw.menu.rowSwap.desc">Tacho links oder rechts anzeigen</span></span>
                     <span id="menu-val-swap" class="menu-val" data-i18n="tsw.menu.swapRight">Tacho rechts</span>
                   </button>
-                  <button id="btn-menu-alarms" class="ebula-menu-row" type="button" data-menu-key="A">
-                    <span class="menu-key">&#9834;</span>
-                    <span class="menu-info"><strong data-i18n="tsw.menu.rowAlarms.title">Warnsounds (akustisch)</strong><span data-i18n="tsw.menu.rowAlarms.desc">Vmax, Signalbegriff, Türen, PZB/LZB/Sifa &amp; Lf 6</span></span>
-                    <span id="menu-val-alarms" class="menu-val" data-i18n="tsw.common.off">Aus</span>
+                  <button class="ebula-menu-row" type="button" data-menu-key="4">
+                    <span class="menu-key">4</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.row5.title">Zugsicherung (Tacho-Modus)</strong><span data-i18n="tsw.menu.row5.desc">Auto / PZB / GNT / LZB / ETCS</span></span>
+                    <span id="menu-val-sup" class="menu-val" data-i18n="tsw.common.auto">Auto</span>
+                  </button>
+                  <button class="ebula-menu-row" type="button" data-menu-key="5">
+                    <span class="menu-key">5</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.row8.title">Geschwindigkeitseinheit</strong><span data-i18n="tsw.menu.row8.desc">km/h oder mph</span></span>
+                    <span id="menu-val-unit" class="menu-val">km/h</span>
+                  </button>
+                  <button class="ebula-menu-row" type="button" data-menu-key="6">
+                    <span class="menu-key">6</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.rowDir.title">Fahrtrichtung</strong><span data-i18n="tsw.menu.rowDir.desc">Buchfahrplan Hin- oder Rückrichtung</span></span>
+                    <span id="menu-val-dir" class="menu-val">&#8644; Hin</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Submenu 8: System & Debug -->
+              <div id="ebula-page-menu-system" class="ebula-left-page hidden">
+                <div class="ebula-page-head">
+                  <strong data-i18n="tsw.menu.systemPage.title">Menü &rsaquo; System &amp; Debug</strong>
+                  <span class="ebula-page-sub" data-i18n="tsw.menu.systemPage.sub">1&ndash;4 Auswahl &middot; 9 Hauptmenü &middot; 0 Fahrplan</span>
+                </div>
+                <div id="ebula-menu-system-list" class="ebula-menu-list">
+                  <button id="btn-menu-debug" class="ebula-menu-row" type="button" data-menu-key="1">
+                    <span class="menu-key">1</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.rowDebug.title">DEBUG</strong><span data-i18n="tsw.menu.rowDebug.desc">API-Diagnose &amp; Messfahrten einblenden</span></span>
+                    <span id="menu-val-debug" class="menu-val" data-i18n="tsw.common.off">AUS</span>
+                  </button>
+                  <button class="ebula-menu-row" type="button" data-menu-key="2">
+                    <span class="menu-key">2</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.rowAutoPak.title">Auto-PAK-Fahrplan</strong><span data-i18n="tsw.menu.rowAutoPak.desc">Fahrplan bei Spielstart automatisch bauen</span></span>
+                    <span id="menu-val-autopak" class="menu-val" data-i18n="tsw.common.on">AN</span>
+                  </button>
+                  <button class="ebula-menu-row" type="button" data-menu-key="3">
+                    <span class="menu-key">3</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.rowReconnect.title">TSW Neu verbinden</strong><span data-i18n="tsw.menu.rowReconnect.desc">HTTP-API &amp; Fahrzeugdaten neu laden</span></span>
+                    <span id="menu-val-reconnect" class="menu-val">HTTP API</span>
+                  </button>
+                  <button id="btn-menu-api" class="ebula-menu-row hidden" type="button" data-menu-key="4">
+                    <span class="menu-key">4</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.row9.title">TSW HTTP API &amp; Diagnose</strong><span data-i18n="tsw.menu.row9.desc">Live-Endpoints, Reconnect &amp; Pak-Scan</span></span>
+                    <span id="menu-val-api" class="menu-val">LIVE</span>
                   </button>
                 </div>
               </div>

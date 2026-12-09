@@ -647,21 +647,28 @@ html, body {
   flex: 1 1 0;
 }
 
-/* Standalone Stage (0 Main Apps enabled) -> 100% Fullscreen */
-.hud-root.stage-active.main-count-0 .main-grid {
-  grid-template-columns: 1fr;
-  grid-template-rows: 1fr;
+/* Standalone Stage (0 Main Apps enabled) -> 100% Fullscreen (regardless of swapSides) */
+.hud-root.stage-active.main-count-0 .main-grid,
+.hud-root.stage-active.main-count-0 .main-grid.swapped {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
 }
 
-.hud-root.stage-active.main-count-0 .main-rail {
+.hud-root.stage-active.main-count-0 .stage-host,
+.hud-root.stage-active.main-count-0 .main-grid.swapped .stage-host {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.hud-root.stage-active.main-count-0 .main-rail,
+.hud-root.stage-active.main-count-0 .main-grid.swapped .main-rail {
   display: none;
 }
 
 .hud-root:not(.no-apps-enabled) #core-empty-state {
-  display: none !important;
-}
-
-.hud-root.no-apps-enabled #btn-demo {
   display: none !important;
 }
 
@@ -1208,6 +1215,24 @@ html, body {
     grid-column: 1;
     grid-row: 1;
     flex-direction: row;
+  }
+
+  .hud-root.stage-active.main-count-0 .main-grid,
+  .hud-root.stage-active.main-count-0 .main-grid.swapped {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .hud-root.stage-active.main-count-0 .stage-host,
+  .hud-root.stage-active.main-count-0 .main-grid.swapped .stage-host {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hud-root.stage-active.main-count-0 .main-rail,
+  .hud-root.stage-active.main-count-0 .main-grid.swapped .main-rail {
+    display: none;
   }
 }
 
