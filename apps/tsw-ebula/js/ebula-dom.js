@@ -468,8 +468,10 @@
     const showRouteMap = Boolean(activeRoute && (tswCfg.mapModePref === "map" || (tswCfg.mapModePref !== "tacho" && wantsMapAuto)));
     tswCfg._hasActiveRoute = Boolean(activeRoute);
     const swapTacho = Boolean(state.config.ebulaSwapTacho);
+    const retroMode = Boolean(state.config.ebulaRetroMode);
     shell.classList.toggle("no-tacho", !showTacho && !showRouteMap);
     shell.classList.toggle("ebula-swapped", swapTacho);
+    shell.classList.toggle("ebula-retro", retroMode);
     const swapHeadBtn = $("btn-ebula-swap-tacho");
     if (swapHeadBtn) {
       swapHeadBtn.classList.toggle("active", swapTacho);
@@ -479,7 +481,7 @@
     const msgCardEl = $("ebula-mfd-msg-card");
     const mapCardEl = $("ebula-map-card");
     if (spdCardEl) spdCardEl.classList.toggle("hidden", showRouteMap || !showTacho);
-    if (msgCardEl) msgCardEl.classList.toggle("hidden", showRouteMap || !showTacho);
+    if (msgCardEl) msgCardEl.classList.toggle("hidden", showRouteMap || !showTacho || retroMode);
     if (mapCardEl) mapCardEl.classList.toggle("hidden", !showRouteMap);
     if (showRouteMap) {
       fn.renderRoutePreviewMap(activeRoute, effectiveKm, activeDir, vzgMapper, isRouteDemo);
@@ -536,6 +538,11 @@
     if (mTacho) {
       mTacho.textContent = showTacho ? H.t("tsw.common.on") : H.t("tsw.common.off");
       mTacho.className = `menu-val ${showTacho ? "is-accent" : ""}`;
+    }
+    const mRetro = $("menu-val-retro");
+    if (mRetro) {
+      mRetro.textContent = retroMode ? H.t("tsw.common.on") : H.t("tsw.common.off");
+      mRetro.className = `menu-val ${retroMode ? "is-on" : ""}`;
     }
     const pendCnt = (rawTsw && rawTsw.pendingCalib) ? Number(rawTsw.pendingCalib.totalFiles || 0) : 0;
     const mEdTitle = $("menu-title-editor");
@@ -646,7 +653,7 @@
       setSk(5, useMph ? "mph" : "km/h");
       setSk(6, impDist ? "mi/yd" : "km/m");
       setSk(7, activeDir === "desc" ? H.t("tsw.sk.dirReturn") : H.t("tsw.sk.dirOut"));
-      setSk(8, "");
+      setSk(8, H.t("tsw.sk.retro"), retroMode ? "active" : "");
       setSk(9, H.t("tsw.sk.menu"));
       setSk(0, H.t("tsw.sk.timetable"), "active");
     } else if (curPage === "menu-system") {

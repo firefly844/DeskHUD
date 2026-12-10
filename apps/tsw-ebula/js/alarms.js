@@ -20,6 +20,7 @@
     prevDoorsOpen: false,
     lastDoorAt: 0,
     prevPzb1000: false,
+    prevIndusiVig: false,
     prevPzb500: false,
     prevPzbEmergency: false,
     prevLzbOverspeed: false,
@@ -42,6 +43,7 @@
     tracker.wasOverspeed = false;
     tracker.prevDoorsOpen = false;
     tracker.prevPzb1000 = false;
+    tracker.prevIndusiVig = false;
     tracker.prevPzb500 = false;
     tracker.prevPzbEmergency = false;
     tracker.prevLzbOverspeed = false;
@@ -359,7 +361,28 @@
     const candidates = [];
     if (Number(curLimit) > 0) candidates.push(Number(curLimit));
     if (tsw && tsw.lzbActive && Number(tsw.lzbMaxSpeedKmh) > 0) candidates.push(Number(tsw.lzbMaxSpeedKmh));
-    if (tsw && tsw.pzbActive && Number(tsw.pzbMonitoringSpeedKmh) > 0) candidates.push(Number(tsw.pzbMonitoringSpeedKmh));
+    if (tsw && (tsw.pzbActive || tsw.indusiActive)) {
+      if (Number(tsw.pzbMonitoringSpeedKmh) > 0) candidates.push(Number(tsw.pzbMonitoringSpeedKmh));
+      const pzbVariant = String(tsw.pzbVariant || "").trim().toUpperCase();
+      const isI60 = pzbVariant === "I60" || (!pzbVariant && Boolean(tsw.indusiActive));
+      const isI60R = pzbVariant === "I60R";
+      if (isI60 || isI60R || tsw.indusiActive) {
+        const pMode = Number(tsw.pzbProgramMode || 3);
+        candidates.push(pMode === 1 ? 100 : (pMode === 2 ? 120 : 160));
+        if (tsw.pzbBefehl40) candidates.push(40);
+        if (tsw.pzb500Hz) {
+          const s500 = Number(tsw.indusi500SpeedKmh || 0) > 0
+            ? Number(tsw.indusi500SpeedKmh)
+            : (isI60 ? (pMode === 1 ? 40 : (pMode === 2 ? 50 : 65)) : (pMode === 1 ? 25 : (pMode === 2 ? 35 : 45)));
+          candidates.push(s500);
+        } else if ((tsw.indusiYellowLight || tsw.pzb1000Hz) && !(tsw.indusiYellowFlashing || tsw.indusiVigilanceTimer)) {
+          const s1000 = Number(tsw.indusi1000SpeedKmh || 0) > 0
+            ? Number(tsw.indusi1000SpeedKmh)
+            : (isI60 ? (pMode === 1 ? 60 : (pMode === 2 ? 75 : 95)) : (pMode === 1 ? 55 : (pMode === 2 ? 70 : 85)));
+          candidates.push(s1000);
+        }
+      }
+    }
     if (candidates.length === 0) return 0;
     return Math.min(...candidates);
   }
@@ -404,7 +427,8 @@
     }
 
     const doorsOpen = Boolean(src.doorsOpen);
-    const pzb1000 = Boolean(src.pzb1000Hz);
+    const pzb1000 = Boolean(src.pzb1000Hz || src.indusiYellowLight);
+    const indusiVig = Boolean(src.indusiVigilanceTimer || src.indusiYellowFlashing);
     const pzb500 = Boolean(src.pzb500Hz);
     const pzbEmergency = Boolean(src.pzbEmergency);
     const lzbOverspeed = Boolean(src.lzbOverspeedState);
@@ -421,6 +445,7 @@
       tracker.initialized = true;
       tracker.prevDoorsOpen = doorsOpen;
       tracker.prevPzb1000 = pzb1000;
+      tracker.prevIndusiVig = indusiVig;
       tracker.prevPzb500 = pzb500;
       tracker.prevPzbEmergency = pzbEmergency;
       tracker.prevLzbOverspeed = lzbOverspeed;
@@ -445,11 +470,12 @@
       return false;
     };
 
-    // 1. Train Protection (highest priority: PZB emergency / 1000Hz / 500Hz, LZB, manual Sifa)
+    // 1. Train Protection (highest priority: PZB/Indusi emergency / 1000Hz / vigilance / 500Hz, LZB, manual Sifa)
     if (cfg.ebulaAlarmProtection !== false) {
       const emergencyEdge = (pzbEmergency && !tracker.prevPzbEmergency) || (lzbOverspeed && !tracker.prevLzbOverspeed);
       const sifaEdge = !autoSifaSuppressed && sifaActive && !tracker.prevSifaActive;
       const infoEdge = (pzb1000 && !tracker.prevPzb1000)
+        || (indusiVig && !tracker.prevIndusiVig)
         || (pzb500 && !tracker.prevPzb500)
         || (lzbEnde && !tracker.prevLzbEnde);
       if (emergencyEdge && now - tracker.lastProtAt >= 1800) {
@@ -461,6 +487,7 @@
       }
     }
     tracker.prevPzb1000 = pzb1000;
+    tracker.prevIndusiVig = indusiVig;
     tracker.prevPzb500 = pzb500;
     tracker.prevPzbEmergency = pzbEmergency;
     tracker.prevLzbOverspeed = lzbOverspeed;

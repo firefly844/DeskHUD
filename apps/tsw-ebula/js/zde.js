@@ -54,11 +54,11 @@
       const tsw = rawTsw || (state.data && state.data.games && state.data.games.tsw) || null;
       if (!tsw || !tsw.apiConnected) return false;
       const vehs = Array.isArray(tsw.formationVehicles) ? tsw.formationVehicles : [];
-      const sig = `${vehs.join(",")}|${Math.round(Number(tsw.formationLengthM || 0))}|${Math.round(Number(tsw.formationMassT || 0))}|${tsw.locoName || ""}`;
+      const sig = `${vehs.join(",")}|${Math.round(Number(tsw.formationLengthM || 0))}|${Math.round(Number(tsw.formationMassT || 0))}|${Math.round(Number(tsw.formationCargoMassT || 0) * 10) / 10}|${Math.round(Number(tsw.formationMaxSpeedKmh || 0))}|${tsw.locoName || ""}`;
       if (!force && (!vehs.length && !tsw.locoName)) return false;
       if (!force && sig === tswCfg.zdeLastFormSig) return false;
 
-      const info = fn.analyzeFormationVehicles(tsw, tswCfg.zdeFreightLoad || "loaded", keepBmode ? zde.bmode : "");
+      const info = fn.analyzeFormationVehicles(tsw, tswCfg.zdeFreightLoad || "auto", keepBmode ? zde.bmode : "");
       if (!info) return false;
 
       tswCfg.zdeLastFormSig = sig;
@@ -165,9 +165,10 @@
       if ($("zde-inp-vmax")) $("zde-inp-vmax").value = String(safeVmax);
       if ($("zde-car-count")) $("zde-car-count").textContent = `${zde.cars} ${H.t("tsw.zde.carsUnit")}`;
 
+      const isLive = Boolean(state.game.tsw.zdeAutoSynced);
       document.querySelectorAll(".zde-mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.bmode === zde.bmode));
-      document.querySelectorAll("#zde-loco-chips .zde-chip").forEach((b) => b.classList.toggle("active", b.dataset.loco === zde.loco));
-      document.querySelectorAll("#zde-car-chips .zde-chip").forEach((b) => b.classList.toggle("active", b.dataset.car === zde.car));
+      document.querySelectorAll("#zde-loco-chips .zde-chip").forEach((b) => b.classList.toggle("active", !isLive && b.dataset.loco === zde.loco));
+      document.querySelectorAll("#zde-car-chips .zde-chip").forEach((b) => b.classList.toggle("active", !isLive && b.dataset.car === zde.car));
 
       const loco = ZDE_LOCOS[zde.loco] || ZDE_LOCOS.br101;
       const car = ZDE_CARS[zde.car] || ZDE_CARS.ic;
@@ -206,11 +207,12 @@
       const loadBtn = $("btn-zde-freight-load");
       if (loadBtn) {
         const lblMap = {
+          auto: H.t("tsw.zde.freightAuto"),
           loaded: H.t("tsw.zde.freightLoaded"),
           half: H.t("tsw.zde.freightHalf"),
           empty: H.t("tsw.zde.freightEmpty"),
         };
-        loadBtn.textContent = lblMap[tswCfg.zdeFreightLoad || "loaded"] || H.t("tsw.zde.freightLoaded");
+        loadBtn.textContent = lblMap[tswCfg.zdeFreightLoad || "auto"] || H.t("tsw.zde.freightAuto");
       }
       saveZde();
       renderZdeVmaxBar();
@@ -386,8 +388,8 @@
 
     if ($("btn-zde-freight-load")) {
       $("btn-zde-freight-load").addEventListener("click", () => {
-        const order = ["loaded", "half", "empty"];
-        const cur = state.game.tsw.zdeFreightLoad || "loaded";
+        const order = ["auto", "loaded", "half", "empty"];
+        const cur = state.game.tsw.zdeFreightLoad || "auto";
         state.game.tsw.zdeFreightLoad = order[(order.indexOf(cur) + 1) % order.length];
         const tsw = (state.data && state.data.games && state.data.games.tsw) || null;
         if (state.game.tsw.zdeAutoSynced) {

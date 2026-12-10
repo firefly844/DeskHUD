@@ -1,5 +1,5 @@
-      <!-- CALENDAR HUD PANEL -->
-      <section class="panel calendar-panel" aria-label="Kalender" data-i18n-aria="calendar.panelAria">
+      <!-- CALENDAR STAGE PANEL -->
+      <section id="calendar-stage" class="panel calendar-panel calendar-stage hidden" aria-label="Kalender" data-i18n-aria="calendar.panelAria">
         <div class="cal-glow"></div>
         <div class="cal-content">
           <!-- Calendar Header -->
@@ -27,6 +27,13 @@
                 </svg>
                 <span data-i18n="calendar.title">Kalender</span>
               </div>
+            </div>
+
+            <div class="cal-view-switch" id="cal-view-switch" role="group" aria-label="Ansichtsmodus" data-i18n-aria="calendar.viewModeAria">
+              <button type="button" class="cal-view-btn active" data-cal-view="auto" data-i18n="calendar.viewAuto" data-i18n-title="calendar.viewAutoHint" title="Automatisch je nach Panelgröße">Auto</button>
+              <button type="button" class="cal-view-btn" data-cal-view="agenda" data-i18n="calendar.viewAgenda" data-i18n-title="calendar.viewAgendaHint" title="Nur Terminliste">Agenda</button>
+              <button type="button" class="cal-view-btn" data-cal-view="month" data-i18n="calendar.viewMonth" data-i18n-title="calendar.viewMonthHint" title="Monatskalender">Monat</button>
+              <button type="button" class="cal-view-btn" data-cal-view="split" data-i18n="calendar.viewSplit" data-i18n-title="calendar.viewSplitHint" title="Monat und Agenda">Kombi</button>
             </div>
 
             <div class="cal-header-actions">
@@ -66,13 +73,25 @@
             <section class="cal-mini-month" aria-label="Monatsübersicht" data-i18n-aria="calendar.miniMonthAria">
               <div id="cal-weekdays" class="cal-weekdays"></div>
               <div id="cal-grid" class="cal-grid"></div>
+              <div id="cal-month-hint" class="cal-month-hint" data-i18n="calendar.monthTapHint">Tag antippen für Agenda</div>
             </section>
 
             <!-- Agenda List -->
             <section class="cal-agenda" aria-label="Agenda" data-i18n-aria="calendar.agendaAria">
               <div id="cal-filter-bar" class="cal-filter-bar hidden">
                 <span id="cal-filter-label" class="cal-filter-label"></span>
-                <button id="cal-btn-clear-filter" class="cal-filter-clear" type="button" data-i18n="calendar.showUpcoming">Alle kommenden</button>
+                <div class="cal-filter-actions">
+                  <button id="cal-btn-pick-date" class="cal-filter-jump hidden" type="button" data-i18n-title="calendar.pickDateHint" title="Datum im Monatskalender wählen">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span data-i18n="calendar.pickDate">Datum</span>
+                  </button>
+                  <button id="cal-btn-clear-filter" class="cal-filter-clear hidden" type="button" data-i18n="calendar.showUpcoming">Heute &amp; demnächst</button>
+                </div>
               </div>
               <div id="cal-agenda-list" class="cal-agenda-list"></div>
             </section>

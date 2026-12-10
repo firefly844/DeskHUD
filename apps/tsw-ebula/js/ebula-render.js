@@ -298,7 +298,7 @@
         tsw,
         rawTsw,
         activeRoute,
-        curLimit,
+        curLimit: effCurLimitAfterSvc,
         upcoming,
         isDemo: isDemoMode,
         effectiveInCab,

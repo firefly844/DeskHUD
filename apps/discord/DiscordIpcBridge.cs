@@ -19,6 +19,8 @@ namespace XeneonHud
         public bool deaf;
         public bool selfMute;
         public bool selfDeaf;
+        public bool selfVideo;
+        public bool selfStream;
         public bool speaking;
     }
 
@@ -34,6 +36,8 @@ namespace XeneonHud
         public string selfAvatar;
         public bool mute;
         public bool deaf;
+        public bool selfVideo;
+        public bool selfStream;
         public string channelId;
         public string channelName;
         public string guildId;
@@ -66,6 +70,8 @@ namespace XeneonHud
         private string _selfAvatar = "";
         private bool _mute;
         private bool _deaf;
+        private bool _selfVideo;
+        private bool _selfStream;
         private string _channelId = "";
         private string _channelName = "";
         private string _guildId = "";
@@ -143,6 +149,8 @@ namespace XeneonHud
                 _authenticated = false;
                 _status = "disconnected";
                 _members.Clear();
+                _selfVideo = false;
+                _selfStream = false;
                 _channelId = "";
                 _channelName = "";
                 _subscribedChannelId = "";
@@ -165,6 +173,16 @@ namespace XeneonHud
                 snap.selfAvatar = _selfAvatar;
                 snap.mute = _mute;
                 snap.deaf = _deaf;
+                bool sv = _selfVideo;
+                bool ss = _selfStream;
+                DiscordVoiceMember selfMember;
+                if (!string.IsNullOrEmpty(_selfId) && _members.TryGetValue(_selfId, out selfMember))
+                {
+                    sv = selfMember.selfVideo;
+                    ss = selfMember.selfStream;
+                }
+                snap.selfVideo = sv;
+                snap.selfStream = ss;
                 snap.channelId = _channelId;
                 snap.channelName = _channelName;
                 snap.guildId = _guildId;
@@ -181,6 +199,8 @@ namespace XeneonHud
                     copy.deaf = m.deaf;
                     copy.selfMute = m.selfMute;
                     copy.selfDeaf = m.selfDeaf;
+                    copy.selfVideo = m.selfVideo;
+                    copy.selfStream = m.selfStream;
                     copy.speaking = m.speaking;
                     snap.participants.Add(copy);
                 }
@@ -365,6 +385,8 @@ namespace XeneonHud
                     {
                         _connected = false;
                         _authenticated = false;
+                        _selfVideo = false;
+                        _selfStream = false;
                         _subscribedChannelId = "";
                         if (_readCts == cts) _readCts = null;
                         ClosePipeUnsafe();
@@ -535,6 +557,8 @@ namespace XeneonHud
                         _channelId = "";
                         _channelName = "";
                         _guildName = "";
+                        _selfVideo = false;
+                        _selfStream = false;
                         _members.Clear();
                     }
                     else
@@ -554,6 +578,8 @@ namespace XeneonHud
                         UnsubscribeChannelUnsafe();
                         _channelId = "";
                         _channelName = "";
+                        _selfVideo = false;
+                        _selfStream = false;
                         _members.Clear();
                         return;
                     }
@@ -562,6 +588,8 @@ namespace XeneonHud
                     _channelId = cid;
                     _channelName = GetString(data, "name");
                     _guildId = GetString(data, "guild_id");
+                    _selfVideo = false;
+                    _selfStream = false;
                     _members.Clear();
 
                     object vsObj;
@@ -603,6 +631,11 @@ namespace XeneonHud
                     if (!string.IsNullOrEmpty(uid) && _members.ContainsKey(uid))
                     {
                         _members.Remove(uid);
+                    }
+                    if (!string.IsNullOrEmpty(_selfId) && string.Equals(uid, _selfId, StringComparison.Ordinal))
+                    {
+                        _selfVideo = false;
+                        _selfStream = false;
                     }
                 }
                 return;
@@ -785,6 +818,13 @@ namespace XeneonHud
                 m.deaf = GetBool(voiceState, "deaf");
                 m.selfMute = GetBool(voiceState, "self_mute");
                 m.selfDeaf = GetBool(voiceState, "self_deaf");
+                m.selfVideo = GetBool(voiceState, "self_video");
+                m.selfStream = GetBool(voiceState, "self_stream");
+            }
+            if (!string.IsNullOrEmpty(_selfId) && string.Equals(uid, _selfId, StringComparison.Ordinal))
+            {
+                _selfVideo = m.selfVideo;
+                _selfStream = m.selfStream;
             }
         }
     }

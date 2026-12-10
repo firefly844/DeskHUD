@@ -169,6 +169,42 @@
     }
   }
 
+  function renderPakSubTabUi() {
+    const tab = ed.pakSubTab || "layers";
+    const pLayers = $("ed-pak-layers-panel");
+    const pRoute = $("ed-pak-route-panel");
+    const pBatch = $("ed-pak-batch-panel");
+    const bLayers = $("btn-pak-tab-layers");
+    const bRoute = $("btn-pak-route-toggle");
+    const bBatch = $("btn-pak-batch-toggle");
+
+    if (pLayers) pLayers.classList.toggle("hidden", tab !== "layers");
+    if (pRoute) pRoute.classList.toggle("hidden", tab !== "route");
+    if (pBatch) pBatch.classList.toggle("hidden", tab !== "batch");
+
+    if (bLayers) bLayers.classList.toggle("active", tab === "layers");
+    if (bRoute) bRoute.classList.toggle("active", tab === "route");
+    if (bBatch) bBatch.classList.toggle("active", tab === "batch");
+  }
+
+  async function setPakSubTab(tab) {
+    const next = (tab === "route" || tab === "batch") ? tab : "layers";
+    if (next === "route") {
+      if (!ed.pakData) return;
+      ed.pakBatchOpen = false;
+      ed.pakSubTab = "route";
+      await setPakRouteMode(true);
+      return;
+    }
+    if (ed.pakRouteMode) {
+      ed.pakSubTab = next;
+      await setPakRouteMode(false);
+    }
+    ed.pakSubTab = next;
+    ed.pakBatchOpen = (next === "batch");
+    renderPakSubTabUi();
+  }
+
   async function setPakBarOpen(open) {
     ed.pakBarOpen = Boolean(open);
     const bar = $("ed-pak-bar");
@@ -176,18 +212,16 @@
     if (bar) bar.classList.toggle("hidden", !ed.pakBarOpen);
     if (btn) btn.classList.toggle("active", ed.pakBarOpen);
     if (!ed.pakBarOpen) {
-      if (ed.pakBatchOpen) togglePakBatchPanel(false);
+      if (ed.pakRouteMode) await setPakRouteMode(false);
+      ed.pakBatchOpen = false;
     } else {
+      renderPakSubTabUi();
       await loadPakRouteList(true);
     }
   }
 
   function togglePakBatchPanel(open) {
-    ed.pakBatchOpen = Boolean(open);
-    const panel = $("ed-pak-batch-panel");
-    const btn = $("btn-pak-batch-toggle");
-    if (panel) panel.classList.toggle("hidden", !ed.pakBatchOpen);
-    if (btn) btn.classList.toggle("active", ed.pakBatchOpen);
+    setPakSubTab(open ? "batch" : "layers");
   }
 
   function renderPakBatchStatus(st) {
@@ -289,8 +323,8 @@
       const st = await fn.apiGet("/api/tsw/pak/batch-build-status");
       renderPakBatchStatus(st);
       if (st && st.status === "running") {
-        if (!ed.pakBarOpen) setPakBarOpen(true);
-        if (!ed.pakBatchOpen) togglePakBatchPanel(true);
+        if (!ed.pakBarOpen) await setPakBarOpen(true);
+        if (ed.pakSubTab !== "batch") await setPakSubTab("batch");
         ed.pakBatchTimer = setTimeout(pollPakBatchStatus, 1000);
       }
     } catch {}
@@ -658,16 +692,19 @@
 
   async function setPakRouteMode(enabled) {
     ed.pakRouteMode = Boolean(enabled) && Boolean(ed.pakData);
-    if (ed.pakRouteMode && ed.editorMode === "calib") {
-      if (ed.cutMode) fn.setCalibCutMode(false);
-      if (ed.ormMode) fn.setCalibOrmMode(false);
-    } else if (ed.pakRouteMode && !ed.inlineMapOpen) {
-      fn.setInlineMapOpen(true);
+    if (ed.pakRouteMode) {
+      ed.pakSubTab = "route";
+      ed.pakBatchOpen = false;
+      if (ed.editorMode === "calib") {
+        if (ed.cutMode) fn.setCalibCutMode(false);
+        if (ed.ormMode) fn.setCalibOrmMode(false);
+      } else if (!ed.inlineMapOpen) {
+        fn.setInlineMapOpen(true);
+      }
+    } else if (ed.pakSubTab === "route") {
+      ed.pakSubTab = "layers";
     }
-    const panel = $("ed-pak-route-panel");
-    const btn = $("btn-pak-route-toggle");
-    if (panel) panel.classList.toggle("hidden", !ed.pakRouteMode);
-    if (btn) btn.classList.toggle("active", ed.pakRouteMode);
+    renderPakSubTabUi();
     if (ed.inlineMap) ed.inlineMap.setPakPickMode(ed.pakRouteMode, onPakMapClick, onPakMapRightClick);
     if (ed.calibMap) ed.calibMap.setPakPickMode(ed.pakRouteMode, onPakMapClick, onPakMapRightClick);
     if (ed.pakRouteMode && $("sel-pak-target-seg")) {
@@ -844,6 +881,7 @@
   fn.browsePakDir = browsePakDir;
   fn.scanLocalPaks = scanLocalPaks;
   fn.setPakBarOpen = setPakBarOpen;
+  fn.setPakSubTab = setPakSubTab;
   fn.togglePakBatchPanel = togglePakBatchPanel;
   fn.renderPakBatchStatus = renderPakBatchStatus;
   fn.pollPakBatchStatus = pollPakBatchStatus;

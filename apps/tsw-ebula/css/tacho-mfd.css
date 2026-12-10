@@ -219,11 +219,24 @@
   box-shadow: 0 0 8px rgba(34, 197, 94, 0.55);
 }
 
+/* A-Sifa helper pill (non-safety convenience status; active Sifa uses .lm-yellow) */
 .lm-cyan {
-  background: #0891b2;
-  color: #ffffff;
-  border-color: #67e8f9;
-  box-shadow: 0 0 8px rgba(6, 182, 212, 0.6);
+  background: var(--eb-accent);
+  color: var(--eb-accent-contrast, #06090f);
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 0 8px var(--eb-accent-glow);
+}
+
+.ebula-shell.ebula-day .lm-white {
+  border-color: #94a3b8;
+  box-shadow: none;
+}
+
+.ebula-shell.ebula-day .lm-cyan {
+  background: var(--eb-accent);
+  color: var(--eb-accent-contrast, #ffffff);
+  border-color: rgba(15, 23, 42, 0.24);
+  box-shadow: none;
 }
 
 @keyframes lmBlink {
@@ -274,6 +287,476 @@
   color: #ffffff;
 }
 
+/* Opt-in Retro Deuta Analog Speedometer & Incandescent Bloom Leuchtmelder */
+.etcs-dmi-card.is-retro {
+  position: relative;
+  background: radial-gradient(circle at 50% 42%, #24211d 0%, #171512 100%) !important;
+  border-color: #363029 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 215, 0.05);
+}
+
+.etcs-dmi-card.is-retro .etcs-dmi-svg {
+  min-height: 148px;
+}
+
+.retro-kipp-wrap {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 2px 3px;
+  color: #9e8d7d;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.etcs-dmi-card.is-retro .retro-kipp-wrap {
+  display: inline-flex;
+}
+
+.retro-kipp-wrap:hover .retro-sw-lbl {
+  color: #e8cbb0;
+}
+
+.retro-kipp-unit {
+  position: relative;
+  width: 32px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 120px;
+}
+
+.retro-kipp-base {
+  position: relative;
+  width: 28px;
+  height: 48px;
+  border-radius: 2px;
+  background: linear-gradient(155deg, #352e2b 0%, #26211f 52%, #1d1917 100%);
+  box-shadow: inset 1px 1px 0 rgba(255, 240, 230, 0.08), inset -1px -1px 0 rgba(0, 0, 0, 0.55), 0 3px 5px rgba(0, 0, 0, 0.72), 0 0 0 1px #141110;
+  pointer-events: none;
+}
+
+.retro-kipp-socket {
+  position: absolute;
+  inset: 4px;
+  border-radius: 1px;
+  background: #070605;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.95);
+}
+
+.retro-kipp-lever {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: 5px;
+  bottom: 5px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #38302d 0%, #2a2422 24%, #211c1b 50%, #282220 76%, #332c29 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 242, 232, 0.11), inset 0 -1px 0 rgba(0, 0, 0, 0.65), 0 1px 2px rgba(0, 0, 0, 0.85);
+  transform-origin: center center;
+  transition: transform 105ms cubic-bezier(0.22, 1, 0.36, 1), background 105ms ease, box-shadow 105ms ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.retro-kipp-wrap[data-tilt="up"] .retro-kipp-lever {
+  transform: perspective(100px) rotateX(18deg) translateY(-1px);
+  background: linear-gradient(180deg, #171413 0%, #231e1c 45%, #372f2c 88%, #413834 100%);
+  box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.8), inset 0 -1px 0 rgba(255, 242, 232, 0.16), 0 3px 4px rgba(0, 0, 0, 0.9);
+}
+
+.retro-kipp-wrap[data-tilt="dn"] .retro-kipp-lever {
+  transform: perspective(100px) rotateX(-18deg) translateY(1px);
+  background: linear-gradient(180deg, #433a36 0%, #372f2c 16%, #241f1d 58%, #161312 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 242, 232, 0.18), inset 0 -3px 5px rgba(0, 0, 0, 0.82), 0 -2px 4px rgba(0, 0, 0, 0.78);
+}
+
+.retro-kipp-unit:hover .retro-kipp-lever {
+  filter: brightness(1.08);
+}
+
+.retro-kipp-hit {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.retro-kipp-hit.is-up {
+  top: 0;
+}
+
+.retro-kipp-hit.is-dn {
+  bottom: 0;
+}
+
+.retro-sw-lbl {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: color 180ms ease;
+}
+
+.retro-dial-glow-ring {
+  opacity: 0.45;
+  transition: opacity 280ms ease;
+}
+
+.retro-tick {
+  stroke: #ecc5a2;
+  transition: stroke 260ms ease, filter 260ms ease;
+}
+
+.retro-tick-num {
+  fill: #ecc5a2;
+  font-size: 16.5px;
+  font-weight: 800;
+  font-stretch: condensed;
+  letter-spacing: -0.03em;
+  transition: fill 260ms ease, filter 260ms ease;
+}
+
+.retro-tick-num.is-compact {
+  font-size: 14.5px;
+}
+
+.retro-tick-num.is-dense {
+  font-size: 13.5px;
+}
+
+.retro-brand-txt {
+  fill: #9a8672;
+  font-size: 6.2px;
+  letter-spacing: 0.08em;
+}
+
+.retro-brand-sub {
+  fill: #7f6d5d;
+  font-size: 6.5px;
+  font-weight: 800;
+}
+
+.retro-unit-text {
+  fill: #ecc5a2;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  transition: fill 260ms ease, filter 260ms ease;
+}
+
+.retro-needle-group {
+  filter: url(#retro-needle-shadow);
+  transition: filter 260ms ease;
+}
+
+/* 5-Stage Stepless Retro Instrument Dimmer (--retro-dial-lit: 0..1) */
+.etcs-dmi-card.is-retro .retro-dial-glow-ring {
+  opacity: calc(var(--retro-dial-lit, 0.44) * 0.92);
+}
+.etcs-dmi-card.is-retro .retro-tick {
+  stroke: color-mix(in srgb, #ffdcb5 calc(var(--retro-dial-lit, 0.44) * 100%), #d7d3c8);
+}
+.etcs-dmi-card.is-retro .retro-tick-num,
+.etcs-dmi-card.is-retro .retro-unit-text,
+.etcs-dmi-card.is-retro .retro-mfa-frac,
+.etcs-dmi-card.is-retro .retro-vziel-lbl {
+  fill: color-mix(in srgb, #ffdcb5 calc(var(--retro-dial-lit, 0.44) * 100%), #d7d3c8);
+}
+.etcs-dmi-card.is-retro .retro-mfa-frac-line {
+  stroke: color-mix(in srgb, #ffdcb5 calc(var(--retro-dial-lit, 0.44) * 100%), #d7d3c8);
+}
+.etcs-dmi-card.is-retro .retro-needle-group {
+  filter: url(#retro-needle-shadow);
+}
+.etcs-dmi-card.is-retro.retro-dial-bright .retro-tick {
+  filter: drop-shadow(0 0 2px rgba(255, 170, 85, 0.45));
+}
+.etcs-dmi-card.is-retro.retro-dial-bright .retro-tick-num,
+.etcs-dmi-card.is-retro.retro-dial-bright .retro-unit-text,
+.etcs-dmi-card.is-retro.retro-dial-bright .retro-mfa-frac,
+.etcs-dmi-card.is-retro.retro-dial-bright .retro-vziel-lbl {
+  filter: drop-shadow(0 0 2.5px rgba(255, 170, 85, 0.52));
+}
+
+.retro-mfa-frac {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.retro-vziel-lbl {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.etcs-dmi-card.is-retro .etcs-area-a-bg {
+  fill: #13110f !important;
+  stroke: #312a24 !important;
+}
+
+.etcs-dmi-card.is-retro .etcs-area-a-sep {
+  stroke: #2c2620 !important;
+}
+
+.etcs-dmi-card.is-retro .etcs-a-lbl,
+.etcs-dmi-card.is-retro .etcs-dist-num {
+  fill: color-mix(in srgb, #ffdcb5 calc(var(--retro-dial-lit, 0.44) * 100%), #c8c2b6) !important;
+}
+
+.etcs-dmi-card.is-retro .etcs-dist-scale line {
+  stroke: color-mix(in srgb, #ffdcb5 calc(var(--retro-dial-lit, 0.44) * 100%), #968e82) !important;
+}
+
+.etcs-dmi-card.is-retro #etcs-target-dist {
+  filter: url(#retro-led-glow);
+}
+
+.retro-sub-readout {
+  fill: #eab308;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.etcs-dmi-card.is-retro.etcs-ovs .retro-sub-readout {
+  fill: #f97316;
+}
+
+.etcs-dmi-card.is-retro.etcs-int .retro-sub-readout {
+  fill: #ef4444;
+}
+
+.etcs-dmi-card.is-retro .etcs-advice-strip,
+.etcs-dmi-card.is-retro .etcs-advice-strip.brake-warn,
+.etcs-dmi-card.is-retro .etcs-advice-strip.brake-overspeed,
+.etcs-dmi-card.is-retro .etcs-advice-strip.brake-urgent {
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.etcs-dmi-card.is-retro .etcs-advice-strip.brake-warn .ebula-lm-strip {
+  border-color: rgba(234, 179, 8, 0.55);
+}
+
+.etcs-dmi-card.is-retro .etcs-advice-strip.brake-overspeed .ebula-lm-strip {
+  border-color: rgba(234, 124, 0, 0.72);
+}
+
+.etcs-dmi-card.is-retro .etcs-advice-strip.brake-urgent .ebula-lm-strip {
+  border-color: rgba(239, 68, 68, 0.85);
+}
+
+.etcs-dmi-card.is-retro .ebula-lm-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  flex: 1 1 0;
+  width: 100%;
+  max-width: 256px;
+  min-height: 0;
+  margin: 0;
+  padding: 6px;
+  border-radius: 6px;
+  background: #100e0c;
+  border: 1.5px solid #2b2621;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.78);
+  overflow: visible;
+  position: relative;
+}
+
+.lm-retro-cell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  padding: 2px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 800;
+  font-size: clamp(8.5px, 1.05vw, 10.5px);
+  line-height: 1.04;
+  text-align: center;
+  letter-spacing: -0.02em;
+  user-select: none;
+  overflow: visible;
+  z-index: 1;
+  transition: background 240ms ease-out, color 220ms ease-out, border-color 220ms ease-out, box-shadow 280ms ease-out, text-shadow 240ms ease-out, filter 240ms ease-out;
+}
+
+.lm-retro-cell.is-big {
+  font-size: clamp(15px, 2vw, 20px);
+  font-weight: 900;
+}
+
+.lm-retro-div {
+  width: 78%;
+  height: 0;
+  border-top: 1px dashed currentColor;
+  opacity: 0.48;
+  margin: 2px 0;
+}
+
+.lm-retro-asifa {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  font-size: 7.5px;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(245, 196, 81, 0.45);
+  pointer-events: none;
+}
+
+.lm-retro-cell.is-sub-lit .lm-retro-asifa {
+  color: #fbbf24;
+  text-shadow: 0 0 4px rgba(251, 191, 36, 0.75);
+}
+
+/* Unlit smoked-glass lens states */
+.lm-retro-cell[data-tone="mint"] {
+  background: radial-gradient(circle at 50% 50%, #1d2529 0%, #161c1f 100%);
+  color: #2d383d;
+  border-color: rgba(148, 175, 185, 0.09);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.72);
+}
+
+.lm-retro-cell[data-tone="amber"] {
+  background: radial-gradient(circle at 50% 50%, #4b3510 0%, #2c200b 100%);
+  color: #120d05;
+  border-color: rgba(217, 155, 45, 0.14);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.72);
+}
+
+.lm-retro-cell[data-tone="red"] {
+  background: radial-gradient(circle at 50% 50%, #301617 0%, #201011 100%);
+  color: #4a2526;
+  border-color: rgba(200, 75, 75, 0.12);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+
+.lm-retro-cell[data-tone="white"] {
+  background: radial-gradient(circle at 50% 50%, #242629 0%, #18191b 100%);
+  color: #383a3e;
+  border-color: rgba(226, 232, 240, 0.1);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.72);
+}
+
+.lm-retro-cell[data-tone="green"] {
+  background: radial-gradient(circle at 50% 50%, #162b21 0%, #0f1e17 100%);
+  color: #294738;
+  border-color: rgba(74, 222, 128, 0.12);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+
+/* Lit overexposed incandescent tungsten bloom */
+.lm-retro-cell.is-lit {
+  z-index: 3;
+}
+
+.lm-retro-cell[data-tone="mint"].is-lit {
+  background: radial-gradient(circle at 50% 48%, #e4fff4 0%, #c8fae6 24%, #8ee0c1 62%, #38a883 100%);
+  border-color: #aef2d8;
+  color: #124536;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.8), 0 0 8px rgba(142, 224, 193, 0.55);
+  box-shadow:
+    inset 0 0 6px rgba(255, 255, 255, 0.55),
+    0 0 7px 1px rgba(142, 224, 193, 0.55),
+    0 0 15px 2px rgba(56, 168, 131, 0.28);
+}
+
+.lm-retro-cell[data-tone="amber"].is-lit {
+  background: radial-gradient(circle at 50% 48%, #fff5cc 0%, #fde68a 24%, #f0be38 62%, #c47408 100%);
+  border-color: #f9d976;
+  color: #573104;
+  text-shadow: 0 0 4px rgba(255, 245, 204, 0.8), 0 0 8px rgba(240, 190, 56, 0.55);
+  box-shadow:
+    inset 0 0 6px rgba(255, 245, 204, 0.55),
+    0 0 7px 1px rgba(240, 190, 56, 0.55),
+    0 0 15px 2px rgba(196, 116, 8, 0.28);
+}
+
+.lm-retro-cell[data-tone="red"].is-lit {
+  background: radial-gradient(circle at 50% 48%, #ffdada 0%, #fca5a5 18%, #e64545 58%, #9e1b1b 100%);
+  border-color: #f89b9b;
+  color: #fff5f5;
+  text-shadow: 0 0 4px rgba(255, 235, 235, 0.7), 0 0 8px rgba(230, 69, 69, 0.65);
+  box-shadow:
+    inset 0 0 6px rgba(255, 218, 218, 0.5),
+    0 0 7px 1px rgba(230, 69, 69, 0.55),
+    0 0 15px 2px rgba(158, 27, 27, 0.3);
+}
+
+.lm-retro-cell[data-tone="white"].is-lit {
+  background: radial-gradient(circle at 50% 48%, #f5f2e6 0%, #ece7d5 32%, #dcd7c5 70%, #aea896 100%);
+  border-color: #ede9da;
+  color: #2e2920;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 0 6px rgba(255, 255, 255, 0.55),
+    0 0 7px 1px rgba(236, 231, 213, 0.5),
+    0 0 15px 2px rgba(174, 168, 150, 0.28);
+}
+
+.lm-retro-cell[data-tone="green"].is-lit {
+  background: radial-gradient(circle at 50% 48%, #e2ffed 0%, #bdf5d2 24%, #68d896 62%, #16803d 100%);
+  border-color: #9be8ba;
+  color: #0e3d22;
+  text-shadow: 0 0 4px rgba(226, 255, 237, 0.8), 0 0 8px rgba(104, 216, 150, 0.55);
+  box-shadow:
+    inset 0 0 6px rgba(226, 255, 237, 0.55),
+    0 0 7px 1px rgba(104, 216, 150, 0.52),
+    0 0 15px 2px rgba(22, 128, 61, 0.28);
+}
+
+@keyframes lmRetroBlink {
+  0%, 38% { filter: brightness(var(--retro-lm-bright, 1)); opacity: 1; }
+  50%, 88% { filter: brightness(calc(0.45 * var(--retro-lm-bright, 1))); opacity: 0.34; }
+  100% { filter: brightness(var(--retro-lm-bright, 1)); opacity: 1; }
+}
+
+@keyframes lmRetroBlinkAlt {
+  0%, 38% { filter: brightness(calc(0.45 * var(--retro-lm-bright, 1))); opacity: 0.34; }
+  50%, 88% { filter: brightness(var(--retro-lm-bright, 1)); opacity: 1; }
+  100% { filter: brightness(calc(0.45 * var(--retro-lm-bright, 1))); opacity: 0.34; }
+}
+
+.is-retro .lm-retro-cell.lm-blink {
+  animation: lmRetroBlink 1.0s ease-in-out infinite;
+}
+
+.is-retro .lm-retro-cell.lm-blink-alt {
+  animation: lmRetroBlinkAlt 1.0s ease-in-out infinite;
+}
+
+/* 5-Stage Retro Leuchtmelder Dimmer (--retro-lm-bright: 0.55..1.38) */
+.etcs-dmi-card.is-retro .lm-retro-cell.is-lit {
+  filter: brightness(var(--retro-lm-bright, 0.92));
+}
+
 .ebula-stop-card {
   flex-shrink: 0;
   padding: 10px 14px;
@@ -286,6 +769,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+
+.ebula-stop-top .ebula-mini-lbl {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Authentic MFD Text Message & Mode Card (below speedometer) */
@@ -301,6 +791,19 @@
   font-weight: 800;
   border-radius: 5px;
   letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.mfd-mode-pill.is-indusi {
+  background: color-mix(in srgb, var(--eb-accent) 16%, transparent);
+  color: var(--eb-accent);
+  border-color: color-mix(in srgb, var(--eb-accent) 45%, transparent);
+}
+
+.ebula-shell.ebula-day .mfd-mode-pill.is-indusi {
+  background: color-mix(in srgb, var(--eb-accent) 14%, transparent);
+  color: var(--eb-accent);
+  border-color: color-mix(in srgb, var(--eb-accent) 45%, transparent);
 }
 
 .ebula-mfd-msg-bar {
@@ -455,9 +958,9 @@
 }
 
 .zde-vmax-badge.is-freight {
-  background: rgba(56, 189, 248, 0.18);
-  border-color: #38bdf8;
-  color: #38bdf8;
+  background: var(--eb-accent-soft);
+  border-color: var(--eb-accent);
+  color: var(--eb-accent);
 }
 
 .zde-vmax-step {
@@ -554,13 +1057,18 @@
 }
 
 .zde-vact-btn.is-sync {
-  background: #0369a1;
-  border-color: #38bdf8;
-  color: #ffffff;
+  background: var(--eb-accent);
+  border-color: var(--eb-accent);
+  color: var(--eb-accent-contrast, #06090f);
   flex: 1;
+}
+
+.ebula-shell.ebula-day .zde-vact-btn.is-sync {
+  color: var(--eb-accent-contrast, #ffffff);
 }
 
 .zde-vact-btn.is-sync.is-live {
   background: #047857;
   border-color: #34d399;
+  color: #ffffff;
 }

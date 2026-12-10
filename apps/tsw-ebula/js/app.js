@@ -6,6 +6,31 @@
   const T = H.ns("tsw-ebula");
   const fn = T.fn;
   const { $, state, apiPost, escapeHtml, escapeAttr, pollState, holdConfig, hasApp, on, emit } = H;
+
+  if (typeof H.registerI18n === "function") {
+    H.registerI18n({
+      de: {
+        "tsw.dmi.indusiOff": "Indusi {sys} ausgeschaltet",
+        "tsw.dmi.indusiOffBtn": "{sys} AUS",
+        "tsw.dmi.indusiOffParen": "{sys} (AUS)",
+        "tsw.dmi.indusiEbCurve": "{sys} ZWANGSBREMSUNG ({v} {unit})",
+        "tsw.dmi.indusiNearCurve": "{sys}-Überwachung nahe ({v} {unit}) — bremsen!",
+        "tsw.dmi.indusi1000Watch": "1000 Hz Wachsam",
+        "tsw.dmi.indusiEmergency": "{sys} ZWANGSBREMSUNG",
+        "tsw.dmi.pzbEmergency": "PZB ZWANGSBREMSUNG",
+      },
+      en: {
+        "tsw.dmi.indusiOff": "Indusi {sys} switched off",
+        "tsw.dmi.indusiOffBtn": "{sys} OFF",
+        "tsw.dmi.indusiOffParen": "{sys} (OFF)",
+        "tsw.dmi.indusiEbCurve": "{sys} BRAKE INTERVENTION ({v} {unit})",
+        "tsw.dmi.indusiNearCurve": "Approaching {sys} limit ({v} {unit}) — brake!",
+        "tsw.dmi.indusi1000Watch": "1000 Hz Vigilance",
+        "tsw.dmi.indusiEmergency": "{sys} EMERGENCY BRAKE",
+        "tsw.dmi.pzbEmergency": "PZB EMERGENCY BRAKE",
+      },
+    });
+  }
   async function openElementEditor() {
     const tswCfg = state.game.tsw;
     const rid = (tswCfg.routeMode && tswCfg.routeMode !== "auto" && tswCfg.routeMode !== "demo")
@@ -138,6 +163,12 @@
     const doToggleSwapTacho = () => {
       state.config.ebulaSwapTacho = !Boolean(state.config.ebulaSwapTacho);
       apiPost("/api/config", { ebulaSwapTacho: state.config.ebulaSwapTacho });
+      fn.renderTswEbula(state.data && state.data.games && state.data.games.tsw);
+    };
+
+    const doToggleRetroMode = () => {
+      state.config.ebulaRetroMode = !Boolean(state.config.ebulaRetroMode);
+      apiPost("/api/config", { ebulaRetroMode: state.config.ebulaRetroMode });
       fn.renderTswEbula(state.data && state.data.games && state.data.games.tsw);
     };
 
@@ -281,6 +312,58 @@
     if ($("btn-ebula-swap-tacho")) {
       $("btn-ebula-swap-tacho").addEventListener("click", doToggleSwapTacho);
     }
+    const stepRetroDimmer = (prop, storageKey, delta) => {
+      const cur = Math.round(Number(state.game.tsw[prop] ?? 2));
+      const base = Number.isFinite(cur) ? cur : 2;
+      const next = Math.max(0, Math.min(5, base + delta));
+      if (next === base && state.game.tsw[prop] === next) return;
+      state.game.tsw[prop] = next;
+      try { localStorage.setItem(storageKey, String(next)); } catch (e) {}
+      fn.renderTswEbula(state.data && state.data.games && state.data.games.tsw);
+    };
+    const wireKippStep = (btnId, wrapId, tiltDir, stepFn) => {
+      const btn = $(btnId);
+      const wrap = $(wrapId);
+      if (!btn) return;
+      let holdTimer = null;
+      let holdInterval = null;
+      let kbdTiltTimer = null;
+      const stopHold = () => {
+        if (wrap) delete wrap.dataset.tilt;
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+        if (holdInterval) { clearInterval(holdInterval); holdInterval = null; }
+      };
+      btn.addEventListener("pointerdown", (e) => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+        e.preventDefault();
+        stopHold();
+        if (wrap) wrap.dataset.tilt = tiltDir;
+        stepFn();
+        holdTimer = setTimeout(() => {
+          holdInterval = setInterval(stepFn, 165);
+        }, 320);
+      });
+      btn.addEventListener("pointerup", stopHold);
+      btn.addEventListener("pointercancel", stopHold);
+      btn.addEventListener("pointerleave", stopHold);
+      btn.addEventListener("blur", stopHold);
+      btn.addEventListener("click", (e) => {
+        if (e.detail === 0) {
+          stepFn();
+          if (wrap) {
+            wrap.dataset.tilt = tiltDir;
+            if (kbdTiltTimer) clearTimeout(kbdTiltTimer);
+            kbdTiltTimer = setTimeout(() => {
+              if (wrap.dataset.tilt === tiltDir) delete wrap.dataset.tilt;
+            }, 160);
+          }
+        }
+      });
+    };
+    wireKippStep("btn-retro-light-up", "sw-retro-light", "up", () => stepRetroDimmer("retroLightLevel", "tsw_retro_light", +1));
+    wireKippStep("btn-retro-light-dn", "sw-retro-light", "dn", () => stepRetroDimmer("retroLightLevel", "tsw_retro_light", -1));
+    wireKippStep("btn-retro-lm-up", "sw-retro-lm", "up", () => stepRetroDimmer("retroLmLevel", "tsw_retro_lm_dim", +1));
+    wireKippStep("btn-retro-lm-dn", "sw-retro-lm", "dn", () => stepRetroDimmer("retroLmLevel", "tsw_retro_lm_dim", -1));
 
     $("btn-mfd-sup-mode").addEventListener("click", doCycleSupMode);
 
@@ -435,6 +518,7 @@
         else if (keyNum === 5) doToggleUnit();
         else if (keyNum === 6) doToggleDistUnit();
         else if (keyNum === 7) doToggleDir();
+        else if (keyNum === 8) doToggleRetroMode();
         else if (keyNum === 9) openLeftPage("menu");
         else if (keyNum === 0) openLeftPage("fahrplan");
       } else if (page === "menu-system") {
@@ -557,6 +641,13 @@
     document.querySelectorAll("#seg-ebula-swap-tacho .seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#seg-ebula-swap-tacho .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    document.querySelectorAll("#seg-ebula-retro-mode .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#seg-ebula-retro-mode .seg-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
       });
     });
@@ -739,6 +830,10 @@
       document.querySelectorAll("#seg-ebula-swap-tacho .seg-btn").forEach((b) => {
         b.classList.toggle("active", (b.dataset.swaptacho === "1") === swapTachoOn);
       });
+      const retroOn = Boolean(cfg.ebulaRetroMode);
+      document.querySelectorAll("#seg-ebula-retro-mode .seg-btn").forEach((b) => {
+        b.classList.toggle("active", (b.dataset.retro === "1") === retroOn);
+      });
       const alarmsOn = Boolean(cfg.ebulaAlarmsEnabled);
       document.querySelectorAll("#seg-ebula-alarms .seg-btn").forEach((b) => {
         b.classList.toggle("active", (b.dataset.alarms === "1") === alarmsOn);
@@ -765,12 +860,14 @@
       const activeGameBtn = document.querySelector("#seg-game-mode .seg-btn.active");
       const activeAutoPakBtn = document.querySelector("#seg-ebula-autopak .seg-btn.active");
       const activeSwapTachoBtn = document.querySelector("#seg-ebula-swap-tacho .seg-btn.active");
+      const activeRetroBtn = document.querySelector("#seg-ebula-retro-mode .seg-btn.active");
       const activeAlarmsBtn = document.querySelector("#seg-ebula-alarms .seg-btn.active");
       const out = {
         gameMode: activeGameBtn ? activeGameBtn.dataset.gmode : "auto",
         tswPort: Number($("inp-tsw-port") ? $("inp-tsw-port").value : 31270) || 31270,
         ebulaAutoPak: activeAutoPakBtn ? (activeAutoPakBtn.dataset.autopak === "1") : true,
         ebulaSwapTacho: activeSwapTachoBtn ? (activeSwapTachoBtn.dataset.swaptacho === "1") : Boolean(state.config.ebulaSwapTacho),
+        ebulaRetroMode: activeRetroBtn ? (activeRetroBtn.dataset.retro === "1") : Boolean(state.config.ebulaRetroMode),
         ebulaAlarmsEnabled: activeAlarmsBtn ? (activeAlarmsBtn.dataset.alarms === "1") : Boolean(state.config.ebulaAlarmsEnabled),
         ebulaAlarmVolume: $("inp-ebula-alarm-vol") ? Math.max(0, Math.min(100, Number($("inp-ebula-alarm-vol").value || 70))) : 70,
         ebulaAlarmOverspeed: $("chk-alarm-overspeed") ? Boolean($("chk-alarm-overspeed").checked) : true,

@@ -71,6 +71,14 @@ function Initialize-App_tsw_ebula([string]$appDir) {
     if (-not (Test-Path -LiteralPath $defAnnDir)) {
         $null = New-Item -ItemType Directory -Path $defAnnDir -Force
     }
+    $ttsCacheDir = Join-Path (Join-Path $script:AnnouncementsDir "_tts") "cache"
+    if (-not (Test-Path -LiteralPath $ttsCacheDir)) {
+        $null = New-Item -ItemType Directory -Path $ttsCacheDir -Force
+    }
+    $ttsPiperDir = Join-Path (Join-Path $script:AnnouncementsDir "_tts") "piper"
+    if (-not (Test-Path -LiteralPath $ttsPiperDir)) {
+        $null = New-Item -ItemType Directory -Path $ttsPiperDir -Force
+    }
 
     Add-Type -AssemblyName System.Web.Extensions
     $tswCsPath = Join-Path $appDir "TswBridge.cs"
@@ -120,6 +128,7 @@ function Initialize-App_tsw_ebula([string]$appDir) {
     if (-not $script:Config.Contains("ebulaUseMiles"))  { $script:Config["ebulaUseMiles"]  = $false }
     if (-not $script:Config.Contains("ebulaShowTacho")) { $script:Config["ebulaShowTacho"] = $true }
     if (-not $script:Config.Contains("ebulaSwapTacho"))       { $script:Config["ebulaSwapTacho"]       = $false }
+    if (-not $script:Config.Contains("ebulaRetroMode"))       { $script:Config["ebulaRetroMode"]       = $false }
     if (-not $script:Config.Contains("ebulaAlarmsEnabled"))   { $script:Config["ebulaAlarmsEnabled"]   = $false }
     if (-not $script:Config.Contains("ebulaAlarmVolume"))     { $script:Config["ebulaAlarmVolume"]     = 70 }
     if (-not $script:Config.Contains("ebulaAlarmOverspeed"))  { $script:Config["ebulaAlarmOverspeed"]  = $true }
@@ -162,6 +171,11 @@ function Initialize-App_tsw_ebula([string]$appDir) {
     if (-not $script:Config.Contains("fisTriggerDistM"))      { $script:Config["fisTriggerDistM"]      = 850 }
     if (-not $script:Config.Contains("fisSbahnTriggerDistM")) { $script:Config["fisSbahnTriggerDistM"] = 450 }
     if (-not $script:Config.Contains("fisAutoWelcome"))       { $script:Config["fisAutoWelcome"]       = $false }
+    if (-not $script:Config.Contains("fisTtsMode"))           { $script:Config["fisTtsMode"]           = "fallback" }
+    if (-not $script:Config.Contains("fisTtsVoice"))          { $script:Config["fisTtsVoice"]          = "auto" }
+    if (-not $script:Config.Contains("fisTtsRate"))           { $script:Config["fisTtsRate"]           = 0 }
+    if (-not $script:Config.Contains("fisTtsLang"))           { $script:Config["fisTtsLang"]           = "auto" }
+    if (-not $script:Config.Contains("fisPiperDir"))          { $script:Config["fisPiperDir"]          = "" }
 
     $script:TswBridge = New-Object XeneonHud.TswBridge
     $script:TswBridge.Configure([string]$script:Config.tswHost, [int]$script:Config.tswPort, [string]$script:Config.tswApiKey, ($script:Config.gameMode -ne "off"))
@@ -184,6 +198,21 @@ function Get-TswSnapshot {
                 gradientPermille = $ev.gradientPermille
                 schedTime        = $ev.schedTime
             }
+        }
+    }
+    $vehDetails = New-Object 'System.Collections.Generic.List[object]'
+    if ($null -ne $s.formationVehicleDetails) {
+        foreach ($vd in $s.formationVehicleDetails) {
+            if ($null -eq $vd) { continue }
+            $vehDetails.Add([ordered]@{
+                vehicleClass = $vd.vehicleClass
+                lengthM      = $vd.lengthM
+                axleCount    = $vd.axleCount
+                cargoMassT   = $vd.cargoMassT
+                hasCargoApi  = $vd.hasCargoApi
+                isCargoEmpty = $vd.isCargoEmpty
+                cargoLoad    = $vd.cargoLoad
+            })
         }
     }
     return [ordered]@{
@@ -219,6 +248,14 @@ function Get-TswSnapshot {
         pzbRestricted       = $s.pzbRestricted
         pzbBefehl40         = $s.pzbBefehl40
         pzbEmergency        = $s.pzbEmergency
+        pzbVariant          = $s.pzbVariant
+        indusiActive        = $s.indusiActive
+        indusiBlueLight     = $s.indusiBlueLight
+        indusiYellowLight   = $s.indusiYellowLight
+        indusiYellowFlashing = $s.indusiYellowFlashing
+        indusiVigilanceTimer = $s.indusiVigilanceTimer
+        indusi1000SpeedKmh  = $s.indusi1000SpeedKmh
+        indusi500SpeedKmh   = $s.indusi500SpeedKmh
         lzbActive           = $s.lzbActive
         lzbHasLiveState     = $s.lzbHasLiveState
         lzbShowDistBar      = $s.lzbShowDistBar
@@ -259,10 +296,13 @@ function Get-TswSnapshot {
         objectiveCount      = $s.objectiveCount
         objectiveCurrent    = $s.objectiveCurrent
         objectiveCompleted  = $s.objectiveCompleted
-        formationLengthM    = $s.formationLengthM
-        formationMassT      = $s.formationMassT
-        formationVehicles   = @($s.formationVehicles)
-        formationEndpoints  = @($s.formationEndpoints)
+        formationLengthM        = $s.formationLengthM
+        formationMassT          = $s.formationMassT
+        formationMaxSpeedKmh    = $s.formationMaxSpeedKmh
+        formationCargoMassT     = $s.formationCargoMassT
+        formationVehicles       = @($s.formationVehicles)
+        formationVehicleDetails = $vehDetails.ToArray()
+        formationEndpoints      = @($s.formationEndpoints)
         nextSignalAspect    = $s.nextSignalAspect
         nextSignalLabel     = $s.nextSignalLabel
         nextSignalDistM     = $s.nextSignalDistM
@@ -309,7 +349,7 @@ function Get-AppState_tsw_ebula($stateBag) {
                                     $svcLists = [ordered]@{}
                                     foreach ($cn in @($cdaObj.Nodes)) {
                                         $cnName = if ($cn.Name) { [string]$cn.Name } else { [string]$cn }
-                                        if ($cnName -match '^(PZB|LZB|ETCS|GNT|TimeTimeSifa|Sifa|DD_Service|AFB|NeiTec|GST|Vigilance|Alerter)' -and $cnName -notmatch 'Switch|Button|Btn|Fuse|Light|Lamp|Stoer|Ack|Release|Befehl|Isolation|Cutout|Valve|Speed_') {
+                                        if ($cnName -match '^(PZB|LZB|ETCS|GNT|TimeTimeSifa|Sifa|DD_Service|AFB|NeiTec|GST|Vigilance|Alerter|Indusi|V1_Indusi|I60|PZ80)|Indusi|V1_Indusi|I60|PZ80' -and $cnName -notmatch 'Switch|Schalter|Selector|Button|Btn|Fuse|Light|Lamp|Stoer|Ack|Release|Befehl|Isolation|Cutout|Valve|Speed_') {
                                             try {
                                                 $rSub = Invoke-WebRequest -Uri ("http://${tswHost}:${tswPort}/list/CurrentDrivableActor/" + $cnName) -Headers $hdrs -UseBasicParsing -TimeoutSec 1
                                                 $txtSub = [System.Text.Encoding]::UTF8.GetString($rSub.RawContentStream.ToArray())
@@ -367,6 +407,7 @@ function Apply-AppConfig_tsw_ebula($body) {
     if ($null -ne $body.PSObject.Properties["ebulaUseMiles"])  { $script:Config.ebulaUseMiles  = [bool]$body.ebulaUseMiles }
     if ($null -ne $body.PSObject.Properties["ebulaShowTacho"]) { $script:Config.ebulaShowTacho = [bool]$body.ebulaShowTacho }
     if ($null -ne $body.PSObject.Properties["ebulaSwapTacho"]) { $script:Config.ebulaSwapTacho = [bool]$body.ebulaSwapTacho }
+    if ($null -ne $body.PSObject.Properties["ebulaRetroMode"]) { $script:Config.ebulaRetroMode = [bool]$body.ebulaRetroMode }
     if ($null -ne $body.PSObject.Properties["ebulaAlarmsEnabled"])   { $script:Config.ebulaAlarmsEnabled   = [bool]$body.ebulaAlarmsEnabled }
     if ($null -ne $body.PSObject.Properties["ebulaAlarmVolume"])     { $script:Config.ebulaAlarmVolume     = [Math]::Max(0, [Math]::Min(100, [int]$body.ebulaAlarmVolume)) }
     if ($null -ne $body.PSObject.Properties["ebulaAlarmOverspeed"])  { $script:Config.ebulaAlarmOverspeed  = [bool]$body.ebulaAlarmOverspeed }
@@ -421,6 +462,34 @@ function Apply-AppConfig_tsw_ebula($body) {
         } catch {}
     }
     if ($null -ne $body.PSObject.Properties["fisAutoWelcome"])       { $script:Config.fisAutoWelcome       = [bool]$body.fisAutoWelcome }
+    if ($null -ne $body.PSObject.Properties["fisTtsMode"]) {
+        $ftm = ([string]$body.fisTtsMode).Trim().ToLowerInvariant()
+        if ($ftm -eq "disabled" -or $ftm -eq "none") { $ftm = "off" }
+        elseif ($ftm -eq "tts") { $ftm = "tts-only" }
+        if ($ftm -ne "fallback" -and $ftm -ne "tts-only" -and $ftm -ne "off") { $ftm = "fallback" }
+        $script:Config.fisTtsMode = $ftm
+    }
+    if ($null -ne $body.PSObject.Properties["fisTtsVoice"]) {
+        $ftv = ([string]$body.fisTtsVoice).Trim()
+        $script:Config.fisTtsVoice = if ([string]::IsNullOrWhiteSpace($ftv)) { "auto" } else { $ftv }
+    }
+    if ($null -ne $body.PSObject.Properties["fisTtsRate"]) {
+        try {
+            $ftr = [int][math]::Round([double]$body.fisTtsRate)
+            $script:Config.fisTtsRate = [math]::Max(-3, [math]::Min(3, $ftr))
+        } catch {}
+    }
+    if ($null -ne $body.PSObject.Properties["fisTtsLang"]) {
+        $ftl = ([string]$body.fisTtsLang).Trim().ToLowerInvariant()
+        if ($ftl -like "de*") { $ftl = "de" }
+        elseif ($ftl -like "en*") { $ftl = "en" }
+        else { $ftl = "auto" }
+        $script:Config.fisTtsLang = $ftl
+    }
+    if ($null -ne $body.PSObject.Properties["fisPiperDir"]) {
+        $fpd = ([string]$body.fisPiperDir).Trim().Trim('"')
+        $script:Config.fisPiperDir = $fpd
+    }
     if ($tswChanged -and $null -ne $script:TswBridge) {
         $script:TswBridge.Configure([string]$script:Config.tswHost, [int]$script:Config.tswPort, [string]$script:Config.tswApiKey, ($script:Config.gameMode -ne "off"))
     }
@@ -444,6 +513,7 @@ function Get-AppPublicConfig_tsw_ebula($pubCfg) {
     $pubCfg["ebulaUseMiles"]  = [bool]$script:Config.ebulaUseMiles
     $pubCfg["ebulaShowTacho"] = [bool]$script:Config.ebulaShowTacho
     $pubCfg["ebulaSwapTacho"]       = [bool]$script:Config.ebulaSwapTacho
+    $pubCfg["ebulaRetroMode"]       = [bool]$script:Config.ebulaRetroMode
     $pubCfg["ebulaAlarmsEnabled"]   = [bool]$script:Config.ebulaAlarmsEnabled
     $pubCfg["ebulaAlarmVolume"]     = [int]$script:Config.ebulaAlarmVolume
     $pubCfg["ebulaAlarmOverspeed"]  = [bool]$script:Config.ebulaAlarmOverspeed
@@ -465,6 +535,11 @@ function Get-AppPublicConfig_tsw_ebula($pubCfg) {
     $pubCfg["fisTriggerDistM"]      = [int]$script:Config.fisTriggerDistM
     $pubCfg["fisSbahnTriggerDistM"] = [int]$script:Config.fisSbahnTriggerDistM
     $pubCfg["fisAutoWelcome"]       = [bool]$script:Config.fisAutoWelcome
+    $pubCfg["fisTtsMode"]           = [string]$script:Config.fisTtsMode
+    $pubCfg["fisTtsVoice"]          = [string]$script:Config.fisTtsVoice
+    $pubCfg["fisTtsRate"]           = [int]$script:Config.fisTtsRate
+    $pubCfg["fisTtsLang"]           = [string]$script:Config.fisTtsLang
+    $pubCfg["fisPiperDir"]          = [string]$script:Config.fisPiperDir
 }
 
 function Shutdown-App_tsw_ebula {

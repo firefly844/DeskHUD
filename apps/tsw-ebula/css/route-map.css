@@ -7,7 +7,7 @@
   padding: 10px 12px;
   gap: 8px;
   background: #020c18;
-  border-color: rgba(56, 189, 248, 0.28);
+  border-color: rgba(var(--eb-accent-rgb, 0, 210, 255), 0.28);
 }
 
 .ebula-map-card.hidden {
@@ -53,9 +53,9 @@
 }
 
 .ebula-map-mini-btn.active {
-  background: #0284c7;
-  border-color: #38bdf8;
-  color: #ffffff;
+  background: var(--eb-accent);
+  border-color: var(--eb-accent);
+  color: var(--eb-accent-contrast, #06090f);
 }
 
 .ebula-map-canvas {
@@ -63,7 +63,7 @@
   min-height: 0;
   border-radius: 8px;
   background: radial-gradient(circle at 50% 45%, #071a30 0%, #030e1c 100%);
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  border: 1px solid rgba(var(--eb-accent-rgb, 0, 210, 255), 0.22);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -166,7 +166,8 @@
 }
 
 .ebula-map-nav-btn.is-center {
-  background: #0284c7;
-  border-color: #38bdf8;
+  background: var(--eb-accent);
+  border-color: var(--eb-accent);
+  color: var(--eb-accent-contrast, #06090f);
   min-width: 84px;
 }

@@ -37,6 +37,9 @@
       dateLocale: "de-DE",
       language: "auto",
       accent: "cyan",
+      accentCustom: "#38bdf8",
+      panelWeights: {},
+      stageRailWidthPct: 22,
       demoMode: false,
       lanAccess: false,
       enabledApps: {},
@@ -317,9 +320,240 @@
     if ($("clock-date")) $("clock-date").textContent = formatClockDate(now, state.config.dateLocale);
   }
 
+  const VALID_ACCENTS = ["cyan", "blurple", "emerald", "amber", "rose", "custom"];
+
+  function normalizeHexColor(val, fallback = "#38bdf8") {
+    const raw = String(val || "").trim();
+    if (!raw) return fallback;
+    const s = raw.startsWith("#") ? raw : "#" + raw;
+    if (/^#[0-9a-fA-F]{3}$/.test(s)) {
+      return ("#" + s[1] + s[1] + s[2] + s[2] + s[3] + s[3]).toLowerCase();
+    }
+    if (/^#[0-9a-fA-F]{6}$/.test(s)) {
+      return s.toLowerCase();
+    }
+    return fallback;
+  }
+
+  function isValidHexColor(val) {
+    const s = String(val || "").trim();
+    const withHash = s.startsWith("#") ? s : "#" + s;
+    return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(withHash);
+  }
+
+  function hexToRgb(hex) {
+    const h = normalizeHexColor(hex, "#38bdf8");
+    return {
+      r: parseInt(h.slice(1, 3), 16),
+      g: parseInt(h.slice(3, 5), 16),
+      b: parseInt(h.slice(5, 7), 16),
+    };
+  }
+
+  function getRelativeLuminance(r, g, b) {
+    const lin = [r, g, b].map((c) => {
+      const s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  }
+
+  function getContrastTextForRgb(r, g, b) {
+    return getRelativeLuminance(r, g, b) > 0.179 ? "#06090f" : "#ffffff";
+  }
+
+  function rgbToHsl(r, g, b) {
+    const rn = r / 255;
+    const gn = g / 255;
+    const bn = b / 255;
+    const max = Math.max(rn, gn, bn);
+    const min = Math.min(rn, gn, bn);
+    const l = (max + min) / 2;
+    let h = 0;
+    let s = 0;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0);
+      else if (max === gn) h = (bn - rn) / d + 2;
+      else h = (rn - gn) / d + 4;
+      h /= 6;
+    }
+    return { h, s, l };
+  }
+
+  function hslToRgb(h, s, l) {
+    if (s === 0) {
+      const v = Math.round(l * 255);
+      return { r: v, g: v, b: v };
+    }
+    const hue2rgb = (p, q, t) => {
+      let tt = t;
+      if (tt < 0) tt += 1;
+      if (tt > 1) tt -= 1;
+      if (tt < 1 / 6) return p + (q - p) * 6 * tt;
+      if (tt < 1 / 2) return q;
+      if (tt < 2 / 3) return p + (q - p) * (2 / 3 - tt) * 6;
+      return p;
+    };
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    return {
+      r: Math.round(hue2rgb(p, q, h + 1 / 3) * 255),
+      g: Math.round(hue2rgb(p, q, h) * 255),
+      b: Math.round(hue2rgb(p, q, h - 1 / 3) * 255),
+    };
+  }
+
+  function rgbToHex(r, g, b) {
+    const toHex = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0");
+    return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+  }
+
+  function deriveDayAccent(hex) {
+    const base = hexToRgb(hex);
+    const targetMaxLum = 0.165;
+    let dayRgb = base;
+    if (getRelativeLuminance(base.r, base.g, base.b) > targetMaxLum) {
+      const { h, s, l } = rgbToHsl(base.r, base.g, base.b);
+      let lo = 0;
+      let hi = l;
+      for (let i = 0; i < 16; i++) {
+        const mid = (lo + hi) / 2;
+        const cand = hslToRgb(h, s, mid);
+        if (getRelativeLuminance(cand.r, cand.g, cand.b) <= targetMaxLum) {
+          lo = mid;
+        } else {
+          hi = mid;
+        }
+      }
+      dayRgb = hslToRgb(h, s, lo);
+    }
+    return {
+      hex: rgbToHex(dayRgb.r, dayRgb.g, dayRgb.b),
+      rgb: `${dayRgb.r}, ${dayRgb.g}, ${dayRgb.b}`,
+      soft: `rgba(${dayRgb.r}, ${dayRgb.g}, ${dayRgb.b}, 0.15)`,
+      contrast: getContrastTextForRgb(dayRgb.r, dayRgb.g, dayRgb.b),
+    };
+  }
+
+  function applyAccentVisuals(accent, accentCustom) {
+    const mode = VALID_ACCENTS.includes(String(accent || "").toLowerCase())
+      ? String(accent).toLowerCase()
+      : "cyan";
+    document.body.setAttribute("data-accent", mode);
+    const hex = normalizeHexColor(accentCustom, "#38bdf8");
+    const customSwatch = $("btn-swatch-custom");
+    if (customSwatch) customSwatch.style.setProperty("--sw", hex);
+
+    const style = document.body.style;
+    if (mode === "custom") {
+      const { r, g, b } = hexToRgb(hex);
+      const contrast = getContrastTextForRgb(r, g, b);
+      const day = deriveDayAccent(hex);
+      style.setProperty("--accent", hex);
+      style.setProperty("--accent-rgb", `${r}, ${g}, ${b}`);
+      style.setProperty("--accent-soft", `rgba(${r}, ${g}, ${b}, 0.20)`);
+      style.setProperty("--accent-glow", `rgba(${r}, ${g}, ${b}, 0.46)`);
+      style.setProperty("--accent-contrast", contrast);
+      style.setProperty("--accent-day", day.hex);
+      style.setProperty("--accent-day-rgb", day.rgb);
+      style.setProperty("--accent-day-soft", day.soft);
+      style.setProperty("--accent-day-contrast", day.contrast);
+    } else {
+      style.removeProperty("--accent");
+      style.removeProperty("--accent-rgb");
+      style.removeProperty("--accent-soft");
+      style.removeProperty("--accent-glow");
+      style.removeProperty("--accent-contrast");
+      style.removeProperty("--accent-day");
+      style.removeProperty("--accent-day-rgb");
+      style.removeProperty("--accent-day-soft");
+      style.removeProperty("--accent-day-contrast");
+    }
+  }
+
+  function clampPanelWeight(val, fallback = 1.0) {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.round(Math.max(0.4, Math.min(3.0, n)) * 100) / 100;
+  }
+
+  function clampStageRailWidthPct(val, fallback = 22) {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.round(Math.max(15, Math.min(45, n)) * 10) / 10;
+  }
+
+  function getDefaultPanelWeight(appId) {
+    const meta = getAppMeta(appId);
+    if (meta && Number.isFinite(Number(meta.layoutWeight))) {
+      return clampPanelWeight(meta.layoutWeight, 1.0);
+    }
+    return 1.0;
+  }
+
+  function getEffectivePanelWeight(appId, weightsMap = state.config.panelWeights) {
+    if (weightsMap && Object.prototype.hasOwnProperty.call(weightsMap, appId)) {
+      const n = Number(weightsMap[appId]);
+      if (Number.isFinite(n)) return clampPanelWeight(n, 1.0);
+    }
+    return getDefaultPanelWeight(appId);
+  }
+
+  function syncSplitterOrientations() {
+    const rail = $("main-rail");
+    if (rail) {
+      let isVert = false;
+      try {
+        const dir = getComputedStyle(rail).flexDirection || "row";
+        isVert = dir.startsWith("column");
+      } catch (e) {}
+      rail.querySelectorAll(":scope > .hud-splitter-rail").forEach((sp) => {
+        sp.classList.toggle("is-horizontal", isVert);
+        sp.classList.toggle("is-vertical", !isVert);
+        sp.setAttribute("aria-orientation", isVert ? "horizontal" : "vertical");
+      });
+    }
+    const stageSplitter = document.querySelector("#main-grid > .hud-splitter-stage");
+    if (stageSplitter) {
+      stageSplitter.classList.add("is-vertical");
+      stageSplitter.classList.remove("is-horizontal");
+      stageSplitter.setAttribute("aria-orientation", "vertical");
+    }
+  }
+
+  function applyLayoutProportions(cfg = state.config) {
+    const root = $("hud-root");
+    const railPct = clampStageRailWidthPct(cfg.stageRailWidthPct, 22);
+    if (root) {
+      root.style.setProperty("--stage-rail-w", `${railPct}%`);
+    }
+    const weightsMap = (cfg && cfg.panelWeights && typeof cfg.panelWeights === "object") ? cfg.panelWeights : {};
+    const rail = $("main-rail");
+    if (rail) {
+      rail.querySelectorAll(":scope > .hud-slot-item[data-app-id]").forEach((slot) => {
+        const appId = slot.dataset.appId;
+        const hasCustom = Object.prototype.hasOwnProperty.call(weightsMap, appId) && Number.isFinite(Number(weightsMap[appId]));
+        const w = getEffectivePanelWeight(appId, weightsMap);
+        slot.style.setProperty("--panel-weight", String(w));
+        slot.classList.toggle("has-custom-weight", hasCustom);
+        if (hasCustom) {
+          slot.style.setProperty("--rail-flex", `${w} 1 0`);
+        } else {
+          const meta = getAppMeta(appId);
+          const rf = (meta && meta.railFlex) ? meta.railFlex : "1 1 0";
+          slot.style.setProperty("--rail-flex", rf);
+        }
+      });
+    }
+    syncSplitterOrientations();
+  }
+
   function applyConfigVisuals(cfg) {
-    document.body.setAttribute("data-accent", cfg.accent || "cyan");
+    applyAccentVisuals(cfg.accent, cfg.accentCustom);
     if ($("main-grid")) $("main-grid").classList.toggle("swapped", Boolean(cfg.swapSides));
+    applyLayoutProportions(cfg);
     if ($("btn-demo")) $("btn-demo").classList.toggle("active", Boolean(cfg.demoMode));
     if ($("sel-language") && cfg.language) $("sel-language").value = cfg.language;
   }
@@ -477,6 +711,78 @@
   let lastCatalogError = "";
   let syncFullscreenBtnRef = null;
   let triggerServerRestartRef = null;
+  let settingsDraftSnapshot = null;
+
+  function renderLayoutSettings() {
+    const listEl = $("layout-weights-list");
+    const stageWrap = $("wrap-stage-rail-width");
+    const stageRange = $("rng-stage-rail-width");
+    const stageVal = $("val-stage-rail-width");
+    const mainApps = getEnabledApps("main");
+
+    if (listEl) {
+      if (!mainApps.length) {
+        listEl.innerHTML = `<div class="setting-hint">${escapeHtml(t("core.layout.noMainApps"))}</div>`;
+      } else {
+        const weights = state.config.panelWeights || {};
+        const totalW = mainApps.reduce((acc, a) => acc + getEffectivePanelWeight(a.id, weights), 0) || 1;
+        listEl.innerHTML = mainApps.map((a) => {
+          const w = getEffectivePanelWeight(a.id, weights);
+          const pct = Math.round((w / totalW) * 100);
+          return `
+            <div class="layout-slider-row">
+              <div class="layout-slider-head">
+                <span class="setting-sublabel">${escapeHtml(a.name || a.id)}</span>
+                <span class="layout-slider-val" data-weight-val="${escapeAttr(a.id)}">${pct}% (${w.toFixed(2)}x)</span>
+              </div>
+              <input class="hud-range layout-weight-range" type="range" min="0.4" max="3.0" step="0.05" value="${w}" data-app-id="${escapeAttr(a.id)}" />
+            </div>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll(".layout-weight-range[data-app-id]").forEach((inp) => {
+          inp.addEventListener("input", () => {
+            const appId = inp.dataset.appId;
+            if (!state.config.panelWeights || typeof state.config.panelWeights !== "object") {
+              state.config.panelWeights = {};
+            }
+            state.config.panelWeights[appId] = clampPanelWeight(inp.value, 1.0);
+            applyLayoutProportions(state.config);
+            updateLayoutReadouts();
+          });
+        });
+      }
+    }
+
+    const hasStageSupport = getEnabledApps("stage").length > 0 || state.apps.some((a) => a.enabled && a.hasStageView);
+    const hasRailWithStage = mainApps.length > 0 && hasStageSupport;
+    if (stageWrap) stageWrap.classList.toggle("hidden", !hasRailWithStage);
+    const railPct = clampStageRailWidthPct(state.config.stageRailWidthPct, 22);
+    if (stageRange) stageRange.value = String(Math.round(railPct));
+    if (stageVal) stageVal.textContent = `${Math.round(railPct)}%`;
+  }
+
+  function updateLayoutReadouts() {
+    const listEl = $("layout-weights-list");
+    const mainApps = getEnabledApps("main");
+    if (listEl && mainApps.length) {
+      const weights = state.config.panelWeights || {};
+      const totalW = mainApps.reduce((acc, a) => acc + getEffectivePanelWeight(a.id, weights), 0) || 1;
+      mainApps.forEach((a) => {
+        const w = getEffectivePanelWeight(a.id, weights);
+        const pct = Math.round((w / totalW) * 100);
+        const valEl = listEl.querySelector(`[data-weight-val="${CSS.escape(a.id)}"]`);
+        if (valEl) valEl.textContent = `${pct}% (${w.toFixed(2)}x)`;
+        const rngEl = listEl.querySelector(`.layout-weight-range[data-app-id="${CSS.escape(a.id)}"]`);
+        if (rngEl && document.activeElement !== rngEl) rngEl.value = String(w);
+      });
+    }
+    const railPct = clampStageRailWidthPct(state.config.stageRailWidthPct, 22);
+    if ($("rng-stage-rail-width") && document.activeElement !== $("rng-stage-rail-width")) {
+      $("rng-stage-rail-width").value = String(Math.round(railPct));
+    }
+    if ($("val-stage-rail-width")) $("val-stage-rail-width").textContent = `${Math.round(railPct)}%`;
+  }
 
   function renderNetworkInfo(data, hasError) {
     const badge = $("lan-status-badge");
@@ -820,10 +1126,18 @@
       $("settings-drawer").classList.add("open");
     }
 
+    settingsDraftSnapshot = {
+      accent: state.config.accent || "cyan",
+      accentCustom: normalizeHexColor(state.config.accentCustom, "#38bdf8"),
+      panelWeights: Object.assign({}, state.config.panelWeights || {}),
+      stageRailWidthPct: clampStageRailWidthPct(state.config.stageRailWidthPct, 22),
+    };
+
     syncAppsSettingsEmpty();
     setSettingsTab(typeof initialTab === "string" && initialTab ? initialTab : "general");
 
     renderInstalledAppsSettings();
+    renderLayoutSettings();
     if ($("inp-catalog-repo")) $("inp-catalog-repo").value = state.config.appsCatalogRepo || "";
     if ($("inp-catalog-branch")) $("inp-catalog-branch").value = state.config.appsCatalogBranch || "main";
     loadAppCatalog(false);
@@ -834,6 +1148,11 @@
     if ($("chk-lan-access")) $("chk-lan-access").checked = Boolean(state.config.lanAccess);
 
     loadNetworkInfo();
+
+    const customHex = normalizeHexColor(state.config.accentCustom, "#38bdf8");
+    if ($("inp-accent-custom")) $("inp-accent-custom").value = customHex;
+    if ($("inp-accent-hex")) $("inp-accent-hex").value = customHex.toUpperCase();
+    if ($("btn-swatch-custom")) $("btn-swatch-custom").style.setProperty("--sw", customHex);
 
     document.querySelectorAll("#swatch-row .swatch").forEach((s) => {
       s.classList.toggle("active", s.dataset.accent === (state.config.accent || "cyan"));
@@ -847,11 +1166,223 @@
   }
 
   function closeSettings() {
+    if (settingsDraftSnapshot) {
+      state.config.accent = settingsDraftSnapshot.accent;
+      state.config.accentCustom = settingsDraftSnapshot.accentCustom;
+      state.config.panelWeights = Object.assign({}, settingsDraftSnapshot.panelWeights);
+      state.config.stageRailWidthPct = settingsDraftSnapshot.stageRailWidthPct;
+      settingsDraftSnapshot = null;
+      applyConfigVisuals(state.config);
+    }
     if ($("settings-backdrop")) $("settings-backdrop").classList.add("hidden");
     if ($("settings-drawer")) {
       $("settings-drawer").classList.add("hidden");
       $("settings-drawer").classList.remove("open");
     }
+  }
+
+  function attachRailSplitterEvents(splitter, slotA, slotB) {
+    let dragState = null;
+
+    splitter.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      const rail = $("main-rail");
+      if (!rail) return;
+      const rectA = slotA.getBoundingClientRect();
+      const rectB = slotB.getBoundingClientRect();
+      let dirStr = "row";
+      try { dirStr = getComputedStyle(rail).flexDirection || "row"; } catch (err) {}
+      const isVert = dirStr.startsWith("column");
+      const isRev = dirStr.endsWith("reverse");
+      const sizeA = isVert ? rectA.height : rectA.width;
+      const sizeB = isVert ? rectB.height : rectB.width;
+      const totalSize = sizeA + sizeB;
+      if (totalSize <= 20) return;
+
+      e.preventDefault();
+      try { splitter.setPointerCapture(e.pointerId); } catch (err) {}
+      const appA = slotA.dataset.appId;
+      const appB = slotB.dataset.appId;
+      const wA = getEffectivePanelWeight(appA);
+      const wB = getEffectivePanelWeight(appB);
+      dragState = {
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        isVert,
+        isRev,
+        sizeA,
+        totalSize,
+        appA,
+        appB,
+        totalW: wA + wB,
+        moved: false,
+      };
+      document.body.classList.add("is-resizing");
+      splitter.classList.add("is-dragging");
+    });
+
+    splitter.addEventListener("pointermove", (e) => {
+      if (!dragState || e.pointerId !== dragState.pointerId) return;
+      const rawDelta = dragState.isVert ? (e.clientY - dragState.startY) : (e.clientX - dragState.startX);
+      if (Math.abs(rawDelta) > 2) dragState.moved = true;
+      const delta = rawDelta * (dragState.isRev ? -1 : 1);
+      const fracA = (dragState.sizeA + delta) / dragState.totalSize;
+      const minWA = Math.max(0.4, dragState.totalW - 3.0);
+      const maxWA = Math.min(3.0, dragState.totalW - 0.4);
+      const newWA = clampPanelWeight(Math.max(minWA, Math.min(maxWA, dragState.totalW * fracA)), 1.0);
+      const newWB = clampPanelWeight(dragState.totalW - newWA, 1.0);
+
+      if (!state.config.panelWeights || typeof state.config.panelWeights !== "object") {
+        state.config.panelWeights = {};
+      }
+      state.config.panelWeights[dragState.appA] = newWA;
+      state.config.panelWeights[dragState.appB] = newWB;
+      applyLayoutProportions(state.config);
+      if ($("settings-drawer") && $("settings-drawer").classList.contains("open")) {
+        updateLayoutReadouts();
+      }
+    });
+
+    const endDrag = (e) => {
+      if (!dragState || e.pointerId !== dragState.pointerId) return;
+      const wasMoved = dragState.moved;
+      dragState = null;
+      document.body.classList.remove("is-resizing");
+      splitter.classList.remove("is-dragging");
+      try { splitter.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (wasMoved) {
+        holdConfig(2500);
+        apiPost("/api/config", { panelWeights: state.config.panelWeights });
+      }
+    };
+
+    splitter.addEventListener("pointerup", endDrag);
+    splitter.addEventListener("pointercancel", endDrag);
+
+    splitter.addEventListener("dblclick", (e) => {
+      e.preventDefault();
+      if (state.config.panelWeights && typeof state.config.panelWeights === "object") {
+        delete state.config.panelWeights[slotA.dataset.appId];
+        delete state.config.panelWeights[slotB.dataset.appId];
+      }
+      applyLayoutProportions(state.config);
+      if ($("settings-drawer") && $("settings-drawer").classList.contains("open")) {
+        updateLayoutReadouts();
+      }
+      holdConfig(2500);
+      apiPost("/api/config", { panelWeights: state.config.panelWeights || {} });
+    });
+  }
+
+  function attachStageSplitterEvents(splitter) {
+    let dragState = null;
+
+    splitter.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      const grid = $("main-grid");
+      const rail = $("main-rail");
+      if (!grid || !rail) return;
+      const gridRect = grid.getBoundingClientRect();
+      const railRect = rail.getBoundingClientRect();
+      if (gridRect.width <= 100) return;
+
+      e.preventDefault();
+      try { splitter.setPointerCapture(e.pointerId); } catch (err) {}
+      dragState = {
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startRailPx: railRect.width,
+        gridWidth: gridRect.width,
+        swapped: grid.classList.contains("swapped"),
+        moved: false,
+      };
+      document.body.classList.add("is-resizing");
+      splitter.classList.add("is-dragging");
+    });
+
+    splitter.addEventListener("pointermove", (e) => {
+      if (!dragState || e.pointerId !== dragState.pointerId) return;
+      const dx = e.clientX - dragState.startX;
+      if (Math.abs(dx) > 2) dragState.moved = true;
+      const newRailPx = dragState.swapped ? (dragState.startRailPx + dx) : (dragState.startRailPx - dx);
+      const newPct = clampStageRailWidthPct((newRailPx / dragState.gridWidth) * 100, 22);
+      state.config.stageRailWidthPct = newPct;
+      applyLayoutProportions(state.config);
+      if ($("settings-drawer") && $("settings-drawer").classList.contains("open")) {
+        updateLayoutReadouts();
+      }
+    });
+
+    const endDrag = (e) => {
+      if (!dragState || e.pointerId !== dragState.pointerId) return;
+      const wasMoved = dragState.moved;
+      dragState = null;
+      document.body.classList.remove("is-resizing");
+      splitter.classList.remove("is-dragging");
+      try { splitter.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (wasMoved) {
+        holdConfig(2500);
+        apiPost("/api/config", { stageRailWidthPct: state.config.stageRailWidthPct });
+      }
+    };
+
+    splitter.addEventListener("pointerup", endDrag);
+    splitter.addEventListener("pointercancel", endDrag);
+
+    splitter.addEventListener("dblclick", (e) => {
+      e.preventDefault();
+      state.config.stageRailWidthPct = 22;
+      applyLayoutProportions(state.config);
+      if ($("settings-drawer") && $("settings-drawer").classList.contains("open")) {
+        updateLayoutReadouts();
+      }
+      holdConfig(2500);
+      apiPost("/api/config", { stageRailWidthPct: 22 });
+    });
+  }
+
+  function ensureSplitters() {
+    const rail = $("main-rail");
+    if (rail) {
+      rail.querySelectorAll(":scope > .hud-splitter-rail").forEach((el) => el.remove());
+      const slots = Array.from(rail.querySelectorAll(":scope > .hud-slot-item[data-app-id]"));
+      if (slots.length >= 2) {
+        for (let i = 0; i < slots.length - 1; i++) {
+          const sp = document.createElement("div");
+          sp.className = "hud-splitter hud-splitter-rail is-vertical";
+          sp.setAttribute("role", "separator");
+          sp.setAttribute("tabindex", "0");
+          sp.setAttribute("aria-label", t("core.layout.label"));
+          rail.insertBefore(sp, slots[i + 1]);
+          attachRailSplitterEvents(sp, slots[i], slots[i + 1]);
+        }
+        rail.classList.add("has-splitters");
+      } else {
+        rail.classList.remove("has-splitters");
+      }
+    }
+
+    const grid = $("main-grid");
+    const stageHost = $("stage-host");
+    const hasStageCap = getEnabledApps("stage").length > 0 || state.apps.some((a) => a.enabled && a.hasStageView);
+    const hasMain = getEnabledApps("main").length >= 1;
+    if (grid && stageHost && rail) {
+      grid.querySelectorAll(":scope > .hud-splitter-stage").forEach((el) => el.remove());
+      if (hasStageCap && hasMain) {
+        const spStage = document.createElement("div");
+        spStage.className = "hud-splitter hud-splitter-stage is-vertical";
+        spStage.setAttribute("role", "separator");
+        spStage.setAttribute("tabindex", "0");
+        spStage.setAttribute("aria-label", t("core.layout.stageRailLabel"));
+        grid.insertBefore(spStage, rail);
+        grid.classList.add("has-stage-splitter");
+        attachStageSplitterEvents(spStage);
+      } else {
+        grid.classList.remove("has-stage-splitter");
+      }
+    }
+    syncSplitterOrientations();
   }
 
   function wireCoreEvents() {
@@ -929,11 +1460,89 @@
       }
     }
 
+    const selectAccentSwatch = (accentName, customHex) => {
+      document.querySelectorAll("#swatch-row .swatch").forEach((s) => {
+        s.classList.toggle("active", s.dataset.accent === accentName);
+      });
+      const hex = normalizeHexColor(
+        customHex || ($("inp-accent-custom") ? $("inp-accent-custom").value : state.config.accentCustom),
+        "#38bdf8"
+      );
+      if ($("inp-accent-custom")) $("inp-accent-custom").value = hex;
+      if ($("inp-accent-hex") && document.activeElement !== $("inp-accent-hex")) {
+        $("inp-accent-hex").value = hex.toUpperCase();
+      }
+      applyAccentVisuals(accentName, hex);
+    };
+
     document.querySelectorAll("#swatch-row .swatch").forEach((sw) => {
       sw.addEventListener("click", () => {
-        document.querySelectorAll("#swatch-row .swatch").forEach((s) => s.classList.remove("active"));
-        sw.classList.add("active");
-        document.body.setAttribute("data-accent", sw.dataset.accent);
+        selectAccentSwatch(sw.dataset.accent || "cyan");
+      });
+    });
+
+    if ($("inp-accent-custom")) {
+      const onColorPick = () => {
+        const hex = normalizeHexColor($("inp-accent-custom").value, "#38bdf8");
+        if ($("inp-accent-hex")) $("inp-accent-hex").value = hex.toUpperCase();
+        selectAccentSwatch("custom", hex);
+      };
+      $("inp-accent-custom").addEventListener("input", onColorPick);
+      $("inp-accent-custom").addEventListener("change", onColorPick);
+    }
+
+    if ($("inp-accent-hex")) {
+      $("inp-accent-hex").addEventListener("input", () => {
+        const raw = $("inp-accent-hex").value.trim();
+        if (isValidHexColor(raw)) {
+          const hex = normalizeHexColor(raw, "#38bdf8");
+          selectAccentSwatch("custom", hex);
+        }
+      });
+      $("inp-accent-hex").addEventListener("blur", () => {
+        const hex = normalizeHexColor($("inp-accent-hex").value, normalizeHexColor(state.config.accentCustom, "#38bdf8"));
+        $("inp-accent-hex").value = hex.toUpperCase();
+        if ($("inp-accent-custom")) $("inp-accent-custom").value = hex;
+      });
+    }
+
+    if ($("rng-stage-rail-width")) {
+      $("rng-stage-rail-width").addEventListener("input", () => {
+        const pct = clampStageRailWidthPct($("rng-stage-rail-width").value, 22);
+        state.config.stageRailWidthPct = pct;
+        if ($("val-stage-rail-width")) $("val-stage-rail-width").textContent = `${Math.round(pct)}%`;
+        applyLayoutProportions(state.config);
+      });
+    }
+
+    if ($("btn-layout-reset")) {
+      $("btn-layout-reset").addEventListener("click", () => {
+        state.config.panelWeights = {};
+        state.config.stageRailWidthPct = 22;
+        applyLayoutProportions(state.config);
+        renderLayoutSettings();
+      });
+    }
+
+    document.querySelectorAll(".layout-preset-btn[data-layout-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const preset = btn.dataset.layoutPreset;
+        const mainApps = getEnabledApps("main");
+        if (!mainApps.length) return;
+        const swapped = $("chk-swap") ? $("chk-swap").checked : Boolean(state.config.swapSides);
+        const visualOrder = swapped ? [...mainApps].reverse() : [...mainApps];
+        const nextWeights = {};
+        if (preset === "equal") {
+          visualOrder.forEach((a) => { nextWeights[a.id] = 1.0; });
+          state.config.stageRailWidthPct = 22;
+        } else if (preset === "focus-left") {
+          visualOrder.forEach((a, idx) => { nextWeights[a.id] = idx === 0 ? 1.8 : 0.85; });
+        } else if (preset === "focus-right") {
+          visualOrder.forEach((a, idx) => { nextWeights[a.id] = idx === visualOrder.length - 1 ? 1.8 : 0.85; });
+        }
+        state.config.panelWeights = nextWeights;
+        applyLayoutProportions(state.config);
+        renderLayoutSettings();
       });
     });
 
@@ -1089,6 +1698,13 @@
     if ($("btn-save-settings")) {
       $("btn-save-settings").addEventListener("click", async () => {
         const activeSwatch = document.querySelector("#swatch-row .swatch.active");
+        const activeAccent = activeSwatch ? activeSwatch.dataset.accent : "cyan";
+        const customHexVal = normalizeHexColor(
+          ($("inp-accent-hex") && isValidHexColor($("inp-accent-hex").value))
+            ? $("inp-accent-hex").value
+            : ($("inp-accent-custom") ? $("inp-accent-custom").value : state.config.accentCustom),
+          "#38bdf8"
+        );
         const enabledApps = {};
         let enabledCount = 0;
         document.querySelectorAll(".chk-lego-app[data-app-id]").forEach((chk) => {
@@ -1101,6 +1717,17 @@
           enabledApps[firstKey] = true;
         }
 
+        const sanitizedWeights = {};
+        if (state.config.panelWeights && typeof state.config.panelWeights === "object") {
+          Object.keys(state.config.panelWeights).forEach((k) => {
+            const cw = clampPanelWeight(state.config.panelWeights[k], NaN);
+            if (Number.isFinite(cw)) sanitizedWeights[k] = cw;
+          });
+        }
+        const railWidthPct = $("rng-stage-rail-width")
+          ? clampStageRailWidthPct($("rng-stage-rail-width").value, 22)
+          : clampStageRailWidthPct(state.config.stageRailWidthPct, 22);
+
         const payload = {
           swapSides: $("chk-swap") ? $("chk-swap").checked : false,
           clock24h: $("chk-24h") ? $("chk-24h").checked : true,
@@ -1108,7 +1735,10 @@
           language: $("sel-language") ? $("sel-language").value : (state.config.language || "auto"),
           demoMode: false,
           lanAccess: $("chk-lan-access") ? $("chk-lan-access").checked : false,
-          accent: activeSwatch ? activeSwatch.dataset.accent : "cyan",
+          accent: activeAccent,
+          accentCustom: customHexVal,
+          panelWeights: sanitizedWeights,
+          stageRailWidthPct: railWidthPct,
           appsCatalogRepo: $("inp-catalog-repo") ? $("inp-catalog-repo").value.trim() : (state.config.appsCatalogRepo || ""),
           appsCatalogBranch: ($("inp-catalog-branch") ? $("inp-catalog-branch").value.trim() : "") || (state.config.appsCatalogBranch || "main"),
           enabledApps,
@@ -1123,6 +1753,7 @@
           }
         });
 
+        settingsDraftSnapshot = null;
         holdConfig(2500);
         const res = await apiPost("/api/config", payload);
         if (res && res.config) {
@@ -1176,6 +1807,7 @@
   i18n.onChange((lang, pref) => {
     i18n.apply(document);
     renderInstalledAppsSettings();
+    renderLayoutSettings();
     if (lastCatalogData || lastCatalogError) {
       renderAppCatalog(lastCatalogData, lastCatalogError);
     }
@@ -1226,7 +1858,13 @@
   window.DeskHud = window.XeneonHud;
 
   function boot() {
+    ensureSplitters();
     wireCoreEvents();
+    window.addEventListener("resize", syncSplitterOrientations);
+    on("stage:changed", () => {
+      syncSplitterOrientations();
+      applyLayoutProportions(state.config);
+    });
     appRegistry.forEach((hooks) => {
       if (typeof hooks.init === "function") {
         try { hooks.init(); } catch (e) { console.error("App init failed:", e); }

@@ -22,6 +22,14 @@ function Handle-TswTelemetryRequest($req, $res, [string]$path) {
                     pzbRestricted         = $s.pzbRestricted
                     pzbBefehl40           = $s.pzbBefehl40
                     pzbEmergency          = $s.pzbEmergency
+                    pzbVariant            = $s.pzbVariant
+                    indusiActive          = $s.indusiActive
+                    indusiBlueLight       = $s.indusiBlueLight
+                    indusiYellowLight     = $s.indusiYellowLight
+                    indusiYellowFlashing  = $s.indusiYellowFlashing
+                    indusiVigilanceTimer  = $s.indusiVigilanceTimer
+                    indusi1000SpeedKmh    = $s.indusi1000SpeedKmh
+                    indusi500SpeedKmh     = $s.indusi500SpeedKmh
                     lzbActive             = $s.lzbActive
                     lzbHasLiveState       = $s.lzbHasLiveState
                     lzbShowDistBar        = $s.lzbShowDistBar
@@ -263,13 +271,13 @@ function Handle-TswTelemetryRequest($req, $res, [string]$path) {
                         $cabProbes = [ordered]@{}
                         foreach ($cn in @($cdaListNode.Nodes)) {
                             $cnName = if ($cn.Name) { [string]$cn.Name } else { [string]$cn }
-                            if ($cnName -match 'gnt|neitec|gst|tilt|lzb|pzb|etcs|afb|sifa|alerter|vigil') {
+                            if ($cnName -match 'gnt|neitec|gst|tilt|lzb|pzb|indusi|i60|pz80|etcs|afb|sifa|alerter|vigil') {
                                 $sub = (& $fetchTswJson ("/list/CurrentDrivableActor/" + $cnName))
                                 $entry = [ordered]@{ list = $sub; values = [ordered]@{} }
                                 if ($null -ne $sub -and $null -ne $sub.Endpoints) {
                                     foreach ($se in @($sub.Endpoints)) {
                                         $seName = if ($se.Name) { [string]$se.Name } else { [string]$se }
-                                        if ($cnName -match 'gnt|neitec|gst|tilt|sifa|alerter|vigil' -or $seName -match 'CurrentValue|Active|Enabled|State|Get|Value|Mode|Warning|Light') {
+                                        if ($cnName -match 'gnt|neitec|gst|tilt|sifa|alerter|vigil|indusi|i60|pz80' -or $seName -match 'CurrentValue|Active|Enabled|State|Get|Value|Mode|Warning|Light') {
                                             $entry.values[$seName] = (& $fetchTswJson ("/get/CurrentDrivableActor/" + $cnName + "." + $seName))
                                         }
                                     }

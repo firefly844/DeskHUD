@@ -7,6 +7,91 @@
   const fn = T.fn;
   const { $, state, apiPost, escapeHtml, escapeAttr } = H;
 
+  if (typeof H.registerI18n === "function") {
+    H.registerI18n({
+      de: {
+        "tsw.fis.ttsHeader": "Sprachausgabe (TTS)",
+        "tsw.fis.ttsModeLbl": "Modus",
+        "tsw.fis.ttsModeHybrid": "Hybrid",
+        "tsw.fis.ttsModeOnly": "Nur TTS",
+        "tsw.fis.ttsModeOff": "Aus",
+        "tsw.fis.ttsVoiceLbl": "Stimme",
+        "tsw.fis.ttsVoiceAuto": "Auto (Beste verfügbare)",
+        "tsw.fis.ttsGrpOneCore": "Windows OneCore",
+        "tsw.fis.ttsGrpSapi": "SAPI5 / Natural Voices",
+        "tsw.fis.ttsGrpPiper": "Piper KI-Stimmen",
+        "tsw.fis.ttsGrpOther": "Weitere Stimmen",
+        "tsw.fis.ttsLangLbl": "Sprache",
+        "tsw.fis.ttsLangAuto": "Auto",
+        "tsw.fis.ttsLangDe": "DE",
+        "tsw.fis.ttsLangEn": "EN",
+        "tsw.fis.ttsRateLbl": "Tempo",
+        "tsw.fis.ttsPiperActive": "Piper KI aktiv ({count})",
+        "tsw.fis.ttsPiperMissing": "Kein Piper-Modell",
+        "tsw.fis.ttsPiperHint": "Hinweis: Für Offline-KI-Stimmen .onnx + .onnx.json in _tts/piper ablegen.",
+        "tsw.fis.ttsTestBtn": "🔊 Stimme testen",
+        "tsw.fis.ttsRefreshBtn": "🔄 Stimmen",
+        "tsw.fis.ttsPiperFolderBtn": "📁 Piper-Ordner",
+        "tsw.fis.clipTtsOnly": "TTS",
+        "tsw.fis.clipTtsFallback": "TTS-Fallback",
+        "tsw.fis.st.ttsTesting": "Teste TTS-Stimme…",
+        "tsw.fis.st.ttsTestOk": "TTS-Test abgespielt ({engine})",
+        "tsw.fis.st.ttsScanning": "Suche TTS-Stimmen…",
+        "tsw.fis.st.ttsScanDone": "{count} TTS-Stimmen gefunden",
+        "tsw.fis.st.openingPiper": "Öffne Piper-Ordner…",
+      },
+      en: {
+        "tsw.fis.ttsHeader": "Speech Synthesis (TTS)",
+        "tsw.fis.ttsModeLbl": "Mode",
+        "tsw.fis.ttsModeHybrid": "Hybrid",
+        "tsw.fis.ttsModeOnly": "TTS Only",
+        "tsw.fis.ttsModeOff": "Off",
+        "tsw.fis.ttsVoiceLbl": "Voice",
+        "tsw.fis.ttsVoiceAuto": "Auto (Best available)",
+        "tsw.fis.ttsGrpOneCore": "Windows OneCore",
+        "tsw.fis.ttsGrpSapi": "SAPI5 / Natural Voices",
+        "tsw.fis.ttsGrpPiper": "Piper AI Voices",
+        "tsw.fis.ttsGrpOther": "Other Voices",
+        "tsw.fis.ttsLangLbl": "Language",
+        "tsw.fis.ttsLangAuto": "Auto",
+        "tsw.fis.ttsLangDe": "DE",
+        "tsw.fis.ttsLangEn": "EN",
+        "tsw.fis.ttsRateLbl": "Speed",
+        "tsw.fis.ttsPiperActive": "Piper AI active ({count})",
+        "tsw.fis.ttsPiperMissing": "No Piper model",
+        "tsw.fis.ttsPiperHint": "Tip: Place .onnx + .onnx.json models in _tts/piper for offline AI voices.",
+        "tsw.fis.ttsTestBtn": "🔊 Test Voice",
+        "tsw.fis.ttsRefreshBtn": "🔄 Voices",
+        "tsw.fis.ttsPiperFolderBtn": "📁 Piper Folder",
+        "tsw.fis.clipTtsOnly": "TTS",
+        "tsw.fis.clipTtsFallback": "TTS Fallback",
+        "tsw.fis.st.ttsTesting": "Testing TTS voice…",
+        "tsw.fis.st.ttsTestOk": "TTS test played ({engine})",
+        "tsw.fis.st.ttsScanning": "Scanning TTS voices…",
+        "tsw.fis.st.ttsScanDone": "{count} TTS voices found",
+        "tsw.fis.st.openingPiper": "Opening Piper folder…",
+      },
+    });
+  }
+
+  function normalizeTtsMode(val) {
+    const s = String(val || "").trim().toLowerCase();
+    if (s === "tts-only" || s === "off" || s === "fallback") return s;
+    return "fallback";
+  }
+
+  function normalizeTtsLang(val) {
+    const s = String(val || "").trim().toLowerCase();
+    if (s === "de" || s === "en" || s === "auto") return s;
+    return "auto";
+  }
+
+  function clampTtsRate(val) {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return 0;
+    return Math.max(-3, Math.min(3, Math.round(n)));
+  }
+
   if (!state.game.tsw) state.game.tsw = {};
 
   Object.assign(state.config, {
@@ -19,11 +104,19 @@
     fisVolume: Number.isFinite(Number(state.config.fisVolume)) ? Number(state.config.fisVolume) : 85,
     fisTriggerDistM: (Number(state.config.fisTriggerDistM) > 0) ? Number(state.config.fisTriggerDistM) : 850,
     fisSbahnTriggerDistM: (Number(state.config.fisSbahnTriggerDistM) > 0) ? Number(state.config.fisSbahnTriggerDistM) : 450,
+    fisTtsMode: normalizeTtsMode(state.config.fisTtsMode),
+    fisTtsVoice: String(state.config.fisTtsVoice || "").trim() || "auto",
+    fisTtsRate: clampTtsRate(state.config.fisTtsRate),
+    fisTtsLang: normalizeTtsLang(state.config.fisTtsLang),
   });
 
   state.game.tsw.fis = {
     packs: [],
     packsLoaded: false,
+    voices: [],
+    voicesLoaded: false,
+    piperDetected: false,
+    piperDir: "",
     activePackId: state.config.fisPackId || "",
     announcedStops: new Set(),
     welcomedServiceKey: "",
@@ -36,6 +129,7 @@
     statusNote: "",
     statusNoteKey: "",
     statusNoteVars: null,
+    _lastTtsWriteAt: 0,
   };
 
   function setFisStatus(fis, key, vars) {
@@ -78,6 +172,10 @@
       state.game.tsw.fis = {
         packs: [],
         packsLoaded: false,
+        voices: [],
+        voicesLoaded: false,
+        piperDetected: false,
+        piperDir: "",
         activePackId: state.config.fisPackId || "",
         announcedStops: new Set(),
         welcomedServiceKey: "",
@@ -88,9 +186,21 @@
         lastCtx: null,
         lastStatus: null,
         statusNote: "",
+        statusNoteKey: "",
+        statusNoteVars: null,
+        _lastTtsWriteAt: 0,
       };
     }
     return state.game.tsw.fis;
+  }
+
+  function getFisTtsConfigSlice() {
+    return {
+      ttsMode: normalizeTtsMode(state.config.fisTtsMode),
+      ttsVoice: String(state.config.fisTtsVoice || "").trim() || "auto",
+      ttsRate: clampTtsRate(state.config.fisTtsRate),
+      ttsLang: normalizeTtsLang(state.config.fisTtsLang),
+    };
   }
 
   function normFisStation(name) {
@@ -311,10 +421,51 @@
     }
   }
 
+  async function loadFisVoices(force = false) {
+    const fis = getFisState();
+    if (!force && fis.voicesLoaded) return fis.voices;
+    if (fis._voicesPromise) return fis._voicesPromise;
+
+    fis._voicesPromise = (async () => {
+      try {
+        const res = await fetch("/api/tsw/fis/voices", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.voices)) {
+            fis.voices = data.voices.filter((v) => v && v.id);
+          }
+          const hasPiperVoice = fis.voices.some((v) => String(v.engine || "").toLowerCase() === "piper");
+          fis.piperDetected = Boolean((data && data.piperDetected) || hasPiperVoice);
+          if (data && data.piperDir) fis.piperDir = String(data.piperDir);
+          if (data && data.config && (Date.now() - (fis._lastTtsWriteAt || 0)) > 2500) {
+            const c = data.config;
+            if (c.fisTtsMode !== undefined) state.config.fisTtsMode = normalizeTtsMode(c.fisTtsMode);
+            if (c.fisTtsVoice !== undefined) state.config.fisTtsVoice = String(c.fisTtsVoice || "").trim() || "auto";
+            if (c.fisTtsRate !== undefined) state.config.fisTtsRate = clampTtsRate(c.fisTtsRate);
+            if (c.fisTtsLang !== undefined) state.config.fisTtsLang = normalizeTtsLang(c.fisTtsLang);
+          }
+        }
+      } catch (_) {
+        // Keep existing voices if backend TTS voices endpoint is unavailable
+      } finally {
+        fis.voicesLoaded = true;
+        fis._voicesPromise = null;
+      }
+      return fis.voices;
+    })();
+
+    return fis._voicesPromise;
+  }
+
   async function loadFisPacks(force = false) {
     const fis = getFisState();
-    if (!force && fis.packsLoaded) return fis.packs;
+    if (!force && fis.packsLoaded) {
+      if (!fis.voicesLoaded) await loadFisVoices(false);
+      return fis.packs;
+    }
     if (fis._packsPromise) return fis._packsPromise;
+
+    const voicesTask = loadFisVoices(force);
 
     fis._packsPromise = (async () => {
       try {
@@ -342,6 +493,7 @@
         fis.packsLoaded = true;
         fis._packsPromise = null;
       }
+      await voicesTask;
       return fis.packs;
     })();
 
@@ -365,6 +517,8 @@
     const packId = resolveActivePackId(ctx);
     const termEval = evaluateIsTrueTerminus(targetStop, ctx);
     const svcName = String((activeService && (activeService.name || activeService.serviceName)) || rawTsw.serviceName || "").trim();
+    const destination = String((activeService && activeService.destination) || rawTsw.destination || "").trim();
+    const ttsCfg = getFisTtsConfigSlice();
 
     const payload = {
       type: "station",
@@ -379,7 +533,12 @@
       dspMode: state.config.fisDspMode || state.config.fisDsp || "pa",
       volume: Number(state.config.fisVolume ?? 85),
       serviceName: svcName,
+      destination,
       manual: Boolean(isManual),
+      ttsMode: ttsCfg.ttsMode,
+      ttsVoice: ttsCfg.ttsVoice,
+      ttsRate: ttsCfg.ttsRate,
+      ttsLang: ttsCfg.ttsLang,
     };
 
     setFisStatus(fis, "tsw.fis.st.announce", { station: targetStop.label, isTrue: Boolean(termEval.isTrue) });
@@ -413,14 +572,7 @@
     const destination = String((activeService && activeService.destination) || rawTsw.destination || "").trim();
     const delayEl = $("ebula-delay-pill");
     const delayText = delayEl ? String(delayEl.textContent || "").trim() : "";
-
-    const labels = {
-      welcome: "Begrüßung",
-      delay: "Verspätung",
-      signal: "Signalhalt",
-      depart: "Zurückbleiben",
-      gong: "Gong-Test",
-    };
+    const ttsCfg = getFisTtsConfigSlice();
 
     const payload = {
       type: "special",
@@ -435,6 +587,10 @@
       gong: state.config.fisGong || "auto",
       dspMode: state.config.fisDspMode || state.config.fisDsp || "pa",
       volume: Number(state.config.fisVolume ?? 85),
+      ttsMode: ttsCfg.ttsMode,
+      ttsVoice: ttsCfg.ttsVoice,
+      ttsRate: ttsCfg.ttsRate,
+      ttsLang: ttsCfg.ttsLang,
     };
 
     setFisStatus(fis, "tsw.fis.st.special", { kind });
@@ -451,6 +607,51 @@
     } catch (_) {
       setFisStatus(fis, "tsw.fis.st.playFailed");
       updateFisLiveSummary();
+      return { ok: false };
+    }
+  }
+
+  async function testFisTtsVoice() {
+    const fis = getFisState();
+    const ttsCfg = getFisTtsConfigSlice();
+    const payload = {
+      voice: ttsCfg.ttsVoice,
+      rate: ttsCfg.ttsRate,
+      lang: ttsCfg.ttsLang,
+      gong: state.config.fisGong || "auto",
+      dsp: state.config.fisDspMode || state.config.fisDsp || "pa",
+      volume: Number(state.config.fisVolume ?? 85),
+    };
+    setFisStatus(fis, "tsw.fis.st.ttsTesting");
+    updateFisLiveSummary();
+    try {
+      const res = await apiPost("/api/tsw/fis/tts-test", payload);
+      if (res && res.ok === false && res.error) {
+        fis.statusNoteKey = "";
+        fis.statusNoteVars = null;
+        fis.statusNote = `FIS: ${res.error}`;
+        updateFisLiveSummary();
+      } else if (res && res.ok) {
+        setFisStatus(fis, "tsw.fis.st.ttsTestOk", {
+          engine: String(res.engine || res.voice || "TTS"),
+        });
+        updateFisLiveSummary();
+      }
+      return res || { ok: false };
+    } catch (_) {
+      setFisStatus(fis, "tsw.fis.st.playFailed");
+      updateFisLiveSummary();
+      return { ok: false };
+    }
+  }
+
+  async function openPiperFolder() {
+    const fis = getFisState();
+    setFisStatus(fis, "tsw.fis.st.openingPiper");
+    updateFisLiveSummary();
+    try {
+      return await apiPost("/api/tsw/fis/open-folder", { target: "piper" });
+    } catch (_) {
       return { ok: false };
     }
   }
@@ -578,6 +779,8 @@
         if (!fis.announcedStops.has(stopKey)) {
           fis.announcedStops.add(stopKey);
           const termEval = evaluateIsTrueTerminus(nextStop, c);
+          const ttsCfg = getFisTtsConfigSlice();
+          const destination = String((activeService && activeService.destination) || rawTsw.destination || "").trim();
           const payload = {
             type: "station",
             stationName: nextStop.label,
@@ -591,6 +794,11 @@
             dspMode: state.config.fisDspMode || state.config.fisDsp || "pa",
             volume: Number(state.config.fisVolume ?? 85),
             serviceName: svcName,
+            destination,
+            ttsMode: ttsCfg.ttsMode,
+            ttsVoice: ttsCfg.ttsVoice,
+            ttsRate: ttsCfg.ttsRate,
+            ttsLang: ttsCfg.ttsLang,
           };
           setFisStatus(fis, "tsw.fis.st.autoAnnounce", { station: nextStop.label, isTrue: Boolean(termEval.isTrue) });
           apiPost("/api/tsw/fis/play", payload).catch(() => null);
@@ -599,15 +807,80 @@
     }
   }
 
+  function buildTtsVoiceOptionsHtml(voices, selectedVoice) {
+    const selVal = String(selectedVoice || "auto").trim() || "auto";
+    const list = Array.isArray(voices) ? voices : [];
+    const groups = {
+      onecore: [],
+      sapi: [],
+      piper: [],
+      other: [],
+    };
+    let foundSelected = selVal === "auto";
+
+    for (const v of list) {
+      if (!v || !v.id) continue;
+      const vid = String(v.id);
+      if (vid === selVal) foundSelected = true;
+      const eng = String(v.engine || "").trim().toLowerCase();
+      if (eng === "onecore") groups.onecore.push(v);
+      else if (eng === "sapi" || eng === "sapi5") groups.sapi.push(v);
+      else if (eng === "piper") groups.piper.push(v);
+      else groups.other.push(v);
+    }
+
+    const renderOpts = (arr) => arr.map((v) => {
+      const vid = String(v.id);
+      const langTag = v.lang ? ` [${v.lang}]` : "";
+      const genderTag = v.gender ? ` · ${v.gender}` : "";
+      const label = `${v.name || vid}${langTag}${genderTag}`;
+      const sel = vid === selVal ? " selected" : "";
+      return `<option value="${escapeAttr(vid)}"${sel}>${escapeHtml(label)}</option>`;
+    }).join("");
+
+    let html = `<option value="auto"${selVal === "auto" ? " selected" : ""}>${escapeHtml(H.t("tsw.fis.ttsVoiceAuto"))}</option>`;
+    if (!foundSelected) {
+      html += `<option value="${escapeAttr(selVal)}" selected>${escapeHtml(selVal)}</option>`;
+    }
+    if (groups.onecore.length) {
+      html += `<optgroup label="${escapeAttr(H.t("tsw.fis.ttsGrpOneCore"))}">${renderOpts(groups.onecore)}</optgroup>`;
+    }
+    if (groups.sapi.length) {
+      html += `<optgroup label="${escapeAttr(H.t("tsw.fis.ttsGrpSapi"))}">${renderOpts(groups.sapi)}</optgroup>`;
+    }
+    if (groups.piper.length) {
+      html += `<optgroup label="${escapeAttr(H.t("tsw.fis.ttsGrpPiper"))}">${renderOpts(groups.piper)}</optgroup>`;
+    }
+    if (groups.other.length) {
+      html += `<optgroup label="${escapeAttr(H.t("tsw.fis.ttsGrpOther"))}">${renderOpts(groups.other)}</optgroup>`;
+    }
+    return html;
+  }
+
   function renderFisPage() {
     const container = $("ebula-page-fis");
     if (!container) return;
     const fis = getFisState();
+    if (!fis.voicesLoaded && !fis._voicesPromise) {
+      loadFisVoices(false).then(() => {
+        if (state.game.tsw.leftPage !== "fis") return;
+        const activeEl = document.activeElement;
+        if (!(activeEl && activeEl.closest && activeEl.closest("#ebula-page-fis select"))) {
+          renderFisPage();
+        }
+      });
+    }
     const ctx = fis.lastCtx || {};
     const packs = Array.isArray(fis.packs) ? fis.packs : [];
     const activePackId = resolveActivePackId(ctx);
     const activePack = packs.find((p) => p && p.id === activePackId) || null;
     const clips = getPackClips(activePack);
+
+    const ttsCfg = getFisTtsConfigSlice();
+    const ttsVoices = Array.isArray(fis.voices) ? fis.voices : [];
+    const piperCount = ttsVoices.filter((v) => v && String(v.engine || "").toLowerCase() === "piper").length;
+    const piperDetected = Boolean(fis.piperDetected || piperCount > 0);
+    const ttsRateTxt = ttsCfg.ttsRate > 0 ? `+${ttsCfg.ttsRate}` : String(ttsCfg.ttsRate);
 
     const fisEnabled = state.config.fisEnabled !== false;
     const fisAutoOn = fisEnabled && state.config.fisAutoTrigger !== false;
@@ -667,8 +940,20 @@
     const stopsHtml = stops.length > 0
       ? stops.map((st, idx) => {
           const clipInfo = resolveStopClip(activePack, st.label);
-          const badgeCls = clipInfo.hasClip ? "is-ok" : "is-missing";
-          const badgeTxt = clipInfo.hasClip ? H.t("tsw.fis.clipOk") : H.t("tsw.fis.clipMissing");
+          let badgeCls = "is-missing";
+          let badgeTxt = H.t("tsw.fis.clipMissing");
+          let badgeExtra = "";
+          if (ttsCfg.ttsMode === "tts-only") {
+            badgeCls = "is-tts";
+            badgeTxt = H.t("tsw.fis.clipTtsOnly");
+          } else if (clipInfo.hasClip) {
+            badgeCls = "is-ok";
+            badgeTxt = H.t("tsw.fis.clipOk");
+            if (clipInfo.resolvedFile) badgeExtra = ` · ${clipBaseName(clipInfo.resolvedFile)}`;
+          } else if (ttsCfg.ttsMode === "fallback") {
+            badgeCls = "is-tts";
+            badgeTxt = H.t("tsw.fis.clipTtsFallback");
+          }
           const endTag = st.isFinalStop ? `<span class="fis-stop-end">END</span>` : "";
           const doorTag = st.door === "left" ? `<span class="fis-stop-door">◀ L</span>` : (st.door === "right" ? `<span class="fis-stop-door">R ▶</span>` : "");
           const timeTag = st.time ? `<span class="fis-stop-time">${escapeHtml(st.time)}</span>` : "";
@@ -681,7 +966,7 @@
             <div class="fis-stop-row${st.passed ? " is-passed" : ""}${fis.lastNextStop && fis.lastNextStop.label === st.label ? " is-next" : ""}">
               <div class="fis-stop-info">
                 <div class="fis-stop-title">${endTag}<span class="fis-stop-name">${escapeHtml(st.label)}</span>${doorTag}${timeTag}</div>
-                <span class="fis-clip-badge ${badgeCls}">${escapeHtml(badgeTxt)}${clipInfo.resolvedFile ? ` · ${escapeHtml(clipBaseName(clipInfo.resolvedFile))}` : ""}</span>
+                <span class="fis-clip-badge ${badgeCls}">${escapeHtml(badgeTxt)}${escapeHtml(badgeExtra)}</span>
               </div>
               <div class="fis-stop-actions">
                 <select class="fis-stop-map-sel" data-fis-map-station="${escapeAttr(st.label)}" aria-label="${escapeAttr(H.t("tsw.fis.clipMapAria", { station: st.label }))}">${clipOpts}</select>
@@ -744,6 +1029,51 @@
               <button id="btn-fis-scan" class="fis-mini-btn is-accent" type="button">${escapeHtml(H.t("tsw.fis.rescan"))}</button>
             </div>
           </div>
+        </div>
+
+        <div class="fis-card fis-tts-card${ttsCfg.ttsMode === "off" ? " is-off" : ""}">
+          <div class="fis-tts-head">
+            <span class="fis-lbl">${escapeHtml(H.t("tsw.fis.ttsHeader"))}</span>
+            <span class="fis-tts-badge ${piperDetected ? "is-piper" : "is-hint"}">${escapeHtml(piperDetected ? H.t("tsw.fis.ttsPiperActive", { count: piperCount || 1 }) : H.t("tsw.fis.ttsPiperMissing"))}</span>
+          </div>
+          <div class="fis-ctrl-row fis-tts-mode-row">
+            <div class="fis-field">
+              <span class="fis-lbl">${escapeHtml(H.t("tsw.fis.ttsModeLbl"))}</span>
+              <div class="fis-tts-pills">
+                <button class="fis-seg-btn${ttsCfg.ttsMode === "fallback" ? " active" : ""}" type="button" data-fis-tts-mode="fallback">${escapeHtml(H.t("tsw.fis.ttsModeHybrid"))}</button>
+                <button class="fis-seg-btn${ttsCfg.ttsMode === "tts-only" ? " active" : ""}" type="button" data-fis-tts-mode="tts-only">${escapeHtml(H.t("tsw.fis.ttsModeOnly"))}</button>
+                <button class="fis-seg-btn${ttsCfg.ttsMode === "off" ? " active" : ""}" type="button" data-fis-tts-mode="off">${escapeHtml(H.t("tsw.fis.ttsModeOff"))}</button>
+              </div>
+            </div>
+            <div class="fis-field">
+              <span class="fis-lbl">${escapeHtml(H.t("tsw.fis.ttsLangLbl"))}</span>
+              <div class="fis-tts-pills">
+                <button class="fis-seg-btn fis-lang-btn${ttsCfg.ttsLang === "auto" ? " active" : ""}" type="button" data-fis-tts-lang="auto">${escapeHtml(H.t("tsw.fis.ttsLangAuto"))}</button>
+                <button class="fis-seg-btn fis-lang-btn${ttsCfg.ttsLang === "de" ? " active" : ""}" type="button" data-fis-tts-lang="de">${escapeHtml(H.t("tsw.fis.ttsLangDe"))}</button>
+                <button class="fis-seg-btn fis-lang-btn${ttsCfg.ttsLang === "en" ? " active" : ""}" type="button" data-fis-tts-lang="en">${escapeHtml(H.t("tsw.fis.ttsLangEn"))}</button>
+              </div>
+            </div>
+            <div class="fis-field">
+              <span class="fis-lbl">${escapeHtml(H.t("tsw.fis.ttsRateLbl"))}</span>
+              <div class="fis-step-grp">
+                <button id="btn-fis-tts-rate-dec" class="fis-step-btn" type="button"${ttsCfg.ttsRate <= -3 ? " disabled" : ""}>&minus;</button>
+                <span id="fis-tts-rate-val" class="fis-step-val fis-tts-rate-val">${escapeHtml(ttsRateTxt)}</span>
+                <button id="btn-fis-tts-rate-inc" class="fis-step-btn" type="button"${ttsCfg.ttsRate >= 3 ? " disabled" : ""}>+</button>
+              </div>
+            </div>
+          </div>
+          <div class="fis-ctrl-row fis-tts-controls-row">
+            <label class="fis-field fis-field-grow">
+              <span class="fis-lbl">${escapeHtml(H.t("tsw.fis.ttsVoiceLbl"))}</span>
+              <select id="fis-sel-tts-voice" class="fis-select">${buildTtsVoiceOptionsHtml(ttsVoices, ttsCfg.ttsVoice)}</select>
+            </label>
+            <div class="fis-tts-actions">
+              <button id="btn-fis-tts-test" class="fis-mini-btn is-accent" type="button">${escapeHtml(H.t("tsw.fis.ttsTestBtn"))}</button>
+              <button id="btn-fis-tts-refresh" class="fis-mini-btn" type="button">${escapeHtml(H.t("tsw.fis.ttsRefreshBtn"))}</button>
+              <button id="btn-fis-open-piper" class="fis-mini-btn" type="button">${escapeHtml(H.t("tsw.fis.ttsPiperFolderBtn"))}</button>
+            </div>
+          </div>
+          ${!piperDetected ? `<div class="fis-tts-hint">${escapeHtml(H.t("tsw.fis.ttsPiperHint"))}</div>` : ""}
         </div>
 
         <div class="fis-card fis-terminus-card">
@@ -889,6 +1219,43 @@
         renderFisPage();
         return;
       }
+      if (target.dataset && target.dataset.fisTtsMode) {
+        fis._lastTtsWriteAt = Date.now();
+        saveFisConfig({ fisTtsMode: normalizeTtsMode(target.dataset.fisTtsMode) });
+        renderFisPage();
+        return;
+      }
+      if (target.dataset && target.dataset.fisTtsLang) {
+        fis._lastTtsWriteAt = Date.now();
+        saveFisConfig({ fisTtsLang: normalizeTtsLang(target.dataset.fisTtsLang) });
+        renderFisPage();
+        return;
+      }
+      if (target.id === "btn-fis-tts-rate-dec" || target.id === "btn-fis-tts-rate-inc") {
+        const delta = target.id === "btn-fis-tts-rate-inc" ? 1 : -1;
+        const curR = clampTtsRate(state.config.fisTtsRate);
+        const nextR = clampTtsRate(curR + delta);
+        fis._lastTtsWriteAt = Date.now();
+        saveFisConfig({ fisTtsRate: nextR });
+        renderFisPage();
+        return;
+      }
+      if (target.id === "btn-fis-tts-test") {
+        testFisTtsVoice();
+        return;
+      }
+      if (target.id === "btn-fis-tts-refresh") {
+        setFisStatus(fis, "tsw.fis.st.ttsScanning");
+        updateFisLiveSummary();
+        await loadFisVoices(true);
+        setFisStatus(fis, "tsw.fis.st.ttsScanDone", { count: fis.voices.length });
+        renderFisPage();
+        return;
+      }
+      if (target.id === "btn-fis-open-piper") {
+        openPiperFolder();
+        return;
+      }
       if (target.dataset && target.dataset.fisTestIdx != null) {
         const idx = parseInt(target.dataset.fisTestIdx, 10);
         const st = Number.isFinite(idx) && fis.lastRouteStops[idx] ? fis.lastRouteStops[idx] : null;
@@ -916,6 +1283,11 @@
         if (typeof fn.renderTswEbula === "function") fn.renderTswEbula(state.data && state.data.games && state.data.games.tsw);
         return;
       }
+      if (sel.id === "fis-sel-tts-voice") {
+        fis._lastTtsWriteAt = Date.now();
+        await saveFisConfig({ fisTtsVoice: String(sel.value || "auto").trim() || "auto" });
+        return;
+      }
       if (sel.classList && sel.classList.contains("fis-stop-map-sel")) {
         const stationName = sel.dataset.fisMapStation || "";
         const clipFile = sel.value || "";
@@ -938,10 +1310,13 @@
   Object.assign(T.fn, {
     onFisTelemetryTick,
     loadFisPacks,
+    loadFisVoices,
     renderFisPage,
     wireFisEvents,
     triggerFisStation,
     triggerFisSpecial,
+    testFisTtsVoice,
+    openPiperFolder,
     stopFisPlayback,
     handleFisSoftkey,
     evaluateIsTrueTerminus,

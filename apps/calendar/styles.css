@@ -1,7 +1,29 @@
-/* ================= CALENDAR PANEL ================= */
+/* ================= CALENDAR STAGE & PANEL ================= */
+.calendar-stage {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+}
+
 .calendar-panel {
   container-type: inline-size;
   container-name: calendar;
+}
+
+.cal-topbar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+  flex-shrink: 0;
+}
+
+.cal-topbar-dot.is-live {
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
 }
 
 .cal-glow {
@@ -34,15 +56,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   flex-shrink: 0;
 }
 
 .cal-header-left {
+  order: 1;
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .cal-month-nav {
@@ -60,7 +85,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  min-width: 108px;
+  min-width: 0;
   text-align: center;
 }
 
@@ -68,10 +93,13 @@
   display: none;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text);
   white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cal-stage-heading svg {
@@ -79,7 +107,53 @@
   flex-shrink: 0;
 }
 
+.cal-view-switch {
+  order: 3;
+  flex: 1 0 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+
+.cal-view-btn {
+  height: 25px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+.cal-view-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.cal-view-btn:active {
+  transform: scale(0.95);
+}
+
+.cal-view-btn.active {
+  background: var(--accent);
+  color: #06090f;
+  font-weight: 700;
+}
+
 .cal-header-actions {
+  order: 2;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -418,6 +492,15 @@
   box-shadow: 0 0 0 1px rgba(6, 9, 15, 0.45);
 }
 
+.cal-month-hint {
+  display: none;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding-top: 3px;
+}
+
 /* Agenda Column */
 .cal-agenda {
   flex: 1;
@@ -435,11 +518,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 7px 11px;
+  gap: 6px;
+  padding: 6px 10px;
   border-bottom: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.035);
   flex-shrink: 0;
+  min-width: 0;
+}
+
+.cal-filter-bar.is-scope-bar {
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.022);
 }
 
 .cal-filter-label {
@@ -449,9 +538,27 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
 }
 
+.cal-filter-bar.is-scope-bar .cal-filter-label {
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.cal-filter-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.cal-filter-jump,
 .cal-filter-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   padding: 3px 9px;
   border-radius: 999px;
   border: 1px solid var(--border-bright);
@@ -462,10 +569,19 @@
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, background 0.14s ease;
 }
 
+.cal-filter-jump:hover,
 .cal-filter-clear:hover {
   border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.cal-filter-jump svg {
+  color: var(--accent);
+  flex-shrink: 0;
 }
 
 .cal-agenda-list {
@@ -696,15 +812,15 @@
   color: var(--text);
 }
 
-/* Inline Modal inside .calendar-panel */
+/* Event Create/Edit Modal (portaled to document.body above .hud-root, below .settings-backdrop) */
 .cal-modal-overlay {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 25;
+  z-index: 35;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px;
+  padding: 16px;
 }
 
 .cal-modal-backdrop {
@@ -717,14 +833,15 @@
 .cal-modal-card {
   position: relative;
   z-index: 1;
-  width: min(390px, 100%);
-  max-height: 100%;
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   overflow-y: auto;
   border-radius: 18px;
   background: rgba(16, 21, 33, 0.97);
   border: 1px solid var(--border-bright);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-  padding: 14px 16px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -904,32 +1021,252 @@
   color: #ffffff;
 }
 
-/* Container Responsive: Side-by-Side on wide calendar cards */
-@container calendar (min-width: 430px) {
-  .cal-body {
-    display: grid;
-    grid-template-columns: minmax(182px, 212px) minmax(0, 1fr);
-    gap: 10px;
-    align-items: stretch;
+/* Container Responsive: Header & View Modes */
+@container calendar (min-width: 580px) {
+  .cal-header {
+    flex-wrap: nowrap;
   }
 
-  .cal-mini-month {
-    justify-content: flex-start;
+  .cal-header-left {
+    flex: 0 1 auto;
   }
 
-  .cal-day-btn {
-    min-height: 30px;
+  .cal-view-switch {
+    order: 2;
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .cal-view-btn {
+    height: 26px;
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+
+  .cal-header-actions {
+    order: 3;
   }
 }
 
+/* Effective View Modes (driven by ResizeObserver + user view toggle) */
+.calendar-panel[data-cal-effective-view="agenda"] .cal-mini-month,
+.calendar-panel[data-cal-effective-view="agenda"] .cal-month-nav {
+  display: none;
+}
+
+.calendar-panel[data-cal-effective-view="agenda"] .cal-stage-heading {
+  display: inline-flex;
+}
+
+.calendar-panel[data-cal-effective-view="agenda"] .cal-agenda {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.calendar-panel[data-cal-effective-view="month"] .cal-month-nav {
+  display: inline-flex;
+}
+
+.calendar-panel[data-cal-effective-view="month"] .cal-stage-heading,
+.calendar-panel[data-cal-effective-view="month"] .cal-agenda {
+  display: none;
+}
+
+.calendar-panel[data-cal-effective-view="month"] .cal-mini-month {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.calendar-panel[data-cal-effective-view="month"] .cal-grid {
+  flex: 1;
+  min-height: 0;
+  grid-auto-rows: minmax(24px, 1fr);
+}
+
+.calendar-panel[data-cal-effective-view="month"] .cal-day-btn {
+  min-height: 0;
+  justify-content: center;
+  gap: 3px;
+}
+
+.calendar-panel[data-cal-effective-view="month"] .cal-month-hint {
+  display: block;
+}
+
+.calendar-panel[data-cal-effective-view="split"] .cal-month-nav {
+  display: inline-flex;
+}
+
+.calendar-panel[data-cal-effective-view="split"] .cal-stage-heading {
+  display: none;
+}
+
+/* Side-by-side Split on wide containers */
+.calendar-panel.is-cal-split-side .cal-body {
+  display: grid;
+  grid-template-columns: minmax(194px, 224px) minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.calendar-panel.is-cal-split-side .cal-mini-month {
+  justify-content: flex-start;
+}
+
+.calendar-panel.is-cal-split-side .cal-day-btn {
+  min-height: 30px;
+}
+
 @container calendar (min-width: 620px) {
-  .cal-body {
+  .calendar-panel.is-cal-split-side .cal-body {
     grid-template-columns: 256px minmax(0, 1fr);
     gap: 14px;
   }
 
-  .cal-day-btn {
-    min-height: 40px;
+  .calendar-panel.is-cal-split-side .cal-day-btn {
+    min-height: 38px;
+  }
+}
+
+@container calendar (min-width: 960px) {
+  .calendar-panel.is-cal-split-side .cal-body {
+    grid-template-columns: 296px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .calendar-panel.is-cal-split-side .cal-day-btn {
+    min-height: 44px;
+  }
+}
+
+/* Stacked Split on narrow panels: keep Mini-Month compact & guarantee visible Agenda rows */
+.calendar-panel.is-cal-split-stacked .cal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.calendar-panel.is-cal-split-stacked .cal-mini-month {
+  padding: 7px 8px;
+  gap: 3px;
+  border-radius: 12px;
+}
+
+.calendar-panel.is-cal-split-stacked .cal-day-btn {
+  min-height: 22px;
+  padding: 2px 1px;
+  border-radius: 7px;
+  gap: 1px;
+}
+
+.calendar-panel.is-cal-split-stacked .cal-day-num {
+  font-size: 11px;
+}
+
+.calendar-panel.is-cal-split-stacked .cal-dot {
+  width: 4px;
+  height: 4px;
+}
+
+.calendar-panel.is-cal-split-stacked .cal-agenda {
+  flex: 1 0 145px;
+  min-height: 145px;
+}
+
+/* Ultra-narrow header adjustments (< 360px, e.g. Stage Rail / 3-panel 1024x600) */
+.calendar-panel.is-cal-compact-w .cal-month-nav {
+  gap: 3px;
+}
+
+.calendar-panel.is-cal-compact-w .cal-month-label {
+  font-size: 13px;
+}
+
+.calendar-panel.is-cal-compact-w .cal-month-nav .cal-icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
+
+.calendar-panel.is-cal-compact-w .cal-filter-jump span {
+  display: none;
+}
+
+.calendar-panel.is-cal-compact-w .cal-filter-jump {
+  padding: 3px 6px;
+}
+
+.calendar-panel.is-cal-compact-w .cal-filter-clear {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  max-width: 116px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Short & Ultra-Short Panel Height Compaction (keeps Agenda rows visible) */
+.calendar-panel.is-cal-tiny-h .cal-content {
+  padding: 9px 11px;
+  gap: 6px;
+}
+
+.calendar-panel.is-cal-tiny-h .cal-next-banner {
+  padding: 6px 9px;
+  border-radius: 11px;
+}
+
+.calendar-panel.is-cal-tiny-h .cal-next-meta,
+.calendar-panel.is-cal-tiny-h .cal-month-hint {
+  display: none;
+}
+
+.calendar-panel.is-cal-ultra-short .cal-content {
+  padding: 6px 9px;
+  gap: 5px;
+}
+
+.calendar-panel.is-cal-ultra-short .cal-next-banner {
+  padding: 4px 8px;
+  gap: 6px;
+}
+
+.calendar-panel.is-cal-ultra-short .cal-next-body {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.calendar-panel.is-cal-ultra-short .cal-next-top {
+  flex-shrink: 0;
+  gap: 5px;
+}
+
+.calendar-panel.is-cal-ultra-short .cal-next-title {
+  font-size: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.calendar-panel.is-cal-ultra-short[data-cal-effective-view="month"] .cal-next-banner,
+.calendar-panel.is-cal-ultra-short .cal-filter-bar.is-scope-bar {
+  display: none;
+}
+
+@media (max-width: 440px) {
+  .cal-modal-overlay {
+    padding: 10px;
+  }
+
+  .cal-modal-card {
+    width: calc(100vw - 20px);
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+    padding: 13px 14px;
   }
 }
 
@@ -1073,112 +1410,6 @@
   color: #fde68a;
 }
 
-/* ================= STAGE-ACTIVE SUPER-COMPACT RAIL ================= */
-.hud-root.stage-active .cal-content {
-  padding: 9px 10px;
-  gap: 7px;
-}
-
-.hud-root.stage-active .cal-month-nav,
-.hud-root.stage-active .cal-mini-month {
-  display: none !important;
-}
-
-.hud-root.stage-active .cal-stage-heading {
-  display: inline-flex;
-}
-
-.hud-root.stage-active .cal-icon-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-}
-
-.hud-root.stage-active .cal-pill-btn {
-  height: 28px;
-  padding: 0 8px;
-  border-radius: 8px;
-  font-size: 11px;
-}
-
-.hud-root.stage-active .cal-next-banner {
-  padding: 7px 9px;
-  border-radius: 11px;
-  gap: 8px;
-}
-
-.hud-root.stage-active .cal-next-title {
-  font-size: 12px;
-}
-
-.hud-root.stage-active .cal-next-countdown {
-  font-size: 11px;
-}
-
-.hud-root.stage-active .cal-agenda {
-  border-radius: 11px;
-}
-
-.hud-root.stage-active .cal-agenda-list {
-  padding: 7px 8px;
-  gap: 6px;
-}
-
-.hud-root.stage-active .cal-event-item {
-  padding: 6px 8px;
-  gap: 7px;
-  border-radius: 9px;
-}
-
-.hud-root.stage-active .cal-event-time {
-  width: 52px;
-  font-size: 10px;
-}
-
-.hud-root.stage-active .cal-event-title {
-  font-size: 12px;
-}
-
-.hud-root.stage-active .cal-feed-badge {
-  display: none;
-}
-
-.hud-root.stage-active .cal-check-btn {
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-}
-
-/* 3-Panel Home Compact Spacing */
-.hud-root.main-count-3:not(.stage-active) .cal-content {
-  padding: 14px;
-  gap: 9px;
-}
-
-.hud-root.main-count-3:not(.stage-active) .cal-mini-month {
-  padding: 8px;
-  gap: 3px;
-}
-
-.hud-root.main-count-3:not(.stage-active) .cal-day-btn {
-  min-height: 26px;
-  padding: 2px 1px;
-}
-
-/* Extra-Compact 3-App Stage Rail */
-.hud-root.stage-active.main-count-3 .cal-content {
-  padding: 8px 10px;
-  gap: 6px;
-}
-
-.hud-root.stage-active.main-count-3 .cal-next-banner {
-  padding: 6px 8px;
-}
-
-.hud-root.stage-active.main-count-3 .cal-next-meta {
-  display: none;
-}
-
 /* ================= COMPACT LANDSCAPE / 1024x600 & PORTRAIT ================= */
 @media (max-width: 1320px), (max-height: 640px) {
   .cal-content {
@@ -1188,7 +1419,6 @@
 
   .cal-month-label {
     font-size: 14px;
-    min-width: 92px;
   }
 
   .cal-icon-btn {
@@ -1259,13 +1489,8 @@
   }
 }
 
-@media (max-width: 920px), (max-aspect-ratio: 115/100) {
-  .hud-root.stage-active .cal-content {
-    padding: 7px 9px;
-    gap: 5px;
-  }
-
-  .hud-root.stage-active .cal-next-meta {
-    display: none;
+@media (max-height: 640px) {
+  .calendar-panel.is-cal-split-side .cal-day-btn {
+    min-height: 28px;
   }
 }

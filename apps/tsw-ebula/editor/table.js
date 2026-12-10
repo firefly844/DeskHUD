@@ -335,11 +335,266 @@
     }
   }
 
+  function isSpeedToggleable(e) {
+    if (!e) return false;
+    const k = String(e.kind || "").toLowerCase();
+    const tag = String(e.tag || "").trim();
+    return k === "speed" || /^(lf\s*[67]?|zs\s*3v?)$/i.test(tag);
+  }
+
+  function buildElementPayloadFromEntry(entry, overrides = null) {
+    const base = {
+      km: Number(entry.km || 0),
+      lat: Number(entry.lat || 0),
+      lon: Number(entry.lon || 0),
+      kind: entry.kind || "marker",
+      tag: entry.tag || "Inf",
+      label: entry.label || "",
+      detail: entry.detail || "",
+      dir: entry.dir || "",
+      vmax: Number(entry.vmax || 0),
+      ref: entry.ref || "",
+      ds100: entry.ds100 || "",
+      lengthM: Number(entry.lengthM || 0),
+      grad: Number(entry.grad || 0),
+      platformLenM: Number(entry.platformLenM || 0),
+      sidingLenM: Number(entry.sidingLenM || 0),
+      isHp: Boolean(entry.isHp || entry.stationType === "Hp"),
+      isPortal: Boolean(entry.isPortal),
+      isZs3: Boolean(entry.isZs3 || /^zs\s*3v?$/i.test(String(entry.tag || "").trim())),
+    };
+    return overrides ? Object.assign(base, overrides) : base;
+  }
+
+  function findMatchingEntryInList(entries, refObj, origItem = null) {
+    if (!Array.isArray(entries)) return null;
+    const origKey = origItem && origItem.entryKey ? String(origItem.entryKey) : "";
+    if (origKey) {
+      const byKey = entries.find((e) => e && e.entryKey === origKey);
+      if (byKey) return byKey;
+    }
+    if (!refObj) return null;
+    const rKm = Number(refObj.km || 0);
+    const rTag = String(refObj.tag || "").trim().toLowerCase();
+    const rLbl = String(refObj.label || "").trim().toLowerCase();
+    const rDir = String(refObj.dir || "").trim().toLowerCase();
+    let best = null;
+    let bestScore = Infinity;
+    for (const e of entries) {
+      if (!e) continue;
+      const dKm = Math.abs(Number(e.km || 0) - rKm);
+      if (dKm > 0.05) continue;
+      let sc = dKm * 100;
+      if (String(e.tag || "").trim().toLowerCase() !== rTag) sc += 10;
+      if (String(e.label || "").trim().toLowerCase() !== rLbl) sc += 5;
+      if (String(e.dir || "").trim().toLowerCase() !== rDir) sc += 2;
+      if (sc < bestScore) { bestScore = sc; best = e; }
+    }
+    return best;
+  }
+
+  function updateFilterSummary() {
+    let advCount = 0;
+    if (ed.sectionFilter !== "all") advCount++;
+    if (ed.sectionSearch.trim() !== "") advCount++;
+    if (ed.kmMin !== "" || ed.kmMax !== "") advCount++;
+    if (ed.dirFilter !== "all") advCount++;
+    if (ed.showHidden) advCount++;
+
+    const badge = $("ed-filter-badge");
+    const toggleBtn = $("btn-ed-filter-toggle");
+    if (badge) {
+      badge.textContent = String(advCount);
+      badge.classList.toggle("hidden", advCount === 0);
+    }
+    if (toggleBtn) {
+      toggleBtn.classList.toggle("has-active", advCount > 0);
+      toggleBtn.classList.toggle("active", Boolean(ed.advFiltersOpen));
+    }
+
+    const anyActive = advCount > 0 || ed.search.trim() !== "" || ed.catFilter !== "all";
+    const resetBtn = $("btn-ed-reset-filters");
+    if (resetBtn) resetBtn.classList.toggle("has-active", anyActive);
+  }
+
+  function markJustSavedRow(entry, patched = null) {
+    const ref = patched || entry || {};
+    ed.justSavedMatch = {
+      entryKey: entry && entry.entryKey ? String(entry.entryKey) : "",
+      km: Number(ref.km || 0),
+      tag: String(ref.tag || "").trim(),
+      label: String(ref.label || "").trim(),
+    };
+    setTimeout(() => {
+      ed.justSavedMatch = null;
+      document.querySelectorAll("#ed-tbody tr.just-saved").forEach((tr) => tr.classList.remove("just-saved"));
+    }, 1500);
+  }
+
+  async function inlineToggleSpeedSign(entry) {
+    if (!entry || fn.isEntryHiddenOrDeleted(entry)) return;
+    const curTag = String(entry.tag || "").trim();
+    const curIsZs3 = Boolean(entry.isZs3) || /^zs\s*3v?$/i.test(curTag);
+    let nextTag;
+    let nextZs3;
+    if (curIsZs3) {
+      nextZs3 = false;
+      nextTag = /^zs\s*3v$/i.test(curTag) ? "Lf 6" : "Lf 7";
+    } else {
+      nextZs3 = true;
+      nextTag = /^lf\s*6$/i.test(curTag) ? "Zs 3v" : "Zs 3";
+    }
+    const det = String(entry.detail || "").trim();
+    let nextDetail = det;
+    if (nextZs3 && (!det || /^lf\s*[67]\b/i.test(det))) {
+      nextDetail = fn.t("ed.preset.zs3Detail");
+    } else if (!nextZs3 && (!det || /^(ortsfest|fixed\s*speed|zs\s*3v?\b)/i.test(det))) {
+      nextDetail = fn.t("ed.preset.lf7Detail");
+    }
+    const lbl = String(entry.label || "").trim();
+    const vm = Math.round(Number(entry.vmax || 0));
+    let nextLabel = lbl;
+    if (!nextZs3 && (!lbl || /^zs\s*3v?\b/i.test(lbl))) {
+      nextLabel = vm > 0 ? `Vmax ${vm}` : fn.t("ed.preset.lf7Label");
+    } else if (nextZs3 && !lbl) {
+      nextLabel = vm > 0 ? `Vmax ${vm}` : fn.t("ed.preset.zs3Label");
+    }
+    const nextKind = String(entry.kind || "").toLowerCase() === "speed" ? "speed" : (entry.kind || "speed");
+    const patched = buildElementPayloadFromEntry(entry, {
+      tag: nextTag,
+      kind: nextKind,
+      isZs3: nextZs3,
+      label: nextLabel,
+      detail: nextDetail,
+    });
+    markJustSavedRow(entry, patched);
+    await submitElementOp("edit", entry, patched, {
+      statusMsg: fn.t("ed.inline.spdSaved", {
+        label: nextLabel || nextTag,
+        tag: nextTag,
+        km: fn.fmtKm(entry.km),
+      }),
+    });
+  }
+
+  async function inlineCycleDirection(entry) {
+    if (!entry || fn.isEntryHiddenOrDeleted(entry)) return;
+    const cur = String(entry.dir || "").toLowerCase();
+    const nextDir = cur === "asc" ? "desc" : (cur === "desc" ? "" : "asc");
+    const patched = buildElementPayloadFromEntry(entry, { dir: nextDir });
+    markJustSavedRow(entry, patched);
+    await submitElementOp("edit", entry, patched, {
+      statusMsg: fn.t("ed.inline.dirSaved", {
+        label: entry.label || entry.tag || "---",
+        dir: fn.dirLabel(nextDir),
+        km: fn.fmtKm(entry.km),
+      }),
+    });
+  }
+
+  function openInlineVmaxEditor(td, entry) {
+    if (!td || !entry || fn.isEntryHiddenOrDeleted(entry)) return;
+    ed.inlineVmaxKey = entry._uiKey;
+    const origVmax = Math.max(0, Math.round(Number(entry.vmax || 0)));
+    td.innerHTML = `<div class="inline-vmax-ed">
+      <button type="button" class="iv-step" data-step="-10" title="-10">−10</button>
+      <input type="number" class="iv-inp" min="0" max="320" step="5" value="${origVmax}" />
+      <button type="button" class="iv-step" data-step="10" title="+10">+10</button>
+      <button type="button" class="iv-ok" title="${fn.escapeHtml(fn.t("ed.inline.vmaxSaveBtnTitle"))}">&#10003;</button>
+      <button type="button" class="iv-cancel" title="${fn.escapeHtml(fn.t("ed.inline.vmaxCancelBtnTitle"))}">&#10005;</button>
+    </div>`;
+
+    const wrap = td.querySelector(".inline-vmax-ed");
+    const inp = td.querySelector(".iv-inp");
+    if (!wrap || !inp) return;
+
+    let finished = false;
+    const cancel = () => {
+      if (finished) return;
+      finished = true;
+      ed.inlineVmaxKey = "";
+      renderTable();
+    };
+    const commit = async () => {
+      if (finished) return;
+      finished = true;
+      ed.inlineVmaxKey = "";
+      const nextVmax = Math.max(0, Math.min(320, Math.round(Number(inp.value) || 0)));
+      if (nextVmax === origVmax) {
+        renderTable();
+        return;
+      }
+      const lbl = String(entry.label || "").trim();
+      let nextLabel = lbl;
+      if (nextVmax > 0) {
+        if (/^(vmax|lf\s*7|zs\s*3v?)\s+\d+$/i.test(lbl)) {
+          nextLabel = lbl.replace(/\d+$/, String(nextVmax));
+        } else if (/^\d+$/.test(lbl)) {
+          nextLabel = String(nextVmax);
+        }
+      }
+      const patched = buildElementPayloadFromEntry(entry, {
+        vmax: nextVmax,
+        label: nextLabel,
+      });
+      markJustSavedRow(entry, patched);
+      await submitElementOp("edit", entry, patched, {
+        statusMsg: nextVmax > 0
+          ? fn.t("ed.inline.vmaxSaved", { label: nextLabel || entry.tag || "---", vmax: nextVmax, km: fn.fmtKm(entry.km) })
+          : fn.t("ed.inline.vmaxCleared", { label: nextLabel || entry.tag || "---", km: fn.fmtKm(entry.km) }),
+      });
+    };
+
+    wrap.querySelectorAll("button").forEach((b) => {
+      b.addEventListener("mousedown", (ev) => ev.preventDefault());
+    });
+    wrap.querySelectorAll(".iv-step").forEach((b) => {
+      b.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const delta = Number(b.dataset.step || 0);
+        const cur = Math.round(Number(inp.value) || 0);
+        inp.value = String(Math.max(0, Math.min(320, cur + delta)));
+        inp.focus();
+        inp.select();
+      });
+    });
+    const okBtn = wrap.querySelector(".iv-ok");
+    if (okBtn) okBtn.addEventListener("click", (ev) => { ev.stopPropagation(); commit(); });
+    const cancelBtn = wrap.querySelector(".iv-cancel");
+    if (cancelBtn) cancelBtn.addEventListener("click", (ev) => { ev.stopPropagation(); cancel(); });
+
+    inp.addEventListener("click", (ev) => ev.stopPropagation());
+    inp.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        ev.stopPropagation();
+        commit();
+      } else if (ev.key === "Escape") {
+        ev.preventDefault();
+        ev.stopPropagation();
+        cancel();
+      }
+    });
+    inp.addEventListener("blur", () => {
+      setTimeout(() => {
+        if (finished || !td.isConnected) return;
+        if (wrap.contains(document.activeElement)) return;
+        const nextVmax = Math.max(0, Math.min(320, Math.round(Number(inp.value) || 0)));
+        if (nextVmax !== origVmax) commit();
+        else cancel();
+      }, 120);
+    });
+
+    inp.focus();
+    inp.select();
+  }
+
   function renderTable() {
     const tbody = $("ed-tbody");
     const scroller = $("ed-table-scroll");
     if (!tbody || !ed.route) return;
     const prevScrollTop = scroller ? scroller.scrollTop : 0;
+    updateFilterSummary();
 
     const all = Array.isArray(ed.route.entries) ? ed.route.entries : [];
     const hiddenTotal = all.filter(fn.isEntryHiddenOrDeleted).length;
@@ -353,6 +608,7 @@
     const kMaxVal = ed.kmMax !== "" ? Number(ed.kmMax) : null;
     const selKey = ed.selectedEntry ? String(ed.selectedEntry._uiKey || ed.selectedEntry.entryKey || "") : "";
     const now = performance.now();
+    const jsMatch = ed.justSavedMatch;
 
     const filtered = [];
     all.forEach((e, idx) => {
@@ -400,8 +656,14 @@
       tbody.innerHTML = filtered.map((e) => {
         const hidden = fn.isEntryHiddenOrDeleted(e);
         const isSel = selKey && (e._uiKey === selKey || (e.entryKey && e.entryKey === selKey));
+        const isJustSaved = Boolean(jsMatch && (
+          (jsMatch.entryKey && e.entryKey && jsMatch.entryKey === e.entryKey)
+          || (Math.abs(Number(e.km || 0) - jsMatch.km) < 0.005 && String(e.tag || "").trim() === jsMatch.tag && String(e.label || "").trim() === jsMatch.label)
+        ));
+        const dirNorm = String(e.dir || "").toLowerCase() === "asc" ? "asc" : (String(e.dir || "").toLowerCase() === "desc" ? "desc" : "both");
         const dirTxt = fn.dirLabel(e.dir);
-        const vmaxTxt = Number(e.vmax || 0) > 0 ? String(Math.round(Number(e.vmax))) : "—";
+        const vmaxNum = Math.round(Number(e.vmax || 0));
+        const vmaxTxt = vmaxNum > 0 ? String(vmaxNum) : "—";
         const detParts = [];
         if (e.detail) detParts.push(e.detail);
         if (e.ref) detParts.push(`Ref ${e.ref}`);
@@ -414,18 +676,36 @@
         else if (e.manualEdited) stPill = `<span class="st-pill edited">${fn.escapeHtml(fn.t("ed.table.statusEdited"))}</span>`;
         else if (e.manualRestored) stPill = `<span class="st-pill added">${fn.escapeHtml(fn.t("ed.table.statusRestored"))}</span>`;
 
+        const tagText = String(e.tag || e.kind || "").trim();
+        let tagCellHtml;
+        if (!hidden && isSpeedToggleable(e)) {
+          const isZs3 = Boolean(e.isZs3) || /^zs\s*3v?$/i.test(tagText);
+          const dispTag = tagText || (isZs3 ? "Zs 3" : "Lf 7");
+          tagCellHtml = `<button class="inline-spd-pill ${isZs3 ? "zs3" : "lf7"}" type="button" data-act="toggle-spd" data-key="${fn.escapeHtml(e._uiKey)}" title="${fn.escapeHtml(fn.t("ed.inline.toggleSpdTitle"))}">${isZs3 ? "&#9650;" : "&#9645;"} ${fn.escapeHtml(dispTag)} <span class="pill-swap">&#8644;</span></button>`;
+        } else {
+          tagCellHtml = `<span class="tag-badge ${fn.tagBadgeClass(e)}">${fn.escapeHtml(e.tag || e.kind)}</span>`;
+        }
+
+        const dirCellHtml = hidden
+          ? fn.escapeHtml(dirTxt)
+          : `<button class="inline-dir-pill dir-${dirNorm}" type="button" data-act="cycle-dir" data-key="${fn.escapeHtml(e._uiKey)}" title="${fn.escapeHtml(fn.t("ed.inline.cycleDirTitle"))}">${fn.escapeHtml(dirTxt)}</button>`;
+
+        const vmaxCellHtml = hidden
+          ? vmaxTxt
+          : `<button class="inline-vmax-pill ${vmaxNum > 0 ? "has-val" : "empty"}" type="button" data-act="edit-vmax" data-key="${fn.escapeHtml(e._uiKey)}" title="${fn.escapeHtml(fn.t("ed.inline.editVmaxTitle"))}">${fn.escapeHtml(vmaxTxt)}</button>`;
+
         const isConf = (ed.confirmDelKey === e._uiKey && now < ed.confirmDelUntil);
         const actHtml = hidden
           ? `<button class="act-btn res" type="button" data-act="restore" data-key="${fn.escapeHtml(e._uiKey)}" title="${fn.escapeHtml(fn.t("ed.table.actRestoreTitle"))}">${fn.escapeHtml(fn.t("ed.table.actRestore"))}</button>`
           : `<button class="act-btn" type="button" data-act="find" data-key="${fn.escapeHtml(e._uiKey)}" title="${fn.escapeHtml(fn.t("ed.table.actFindTitle"))}">&#128269;</button><button class="act-btn" type="button" data-act="edit" data-key="${fn.escapeHtml(e._uiKey)}" title="${fn.escapeHtml(fn.t("ed.table.actEditTitle"))}">${fn.escapeHtml(fn.t("ed.table.actEdit"))}</button><button class="act-btn del ${isConf ? "confirming" : ""}" type="button" data-act="del" data-key="${fn.escapeHtml(e._uiKey)}" title="${fn.escapeHtml(fn.t("ed.table.actDelTitle"))}">${fn.escapeHtml(isConf ? fn.t("ed.table.actDelConfirm") : fn.t("ed.table.actDel"))}</button>`;
 
         const rowTitle = ed.inlineMapOpen ? ` title="${fn.escapeHtml(fn.t("ed.table.actMapTitle"))}"` : "";
-        return `<tr class="${hidden ? "is-deleted" : ""} ${isSel ? "selected" : ""}" data-key="${fn.escapeHtml(e._uiKey)}"${rowTitle}>
+        return `<tr class="${hidden ? "is-deleted" : ""} ${isSel ? "selected" : ""} ${isJustSaved ? "just-saved" : ""}" data-key="${fn.escapeHtml(e._uiKey)}"${rowTitle}>
           <td class="col-km">${fn.fmtKm(e.km)}</td>
-          <td class="col-tag"><span class="tag-badge ${fn.tagBadgeClass(e)}">${fn.escapeHtml(e.tag || e.kind)}</span></td>
+          <td class="col-tag">${tagCellHtml}</td>
           <td class="col-lbl">${fn.escapeHtml(e.label || "---")}</td>
-          <td class="col-dir">${fn.escapeHtml(dirTxt)}</td>
-          <td class="col-vmax">${vmaxTxt}</td>
+          <td class="col-dir">${dirCellHtml}</td>
+          <td class="col-vmax">${vmaxCellHtml}</td>
           <td class="col-det">${fn.escapeHtml(detParts.join(" · "))}</td>
           <td class="col-st">${stPill}</td>
           <td class="col-act">${actHtml}</td>
@@ -438,7 +718,7 @@
     const byKey = new Map(filtered.map((x) => [x._uiKey, x]));
     tbody.querySelectorAll("tr").forEach((tr) => {
       tr.addEventListener("click", (ev) => {
-        if (ev.target && ev.target.closest("button")) return;
+        if (ev.target && ev.target.closest("button, input, .inline-vmax-ed")) return;
         const item = byKey.get(tr.dataset.key);
         if (!item) return;
         if (ed.inlineMapOpen && ed.inlineMap) {
@@ -458,7 +738,16 @@
         const item = byKey.get(btn.dataset.key);
         if (!item) return;
         const act = btn.dataset.act;
-        if (act === "edit") {
+        if (act === "toggle-spd") {
+          btn.disabled = true;
+          await inlineToggleSpeedSign(item);
+        } else if (act === "cycle-dir") {
+          btn.disabled = true;
+          await inlineCycleDirection(item);
+        } else if (act === "edit-vmax") {
+          const td = btn.closest("td.col-vmax");
+          openInlineVmaxEditor(td, item);
+        } else if (act === "edit") {
           if (ed.inlineMapOpen) fn.setInlineMapOpen(false);
           openEditForm(item);
         } else if (act === "find") {
@@ -500,9 +789,9 @@
     });
   }
 
-  async function submitElementOp(op, targetItem, formPayload = null) {
+  async function submitElementOp(op, targetItem, formPayload = null, opts = null) {
     const isSegMode = ed.editorMode === "segments";
-    if (isSegMode ? !ed.segmentId : !ed.routeId) return;
+    if (isSegMode ? !ed.segmentId : !ed.routeId) return false;
     fn.setStatus(fn.t("ed.tbl.savingChange"), "");
     const payload = {
       mode: isSegMode ? "segment" : "route",
@@ -518,24 +807,7 @@
       origTag: targetItem ? String(targetItem.tag || "") : "",
       origDir: targetItem ? String(targetItem.dir || "") : "",
       origLabel: targetItem ? String(targetItem.label || "") : "",
-      element: formPayload || (targetItem ? {
-        km: Number(targetItem.km || 0),
-        lat: Number(targetItem.lat || 0),
-        lon: Number(targetItem.lon || 0),
-        kind: targetItem.kind || "marker",
-        tag: targetItem.tag || "Inf",
-        label: targetItem.label || "",
-        detail: targetItem.detail || "",
-        dir: targetItem.dir || "",
-        vmax: Number(targetItem.vmax || 0),
-        ref: targetItem.ref || "",
-        ds100: targetItem.ds100 || "",
-        lengthM: Number(targetItem.lengthM || 0),
-        grad: Number(targetItem.grad || 0),
-        isHp: Boolean(targetItem.isHp),
-        isPortal: Boolean(targetItem.isPortal),
-        isZs3: Boolean(targetItem.isZs3),
-      } : null),
+      element: formPayload || (targetItem ? buildElementPayloadFromEntry(targetItem) : null),
     };
     try {
       const resp = await fn.apiPost("/api/tsw/editor/element", payload);
@@ -566,14 +838,33 @@
           openAddForm();
           fn.setStatus(fn.t("ed.tbl.restored", { label: (targetItem && targetItem.label) || "", km: fn.fmtKm(targetItem ? targetItem.km : 0) }), "ok");
         } else {
-          renderTable();
-          fn.setStatus(fn.t("ed.tbl.updated", { label: (formPayload && formPayload.label) || "" }), "ok");
+          if (ed.mode === "edit" && ed.selectedEntry && targetItem && (
+            ed.selectedEntry === targetItem
+            || (ed.selectedEntry._uiKey && ed.selectedEntry._uiKey === targetItem._uiKey)
+            || (ed.selectedEntry.entryKey && ed.selectedEntry.entryKey === targetItem.entryKey)
+          )) {
+            const refreshed = findMatchingEntryInList(nextView.entries, formPayload || targetItem, targetItem);
+            if (refreshed) {
+              openEditForm(refreshed);
+            } else {
+              renderTable();
+            }
+          } else {
+            renderTable();
+          }
+          const customMsg = opts && opts.statusMsg;
+          fn.setStatus(customMsg || fn.t("ed.tbl.updated", { label: (formPayload && formPayload.label) || "" }), "ok");
         }
+        return true;
       } else {
         fn.setStatus(fn.t("ed.tbl.saveErr", { err: (resp && resp.error) || fn.t("ed.common.saveFailed") }), "err");
+        renderTable();
+        return false;
       }
     } catch {
       fn.setStatus(fn.t("ed.common.connErr"), "err");
+      renderTable();
+      return false;
     }
   }
 
@@ -937,6 +1228,8 @@
   fn.openEditForm = openEditForm;
   fn.applyLivePositionToForm = applyLivePositionToForm;
   fn.renderTable = renderTable;
+  fn.updateFilterSummary = updateFilterSummary;
+  fn.findMatchingEntryInList = findMatchingEntryInList;
   fn.submitElementOp = submitElementOp;
   fn.updateRouteMeta = updateRouteMeta;
   fn.updateSegDeleteButtonVisibility = updateSegDeleteButtonVisibility;

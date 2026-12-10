@@ -138,6 +138,8 @@
     $("btn-mode-calib").classList.toggle("active", nextMode === "calib");
 
     const isCalib = nextMode === "calib";
+    const ctxBar = $("ed-context-bar");
+    if (ctxBar) ctxBar.classList.toggle("hidden", isCalib);
     const tb = document.querySelector(".ed-toolbar");
     if (tb) tb.classList.toggle("hidden", isCalib);
     $("ed-main").classList.toggle("hidden", isCalib);
@@ -267,6 +269,8 @@
         $("btn-mode-routes")?.classList.remove("active");
         $("btn-mode-segments")?.classList.add("active");
         $("btn-mode-calib")?.classList.remove("active");
+        $("ed-context-bar")?.classList.remove("hidden");
+        document.querySelector(".ed-toolbar")?.classList.remove("hidden");
         $("ed-main")?.classList.remove("hidden");
         $("ed-calib-view")?.classList.add("hidden");
         $("ed-route-search")?.classList.remove("hidden");
@@ -297,6 +301,8 @@
       $("btn-mode-routes")?.classList.add("active");
       $("btn-mode-segments")?.classList.remove("active");
       $("btn-mode-calib")?.classList.remove("active");
+      $("ed-context-bar")?.classList.remove("hidden");
+      document.querySelector(".ed-toolbar")?.classList.remove("hidden");
       $("ed-main")?.classList.remove("hidden");
       $("ed-calib-view")?.classList.add("hidden");
       $("ed-route-search")?.classList.remove("hidden");
@@ -400,6 +406,13 @@
       ed.showHidden = Boolean(ev.target.checked);
       fn.renderTable();
     });
+    if ($("btn-ed-filter-toggle")) {
+      $("btn-ed-filter-toggle").addEventListener("click", () => {
+        ed.advFiltersOpen = !ed.advFiltersOpen;
+        $("ed-adv-filters")?.classList.toggle("hidden", !ed.advFiltersOpen);
+        fn.updateFilterSummary();
+      });
+    }
     $("btn-ed-reset-filters").addEventListener("click", () => {
       ed.search = "";
       ed.sectionFilter = "all";
@@ -408,11 +421,13 @@
       ed.kmMax = "";
       ed.catFilter = "all";
       ed.dirFilter = "all";
+      ed.showHidden = false;
       $("ed-search").value = "";
       $("ed-section-search").value = "";
       $("ed-km-min").value = "";
       $("ed-km-max").value = "";
       $("ed-dir-filter").value = "all";
+      if ($("ed-show-hidden")) $("ed-show-hidden").checked = false;
       $("ed-cat-chips").querySelectorAll(".ed-chip").forEach((x) => x.classList.toggle("active", x.dataset.cat === "all"));
       fn.renderSectionSelect();
       fn.renderTable();
@@ -441,8 +456,10 @@
       if (ed.editorMode === "calib" && ed.calibMap) ed.calibMap.fitToPakBounds();
       else if (ed.inlineMap) ed.inlineMap.fitToPakBounds();
     });
-    $("btn-pak-route-toggle").addEventListener("click", () => fn.setPakRouteMode(!ed.pakRouteMode));
-    $("btn-pak-batch-toggle").addEventListener("click", () => fn.togglePakBatchPanel(!ed.pakBatchOpen));
+    $("btn-pak-route-toggle").addEventListener("click", () => fn.setPakSubTab(ed.pakSubTab === "route" ? "layers" : "route"));
+    $("btn-pak-batch-toggle").addEventListener("click", () => fn.setPakSubTab(ed.pakSubTab === "batch" ? "layers" : "batch"));
+    if ($("btn-pak-tab-layers")) $("btn-pak-tab-layers").addEventListener("click", () => fn.setPakSubTab("layers"));
+    if ($("btn-pak-close")) $("btn-pak-close").addEventListener("click", () => fn.setPakBarOpen(false));
     $("btn-pak-batch-one").addEventListener("click", () => fn.startPakBatch("single"));
     $("btn-pak-batch-all").addEventListener("click", () => fn.startPakBatch("all"));
     $("btn-pak-batch-cancel").addEventListener("click", () => fn.cancelPakBatch());
@@ -621,7 +638,13 @@
         ed.route = nextView;
         fn.buildRouteSections();
         fn.updateRouteMeta();
-        fn.renderTable();
+        if (ed.mode === "edit" && ed.selectedEntry) {
+          const refreshed = fn.findMatchingEntryInList(nextView.entries, ed.selectedEntry, ed.selectedEntry);
+          if (refreshed) fn.openEditForm(refreshed);
+          else fn.openAddForm();
+        } else {
+          fn.renderTable();
+        }
         fn.setStatus(fn.t("ed.main.undone"), "ok");
       }
     });
@@ -678,7 +701,7 @@
         lon: Number($("f-lon").value || 0),
         isHp: Boolean($("f-hp").checked),
         isPortal: Boolean($("f-portal").checked),
-        isZs3: Boolean($("f-zs3").checked) || /^zs\s*3$/i.test(rawTag),
+        isZs3: Boolean($("f-zs3").checked) || /^zs\s*3v?$/i.test(rawTag),
       };
       if (!elem.label) {
         fn.setStatus(fn.t("ed.main.enterLabel"), "err");
@@ -687,12 +710,50 @@
       await fn.submitElementOp(ed.mode === "edit" ? "edit" : "add", ed.selectedEntry, elem);
     });
 
+    const isTypingTarget = (el) => Boolean(el && (
+      el.tagName === "INPUT"
+      || el.tagName === "TEXTAREA"
+      || el.tagName === "SELECT"
+      || el.isContentEditable
+    ));
+
     document.addEventListener("keydown", (ev) => {
       if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") {
+        if (ed.editorMode === "calib" || ed.inlineMapOpen) return;
         ev.preventDefault();
-        $("btn-ed-save").click();
-      } else if (ev.key === "Escape") {
+        $("btn-ed-save")?.click();
+        return;
+      }
+      if (ev.key === "Escape") {
+        if (ed.inlineVmaxKey) return;
+        if (ed.sigSearch) {
+          fn.closeSignalSearch();
+          return;
+        }
+        if (ed.mode === "edit") {
+          fn.openAddForm();
+        }
+        if (document.activeElement && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
+        return;
+      }
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      if (isTypingTarget(ev.target)) return;
+      if (ed.editorMode === "calib") return;
+      if (ev.key === "/") {
+        ev.preventDefault();
+        const searchEl = $("ed-search");
+        if (searchEl) {
+          searchEl.focus();
+          searchEl.select();
+        }
+      } else if (ev.key === "n" || ev.key === "N" || ev.key === "+") {
+        ev.preventDefault();
+        if (ed.inlineMapOpen) fn.setInlineMapOpen(false);
         fn.openAddForm();
+        const lblEl = $("f-label");
+        if (lblEl) lblEl.focus();
       }
     });
 
@@ -743,10 +804,12 @@
   }
 
   async function syncDebugModeFromState() {
+    const urlDebug = new URLSearchParams(window.location.search).get("debug") === "1";
+    const calibBtn = $("btn-mode-calib");
+    if (urlDebug && calibBtn) calibBtn.classList.remove("hidden");
     try {
       const st = await fn.apiGet("/api/state");
-      const debugOn = Boolean(st && st.config && st.config.ebulaDebugMode);
-      const calibBtn = $("btn-mode-calib");
+      const debugOn = urlDebug || Boolean(st && st.config && st.config.ebulaDebugMode);
       if (calibBtn) calibBtn.classList.toggle("hidden", !debugOn && ed.editorMode !== "calib");
     } catch {}
   }

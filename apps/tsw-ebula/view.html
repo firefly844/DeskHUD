@@ -95,7 +95,7 @@
               <div id="ebula-page-menu-display" class="ebula-left-page hidden">
                 <div class="ebula-page-head">
                   <strong data-i18n="tsw.menu.displayPage.title">Menü &rsaquo; Anzeige &amp; Tacho</strong>
-                  <span class="ebula-page-sub" data-i18n="tsw.menu.displayPage.sub">1&ndash;7 Auswahl &middot; 9 Hauptmenü &middot; 0 Fahrplan</span>
+                  <span class="ebula-page-sub" data-i18n="tsw.menu.displayPage.sub">1&ndash;8 Auswahl &middot; 9 Hauptmenü &middot; 0 Fahrplan</span>
                 </div>
                 <div id="ebula-menu-display-list" class="ebula-menu-list">
                   <button class="ebula-menu-row" type="button" data-menu-key="1">
@@ -132,6 +132,11 @@
                     <span class="menu-key">7</span>
                     <span class="menu-info"><strong data-i18n="tsw.menu.rowDir.title">Fahrtrichtung</strong><span data-i18n="tsw.menu.rowDir.desc">Buchfahrplan Hin- oder Rückrichtung</span></span>
                     <span id="menu-val-dir" class="menu-val">&#8644; Hin</span>
+                  </button>
+                  <button id="btn-menu-retro" class="ebula-menu-row" type="button" data-menu-key="8">
+                    <span class="menu-key">8</span>
+                    <span class="menu-info"><strong data-i18n="tsw.menu.rowRetro.title">Retro-Modus (Deuta-Tacho)</strong><span data-i18n="tsw.menu.rowRetro.desc">Analoger Rundtacho &amp; Glühlampen-Leuchtmelder</span></span>
+                    <span id="menu-val-retro" class="menu-val" data-i18n="tsw.common.off">AUS</span>
                   </button>
                 </div>
               </div>
@@ -364,6 +369,47 @@
               <!-- Needle-Free ETCS MFD: Area A (LZB/ETCS Target Distance) + Area B (Two-Tone Outer Strip + Center Digital Speed) -->
               <div id="ebula-speed-card" class="ebula-card etcs-dmi-card">
                 <svg id="etcs-dmi-svg" class="etcs-dmi-svg" viewBox="0 0 400 304" preserveAspectRatio="xMidYMid meet" aria-label="ETCS MFD Tachometer" data-i18n-aria="tsw.dmi.aria">
+                  <defs>
+                    <linearGradient id="retro-bezel-outer" x1="15%" y1="10%" x2="85%" y2="90%">
+                      <stop offset="0%" stop-color="#2c2926" />
+                      <stop offset="52%" stop-color="#181614" />
+                      <stop offset="100%" stop-color="#0d0b0a" />
+                    </linearGradient>
+                    <linearGradient id="retro-bezel-inner" x1="20%" y1="15%" x2="80%" y2="85%">
+                      <stop offset="0%" stop-color="#100e0d" />
+                      <stop offset="100%" stop-color="#24211e" />
+                    </linearGradient>
+                    <radialGradient id="retro-dial-face" cx="50%" cy="44%" r="58%">
+                      <stop offset="0%" stop-color="#241f1a" />
+                      <stop offset="68%" stop-color="#191614" />
+                      <stop offset="100%" stop-color="#110f0d" />
+                    </radialGradient>
+                    <radialGradient id="retro-dial-backlight" cx="50%" cy="50%" r="52%">
+                      <stop offset="48%" stop-color="rgba(255, 190, 110, 0)" />
+                      <stop offset="82%" stop-color="rgba(255, 175, 90, 0.14)" />
+                      <stop offset="97%" stop-color="rgba(255, 165, 75, 0.28)" />
+                      <stop offset="100%" stop-color="rgba(255, 160, 65, 0.04)" />
+                    </radialGradient>
+                    <linearGradient id="retro-cap-grad" x1="25%" y1="15%" x2="75%" y2="85%">
+                      <stop offset="0%" stop-color="#2e2a26" />
+                      <stop offset="100%" stop-color="#181513" />
+                    </linearGradient>
+                    <linearGradient id="retro-needle-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#c97b08" />
+                      <stop offset="45%" stop-color="#f6aa1c" />
+                      <stop offset="100%" stop-color="#d6820a" />
+                    </linearGradient>
+                    <filter id="retro-needle-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feDropShadow dx="0" dy="2.2" stdDeviation="2.0" flood-color="#000000" flood-opacity="0.72" />
+                    </filter>
+                    <filter id="retro-needle-glow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feDropShadow dx="0" dy="2" stdDeviation="2.0" flood-color="#000000" flood-opacity="0.7" />
+                      <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#f59e0b" flood-opacity="0.38" />
+                    </filter>
+                    <filter id="retro-led-glow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feDropShadow dx="0" dy="0" stdDeviation="1.3" flood-color="#ff2a2a" flood-opacity="0.65" />
+                    </filter>
+                  </defs>
                   <!-- Area A: Authentic Segmented LZB (4000m) / ETCS-GNT (1000m) Target Distance Bar -->
                   <g id="etcs-area-a" class="etcs-area-a">
                     <rect x="6" y="10" width="72" height="284" rx="5" class="etcs-area-a-bg" fill="#041529" stroke="#183252" stroke-width="1.1" />
@@ -422,11 +468,71 @@
                       <g id="etcs-bottom-vziel-val" class="etcs-seg-group"></g>
                     </g>
                   </g>
+
+                  <!-- Retro Deuta Analog Speedometer Layer (opt-in via state.config.ebulaRetroMode) -->
+                  <g id="retro-deuta-layer" class="retro-deuta-layer hidden">
+                    <circle cx="200" cy="152" r="144" fill="url(#retro-bezel-outer)" stroke="#090807" stroke-width="2" />
+                    <circle cx="200" cy="152" r="135" fill="url(#retro-bezel-inner)" stroke="#090807" stroke-width="1.2" />
+                    <circle cx="200" cy="152" r="127" fill="url(#retro-dial-face)" stroke="#2e2924" stroke-width="1" />
+                    <circle id="retro-dial-glow-ring" cx="200" cy="152" r="126.5" fill="url(#retro-dial-backlight)" class="retro-dial-glow-ring" />
+                    <g id="retro-scale-ticks"></g>
+                    <g id="retro-brand-classic">
+                      <text x="200" y="191" text-anchor="middle" class="retro-brand-txt">W 0.2769 &middot; DEUTA</text>
+                      <text x="200" y="201" text-anchor="middle" class="retro-brand-sub">DB</text>
+                      <circle cx="170" cy="216" r="3.2" fill="#171412" stroke="#2c2722" stroke-width="0.7" />
+                      <circle cx="230" cy="216" r="3.2" fill="#171412" stroke="#2c2722" stroke-width="0.7" />
+                    </g>
+                    <g id="retro-mfa-labels" class="retro-mfa-labels hidden">
+                      <text x="200" y="191" text-anchor="middle" class="retro-mfa-frac">V-soll</text>
+                      <line x1="183" y1="195" x2="217" y2="195" class="retro-mfa-frac-line" stroke-width="1.2" />
+                      <text x="200" y="207" text-anchor="middle" class="retro-mfa-frac">V-ist</text>
+                    </g>
+                    <g id="retro-vziel-group" class="retro-vziel-group hidden">
+                      <text x="165" y="233" text-anchor="end" class="retro-vziel-lbl">V-Ziel</text>
+                      <rect x="170" y="214" width="60" height="30" rx="2.5" class="retro-vziel-well" fill="#120f0e" stroke="#2c2521" stroke-width="1" />
+                      <g id="retro-vziel-val" class="retro-vziel-val" filter="url(#retro-led-glow)"></g>
+                      <text id="retro-vziel-unit" x="235" y="233" text-anchor="start" class="retro-vziel-lbl">km/h</text>
+                    </g>
+                    <text id="retro-unit-text" x="200" y="232" text-anchor="middle" class="retro-unit-text">km/h</text>
+                    <text id="retro-sub-readout" x="200" y="254" text-anchor="middle" class="retro-sub-readout hidden"></text>
+                    <g id="retro-aux-bugs"></g>
+                    <g id="retro-needle-group" class="retro-needle-group" transform="rotate(-126 200 152)">
+                      <polygon points="195.6,152 204.4,152 203.2,68 201.0,57 200.0,29 199.0,57 196.8,68" fill="url(#retro-needle-grad)" stroke="#b86b04" stroke-width="0.55" stroke-linejoin="round" />
+                      <polygon id="retro-needle-mfa-tip" class="hidden" points="196.7,69 203.3,69 201.1,55 200.0,29 198.9,55" fill="#ede9df" stroke="#b9b2a4" stroke-width="0.35" stroke-linejoin="round" />
+                      <line x1="200" y1="148" x2="200" y2="33" stroke="rgba(255,235,165,0.45)" stroke-width="0.85" />
+                    </g>
+                    <circle cx="200" cy="152" r="25.8" fill="none" stroke="#6c6158" stroke-width="1.35" opacity="0.82" />
+                    <circle cx="200" cy="152" r="23.2" fill="url(#retro-cap-grad)" stroke="#0d0b0a" stroke-width="1.4" />
+                    <circle cx="200" cy="152" r="17.5" fill="#2c291f" stroke="#181613" stroke-width="0.8" />
+                    <polygon points="193.5,141.5 206.5,141.5 193.5,162.5 206.5,162.5" fill="none" stroke="#786b60" stroke-width="1.15" stroke-linejoin="round" opacity="0.78" />
+                  </g>
                 </svg>
 
                 <!-- Full-Width Live DB PZB/LZB/GNT/ETCS/Sifa Leuchtmelder Strip -->
                 <div id="ebula-brake-box" class="etcs-advice-strip">
+                  <div id="sw-retro-light" class="retro-kipp-wrap" data-level="2">
+                    <div class="retro-kipp-unit" role="group" aria-label="Instrumentenbeleuchtung">
+                      <span class="retro-kipp-base" aria-hidden="true">
+                        <span class="retro-kipp-socket"></span>
+                        <span class="retro-kipp-lever"></span>
+                      </span>
+                      <button id="btn-retro-light-up" class="retro-kipp-hit is-up" type="button" title="Tacho-Beleuchtung heller" aria-label="Tacho-Beleuchtung heller"></button>
+                      <button id="btn-retro-light-dn" class="retro-kipp-hit is-dn" type="button" title="Tacho-Beleuchtung dunkler" aria-label="Tacho-Beleuchtung dunkler"></button>
+                    </div>
+                    <span class="retro-sw-lbl" data-i18n="tsw.dmi.retroDialSw">Tacho</span>
+                  </div>
                   <div id="ebula-lm-strip" class="ebula-lm-strip" aria-label="Zugsicherung Leuchtmelder" data-i18n-aria="tsw.dmi.lmAria"></div>
+                  <div id="sw-retro-lm" class="retro-kipp-wrap" data-level="2">
+                    <div class="retro-kipp-unit" role="group" aria-label="Leuchtmelder-Helligkeit">
+                      <span class="retro-kipp-base" aria-hidden="true">
+                        <span class="retro-kipp-socket"></span>
+                        <span class="retro-kipp-lever"></span>
+                      </span>
+                      <button id="btn-retro-lm-up" class="retro-kipp-hit is-up" type="button" title="Leuchtmelder heller" aria-label="Leuchtmelder heller"></button>
+                      <button id="btn-retro-lm-dn" class="retro-kipp-hit is-dn" type="button" title="Leuchtmelder dunkler" aria-label="Leuchtmelder dunkler"></button>
+                    </div>
+                    <span class="retro-sw-lbl" data-i18n="tsw.dmi.retroLampSw">Melder</span>
+                  </div>
                 </div>
               </div>
 

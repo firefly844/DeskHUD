@@ -38,16 +38,79 @@ if (Test-Path -LiteralPath $appCatalogMgrPath -PathType Leaf) {
 # 2. Core Configuration Persistence (Preserves All Installed App Settings)
 # ---------------------------------------------------------------------------
 $script:Config = [ordered]@{
-    swapSides   = $false
-    clock24h    = $true
-    dateLocale  = "de-DE"
-    language    = "auto"
-    accent      = "cyan"        # cyan | blurple | emerald | amber | rose
+    swapSides         = $false
+    clock24h          = $true
+    dateLocale        = "de-DE"
+    language          = "auto"
+    accent            = "cyan"        # cyan | blurple | emerald | amber | rose | custom
+    accentCustom      = "#38bdf8"
+    panelWeights      = [ordered]@{}
+    stageRailWidthPct = 22
     demoMode          = $false
     lanAccess         = $false
     appsCatalogRepo   = ""
     appsCatalogBranch = "main"
     enabledApps       = [ordered]@{}
+}
+
+function Normalize-HexColor([string]$hex, [string]$fallback = "#38bdf8") {
+    if ([string]::IsNullOrWhiteSpace($hex)) { return $fallback }
+    $s = $hex.Trim()
+    if (-not $s.StartsWith("#")) { $s = "#" + $s }
+    if ($s -match '^#([0-9a-fA-F]{3})$') {
+        $c = $Matches[1]
+        return ("#" + $c[0] + $c[0] + $c[1] + $c[1] + $c[2] + $c[2]).ToLowerInvariant()
+    }
+    if ($s -match '^#[0-9a-fA-F]{6}$') {
+        return $s.ToLowerInvariant()
+    }
+    return $fallback
+}
+
+function Normalize-AccentChoice([string]$val) {
+    $a = if ($null -ne $val) { $val.Trim().ToLowerInvariant() } else { "cyan" }
+    if (@("cyan", "blurple", "emerald", "amber", "rose", "custom") -contains $a) { return $a }
+    return "cyan"
+}
+
+function Clamp-PanelWeight($val) {
+    if ($null -eq $val) { return $null }
+    $d = 0.0
+    try {
+        if ($val -is [string]) {
+            if (-not [double]::TryParse($val.Trim(), [System.Globalization.NumberStyles]::Float, [System.Globalization.CultureInfo]::InvariantCulture, [ref]$d)) {
+                return $null
+            }
+        } else {
+            $d = [double]$val
+        }
+    } catch {
+        return $null
+    }
+    if ([double]::IsNaN($d) -or [double]::IsInfinity($d)) { return $null }
+    if ($d -lt 0.4) { $d = 0.4 }
+    if ($d -gt 3.0) { $d = 3.0 }
+    return [math]::Round($d, 2)
+}
+
+function Clamp-StageRailWidthPct($val, [double]$fallback = 22.0) {
+    if ($null -eq $val) { return $fallback }
+    $d = $fallback
+    try {
+        if ($val -is [string]) {
+            if (-not [double]::TryParse($val.Trim(), [System.Globalization.NumberStyles]::Float, [System.Globalization.CultureInfo]::InvariantCulture, [ref]$d)) {
+                return $fallback
+            }
+        } else {
+            $d = [double]$val
+        }
+    } catch {
+        return $fallback
+    }
+    if ([double]::IsNaN($d) -or [double]::IsInfinity($d)) { return $fallback }
+    if ($d -lt 15.0) { $d = 15.0 }
+    if ($d -gt 45.0) { $d = 45.0 }
+    return [math]::Round($d, 1)
 }
 
 function Load-Config {
@@ -62,6 +125,21 @@ function Load-Config {
                         $map[$ep.Name] = [bool]$ep.Value
                     }
                     $script:Config["enabledApps"] = $map
+                } elseif ($k -eq "panelWeights" -and $null -ne $prop.Value) {
+                    $wMap = [ordered]@{}
+                    foreach ($wp in $prop.Value.PSObject.Properties) {
+                        $cw = Clamp-PanelWeight $wp.Value
+                        if ($null -ne $cw -and -not [string]::IsNullOrWhiteSpace($wp.Name)) {
+                            $wMap[$wp.Name] = $cw
+                        }
+                    }
+                    $script:Config["panelWeights"] = $wMap
+                } elseif ($k -eq "stageRailWidthPct") {
+                    $script:Config["stageRailWidthPct"] = Clamp-StageRailWidthPct $prop.Value 22.0
+                } elseif ($k -eq "accent") {
+                    $script:Config["accent"] = Normalize-AccentChoice ([string]$prop.Value)
+                } elseif ($k -eq "accentCustom") {
+                    $script:Config["accentCustom"] = Normalize-HexColor ([string]$prop.Value) "#38bdf8"
                 } else {
                     $script:Config[$k] = $prop.Value
                 }
@@ -325,14 +403,24 @@ function Get-PublicConfig {
     foreach ($a in $script:InstalledApps) {
         $eaCopy[$a.id] = (Is-AppEnabled $a.id $a.defaultEnabled)
     }
+    $pwCopy = [ordered]@{}
+    if ($null -ne $script:Config["panelWeights"]) {
+        foreach ($wk in @($script:Config["panelWeights"].Keys)) {
+            $cw = Clamp-PanelWeight $script:Config["panelWeights"][$wk]
+            if ($null -ne $cw) { $pwCopy[$wk] = $cw }
+        }
+    }
     $langVal = if ($script:Config["language"]) { ([string]$script:Config["language"]).Trim().ToLowerInvariant() } else { "auto" }
     if (@("auto", "de", "en") -notcontains $langVal) { $langVal = "auto" }
     $pub = [ordered]@{
-        swapSides   = [bool]$script:Config.swapSides
-        clock24h    = [bool]$script:Config.clock24h
-        dateLocale  = if ($script:Config["dateLocale"]) { [string]$script:Config["dateLocale"] } else { "de-DE" }
-        language    = $langVal
-        accent      = [string]$script:Config.accent
+        swapSides         = [bool]$script:Config.swapSides
+        clock24h          = [bool]$script:Config.clock24h
+        dateLocale        = if ($script:Config["dateLocale"]) { [string]$script:Config["dateLocale"] } else { "de-DE" }
+        language          = $langVal
+        accent            = Normalize-AccentChoice ([string]$script:Config.accent)
+        accentCustom      = Normalize-HexColor ([string]$script:Config["accentCustom"]) "#38bdf8"
+        panelWeights      = $pwCopy
+        stageRailWidthPct = Clamp-StageRailWidthPct $script:Config["stageRailWidthPct"] 22.0
         demoMode          = [bool]$script:Config.demoMode
         lanAccess         = [bool]$script:Config.lanAccess
         appsCatalogRepo   = if ($script:Config["appsCatalogRepo"]) { [string]$script:Config["appsCatalogRepo"] } else { "" }
@@ -400,10 +488,15 @@ function Build-AssembledIndexHtml {
                     [void]$stageViewsSb.AppendLine($viewHtml)
                     $stageViewCount++
                 } else {
-                    $wStr = [string]::Format([System.Globalization.CultureInfo]::InvariantCulture, "{0}", $a.layoutWeight)
-                    $rfStr = if (-not [string]::IsNullOrWhiteSpace($a.railFlex)) { $a.railFlex } else { "1 1 0" }
+                    $pwMap = $script:Config["panelWeights"]
+                    $hasCustomW = ($null -ne $pwMap -and $pwMap.Contains($a.id))
+                    $effW = if ($hasCustomW) { Clamp-PanelWeight $pwMap[$a.id] } else { Clamp-PanelWeight $a.layoutWeight }
+                    if ($null -eq $effW) { $effW = 1.0 }
+                    $wStr = [string]::Format([System.Globalization.CultureInfo]::InvariantCulture, "{0}", $effW)
+                    $rfStr = if ($hasCustomW) { "$wStr 1 0" } elseif (-not [string]::IsNullOrWhiteSpace($a.railFlex)) { $a.railFlex } else { "1 1 0" }
+                    $slotCls = if ($hasCustomW) { "hud-slot-item has-custom-weight" } else { "hud-slot-item" }
                     if ($html.Contains("<!-- APP_MAIN_VIEWS -->")) {
-                        [void]$mainViewsSb.AppendLine("        <div class=`"hud-slot-item`" data-app-id=`"$($a.id)`" style=`"--panel-weight: $wStr; --rail-flex: $rfStr;`">")
+                        [void]$mainViewsSb.AppendLine("        <div class=`"$slotCls`" data-app-id=`"$($a.id)`" style=`"--panel-weight: $wStr; --rail-flex: $rfStr;`">")
                         [void]$mainViewsSb.AppendLine($viewHtml)
                         [void]$mainViewsSb.AppendLine("        </div>")
                     } else {
@@ -459,9 +552,12 @@ function Build-AssembledIndexHtml {
     $coreCssVer = if (Test-Path (Join-Path $PublicDir "core.css")) { ([DateTimeOffset](Get-Item (Join-Path $PublicDir "core.css")).LastWriteTimeUtc).ToUnixTimeSeconds() } else { $verStamp }
     $coreJsVer  = if (Test-Path (Join-Path $PublicDir "core.js"))  { ([DateTimeOffset](Get-Item (Join-Path $PublicDir "core.js")).LastWriteTimeUtc).ToUnixTimeSeconds() }  else { $verStamp }
 
+    $railPct = Clamp-StageRailWidthPct $script:Config["stageRailWidthPct"] 22.0
+    $railPctStr = [string]::Format([System.Globalization.CultureInfo]::InvariantCulture, "{0}%", $railPct)
     $html = $html.Replace("{{CORE_CSS_VER}}", [string]$coreCssVer)
     $html = $html.Replace("{{CORE_JS_VER}}", [string]$coreJsVer)
     $html = $html.Replace("{{HUD_ROOT_CLASSES}}", ($rootClasses -join " "))
+    $html = $html.Replace("{{HUD_ROOT_STYLE}}", "--stage-rail-w: $railPctStr;")
     $html = $html.Replace("<!-- APP_BOOT_META -->", $bootScript)
     $html = $html.Replace("<!-- APP_STYLES -->", $stylesSb.ToString().TrimEnd())
     $html = $html.Replace("<!-- APP_TOPBAR_BUTTONS -->", $topbarSb.ToString().TrimEnd())
@@ -872,7 +968,24 @@ $launchCmd
                             $script:Config.language = "auto"
                         }
                     }
-                    if ($null -ne $body.PSObject.Properties["accent"])     { $script:Config.accent     = [string]$body.accent }
+                    if ($null -ne $body.PSObject.Properties["accent"])       { $script:Config.accent       = Normalize-AccentChoice ([string]$body.accent) }
+                    if ($null -ne $body.PSObject.Properties["accentCustom"]) { $script:Config.accentCustom = Normalize-HexColor ([string]$body.accentCustom) "#38bdf8" }
+                    if ($null -ne $body.PSObject.Properties["stageRailWidthPct"]) {
+                        $script:Config.stageRailWidthPct = Clamp-StageRailWidthPct $body.stageRailWidthPct 22.0
+                    }
+                    if ($null -ne $body.PSObject.Properties["panelWeights"]) {
+                        $newWeights = [ordered]@{}
+                        if ($null -ne $body.panelWeights) {
+                            foreach ($wp in $body.panelWeights.PSObject.Properties) {
+                                if ([string]::IsNullOrWhiteSpace($wp.Name) -or $null -eq $wp.Value) { continue }
+                                $cw = Clamp-PanelWeight $wp.Value
+                                if ($null -ne $cw) {
+                                    $newWeights[$wp.Name] = $cw
+                                }
+                            }
+                        }
+                        $script:Config["panelWeights"] = $newWeights
+                    }
                     if ($null -ne $body.PSObject.Properties["demoMode"])   { $script:Config.demoMode   = [bool]$body.demoMode }
                     if ($null -ne $body.PSObject.Properties["lanAccess"]) {
                         $oldLan = [bool]$script:Config.lanAccess

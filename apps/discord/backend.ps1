@@ -1,4 +1,4 @@
-# Xeneon Edge HUD App Backend: Discord Voice & RPC
+﻿# Xeneon Edge HUD App Backend: Discord Voice & RPC
 $script:DiscordAppDir = ""
 $script:DiscordRpc = $null
 
@@ -44,15 +44,17 @@ function Get-DiscordSnapshot {
     if ($null -ne $rpc.participants) {
         foreach ($p in $rpc.participants) {
             $participants += [ordered]@{
-                id        = $p.id
-                username  = $p.username
-                nick      = $p.nick
-                avatarUrl = $p.avatarUrl
-                mute      = $p.mute
-                deaf      = $p.deaf
-                selfMute  = $p.selfMute
-                selfDeaf  = $p.selfDeaf
-                speaking  = $p.speaking
+                id         = $p.id
+                username   = $p.username
+                nick       = $p.nick
+                avatarUrl  = $p.avatarUrl
+                mute       = $p.mute
+                deaf       = $p.deaf
+                selfMute   = $p.selfMute
+                selfDeaf   = $p.selfDeaf
+                selfVideo  = [bool]$p.selfVideo
+                selfStream = [bool]$p.selfStream
+                speaking   = $p.speaking
             }
         }
     }
@@ -72,6 +74,8 @@ function Get-DiscordSnapshot {
             selfAvatar    = $rpc.selfAvatar
             mute          = $rpc.mute
             deaf          = $rpc.deaf
+            selfVideo     = [bool]$rpc.selfVideo
+            selfStream    = [bool]$rpc.selfStream
             channelId     = $rpc.channelId
             channelName   = $rpc.channelName
             guildId       = $rpc.guildId
@@ -117,63 +121,63 @@ function Get-AppPublicConfig_discord($pubCfg) {
 }
 
 function Handle-AppRequest_discord($req, $res, [string]$path) {
-            if ($path -eq "/api/discord/action" -and $req.Method -eq "POST") {
-                $body = Read-JsonBody $req
-                $act = [string]$body.action
-                $ok = $false
-                switch ($act) {
-                    "mute" {
-                        $snap = $script:DiscordRpc.GetSnapshot()
-                        if ($snap.authenticated) {
-                            $targetMute = if ($null -ne $body.value) { [bool]$body.value } else { -not $snap.mute }
-                            $ok = $script:DiscordRpc.SetVoiceSettings($targetMute, $null)
-                        } else {
-                            $mic = [XeneonHud.AudioBridge]::GetMicAudio()
-                            $targetMute = if ($null -ne $body.value) { [bool]$body.value } else { -not $mic.Muted }
-                            $ok = [XeneonHud.AudioBridge]::SetMicAudio($null, $targetMute)
-                        }
-                    }
-                    "deafen" {
-                        $snap = $script:DiscordRpc.GetSnapshot()
-                        if ($snap.authenticated) {
-                            $targetDeaf = if ($null -ne $body.value) { [bool]$body.value } else { -not $snap.deaf }
-                            $ok = $script:DiscordRpc.SetVoiceSettings($null, $targetDeaf)
-                        } else {
-                            # Fallback: mute Discord app output + hardware mic together
-                            $apps = [XeneonHud.AudioBridge]::GetAppSessions()
-                            $dApp = $apps | Where-Object { $_.ProcessName -match '^(Discord|DiscordPTB|DiscordCanary|Vesktop)$' } | Select-Object -First 1
-                            $targetDeaf = if ($null -ne $body.value) { [bool]$body.value } elseif ($null -ne $dApp) { -not $dApp.Muted } else { $true }
-                            if ($null -ne $dApp) {
-                                $null = [XeneonHud.AudioBridge]::SetAppAudio($dApp.ProcessName, $null, $targetDeaf)
-                            }
-                            $ok = [XeneonHud.AudioBridge]::SetMicAudio($null, $targetDeaf)
-                        }
-                    }
-                    "leave" {
-                        $ok = $script:DiscordRpc.LeaveVoiceChannel()
-                    }
-                    "focus" {
-                        $ok = [XeneonHud.AudioBridge]::FocusProcessWindow(@("Discord", "DiscordPTB", "DiscordCanary", "Vesktop"))
-                    }
-                    "focus-media" {
-                        $proc = [string]$body.processName
-                        if ($proc) {
-                            $ok = [XeneonHud.AudioBridge]::FocusProcessWindow(@($proc))
-                        }
-                    }
-                    "reconnect" {
-                        $script:DiscordRpc.Configure($script:Config.clientId, $script:Config.clientSecret, "", $true)
-                        $ok = $true
-                    }
-                    "clear-token" {
-                        if (Test-Path $TokenPath) { Remove-Item $TokenPath -Force -ErrorAction SilentlyContinue }
-                        $script:DiscordRpc.Stop()
-                        $ok = $true
-                    }
+    if ($path -eq "/api/discord/action" -and $req.Method -eq "POST") {
+        $body = Read-JsonBody $req
+        $act = [string]$body.action
+        $ok = $false
+        switch ($act) {
+            "mute" {
+                $snap = $script:DiscordRpc.GetSnapshot()
+                if ($snap.authenticated) {
+                    $targetMute = if ($null -ne $body.value) { [bool]$body.value } else { -not $snap.mute }
+                    $ok = $script:DiscordRpc.SetVoiceSettings($targetMute, $null)
+                } else {
+                    $mic = [XeneonHud.AudioBridge]::GetMicAudio()
+                    $targetMute = if ($null -ne $body.value) { [bool]$body.value } else { -not $mic.Muted }
+                    $ok = [XeneonHud.AudioBridge]::SetMicAudio($null, $targetMute)
                 }
-                Send-Json $res ([ordered]@{ ok = $ok })
-                return $true
             }
+            "deafen" {
+                $snap = $script:DiscordRpc.GetSnapshot()
+                if ($snap.authenticated) {
+                    $targetDeaf = if ($null -ne $body.value) { [bool]$body.value } else { -not $snap.deaf }
+                    $ok = $script:DiscordRpc.SetVoiceSettings($null, $targetDeaf)
+                } else {
+                    # Fallback: mute Discord app output + hardware mic together
+                    $apps = [XeneonHud.AudioBridge]::GetAppSessions()
+                    $dApp = $apps | Where-Object { $_.ProcessName -match '^(Discord|DiscordPTB|DiscordCanary|Vesktop)$' } | Select-Object -First 1
+                    $targetDeaf = if ($null -ne $body.value) { [bool]$body.value } elseif ($null -ne $dApp) { -not $dApp.Muted } else { $true }
+                    if ($null -ne $dApp) {
+                        $null = [XeneonHud.AudioBridge]::SetAppAudio($dApp.ProcessName, $null, $targetDeaf)
+                    }
+                    $ok = [XeneonHud.AudioBridge]::SetMicAudio($null, $targetDeaf)
+                }
+            }
+            "leave" {
+                $ok = $script:DiscordRpc.LeaveVoiceChannel()
+            }
+            "focus" {
+                $ok = [XeneonHud.AudioBridge]::FocusProcessWindow(@("Discord", "DiscordPTB", "DiscordCanary", "Vesktop"))
+            }
+            "focus-media" {
+                $proc = [string]$body.processName
+                if ($proc) {
+                    $ok = [XeneonHud.AudioBridge]::FocusProcessWindow(@($proc))
+                }
+            }
+            "reconnect" {
+                $script:DiscordRpc.Configure($script:Config.clientId, $script:Config.clientSecret, "", $true)
+                $ok = $true
+            }
+            "clear-token" {
+                if (Test-Path $TokenPath) { Remove-Item $TokenPath -Force -ErrorAction SilentlyContinue }
+                $script:DiscordRpc.Stop()
+                $ok = $true
+            }
+        }
+        Send-Json $res ([ordered]@{ ok = $ok })
+        return $true
+    }
     return $false
 }
 

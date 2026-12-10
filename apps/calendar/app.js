@@ -13,17 +13,38 @@
   const MONTH_KEYS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
   const WEEKDAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
   const AGENDA_PAGE_SIZE = 60;
+  const CAL_VIEW_STORAGE_KEY = "deskhud_cal_view_mode";
+  const CAL_VIEW_MODES = ["auto", "agenda", "month", "split"];
+  const CAL_AUTO_MIN_WIDTH = 520;
+  const CAL_AUTO_MIN_HEIGHT = 420;
 
   registerI18n({
     de: {
       calendar: {
         panelAria: "Kalender",
         title: "Kalender",
+        topbar: {
+          label: "Kalender",
+          labelActive: "Kalender aus",
+          toggleTitle: "Kalender-Stage umschalten",
+        },
         prevMonth: "Vorheriger Monat",
         nextMonth: "Nächster Monat",
         today: "Heute",
         newEvent: "Neuer Termin",
         refresh: "Kalender aktualisieren",
+        viewModeAria: "Ansichtsmodus",
+        viewAuto: "Auto",
+        viewAgenda: "Agenda",
+        viewMonth: "Monat",
+        viewSplit: "Kombi",
+        viewAutoHint: "Automatisch je nach Panelgröße (Agenda bei schmal/kompakt, Kombi bei breit)",
+        viewAgendaHint: "Nur Terminliste & Countdown",
+        viewMonthHint: "Monatsübersicht zur Datumsauswahl",
+        viewSplitHint: "Monatskalender und Agenda zusammen",
+        pickDate: "Monat",
+        pickDateHint: "Datum im Monatskalender wählen",
+        monthTapHint: "Tag antippen für Agenda",
         miniMonthAria: "Monatsübersicht",
         agendaAria: "Agenda",
         nextUp: "DEMNÄCHST",
@@ -132,11 +153,28 @@
       calendar: {
         panelAria: "Calendar",
         title: "Calendar",
+        topbar: {
+          label: "Calendar",
+          labelActive: "Hide Calendar",
+          toggleTitle: "Toggle Calendar Stage",
+        },
         prevMonth: "Previous month",
         nextMonth: "Next month",
         today: "Today",
         newEvent: "New event",
         refresh: "Refresh calendar",
+        viewModeAria: "View mode",
+        viewAuto: "Auto",
+        viewAgenda: "Agenda",
+        viewMonth: "Month",
+        viewSplit: "Split",
+        viewAutoHint: "Automatic by panel size (Agenda when narrow/short, Split when wide)",
+        viewAgendaHint: "Agenda list & countdown only",
+        viewMonthHint: "Month grid for picking a date",
+        viewSplitHint: "Month calendar and agenda side by side",
+        pickDate: "Month",
+        pickDateHint: "Pick a date in month view",
+        monthTapHint: "Tap a day to view its agenda",
         miniMonthAria: "Month overview",
         agendaAria: "Agenda",
         nextUp: "NEXT UP",
@@ -243,6 +281,22 @@
     },
   });
 
+  function loadSavedViewMode() {
+    try {
+      const saved = window.localStorage ? window.localStorage.getItem(CAL_VIEW_STORAGE_KEY) : "";
+      if (CAL_VIEW_MODES.includes(saved)) return saved;
+    } catch (e) {}
+    return "auto";
+  }
+
+  function saveViewMode(mode) {
+    try {
+      if (window.localStorage && CAL_VIEW_MODES.includes(mode)) {
+        window.localStorage.setItem(CAL_VIEW_STORAGE_KEY, mode);
+      }
+    } catch (e) {}
+  }
+
   const calNs = H.ns("calendar");
   const nowInit = new Date();
   calNs.state = {
@@ -258,6 +312,14 @@
     viewYear: nowInit.getFullYear(),
     viewMonth: nowInit.getMonth(),
     selectedDate: "",
+    viewMode: loadSavedViewMode(),
+    effectiveView: "split",
+    returnViewFromMonth: "",
+    panelWidth: 0,
+    panelHeight: 0,
+    resizeObserver: null,
+    keydownBound: false,
+    lastFocusedBeforeModal: null,
     editingId: "",
     deleteConfirm: false,
     deleteTimer: 0,
@@ -280,6 +342,7 @@
     nextUpCache: null,
     nextUpBoundaryMs: 0,
     lastBannerSig: "",
+    lastDotState: "",
     indexedSourceRef: null,
   };
 
@@ -422,8 +485,173 @@
   }
 
   function isStageActive() {
-    const root = $("hud-root");
-    return Boolean(root && root.classList.contains("stage-active"));
+    return typeof H.getActiveStage === "function" && H.getActiveStage() === "calendar";
+  }
+
+  function getCalendarPanel() {
+    return $("calendar-stage") || document.querySelector(".calendar-panel");
+  }
+
+  function syncCalTopbarBtn(isActive = isStageActive()) {
+    const btn = $("btn-cal-stage");
+    const lbl = $("lbl-cal-stage");
+    const stageApps = typeof H.getEnabledApps === "function" ? H.getEnabledApps("stage") : [];
+    const isSingleStandalone = typeof H.hasMainApps === "function" && !H.hasMainApps() && stageApps.length <= 1;
+    if (btn) {
+      btn.classList.toggle("hidden", isSingleStandalone);
+      btn.classList.toggle("active", Boolean(isActive));
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+    }
+    if (lbl) {
+      lbl.textContent = isActive ? t("calendar.topbar.labelActive") : t("calendar.topbar.label");
+    }
+  }
+
+  function updateTopbarDot(info, nowMs) {
+    const dot = $("cal-topbar-dot");
+    if (!dot) return;
+    const isLive = Boolean(info && info.ev && info.mode === "live");
+    const isImminent = Boolean(
+      info && info.ev && info.mode === "upcoming"
+      && Number.isFinite(info.startMs)
+      && info.startMs >= nowMs
+      && (info.startMs - nowMs) <= 60 * 60000
+    );
+    const nextState = isLive ? "live" : (isImminent ? "imminent" : "none");
+    if (st.lastDotState === nextState) return;
+    st.lastDotState = nextState;
+    dot.classList.toggle("hidden", nextState === "none");
+    dot.classList.toggle("is-live", nextState === "live");
+  }
+
+  function resolveEffectiveView(mode, width, height) {
+    if (mode === "agenda" || mode === "month" || mode === "split") return mode;
+    if (width > 0 && height > 0) {
+      return (width >= CAL_AUTO_MIN_WIDTH && height >= CAL_AUTO_MIN_HEIGHT) ? "split" : "agenda";
+    }
+    return "split";
+  }
+
+  function syncLayoutMode(forceRender = false) {
+    const panel = getCalendarPanel();
+    if (!panel) return;
+
+    if (st.panelWidth <= 0 || st.panelHeight <= 0) {
+      const rect = panel.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        st.panelWidth = Math.round(rect.width);
+        st.panelHeight = Math.round(rect.height);
+      }
+    }
+
+    const w = st.panelWidth;
+    const h = st.panelHeight;
+    const prevEffective = st.effectiveView;
+    const prevCompactMonthLabel = panel.classList.contains("is-cal-compact-w");
+    const nextEffective = resolveEffectiveView(st.viewMode, w, h);
+    st.effectiveView = nextEffective;
+
+    panel.dataset.calViewMode = st.viewMode;
+    panel.dataset.calEffectiveView = nextEffective;
+    panel.classList.toggle("is-cal-narrow", w > 0 && w < CAL_AUTO_MIN_WIDTH);
+    panel.classList.toggle("is-cal-compact-w", w > 0 && w < 360);
+    panel.classList.toggle("is-cal-short", h > 0 && h < CAL_AUTO_MIN_HEIGHT);
+    panel.classList.toggle("is-cal-tiny-h", h > 0 && h < 340);
+    panel.classList.toggle("is-cal-ultra-short", h > 0 && h < 250);
+    panel.classList.toggle("is-cal-split-side", nextEffective === "split" && (w <= 0 || w >= 480));
+    panel.classList.toggle("is-cal-split-stacked", nextEffective === "split" && w > 0 && w < 480);
+
+    const viewSwitch = $("cal-view-switch");
+    if (viewSwitch) {
+      viewSwitch.querySelectorAll(".cal-view-btn[data-cal-view]").forEach((btn) => {
+        const active = btn.dataset.calView === st.viewMode;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+
+    const nextCompactMonthLabel = panel.classList.contains("is-cal-compact-w");
+    if (forceRender || prevEffective !== nextEffective || prevCompactMonthLabel !== nextCompactMonthLabel) {
+      renderMiniMonth();
+      renderAgenda();
+    }
+  }
+
+  function setViewMode(mode, opts = {}) {
+    const nextMode = CAL_VIEW_MODES.includes(mode) ? mode : "auto";
+    if (nextMode === "month" && !opts.preserveReturn) {
+      st.returnViewFromMonth = (st.viewMode === "auto" || st.viewMode === "agenda") ? st.viewMode : "";
+    } else if (nextMode !== "month" && !opts.preserveReturn) {
+      st.returnViewFromMonth = "";
+    }
+    st.viewMode = nextMode;
+    saveViewMode(nextMode);
+    syncLayoutMode(true);
+  }
+
+  function initPanelResizeObserver() {
+    const panel = getCalendarPanel();
+    if (!panel) return;
+    if (st.resizeObserver) {
+      try { st.resizeObserver.disconnect(); } catch (e) {}
+      st.resizeObserver = null;
+    }
+
+    const updateSize = (w, h) => {
+      const rw = Math.round(w);
+      const rh = Math.round(h);
+      if (rw <= 0 || rh <= 0) return;
+      if (rw === st.panelWidth && rh === st.panelHeight) return;
+      st.panelWidth = rw;
+      st.panelHeight = rh;
+      syncLayoutMode(false);
+    };
+
+    const rect = panel.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      st.panelWidth = Math.round(rect.width);
+      st.panelHeight = Math.round(rect.height);
+    }
+
+    if (typeof ResizeObserver === "function") {
+      let rafId = 0;
+      st.resizeObserver = new ResizeObserver((entries) => {
+        const entry = entries[0];
+        const cr = entry ? entry.contentRect : panel.getBoundingClientRect();
+        const rw = Math.round(cr.width);
+        const rh = Math.round(cr.height);
+        if (rw <= 0 || rh <= 0) return;
+        if (rw === st.panelWidth && rh === st.panelHeight) return;
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          updateSize(rw, rh);
+        });
+      });
+      st.resizeObserver.observe(panel);
+    } else {
+      window.addEventListener("resize", () => {
+        const r = panel.getBoundingClientRect();
+        updateSize(r.width, r.height);
+      });
+    }
+  }
+
+  function mountModalPortal() {
+    const panel = getCalendarPanel();
+    const panelModal = panel ? panel.querySelector("#cal-modal") : null;
+    if (panelModal) {
+      document.querySelectorAll('body > #cal-modal[data-cal-portal="1"]').forEach((stale) => {
+        if (stale !== panelModal) stale.remove();
+      });
+      panelModal.dataset.calPortal = "1";
+      if (panelModal.parentElement !== document.body) {
+        document.body.appendChild(panelModal);
+      }
+      return;
+    }
+    const existing = document.querySelector("body > #cal-modal");
+    if (existing) existing.dataset.calPortal = "1";
   }
 
   function buildDemoEvents() {
@@ -717,6 +945,7 @@
 
     const info = st.nextUpCache;
     st.nextUpEvent = info ? info.ev : null;
+    updateTopbarDot(info, nowMs);
 
     if (!info || !info.ev) {
       const emptyBadge = t("calendar.clearSchedule");
@@ -791,7 +1020,9 @@
     const weekStart = state.config.calendarWeekStart === "sun" ? "sun" : "mon";
     const startDow = weekStart === "sun" ? 0 : 1;
 
-    labelEl.textContent = `${t(`calendar.months.${MONTH_KEYS[month]}`)} ${year}`;
+    const useShortMonth = st.panelWidth > 0 && st.panelWidth < 340;
+    const monthKey = useShortMonth ? "monthsShort" : "months";
+    labelEl.textContent = `${t(`calendar.${monthKey}.${MONTH_KEYS[month]}`)} ${year}`;
 
     // Weekdays row
     const wdHtml = [];
@@ -845,6 +1076,8 @@
   function renderAgenda() {
     const filterBar = $("cal-filter-bar");
     const filterLabel = $("cal-filter-label");
+    const pickBtn = $("cal-btn-pick-date");
+    const clearBtn = $("cal-btn-clear-filter");
     const listEl = $("cal-agenda-list");
     if (!listEl) return;
 
@@ -852,35 +1085,49 @@
     const nowMs = Date.now();
     const todayStr = toLocalDateStr(new Date(nowMs));
     const tomorrowStr = addDays(todayStr, 1);
-    const stageMode = isStageActive();
+    const effectiveView = st.effectiveView || "split";
+    const isAgendaOnly = effectiveView === "agenda";
     const sorted = st.sortedEvents;
 
     let filtered;
     let remainingCount = 0;
-    if (st.selectedDate && !stageMode) {
+    if (st.selectedDate) {
       filtered = st.eventsByDate.get(st.selectedDate) || [];
       if (filterBar && filterLabel) {
-        filterBar.classList.remove("hidden");
-        filterLabel.textContent = t("calendar.filterPrefix", { date: formatCompactDate(st.selectedDate) });
+        filterBar.classList.remove("hidden", "is-scope-bar");
+        const compactDate = formatCompactDate(st.selectedDate);
+        filterLabel.textContent = (st.panelWidth > 0 && st.panelWidth < 340)
+          ? compactDate
+          : t("calendar.filterPrefix", { date: compactDate });
       }
+      if (pickBtn) pickBtn.classList.toggle("hidden", !isAgendaOnly);
+      if (clearBtn) clearBtn.classList.remove("hidden");
     } else {
-      if (filterBar) filterBar.classList.add("hidden");
-      if (stageMode) {
-        const todays = st.eventsByDate.get(todayStr) || [];
-        filtered = todays.length > 0 ? todays : sorted.filter((ev) => ev._dateStr >= todayStr).slice(0, 6);
-      } else {
-        const allUpcoming = sorted.filter((ev) => ev._dateStr >= todayStr);
-        if (allUpcoming.length > st.agendaLimit) {
-          remainingCount = allUpcoming.length - st.agendaLimit;
-          filtered = allUpcoming.slice(0, st.agendaLimit);
+      if (filterBar) {
+        if (isAgendaOnly && filterLabel) {
+          filterBar.classList.remove("hidden");
+          filterBar.classList.add("is-scope-bar");
+          filterLabel.textContent = t("calendar.showUpcoming");
+          if (pickBtn) pickBtn.classList.remove("hidden");
+          if (clearBtn) clearBtn.classList.add("hidden");
         } else {
-          filtered = allUpcoming;
+          filterBar.classList.add("hidden");
+          filterBar.classList.remove("is-scope-bar");
+          if (pickBtn) pickBtn.classList.add("hidden");
+          if (clearBtn) clearBtn.classList.add("hidden");
         }
+      }
+      const allUpcoming = sorted.filter((ev) => ev._dateStr >= todayStr);
+      if (allUpcoming.length > st.agendaLimit) {
+        remainingCount = allUpcoming.length - st.agendaLimit;
+        filtered = allUpcoming.slice(0, st.agendaLimit);
+      } else {
+        filtered = allUpcoming;
       }
     }
 
     if (filtered.length === 0) {
-      const emptyMsg = st.selectedDate && !stageMode ? t("calendar.emptyDay") : t("calendar.emptyUpcoming");
+      const emptyMsg = st.selectedDate ? t("calendar.emptyDay") : t("calendar.emptyUpcoming");
       listEl.innerHTML =
         `<div class="cal-agenda-empty">` +
           `<div>${escapeHtml(emptyMsg)}</div>` +
@@ -1075,8 +1322,12 @@
   }
 
   function openEventModal(ev, defaultDate) {
+    mountModalPortal();
     const modal = $("cal-modal");
     if (!modal) return;
+    if (document.activeElement instanceof HTMLElement && !modal.contains(document.activeElement)) {
+      st.lastFocusedBeforeModal = document.activeElement;
+    }
     resetDeleteConfirm();
     showModalError("");
 
@@ -1129,6 +1380,10 @@
     resetDeleteConfirm();
     showModalError("");
     st.editingId = "";
+    if (st.lastFocusedBeforeModal && typeof st.lastFocusedBeforeModal.focus === "function" && document.contains(st.lastFocusedBeforeModal)) {
+      try { st.lastFocusedBeforeModal.focus(); } catch (e) {}
+    }
+    st.lastFocusedBeforeModal = null;
   }
 
   async function saveEventModal(e) {
@@ -1515,6 +1770,20 @@
       });
     }
 
+    if ($("cal-view-switch")) {
+      $("cal-view-switch").addEventListener("click", (e) => {
+        const btn = e.target.closest(".cal-view-btn[data-cal-view]");
+        if (!btn) return;
+        setViewMode(btn.dataset.calView);
+      });
+    }
+
+    if ($("cal-btn-pick-date")) {
+      $("cal-btn-pick-date").addEventListener("click", () => {
+        setViewMode("month");
+      });
+    }
+
     if ($("cal-grid")) {
       $("cal-grid").addEventListener("click", (e) => {
         const btn = e.target.closest(".cal-day-btn[data-date]");
@@ -1523,8 +1792,9 @@
         if (!dStr) return;
 
         const prevSelected = st.selectedDate;
+        const inMonthOnlyView = st.effectiveView === "month";
         let monthChanged = false;
-        if (st.selectedDate === dStr) {
+        if (!inMonthOnlyView && st.selectedDate === dStr) {
           st.selectedDate = "";
         } else {
           st.selectedDate = dStr;
@@ -1538,6 +1808,15 @@
           }
         }
         st.agendaLimit = AGENDA_PAGE_SIZE;
+
+        if (inMonthOnlyView) {
+          const targetMode = (st.returnViewFromMonth === "auto" || st.returnViewFromMonth === "agenda")
+            ? st.returnViewFromMonth
+            : "agenda";
+          st.returnViewFromMonth = "";
+          setViewMode(targetMode, { preserveReturn: true });
+          return;
+        }
 
         if (monthChanged) {
           renderMiniMonth();
@@ -1616,6 +1895,19 @@
       dot.addEventListener("click", () => setModalColor(dot.dataset.color));
     });
 
+    if (!st.keydownBound) {
+      st.keydownBound = true;
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        const modal = $("cal-modal");
+        if (modal && !modal.classList.contains("hidden")) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeEventModal();
+        }
+      });
+    }
+
     // Settings wiring
     if ($("cal-btn-add-feed")) {
       $("cal-btn-add-feed").addEventListener("click", () => {
@@ -1681,16 +1973,61 @@
       });
     });
 
+    if ($("btn-cal-stage")) {
+      $("btn-cal-stage").addEventListener("click", () => {
+        if (typeof H.getActiveStage === "function" && H.getActiveStage() === "calendar") {
+          H.deactivateStage("calendar");
+        } else {
+          H.activateStage("calendar", { force: true });
+        }
+      });
+    }
+
     on("stage:changed", () => {
-      renderAgenda();
+      syncCalTopbarBtn();
+      if (isStageActive()) {
+        st.panelWidth = 0;
+        st.panelHeight = 0;
+        syncLayoutMode(true);
+      }
     });
   }
 
   H.registerApp("calendar", {
     init() {
+      H.registerStage("calendar", {
+        el: $("calendar-stage"),
+        priority: 15,
+        onActivate: () => {
+          syncCalTopbarBtn(true);
+          st.panelWidth = 0;
+          st.panelHeight = 0;
+          renderAll();
+          requestAnimationFrame(() => {
+            st.panelWidth = 0;
+            st.panelHeight = 0;
+            syncLayoutMode(true);
+          });
+        },
+        onDeactivate: () => {
+          syncCalTopbarBtn(false);
+        },
+      });
+      mountModalPortal();
       wireCalendarEvents();
+      initPanelResizeObserver();
+      syncLayoutMode(false);
       applyI18n(document);
       renderAll();
+
+      if (typeof H.hasMainApps === "function" && !H.hasMainApps()) {
+        if (typeof H.getActiveStage !== "function" || !H.getActiveStage()) {
+          H.activateStage("calendar", { force: true });
+        } else {
+          H.activateStage("calendar");
+        }
+      }
+      syncCalTopbarBtn();
 
       if (st.countdownTimer) clearInterval(st.countdownTimer);
       st.countdownTimer = setInterval(() => {
@@ -1704,6 +2041,16 @@
 
       on("i18n:changed", () => {
         applyI18n(document);
+        syncCalTopbarBtn();
+        const modal = $("cal-modal");
+        if (modal && !modal.classList.contains("hidden")) {
+          if ($("cal-modal-title")) {
+            $("cal-modal-title").textContent = st.editingId ? t("calendar.modal.editTitle") : t("calendar.modal.newTitle");
+          }
+          if ($("cal-btn-delete") && st.editingId) {
+            $("cal-btn-delete").textContent = st.deleteConfirm ? t("calendar.modal.deleteConfirm") : t("calendar.modal.delete");
+          }
+        }
         renderAll();
         if ($("settings-drawer") && $("settings-drawer").classList.contains("open")) {
           renderSettingsFeeds();

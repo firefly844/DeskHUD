@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "generatedUtc":  "2026-12-09T23:44:54Z",
+    "generatedUtc":  "2026-12-10T23:00:57Z",
     "defaultRepo":  "firefly844/DeskHUD",
     "defaultBranch":  "main",
     "apps":  [
@@ -49,11 +49,11 @@
                      "name":  "Kalender \u0026 Agenda",
                      "description":  "Termine über iCal (.ics)-Abos \u0026 lokale Einträge mit Mini-Monat und Countdown",
                      "version":  "1.0.0",
-                     "slot":  "main",
+                     "slot":  "stage",
                      "order":  40,
                      "defaultEnabled":  true,
                      "capabilities":  [
-
+                                          "stage"
                                       ],
                      "path":  "apps/calendar"
                  }

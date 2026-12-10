@@ -15,6 +15,73 @@
   let lastEtcsScaleMax = 0;
   let lastEtcsScaleKey = "";
 
+  // Opt-in Retro Deuta Analog Speedometer geometry (252 deg sweep: -126 deg to +126 deg)
+  const RETRO_CX = 200;
+  const RETRO_CY = 152;
+  const RETRO_START_DEG = -126;
+  const RETRO_SWEEP_DEG = 252;
+  let lastRetroScaleKey = "";
+
+  function retroPolar(degFromTop, r) {
+    const rad = ((degFromTop - 90) * Math.PI) / 180;
+    return { x: RETRO_CX + r * Math.cos(rad), y: RETRO_CY + r * Math.sin(rad) };
+  }
+
+  function retroSpeedToAngle(val, scaleMax) {
+    const v = Math.max(0, Math.min(scaleMax, val || 0));
+    return RETRO_START_DEG + (v / (scaleMax || 180)) * RETRO_SWEEP_DEG;
+  }
+
+  function ensureRetroScale(scaleMax, useMph) {
+    const sKey = `${scaleMax}|${useMph ? "mph" : "kmh"}`;
+    if (lastRetroScaleKey === sKey) return;
+    lastRetroScaleKey = sKey;
+
+    const g = $("retro-scale-ticks");
+    if (!g) return;
+
+    const parts = [];
+    // Authentic Deuta short double baseline ticks just below 0
+    for (let i = 1; i <= 2; i++) {
+      const bDeg = RETRO_START_DEG - i * 2.6;
+      const pOut = retroPolar(bDeg, 122);
+      const pIn = retroPolar(bDeg, 114.5);
+      parts.push(
+        `<line x1="${pOut.x.toFixed(1)}" y1="${pOut.y.toFixed(1)}" x2="${pIn.x.toFixed(1)}" y2="${pIn.y.toFixed(1)}" class="retro-tick retro-tick-fine" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.72" />`
+      );
+    }
+
+    const step = 5;
+    const isUltraFine = scaleMax >= 350;
+    const numCls = scaleMax === 220
+      ? "retro-tick-num is-dense"
+      : (scaleMax === 200 ? "retro-tick-num is-compact" : "retro-tick-num");
+    for (let v = 0; v <= scaleMax; v += step) {
+      const isMajor = (scaleMax === 250 || scaleMax === 300 || scaleMax === 350) ? (v % 50 === 0) : (v % 20 === 0);
+      const isMid = !isMajor && (v % 10 === 0);
+      const deg = retroSpeedToAngle(v, scaleMax);
+      const outerR = 122;
+      const innerR = isMajor ? 103 : (isMid ? 108 : 113);
+      const pOut = retroPolar(deg, outerR);
+      const pIn = retroPolar(deg, innerR);
+      const sw = isUltraFine
+        ? (isMajor ? 2.5 : (isMid ? 1.5 : 0.95))
+        : (isMajor ? 2.8 : (isMid ? 1.8 : 1.1));
+      const tickCls = isMajor ? "retro-tick retro-tick-major" : (isMid ? "retro-tick retro-tick-mid" : "retro-tick retro-tick-fine");
+      const opAttr = (!isMajor && !isMid) ? ` stroke-opacity="0.78"` : "";
+      parts.push(
+        `<line x1="${pOut.x.toFixed(1)}" y1="${pOut.y.toFixed(1)}" x2="${pIn.x.toFixed(1)}" y2="${pIn.y.toFixed(1)}" class="${tickCls}" stroke-width="${sw}" stroke-linecap="round"${opAttr} />`
+      );
+      if (isMajor) {
+        const pLbl = retroPolar(deg, 88);
+        parts.push(
+          `<text x="${pLbl.x.toFixed(1)}" y="${(pLbl.y + 5.5).toFixed(1)}" text-anchor="middle" class="${numCls}">${v}</text>`
+        );
+      }
+    }
+    g.innerHTML = parts.join("");
+  }
+
   function etcsSpeedToAngle(val, scaleMax, isEraDial = true) {
     const v = Math.max(0, Math.min(scaleMax, val || 0));
     let frac;
@@ -213,6 +280,7 @@
     lzbDropTs: 0,
     scaleMax: 0,
     inCab: false,
+    isRetro: false,
     rafId: 0,
     lastTs: 0,
     frame: null,
@@ -227,72 +295,142 @@
     return String(Math.floor(d / 10) * 10);
   }
 
+  function distBarPalette(isRetro, sup, isDay) {
+    if (isRetro) {
+      return {
+        segOpts: {
+          litColor: sup === "INT" ? "#ff3b3b" : "#f02c2c",
+          offColor: "#281313",
+          bgColor: "#14100f",
+          borderColor: "#2d2521",
+          skewX: -6,
+        },
+        segLitCol: sup === "INT" ? "#ef4444" : "#e5b31a",
+        segOffCol: "#1c1814",
+        capCol: sup === "INT" ? "#dc2626" : "#ede6d6",
+      };
+    }
+    return {
+      segOpts: { litColor: "#dfdf00" },
+      segLitCol: isDay ? "#ca8a04" : "#dfdf00",
+      segOffCol: isDay ? "#dbe4ee" : "#0b1f37",
+      capCol: sup === "INT" ? "#dc2626" : (isDay ? "#0f172a" : "#ffffff"),
+    };
+  }
+
   function drawDistDisplay(curDistM, f) {
     const distTextEl = $("etcs-target-dist");
     const segG = $("etcs-dist-segments");
     const capLine = $("etcs-dist-cap");
     if (!f || !f.inCabSignaling || !f.hasDistTarget || curDistM == null || curDistM < 0) return;
 
+    const pal = distBarPalette(f.isRetro, f.sup, f.isDay);
     if (distTextEl) {
       const distStr = formatTargetDistStr(curDistM, f.activeSys === "LZB");
-      renderSevenSegDisplay(distTextEl, distStr, 4, Object.assign({}, DIST_SEG_OPTS, { litColor: "#dfdf00" }));
+      renderSevenSegDisplay(distTextEl, distStr, 4, Object.assign({}, DIST_SEG_OPTS, pal.segOpts));
     }
     const barTopY = distToBarY(curDistM, f.isLzbBar);
-    const segLitCol = f.isDay ? "#ca8a04" : "#dfdf00";
-    const segOffCol = f.isDay ? "#dbe4ee" : "#0b1f37";
     const segRects = segG ? segG.children : [];
     for (let i = 0; i < segRects.length; i++) {
       const rect = segRects[i];
       const segTop = Number(rect.getAttribute("y") || 0);
       const segMid = segTop + Number(rect.getAttribute("height") || 0) * 0.5;
-      rect.setAttribute("fill", segMid >= barTopY ? segLitCol : segOffCol);
+      rect.setAttribute("fill", segMid >= barTopY ? pal.segLitCol : pal.segOffCol);
     }
     if (capLine) {
       capLine.classList.remove("hidden");
       capLine.setAttribute("y1", barTopY.toFixed(1));
       capLine.setAttribute("y2", barTopY.toFixed(1));
-      capLine.setAttribute("stroke", f.sup === "INT" ? "#dc2626" : (f.isDay ? "#0f172a" : "#ffffff"));
+      capLine.setAttribute("stroke", pal.capCol);
     }
   }
 
   function drawCsgRing(curSpdDeg, curVzDeg, curLimDeg, curPzbDeg, curAfbDeg, curAfbPreDeg, f) {
-    const csgBaseEl = $("etcs-csg-base");
-    const csgSpdEl = $("etcs-csg-speed");
-    const csgTgtEl = $("etcs-csg-target");
-    const csgOverEl = $("etcs-csg-over");
-    const hooksEl = $("etcs-csg-hooks");
-    if (!csgBaseEl || !csgSpdEl || !csgTgtEl || !csgOverEl || !hooksEl || !f) return;
+    if (!f) return;
+
+    // Always keep classic-needle-layer hidden & empty (Project Invariant)
+    const needleLayer = $("classic-needle-layer");
+    if (needleLayer) {
+      if (!needleLayer.classList.contains("hidden")) needleLayer.classList.add("hidden");
+      if (needleLayer.firstChild) needleLayer.innerHTML = "";
+    }
 
     const {
       startDeg, dispSpd, dispLim, dispTgt, inCabSignaling, hasLowerTarget,
       brakingCurveActive, isLzbOrEtcs, mainBarCol, baseBarCol, scaleMax, pzbRestrictKmh,
       useEraTacho = true,
     } = f;
-    const hooks = [];
 
-    // Derive warning colors directly from the gliding Vmax hook position (curSpdDeg vs curLimDeg)!
-    // Convert angular overshoot past the Vmax hook back to km/h (scale-accurate on 120 / 140 / 180 / 240 / 300 / 400 dials)
-    const degPerKmh = (useEraTacho && scaleMax === 400)
-      ? (curLimDeg <= (ETCS_START_DEG + 0.60 * ETCS_SWEEP_DEG) ? (0.60 * ETCS_SWEEP_DEG / 200) : (0.40 * ETCS_SWEEP_DEG / 200))
-      : ((useEraTacho && scaleMax === 300)
-        ? (curLimDeg <= (ETCS_START_DEG + 0.75 * ETCS_SWEEP_DEG) ? (0.75 * ETCS_SWEEP_DEG / 200) : (0.25 * ETCS_SWEEP_DEG / 100))
-        : (ETCS_SWEEP_DEG / (scaleMax || 180)));
+    // Derive warning colors directly from the gliding Vmax hook / needle position (curSpdDeg vs curLimDeg)!
+    const degPerKmh = f.isRetro
+      ? (RETRO_SWEEP_DEG / (scaleMax || 180))
+      : ((useEraTacho && scaleMax === 400)
+        ? (curLimDeg <= (ETCS_START_DEG + 0.60 * ETCS_SWEEP_DEG) ? (0.60 * ETCS_SWEEP_DEG / 200) : (0.40 * ETCS_SWEEP_DEG / 200))
+        : ((useEraTacho && scaleMax === 300)
+          ? (curLimDeg <= (ETCS_START_DEG + 0.75 * ETCS_SWEEP_DEG) ? (0.75 * ETCS_SWEEP_DEG / 200) : (0.25 * ETCS_SWEEP_DEG / 100))
+          : (ETCS_SWEEP_DEG / (scaleMax || 180))));
     const visOverKmh = (dispLim > 0 && curSpdDeg > curLimDeg) ? ((curSpdDeg - curLimDeg) / degPerKmh) : 0;
     const pzbCurveActive = pzbRestrictKmh > 0 && curPzbDeg != null;
     const pzbMarginKmh = (pzbRestrictKmh > 0 && curLimDeg > 0) ? ((curLimDeg - curSpdDeg) / degPerKmh) : 99;
-    // Authentic DB PZB 90 braking curve has NO +5 km/h grace margin: crossing the descending curve triggers immediate Zwangsbremsung!
-    // Warn orange (OVS) within 3.5 km/h of the curve (like DB PZB Schnarre) and red (INT) immediately on crossing (+0.3 km/h) or pzbEmergency!
     const visSup = f.pzbEmergency
       ? "INT"
       : (pzbRestrictKmh > 0 && !inCabSignaling
           ? (visOverKmh > 0.3 ? "INT" : (pzbMarginKmh <= 3.5 ? "OVS" : (brakingCurveActive ? "TSM" : "PZB")))
           : (visOverKmh > 5.0 ? "INT" : (visOverKmh > 1.5 ? "OVS" : (brakingCurveActive ? "TSM" : (inCabSignaling ? "CSM" : "PZB")))));
+
+    if (f.isRetro) {
+      const retroNeedle = $("retro-needle-group");
+      if (retroNeedle) {
+        retroNeedle.setAttribute("transform", `rotate(${curSpdDeg.toFixed(2)} ${RETRO_CX} ${RETRO_CY})`);
+      }
+      const mfaTip = $("retro-needle-mfa-tip");
+      if (mfaTip) {
+        mfaTip.classList.toggle("hidden", !(inCabSignaling || f.afbActive));
+      }
+      const auxBugs = $("retro-aux-bugs");
+      if (auxBugs) {
+        const auxParts = [];
+        const vSollBugDeg = (f.afbActive && curAfbDeg != null)
+          ? ((isLzbOrEtcs && dispLim > 0) ? Math.min(curAfbDeg, curLimDeg) : curAfbDeg)
+          : ((inCabSignaling && dispLim > 0) ? curLimDeg : null);
+        if (vSollBugDeg != null) {
+          auxParts.push(
+            `<g transform="rotate(${vSollBugDeg.toFixed(2)} ${RETRO_CX} ${RETRO_CY})">` +
+            `<polygon points="${RETRO_CX - 3.2},17.0 ${RETRO_CX + 3.2},17.0 ${RETRO_CX + 1.9},24.5 ${RETRO_CX - 1.9},24.5" fill="#ff6a1a" stroke="#7c2d12" stroke-width="0.6" stroke-linejoin="round" />` +
+            `<polygon points="${RETRO_CX - 1.9},24.5 ${RETRO_CX + 1.9},24.5 ${RETRO_CX + 0.6},32.5 ${RETRO_CX - 0.6},32.5" fill="#f4f1e8" stroke="#44403c" stroke-width="0.4" stroke-linejoin="round" />` +
+            `</g>`
+          );
+        }
+        const auxHtml = auxParts.join("");
+        if (auxBugs._lastHtml !== auxHtml) {
+          auxBugs._lastHtml = auxHtml;
+          auxBugs.innerHTML = auxHtml;
+        }
+      }
+      const spdCardRetro = $("ebula-speed-card");
+      if (spdCardRetro) {
+        spdCardRetro.classList.toggle("etcs-ovs", visSup === "OVS");
+        spdCardRetro.classList.toggle("etcs-int", visSup === "INT");
+      }
+      return;
+    }
+
+    const csgBaseEl = $("etcs-csg-base");
+    const csgSpdEl = $("etcs-csg-speed");
+    const csgTgtEl = $("etcs-csg-target");
+    const csgOverEl = $("etcs-csg-over");
+    const hooksEl = $("etcs-csg-hooks");
+    if (!csgBaseEl || !csgSpdEl || !csgTgtEl || !csgOverEl || !hooksEl) return;
+
+    const hooks = [];
     const csgTargetColor = visSup === "INT" ? "#bf0002" : (visSup === "OVS" ? "#ea7c00" : "#dfdf00");
     const isZeroTarget = hasLowerTarget && dispTgt === 0;
     const vzBelowSpd = hasLowerTarget && curSpdDeg > curVzDeg + 0.5;
     const vzCol = (isZeroTarget || visSup === "OVS" || visSup === "INT")
       ? "#ef4444"
-      : (vzBelowSpd ? (f.isDay ? "#0f172a" : "#f1f5f9") : (f.isDay ? "#64748b" : "#94a3b8"));
+      : (isLzbOrEtcs
+          ? mainBarCol
+          : (vzBelowSpd ? (f.isDay ? "#0f172a" : "#f1f5f9") : (f.isDay ? "#64748b" : "#94a3b8")));
 
     if (inCabSignaling) {
       if (pzbCurveActive) {
@@ -300,8 +438,7 @@
         csgBaseEl.setAttribute("d", curPzbDeg > curSpdDeg + 0.4 ? etcsArcPath(ETCS_CSG_R, curSpdDeg, curPzbDeg) : "");
         csgBaseEl.setAttribute("stroke", "rgba(239, 68, 68, 0.32)");
       } else {
-        csgBaseEl.setAttribute("d", dispLim > 0 ? etcsArcPath(ETCS_CSG_R, startDeg, curLimDeg) : "");
-        csgBaseEl.setAttribute("stroke", baseBarCol);
+        csgBaseEl.setAttribute("d", "");
       }
 
       // Under GNT: excess above lowered V-Ziel turns Yellow immediately; under LZB/ETCS: stays Blue until braking curve starts!
@@ -313,8 +450,7 @@
           csgSpdEl.setAttribute("stroke", mainBarCol);
           csgTgtEl.setAttribute("d", curSpdDeg > curVzDeg + 0.4 ? etcsArcPath(ETCS_CSG_R, curVzDeg, curSpdDeg) : "");
           csgTgtEl.setAttribute("stroke", csgTargetColor);
-          csgOverEl.setAttribute("d", (!pzbCurveActive && brakingCurveActive && curLimDeg > curSpdDeg + 0.4) ? etcsArcPath(ETCS_CSG_R, curSpdDeg, curLimDeg) : "");
-          csgOverEl.setAttribute("stroke", "rgba(223, 223, 0, 0.25)");
+          csgOverEl.setAttribute("d", "");
         } else {
           csgSpdEl.setAttribute("d", curVzDeg > startDeg + 0.4 ? etcsArcPath(ETCS_CSG_R, startDeg, curVzDeg) : "");
           csgSpdEl.setAttribute("stroke", mainBarCol);
@@ -336,15 +472,22 @@
         }
       }
 
-      // Smoothly gliding Vmax / V-Soll ERA hook in the EXACT same muted color as the Vmax arc (suppressed when replaced by PZB red curve!)
+      // Smoothly gliding Vmax / V-Soll thin outer strip + ERA hook (keeping muted LZB blue or yellow on braking curve)
+      const limThinCol = (!pzbCurveActive && brakingCurveActive && curSpdDeg <= curLimDeg + 0.4)
+        ? (f.isDay ? "#ca8a04" : "#dfdf00")
+        : (isLzbOrEtcs ? (f.isDay ? "rgba(2, 132, 199, 0.45)" : "rgba(56, 189, 248, 0.45)") : (f.isDay ? "#94a3b8" : "#64748b"));
       if (!pzbCurveActive && dispLim > 0 && hasLowerTarget && Math.abs(curLimDeg - curVzDeg) > 0.6) {
-        hooks.push(etcsCsgHookPolygon(curLimDeg, baseBarCol, 3.6));
-        if (brakingCurveActive && curSpdDeg <= curLimDeg + 0.4 && curLimDeg > curSpdDeg + 0.4) {
-          hooks.push(etcsCsgHookPolygon(curLimDeg, "rgba(223, 223, 0, 0.25)", 3.6));
+        if (curLimDeg > curSpdDeg + 0.5) {
+          const limStartDeg = Math.max(curSpdDeg, curVzDeg);
+          const limThinPath = limStartDeg < curLimDeg - 0.5 ? etcsArcPath(ETCS_CSG_R + 4.25, limStartDeg, curLimDeg) : "";
+          if (limThinPath) {
+            hooks.push(`<path d="${limThinPath}" fill="none" stroke="${limThinCol}" stroke-width="4.5" stroke-linecap="butt" />`);
+          }
         }
+        hooks.push(etcsCsgHookPolygon(curLimDeg, limThinCol, 3.6));
       }
 
-      // Smoothly gliding V-Ziel ERA hook + narrow outer bar from V-aktuell -> V-Ziel
+      // Smoothly gliding V-Ziel ERA hook + narrow outer strip from V-aktuell -> V-Ziel (retains LZB blue or red on 0 / OVS / INT)
       if (hasLowerTarget || dispLim > 0) {
         if (curVzDeg > curSpdDeg + 0.5) {
           const narrowPath = etcsArcPath(ETCS_CSG_R + 4.25, curSpdDeg, curVzDeg);
@@ -370,11 +513,11 @@
         hooks.push(etcsCsgHookPolygon(curSpdDeg, spdHookCol, 4.0));
       }
     } else {
-      // Pure PZB mode:
-      // - At 160 ceiling (no active 1000Hz/500Hz restriction): hide Vmax arc and show crisp Red ERA hook at 160!
-      // - During active PZB monitoring (85/70/55/45/25): pale-red band from V-aktuell -> Red PZB curve hook + PZB V-Ziel!
+      // Pure PZB / Indusi mode:
+      // - No active restriction: hide pale-red band and show crisp Red ERA hook at active ceiling (or target hook if vigilance timer is active)!
+      // - During active PZB/Indusi monitoring: pale-red band from V-aktuell -> Red curve hook + V-Ziel!
       const pzbAt160 = !(pzbRestrictKmh > 0);
-      const pzbHasTarget = !pzbAt160 && hasLowerTarget;
+      const pzbHasTarget = hasLowerTarget;
       const pzbExcess = pzbHasTarget && curSpdDeg > curVzDeg + 0.5;
       csgBaseEl.setAttribute("d", (!pzbAt160 && curLimDeg > curSpdDeg + 0.4) ? etcsArcPath(ETCS_CSG_R, curSpdDeg, curLimDeg) : "");
       csgBaseEl.setAttribute("stroke", "rgba(239, 68, 68, 0.32)");
@@ -420,12 +563,7 @@
       }
     }
 
-    // Always use the ERA CSG pointer/hook style on all tachos — NEVER replace it with a classic needle!
-    const needleLayer = $("classic-needle-layer");
-    if (needleLayer) {
-      if (!needleLayer.classList.contains("hidden")) needleLayer.classList.add("hidden");
-      if (needleLayer.firstChild) needleLayer.innerHTML = "";
-    }
+    // Keep classic-needle-layer hidden & empty on ERA-CSG (already cleared at top, keep safe here)
     const nextHooksHtml = hooks.join("");
     if (hooksEl._lastHtml !== nextHooksHtml) {
       hooksEl._lastHtml = nextHooksHtml;
@@ -569,7 +707,10 @@
     const str = String(rawText).slice(-numDigits).padStart(numDigits, " ");
     const litCol = opts.litColor || "#dfdf00";
     const offCol = opts.offColor || "#102238";
-    const key = `${str}|${litCol}|${offCol}`;
+    const bgCol = opts.bgColor || "#020b16";
+    const bdCol = opts.borderColor || "#16304f";
+    const skewX = Number(opts.skewX || 0);
+    const key = `${str}|${litCol}|${offCol}|${bgCol}|${bdCol}|${skewX}`;
     if (el._segKey === key) return;
     el._segKey = key;
 
@@ -579,20 +720,31 @@
     const parts = [];
     for (let i = 0; i < numDigits; i++) {
       const cellX = startX + i * (cellW + gap);
-      parts.push(`<rect x="${cellX.toFixed(1)}" y="${y.toFixed(1)}" width="${cellW}" height="${cellH}" rx="${rx || 2}" fill="#020b16" stroke="#16304f" stroke-width="0.8" />`);
+      parts.push(`<rect x="${cellX.toFixed(1)}" y="${y.toFixed(1)}" width="${cellW}" height="${cellH}" rx="${rx || 2}" fill="${bgCol}" stroke="${bdCol}" stroke-width="0.8" />`);
       const mask = SEVEN_SEG_MAP[str[i]] || SEVEN_SEG_MAP[" "];
       const polys = sevenSegDigitPolys(cellX + padX, y + padY, cellW - padX * 2, cellH - padY * 2, thick, bevel);
+      if (skewX) {
+        const dCx = (cellX + cellW * 0.5).toFixed(1);
+        const dCy = (y + cellH * 0.5).toFixed(1);
+        parts.push(`<g transform="translate(${dCx} ${dCy}) skewX(${skewX}) translate(-${dCx} -${dCy})">`);
+      }
       for (let s = 0; s < 7; s++) {
         parts.push(`<polygon points="${polys[s]}" fill="${mask[s] ? litCol : offCol}" />`);
       }
+      if (skewX) parts.push("</g>");
     }
     el.innerHTML = parts.join("");
   }
 
   function renderEtcsDmi(tsw, spdKmh, curLimitKmh, targetKmh, targetDistM, useMph) {
-    // Determine active train protection system (PZB vs GNT vs LZB vs ETCS):
+    // Determine active train protection system (PZB / Indusi I60 / I60R vs GNT vs LZB vs ETCS):
     // When the locomotive exposes a live LZB cab computer (tsw.lzbHasLiveState, e.g. BR 411, ICE 3, BR 101),
     // switch PZB <-> LZB <-> GNT 100% from the real cab computer instead of guessing from timetable Vmax!
+    const pzbVariant = String(tsw.pzbVariant || "").trim().toUpperCase();
+    const isIndusiI60 = (pzbVariant === "I60") || (!pzbVariant && Boolean(tsw.indusiActive));
+    const isIndusiI60R = (pzbVariant === "I60R");
+    const isIndusi = isIndusiI60 || isIndusiI60R;
+
     const mfdPref = state.game.tsw.mfdSupMode || "auto";
     let activeSys = "PZB";
     if (mfdPref === "etcs") activeSys = "ETCS";
@@ -606,11 +758,15 @@
         else if (tsw.gntActive || (tsw.gntEnabled && tsw.neitecActive)) activeSys = "GNT";
         else activeSys = "PZB";
       } else {
-        if (tsw.lzbActive || curLimitKmh > 165 || spdKmh > 162) activeSys = "LZB";
+        if (tsw.lzbActive || (!isIndusiI60 && (curLimitKmh > 165 || spdKmh > 162))) activeSys = "LZB";
         else if (tsw.gntActive || tsw.neitecActive) activeSys = "GNT";
         else activeSys = "PZB";
       }
     }
+    const sysDisplay = activeSys === "PZB"
+      ? (isIndusiI60 ? "INDUSI I60" : (isIndusiI60R ? "INDUSI I60R" : "PZB"))
+      : activeSys;
+    const sysShort = isIndusiI60 ? "I60" : (isIndusiI60R ? "I60R" : "PZB");
     const inCabSignaling = activeSys === "LZB" || activeSys === "ETCS" || activeSys === "GNT";
 
     // Prefer real in-cab LZB computer V-Soll, V-Ziel (including 0 km/h for Hp0!), and Zielentfernung when active!
@@ -620,18 +776,38 @@
     let lzbLiveTarget = false;
     let pzbRestrictKmh = 0;
     const pzbProgMode = Number(tsw.pzbProgramMode || 3);
-    // Authentic DB/ÖBB PZB 90 Zugart Vmax WITHOUT +5 km/h tolerance: O (85) = 160, M (70) = 120, U (55) = 100 km/h
-    // Cap PZB ceiling by train-vmax.json / locomotive / freight Vmax whenever lower (e.g. BR 430 = 140, BR 143 = 120, Freight = 100)!
+    const rawIndusi1000 = Number(tsw.indusi1000SpeedKmh || 0);
+    const rawIndusi500 = Number(tsw.indusi500SpeedKmh || 0);
+    const indusi1000Kmh = rawIndusi1000 > 0
+      ? Math.round(rawIndusi1000)
+      : (isIndusiI60 ? (pzbProgMode === 1 ? 60 : (pzbProgMode === 2 ? 75 : 95)) : (pzbProgMode === 1 ? 55 : (pzbProgMode === 2 ? 70 : 85)));
+    const indusi500Kmh = rawIndusi500 > 0
+      ? Math.round(rawIndusi500)
+      : (isIndusiI60 ? (pzbProgMode === 1 ? 40 : (pzbProgMode === 2 ? 50 : 65)) : (pzbProgMode === 1 ? 25 : (pzbProgMode === 2 ? 35 : 45)));
+
+    // Authentic DB/ÖBB PZB 90 / I60R Zugart Vmax WITHOUT +5 km/h tolerance: O (85) = 160, M (70) = 120, U (55) = 100 km/h
+    // Cap ceiling by train-vmax.json / locomotive / freight Vmax whenever lower (e.g. BR 430 = 140, BR 143 = 120, Freight = 100)!
     const rawPzbCeilingKmh = pzbProgMode === 1 ? 100 : (pzbProgMode === 2 ? 120 : 160);
     const trainVmaxInfo = fn.resolveTrainVmax(tsw);
     const trainVmaxKmh = trainVmaxInfo.vmax;
     const pzbCeilingKmh = (trainVmaxKmh >= 30 && trainVmaxKmh < rawPzbCeilingKmh)
       ? Math.round(trainVmaxKmh)
       : rawPzbCeilingKmh;
-    const hasPzbStateEp = Boolean(tsw.boundEndpoints && tsw.boundEndpoints.pzb);
-    const pzbKnownOff = Boolean(!tsw.isDemo && hasPzbStateEp && !tsw.pzbActive);
+
+    const hasPzbStateEp = Boolean(tsw.boundEndpoints && (tsw.boundEndpoints.pzb || tsw.boundEndpoints.indusi || tsw.boundEndpoints.pzbEnabled));
+    const isIndusiVig = Boolean(tsw.indusiYellowFlashing || tsw.indusiVigilanceTimer);
+    const isIndusi1000 = Boolean(tsw.indusiYellowLight || tsw.pzb1000Hz || isIndusiVig);
+    const isIndusi500 = Boolean(tsw.pzb500Hz);
+    const anyIndusiLamp = Boolean(
+      tsw.indusiBlueLight || isIndusi1000 || isIndusiVig || isIndusi500 || tsw.pzbBefehl40 || tsw.pzbEmergency
+    );
+    const pzbOrIndusiActive = Boolean(tsw.pzbActive || tsw.indusiActive || anyIndusiLamp);
+    const pzbKnownOff = Boolean(!tsw.isDemo && (hasPzbStateEp || isIndusi) && !pzbOrIndusiActive);
     const isPzbReverse = Boolean(!tsw.isDemo && !pzbKnownOff && Number(tsw.reverser || 0) < 0 && (activeSys === "PZB" || activeSys === "GNT"));
-    const pzbHasActiveCurve = !pzbKnownOff && !isPzbReverse && Boolean(tsw.pzb1000Hz || tsw.pzb500Hz || tsw.pzbRestricted);
+    const pzbHasActiveCurve = !pzbKnownOff && !isPzbReverse && (
+      isIndusi1000 || isIndusi500 || Boolean(tsw.pzbBefehl40) || (!isIndusiI60 && Boolean(tsw.pzbRestricted))
+    );
+    let i60ForcedTargetKmh = -1;
     if (activeSys === "LZB" && tsw.lzbHasLiveState && tsw.lzbActive) {
       if (Number(tsw.lzbMaxSpeedKmh || 0) > 0) effLimitKmh = Number(tsw.lzbMaxSpeedKmh);
       // Also cap LZB V-Soll when train-vmax.json explicitly overrides or detects a freight train (e.g. Taurus DGS = 100 instead of 230!)
@@ -657,29 +833,74 @@
         effLimitKmh = effLimitKmh > 0 ? Math.min(effLimitKmh, pzbRestrictKmh) : pzbRestrictKmh;
       }
     } else if (activeSys === "PZB") {
-      // Pure PZB monitors min(Zugart Vmax, Train Vmax) without +5 tolerance, or active 1000Hz/500Hz/Wechselblinken curve!
-      // When PZB is genuinely switched OFF in the cab (pzbKnownOff), suppress ALL PZB curves/hooks/alarms (TSW PZB_Service_V3 still reports Startprogramm 45 in background when off!).
-      // When reverser is in Reverse (R), PZB 90 enters reverse supervision with hook at 40 km/h!
+      // Pure PZB / Indusi supervision:
+      // - When genuinely switched OFF in cab (pzbKnownOff), suppress ALL curves/hooks/alarms.
+      // - When reverser is in Reverse (R), enforce 40 km/h supervision.
       if (pzbKnownOff) {
         pzbRestrictKmh = 0;
         effLimitKmh = 0;
       } else if (isPzbReverse) {
         pzbRestrictKmh = 0;
         effLimitKmh = 40;
+      } else if (isIndusiI60) {
+        const pzbMon = Number(tsw.pzbMonitoringSpeedKmh || 0);
+        if (tsw.pzbBefehl40) {
+          pzbRestrictKmh = 40;
+          effLimitKmh = 40;
+          i60ForcedTargetKmh = 40;
+        } else if (isIndusi500) {
+          pzbRestrictKmh = (pzbMon > 0 && pzbMon < indusi500Kmh) ? Math.round(pzbMon) : indusi500Kmh;
+          effLimitKmh = pzbRestrictKmh;
+          i60ForcedTargetKmh = indusi500Kmh;
+        } else if (isIndusi1000) {
+          i60ForcedTargetKmh = indusi1000Kmh;
+          if (isIndusiVig) {
+            // Vigilance / 20-34s countdown running: keep red ceiling hook at pzbCeilingKmh while V-Ziel guides down to 95/75/60
+            pzbRestrictKmh = 0;
+            effLimitKmh = pzbCeilingKmh;
+          } else if (pzbMon > 0 && pzbMon < rawPzbCeilingKmh - 2) {
+            pzbRestrictKmh = Math.min(pzbCeilingKmh, Math.round(pzbMon));
+            effLimitKmh = pzbRestrictKmh;
+          } else {
+            pzbRestrictKmh = Math.min(pzbCeilingKmh, indusi1000Kmh);
+            effLimitKmh = pzbRestrictKmh;
+          }
+        } else {
+          pzbRestrictKmh = 0;
+          effLimitKmh = pzbCeilingKmh;
+        }
       } else {
         const pzbMon = Number(tsw.pzbMonitoringSpeedKmh || 0);
-        if (pzbMon > 0 && (pzbMon < rawPzbCeilingKmh - 2 || pzbHasActiveCurve)) {
+        if (tsw.pzbBefehl40) {
+          pzbRestrictKmh = 40;
+          effLimitKmh = 40;
+          i60ForcedTargetKmh = 40;
+        } else if (pzbMon > 0 && (pzbMon < rawPzbCeilingKmh - 2 || pzbHasActiveCurve)) {
           pzbRestrictKmh = Math.min(pzbCeilingKmh, pzbMon);
           effLimitKmh = pzbRestrictKmh;
+        } else if (isIndusiI60R && isIndusi500) {
+          pzbRestrictKmh = indusi500Kmh;
+          effLimitKmh = pzbRestrictKmh;
+          i60ForcedTargetKmh = indusi500Kmh;
+        } else if (isIndusiI60R && isIndusi1000) {
+          i60ForcedTargetKmh = indusi1000Kmh;
+          if (isIndusiVig) {
+            pzbRestrictKmh = 0;
+            effLimitKmh = pzbCeilingKmh;
+          } else {
+            pzbRestrictKmh = indusi1000Kmh;
+            effLimitKmh = pzbRestrictKmh;
+          }
         } else {
           effLimitKmh = pzbCeilingKmh;
         }
       }
     }
 
-    const pzbTargetKmh = (pzbRestrictKmh > 0 && Number(tsw.pzbTargetSpeedKmh ?? -1) > 0)
-      ? Math.round(Number(tsw.pzbTargetSpeedKmh))
-      : -1;
+    const rawBridgePzbTarget = Number(tsw.pzbTargetSpeedKmh ?? -1);
+    const pzbTargetKmh = i60ForcedTargetKmh > 0
+      ? i60ForcedTargetKmh
+      : ((pzbRestrictKmh > 0 && rawBridgePzbTarget > 0) ? Math.round(rawBridgePzbTarget) : -1);
     const pzbInfLbl = String(tsw.pzbInfluenceLabel || "").trim();
 
     // Speed-adapted realistic LZB/ETCS/GNT preview distance (when using route/DriverAid targets)
@@ -727,11 +948,29 @@
     const dispAfbPre = afbPreKmh >= 0 ? fn.convertSpeed(afbPreKmh, useMph) : -1;
     const hasAfbPre = Boolean(tsw.afbActive && dispAfb >= 0 && dispAfbPre >= 0 && Math.abs(dispAfbPre - dispAfb) >= 2);
 
+    const isRetro = Boolean(state.config.ebulaRetroMode);
+    const spdCard = $("ebula-speed-card");
+    if (spdCard) spdCard.classList.toggle("is-retro", isRetro);
+    const retroLayer = $("retro-deuta-layer");
+    if (retroLayer) {
+      retroLayer.classList.toggle("hidden", !isRetro);
+      retroLayer.setAttribute("transform", isRetro ? "translate(40 0)" : "");
+    }
+    const areaAEl = $("etcs-area-a");
+    if (areaAEl) areaAEl.classList.remove("hidden");
+    const areaBEl = document.querySelector("#etcs-dmi-svg .etcs-area-b");
+    if (areaBEl) areaBEl.classList.toggle("hidden", isRetro);
+
     // Dedicated ERA / DB MFD Speedometer Scales — strictly locomotive-class driven (NEVER Vmax-guessed!):
     // - Pointer style is ALWAYS the ERA CSG outer ring + L-hooks across all tachos;
     //   useEraTacho only selects dual-slope ERA scale ticks (300/400) vs. linear scale ticks (120/140/180/240/300).
     const useEraTacho = (activeSys === "ETCS") || Boolean(trainVmaxInfo.eraTacho);
     const peakNeed = Math.max(dispSpd, dispLim, dispAfb > 0 ? dispAfb : 0, hasAfbPre ? dispAfbPre : 0, (inCabSignaling && dispTgt > 0) ? dispTgt : 0);
+    const dispTrainVmax = (trainVmaxKmh >= 30) ? fn.convertSpeed(trainVmaxKmh, useMph) : 0;
+    const retroPeak = Math.max(peakNeed, dispTrainVmax);
+    const retroScaleMax = useMph
+      ? (retroPeak > 184 ? 220 : (retroPeak > 152 ? 200 : (retroPeak > 112 ? 160 : 120)))
+      : (retroPeak > 295 ? 350 : (retroPeak > 245 ? 300 : (retroPeak > 178 ? 250 : 180)));
     let scaleMax;
     if (useMph) {
       if (lastEtcsScaleMax === 250 ? (peakNeed > 160) : (peakNeed > 168)) {
@@ -751,9 +990,9 @@
         scaleMax = peakNeed > 290 ? 400 : 300;
       } else if (classDial === 180) {
         scaleMax = peakNeed > 175 ? 300 : 180;
-      } else if (activeSys === "PZB" && (pzbProgMode === 1 || pzbCeilingKmh <= 105) && peakNeed <= 115) {
+      } else if (activeSys === "PZB" && (pzbProgMode === 1 || (effLimitKmh > 0 ? effLimitKmh <= 105 : pzbCeilingKmh <= 105)) && peakNeed <= 115) {
         scaleMax = 120;
-      } else if (activeSys === "PZB" && (pzbProgMode === 2 || pzbCeilingKmh <= 125) && peakNeed <= 135) {
+      } else if (activeSys === "PZB" && (pzbProgMode === 2 || (effLimitKmh > 0 ? effLimitKmh <= 125 : pzbCeilingKmh <= 125)) && peakNeed <= 135) {
         scaleMax = 140;
       } else {
         scaleMax = 180;
@@ -764,15 +1003,20 @@
         scaleMax = 300;
       } else if (peakNeed > 178) {
         scaleMax = 240;
-      } else if (activeSys === "PZB" && (pzbProgMode === 1 || pzbCeilingKmh <= 105) && peakNeed <= 115) {
+      } else if (activeSys === "PZB" && (pzbProgMode === 1 || (effLimitKmh > 0 ? effLimitKmh <= 105 : pzbCeilingKmh <= 105)) && peakNeed <= 115) {
         scaleMax = 120;
-      } else if (activeSys === "PZB" && (pzbProgMode === 2 || pzbCeilingKmh <= 125) && peakNeed <= 135) {
+      } else if (activeSys === "PZB" && (pzbProgMode === 2 || (effLimitKmh > 0 ? effLimitKmh <= 125 : pzbCeilingKmh <= 125)) && peakNeed <= 135) {
         scaleMax = 140;
       } else {
         scaleMax = 180;
       }
     }
-    ensureEtcsScale(scaleMax, useEraTacho);
+    const activeScaleMax = isRetro ? retroScaleMax : scaleMax;
+    if (isRetro) {
+      ensureRetroScale(retroScaleMax, useMph);
+    } else {
+      ensureEtcsScale(scaleMax, useEraTacho);
+    }
     const isLzbBar = activeSys === "LZB" || activeSys === "PZB";
     ensureDistBarScale(isLzbBar);
 
@@ -780,7 +1024,7 @@
     const areaAContent = $("etcs-area-a-content");
     if (areaAContent) {
       areaAContent.classList.remove("hidden");
-      areaAContent.setAttribute("opacity", inCabSignaling ? "1" : "0.42");
+      areaAContent.setAttribute("opacity", inCabSignaling ? "1" : (isRetro ? "0.82" : "0.42"));
     }
 
     // Track real live LZB braking-curve descent (LZB_GetMaxPermissibleSpeed gliding down -> regulates AFB down too!)
@@ -819,8 +1063,14 @@
           || (pzbTargetActive && spdKmh > pzbTargetKmh + 1));
     let sup = inCabSignaling ? "CSM" : "PZB";
     const unitShort = useMph ? "mph" : "km/h";
-    const pzbDesc = pzbInfLbl ? `PZB ${pzbInfLbl}` : "PZB";
+    const rawCleanInfLbl = pzbInfLbl.replace(/\s*\((?:I60R?|PZB)\)\s*$/i, "").trim();
+    const effInfLbl = isIndusiVig
+      ? H.t("tsw.dmi.indusi1000Watch")
+      : (rawCleanInfLbl || (isIndusi1000 ? "1000 Hz" : (isIndusi500 ? "500 Hz" : "")));
+    const pzbDesc = effInfLbl ? `${sysShort} ${effInfLbl}` : sysShort;
     const zugartName = pzbProgMode === 1 ? "U" : (pzbProgMode === 2 ? "M" : "O");
+    const idleSupKmh = effLimitKmh > 0 ? effLimitKmh : pzbCeilingKmh;
+    const dispIdleSup = fn.convertSpeed(idleSupKmh, useMph);
     let advice = inCabSignaling
       ? (lzbEnde
           ? H.t("tsw.dmi.lzbEndAck")
@@ -830,16 +1080,20 @@
                   : `GNT + ${pzbDesc} · ${H.t("tsw.dmi.vSup")} ${fn.convertSpeed(pzbRestrictKmh, useMph)} ${unitShort}`)
               : `${activeSys} · ${H.t("tsw.dmi.clearRun")}${dispLim > 0 ? ` (${dispLim} ${unitShort})` : ""}`))
       : (pzbKnownOff
-          ? H.t("tsw.dmi.pzbOff")
+          ? (isIndusi ? H.t("tsw.dmi.indusiOff", { sys: sysShort }) : H.t("tsw.dmi.pzbOff"))
           : (isPzbReverse
-              ? `${H.t("tsw.dmi.vSup")} ${fn.convertSpeed(40, useMph)} ${unitShort} · ${H.t("tsw.dmi.reverseRun")}`
+              ? `${sysShort} · ${H.t("tsw.dmi.vSup")} ${fn.convertSpeed(40, useMph)} ${unitShort} · ${H.t("tsw.dmi.reverseRun")}`
               : (tsw.pzbBefehl40
-                  ? `Befehl 40 · ${H.t("tsw.dmi.vSup")} ${fn.convertSpeed(40, useMph)} ${unitShort}`
-                  : (pzbRestrictKmh > 0
-                      ? (pzbTargetKmh > 0 && Math.abs(dispLim - dispTgt) >= 3
-                          ? `${pzbDesc} · ${H.t("tsw.dmi.vSup")} ${dispLim} → ${dispTgt} ${unitShort}`
-                          : `${pzbDesc} · ${H.t("tsw.dmi.vSup")} ${dispTgt > 0 ? dispTgt : dispLim} ${unitShort}`)
-                      : `PZB · ${H.t("tsw.dmi.trainCat")} ${zugartName} (${H.t("tsw.dmi.vSup")} ${dispLim} ${unitShort})`)))) ;
+                  ? `${isIndusi ? `${sysShort} · ` : ""}${H.t("tsw.dmi.befehl40")} · ${H.t("tsw.dmi.vSup")} ${fn.convertSpeed(40, useMph)} ${unitShort}`
+                  : (isIndusi && isIndusiVig && pzbTargetKmh > 0
+                      ? `${sysShort} · ${H.t("tsw.dmi.indusi1000Watch")} → ${dispTgt} ${unitShort}`
+                      : (pzbRestrictKmh > 0 || (isIndusi && isIndusi1000 && pzbTargetKmh > 0)
+                          ? (pzbRestrictKmh > 0 && pzbTargetKmh > 0 && Math.abs(dispLim - dispTgt) >= 3
+                              ? `${pzbDesc} · ${H.t("tsw.dmi.vSup")} ${dispLim} → ${dispTgt} ${unitShort}`
+                              : `${pzbDesc} · ${H.t("tsw.dmi.vSup")} ${dispTgt > 0 ? dispTgt : dispLim} ${unitShort}`)
+                          : (isIndusiI60
+                              ? `${sysShort} · ${H.t("tsw.dmi.trainCat")} ${zugartName} (${H.t("tsw.dmi.vSup")} ${dispIdleSup} ${unitShort} · 1000 Hz: ${fn.convertSpeed(indusi1000Kmh, useMph)})`
+                              : `${sysShort} · ${H.t("tsw.dmi.trainCat")} ${zugartName} (${H.t("tsw.dmi.vSup")} ${dispIdleSup} ${unitShort})`))))));
     let csgTargetColor = "#dfdf00";
 
     if (inCabSignaling) {
@@ -866,25 +1120,122 @@
       } else if (hasDistTarget) {
         advice = H.t("tsw.dmi.nextTargetIn", { tgt: dispTgt, dist: fn.fmtDist(effTargetDistM) });
       }
-    } else if (tsw.pzbEmergency || (pzbRestrictKmh > 0 && overLimit > 0.3) || overLimit > 5.0) {
+    } else if (tsw.pzbEmergency || (pzbRestrictKmh > 0 && overLimit > 0.3) || (effLimitKmh > 0 && overLimit > 5.0)) {
       sup = "INT";
-      advice = pzbRestrictKmh > 0
-        ? H.t("tsw.dmi.pzbEbCurve", { v: Math.round(pzbRestrictKmh), unit: unitShort })
-        : `${H.t("tsw.dmi.vmaxExceeded")} (+${Math.round(overLimit)} km/h)`;
-    } else if ((pzbRestrictKmh > 0 && spdKmh >= pzbRestrictKmh - 3.5) || overLimit > 1.5) {
+      if (pzbRestrictKmh > 0) {
+        const dispCurveV = fn.convertSpeed(pzbRestrictKmh, useMph);
+        advice = isIndusi
+          ? H.t("tsw.dmi.indusiEbCurve", { sys: sysShort, v: dispCurveV, unit: unitShort })
+          : H.t("tsw.dmi.pzbEbCurve", { v: dispCurveV, unit: unitShort });
+      } else if (tsw.pzbEmergency && !(effLimitKmh > 0 && overLimit > 0.3)) {
+        advice = isIndusi
+          ? H.t("tsw.dmi.indusiEmergency", { sys: sysShort })
+          : H.t("tsw.dmi.pzbEmergency");
+      } else {
+        advice = `${H.t("tsw.dmi.vmaxExceeded")} (+${Math.round(overLimit)} km/h)`;
+      }
+    } else if ((pzbRestrictKmh > 0 && spdKmh >= pzbRestrictKmh - 3.5) || (effLimitKmh > 0 && overLimit > 1.5)) {
       sup = "OVS";
-      advice = pzbRestrictKmh > 0
-        ? H.t("tsw.dmi.pzbNearCurve", { v: Math.round(pzbRestrictKmh), unit: unitShort })
-        : `${H.t("tsw.dmi.vmaxExceeded")} (+${Math.round(overLimit)} km/h)`;
-    } else if (brakingCurveActive && pzbRestrictKmh > 0) {
+      if (pzbRestrictKmh > 0) {
+        const dispCurveV = fn.convertSpeed(pzbRestrictKmh, useMph);
+        advice = isIndusi
+          ? H.t("tsw.dmi.indusiNearCurve", { sys: sysShort, v: dispCurveV, unit: unitShort })
+          : H.t("tsw.dmi.pzbNearCurve", { v: dispCurveV, unit: unitShort });
+      } else {
+        advice = `${H.t("tsw.dmi.vmaxExceeded")} (+${Math.round(overLimit)} km/h)`;
+      }
+    } else if (brakingCurveActive && (pzbRestrictKmh > 0 || pzbTargetActive)) {
       sup = "TSM";
     }
 
-    // 1. Center Digital Speed (No Needle!) & AFB Bug
+    // 1. Center Digital Speed (No Needle!) & AFB Bug (or Retro Deuta Readout)
     $("ebula-speed-val").textContent = String(dispSpd);
-    const spdCard = $("ebula-speed-card");
-    spdCard.classList.toggle("etcs-ovs", sup === "OVS");
-    spdCard.classList.toggle("etcs-int", sup === "INT");
+    const clampRetroLvl = (v) => {
+      const n = Math.round(Number(v ?? 2));
+      return Number.isFinite(n) ? Math.max(0, Math.min(5, n)) : 2;
+    };
+    const retroLightLvl = clampRetroLvl(state.game.tsw.retroLightLevel);
+    const retroLmLvl = clampRetroLvl(state.game.tsw.retroLmLevel);
+    const RETRO_DIAL_LIT = [0, 0.22, 0.44, 0.65, 0.84, 1.0];
+    const RETRO_LM_BRIGHT = [0.55, 0.75, 0.92, 1.08, 1.24, 1.38];
+    if (spdCard) {
+      spdCard.classList.toggle("etcs-ovs", sup === "OVS");
+      spdCard.classList.toggle("etcs-int", sup === "INT");
+      spdCard.classList.remove("retro-lit-0", "retro-lit-1", "retro-lit-2", "retro-lm-0", "retro-lm-1", "retro-lm-2");
+      if (isRetro) {
+        spdCard.style.setProperty("--retro-dial-lit", String(RETRO_DIAL_LIT[retroLightLvl]));
+        spdCard.style.setProperty("--retro-lm-bright", String(RETRO_LM_BRIGHT[retroLmLvl]));
+        spdCard.classList.toggle("retro-dial-off", retroLightLvl === 0);
+        spdCard.classList.toggle("retro-dial-bright", retroLightLvl >= 4);
+      } else {
+        spdCard.style.removeProperty("--retro-dial-lit");
+        spdCard.style.removeProperty("--retro-lm-bright");
+        spdCard.classList.remove("retro-dial-off", "retro-dial-bright");
+      }
+    }
+    const ebulaShellEl = $("module-tsw-ebula");
+    if (ebulaShellEl) {
+      ebulaShellEl.classList.toggle("ebula-retro", isRetro);
+      if (isRetro) {
+        ebulaShellEl.style.setProperty("--retro-dial-lit", String(RETRO_DIAL_LIT[retroLightLvl]));
+      } else {
+        ebulaShellEl.style.removeProperty("--retro-dial-lit");
+      }
+    }
+    const syncKipp = (wrapId, upId, dnId, lvl, upKey, dnKey) => {
+      const wrap = $(wrapId);
+      if (wrap) wrap.dataset.level = String(lvl);
+      const upBtn = $(upId);
+      const dnBtn = $(dnId);
+      if (upBtn) {
+        upBtn.title = H.t(upKey, { level: lvl });
+        upBtn.removeAttribute("aria-disabled");
+      }
+      if (dnBtn) {
+        dnBtn.title = H.t(dnKey, { level: lvl });
+        dnBtn.removeAttribute("aria-disabled");
+      }
+    };
+    syncKipp("sw-retro-light", "btn-retro-light-up", "btn-retro-light-dn", retroLightLvl, "tsw.dmi.retroDialUp", "tsw.dmi.retroDialDn");
+    syncKipp("sw-retro-lm", "btn-retro-lm-up", "btn-retro-lm-dn", retroLmLvl, "tsw.dmi.retroLmUp", "tsw.dmi.retroLmDn");
+
+    const showRetroMfa = isRetro && (inCabSignaling || Boolean(tsw.afbActive && dispAfb >= 0));
+    const showRetroVziel = isRetro && inCabSignaling;
+    const retroBrandEl = $("retro-brand-classic");
+    if (retroBrandEl) retroBrandEl.classList.toggle("hidden", showRetroMfa);
+    const retroMfaLabelsEl = $("retro-mfa-labels");
+    if (retroMfaLabelsEl) retroMfaLabelsEl.classList.toggle("hidden", !showRetroMfa);
+    const retroUnitEl = $("retro-unit-text");
+    if (retroUnitEl) {
+      retroUnitEl.textContent = useMph ? "mph" : "km/h";
+      retroUnitEl.classList.toggle("hidden", showRetroVziel);
+    }
+    const retroVzielEl = $("retro-vziel-group");
+    if (retroVzielEl) {
+      retroVzielEl.classList.toggle("hidden", !showRetroVziel);
+      if (showRetroVziel) {
+        const retroVzielUnitEl = $("retro-vziel-unit");
+        if (retroVzielUnitEl) retroVzielUnitEl.textContent = useMph ? "mph" : "km/h";
+        const retroVzielValEl = $("retro-vziel-val");
+        if (retroVzielValEl) {
+          const showTargetDigits = (hasLowerTarget || hasDistTarget || (activeSys === "LZB" && (tsw.lzbTargetActive || dispTgt === 0))) && dispTgt >= 0;
+          const vzStr = showTargetDigits ? (dispTgt === 0 ? "000" : String(dispTgt)) : "   ";
+          renderSevenSegDisplay(retroVzielValEl, vzStr, 3, {
+            cx: 200, y: 217, cellW: 16, cellH: 24, gap: 3, padX: 2.3, padY: 2.4, thick: 2.2, bevel: 0.45, rx: 1.8,
+            litColor: sup === "INT" ? "#ff3b3b" : "#f22929",
+            offColor: "#281313",
+            bgColor: "#14100f",
+            borderColor: "#2c2420",
+            skewX: -6,
+          });
+        }
+      }
+    }
+    const retroSubEl = $("retro-sub-readout");
+    if (retroSubEl) {
+      retroSubEl.textContent = "";
+      retroSubEl.classList.add("hidden");
+    }
 
     const afbReadout = $("etcs-afb-readout");
     if (afbReadout) {
@@ -896,11 +1247,14 @@
       }
     }
 
-    // 2. Smoothly Animated Two-Tone Outer Speed / V-Ziel Ring (CSG at r=115) or Classic MFA Needle
-    const startDeg = ETCS_START_DEG;
-    const limDeg = dispLim > 0 ? etcsSpeedToAngle(dispLim, scaleMax, useEraTacho) : startDeg;
-    const tgtDeg = hasLowerTarget ? etcsSpeedToAngle(Math.max(0, dispTgt), scaleMax, useEraTacho) : limDeg;
-    const spdDeg = etcsSpeedToAngle(exactSpd, scaleMax, useEraTacho);
+    // 2. Smoothly Animated Two-Tone Outer Speed / V-Ziel Ring (CSG at r=115) or Retro Deuta Analog Needle
+    const toAngle = isRetro
+      ? (v) => retroSpeedToAngle(v, retroScaleMax)
+      : (v) => etcsSpeedToAngle(v, scaleMax, useEraTacho);
+    const startDeg = isRetro ? RETRO_START_DEG : ETCS_START_DEG;
+    const limDeg = dispLim > 0 ? toAngle(dispLim) : startDeg;
+    const tgtDeg = hasLowerTarget ? toAngle(Math.max(0, dispTgt)) : limDeg;
+    const spdDeg = toAngle(exactSpd);
     const targetVzDeg = hasLowerTarget ? tgtDeg : limDeg;
 
     const isDay = state.config.ebulaNightMode === false;
@@ -909,10 +1263,10 @@
     const isZeroTarget = hasLowerTarget && dispTgt === 0;
     const vzCol = (isZeroTarget || sup === "OVS" || sup === "INT" || overLimit > 1.5) ? "#ef4444" : (isDay ? "#64748b" : "#94a3b8");
 
-    const targetPzbDeg = pzbRestrictKmh > 0 ? etcsSpeedToAngle(fn.convertSpeed(pzbRestrictKmh, useMph), scaleMax, useEraTacho) : null;
-    const targetAfbDeg = (tsw.afbActive && dispAfb >= 0) ? etcsSpeedToAngle(dispAfb, scaleMax, useEraTacho) : null;
-    const targetAfbPreDeg = hasAfbPre ? etcsSpeedToAngle(dispAfbPre, scaleMax, useEraTacho) : null;
-    const scaleChanged = csgAnim.scaleMax !== scaleMax;
+    const targetPzbDeg = pzbRestrictKmh > 0 ? toAngle(fn.convertSpeed(pzbRestrictKmh, useMph)) : null;
+    const targetAfbDeg = (tsw.afbActive && dispAfb >= 0) ? toAngle(dispAfb) : null;
+    const targetAfbPreDeg = hasAfbPre ? toAngle(dispAfbPre) : null;
+    const scaleChanged = csgAnim.scaleMax !== activeScaleMax || csgAnim.isRetro !== isRetro;
     if (scaleChanged || csgAnim.spdDeg == null) csgAnim.spdDeg = spdDeg;
     if (scaleChanged || csgAnim.limDeg == null) csgAnim.limDeg = limDeg;
     if (scaleChanged || csgAnim.vzDeg == null || (!csgAnim.inCab && inCabSignaling)) csgAnim.vzDeg = targetVzDeg;
@@ -929,8 +1283,9 @@
     } else {
       csgAnim.distM = null;
     }
-    csgAnim.scaleMax = scaleMax;
+    csgAnim.scaleMax = activeScaleMax;
     csgAnim.inCab = inCabSignaling;
+    csgAnim.isRetro = isRetro;
     csgAnim.frame = {
       startDeg, targetLimDeg: limDeg, targetSpdDeg: spdDeg, targetVzDeg, targetPzbDeg, targetAfbDeg, targetAfbPreDeg,
       afbActive: Boolean(tsw.afbActive && dispAfb >= 0),
@@ -940,8 +1295,8 @@
       targetDistM: (hasDistTarget && effTargetDistM >= 0) ? effTargetDistM : null,
       spdMs: Math.max(0, spdKmh / 3.6),
       distUpdatedAt: performance.now(),
-      mainBarCol, baseBarCol, scaleMax, pzbRestrictKmh, pzbEmergency: Boolean(tsw.pzbEmergency),
-      useEraTacho,
+      mainBarCol, baseBarCol, scaleMax: activeScaleMax, pzbRestrictKmh, pzbEmergency: Boolean(tsw.pzbEmergency),
+      useEraTacho, isRetro,
     };
     drawCsgRing(csgAnim.spdDeg, csgAnim.vzDeg, csgAnim.limDeg, csgAnim.pzbDeg, csgAnim.afbDeg, csgAnim.afbPreDeg, csgAnim.frame);
     const pzbNeedsAnim = targetPzbDeg != null && csgAnim.pzbDeg != null && Math.abs(targetPzbDeg - csgAnim.pzbDeg) > 0.12;
@@ -968,37 +1323,46 @@
         const liveLzbSight = (activeSys === "LZB" && tsw.lzbHasLiveState && Number(tsw.lzbTargetDistM ?? -1) > 0)
           ? Number(tsw.lzbTargetDistM)
           : (activeSys === "LZB" ? 9900 : previewDistM);
+        const sightPal = distBarPalette(isRetro, sup, isDay);
         if (distTextEl) {
           const sightStr = formatTargetDistStr(liveLzbSight, activeSys === "LZB");
-          renderSevenSegDisplay(distTextEl, sightStr, 4, Object.assign({}, DIST_SEG_OPTS, { litColor: "#dfdf00" }));
+          renderSevenSegDisplay(distTextEl, sightStr, 4, Object.assign({}, DIST_SEG_OPTS, sightPal.segOpts));
         }
-        // Keep yellow target-distance bar FULL up to the current Sichtweite (like real DB LZB/MFD!)
+        // Keep target-distance bar FULL up to the current Sichtweite (like real DB LZB/MFA!)
         const sightBarTopY = distToBarY(liveLzbSight, isLzbBar);
-        const sightLitCol = isDay ? "#ca8a04" : "#dfdf00";
-        const sightOffCol = isDay ? "#dbe4ee" : "#0b1f37";
         for (let i = 0; i < segRects.length; i++) {
           const rect = segRects[i];
           const segTop = Number(rect.getAttribute("y") || 0);
           const segMid = segTop + Number(rect.getAttribute("height") || 0) * 0.5;
-          rect.setAttribute("fill", segMid >= sightBarTopY ? sightLitCol : sightOffCol);
+          rect.setAttribute("fill", segMid >= sightBarTopY ? sightPal.segLitCol : sightPal.segOffCol);
         }
         if (capLine) {
           capLine.classList.remove("hidden");
           capLine.setAttribute("y1", sightBarTopY.toFixed(1));
           capLine.setAttribute("y2", sightBarTopY.toFixed(1));
-          capLine.setAttribute("stroke", isDay ? "#0f172a" : "#ffffff");
+          capLine.setAttribute("stroke", isRetro ? "#f1ece0" : (isDay ? "#0f172a" : "#ffffff"));
         }
       }
     } else {
-      // Clear Area A bar cleanly under pure PZB (empty unlit segments, dimmed 7-segment dashes)
+      // Clear Area A bar cleanly under pure PZB (empty unlit segments, dimmed 7-segment wells)
       const distLblEl = $("etcs-area-a-lbl");
       if (distLblEl) distLblEl.textContent = "LZB (m)";
       if (distTextEl) {
-        renderSevenSegDisplay(distTextEl, "----", 4, Object.assign({}, DIST_SEG_OPTS, { litColor: "#284262", offColor: "#0a192c" }));
+        if (isRetro) {
+          renderSevenSegDisplay(distTextEl, "    ", 4, Object.assign({}, DIST_SEG_OPTS, {
+            litColor: "#281313",
+            offColor: "#241212",
+            bgColor: "#14100f",
+            borderColor: "#2c2420",
+            skewX: -6,
+          }));
+        } else {
+          renderSevenSegDisplay(distTextEl, "----", 4, Object.assign({}, DIST_SEG_OPTS, { litColor: "#284262", offColor: "#0a192c" }));
+        }
       }
       const segG = $("etcs-dist-segments");
       if (segG) {
-        const emptySegCol = isDay ? "#dbe4ee" : "#0b1f37";
+        const emptySegCol = isRetro ? "#1c1814" : (isDay ? "#dbe4ee" : "#0b1f37");
         for (let i = 0; i < segG.children.length; i++) {
           segG.children[i].setAttribute("fill", emptySegCol);
         }
@@ -1039,18 +1403,26 @@
     else if (sup === "OVS") brakeBox.classList.add("brake-overspeed");
     else if (sup === "TSM") brakeBox.classList.add("brake-warn");
 
+    const sysBadge = $("ebula-sys-badge");
+    if (sysBadge) {
+      sysBadge.textContent = sysDisplay;
+    }
+
     const modeBtn = $("btn-mfd-sup-mode");
     if (modeBtn) {
+      modeBtn.classList.toggle("is-indusi", isIndusi && activeSys === "PZB");
       if (activeSys === "PZB" && pzbKnownOff) {
-        modeBtn.textContent = mfdPref === "auto" ? H.t("tsw.dmi.pzbOffBtn") : H.t("tsw.dmi.pzbOffParen");
+        modeBtn.textContent = isIndusi
+          ? (mfdPref === "auto" ? H.t("tsw.dmi.indusiOffBtn", { sys: sysDisplay }) : H.t("tsw.dmi.indusiOffParen", { sys: sysDisplay }))
+          : (mfdPref === "auto" ? H.t("tsw.dmi.pzbOffBtn") : H.t("tsw.dmi.pzbOffParen"));
       } else if (isPzbReverse) {
-        modeBtn.textContent = "PZB (R)";
+        modeBtn.textContent = `${sysDisplay} (R)`;
       } else {
-        modeBtn.textContent = mfdPref === "auto" ? `${activeSys} (Auto)` : activeSys;
+        modeBtn.textContent = mfdPref === "auto" ? `${sysDisplay} (Auto)` : sysDisplay;
       }
     }
 
-    // Authentic MFD Text Message Bar (Taurus / BR 101 / ETCS style)
+    // Authentic MFD Text Message Bar (Taurus / BR 101 / ETCS / Indusi style)
     const msgBar = $("ebula-mfd-msg-bar");
     const msgTxt = $("ebula-mfd-msg-text");
     const msgLbl = $("ebula-mfd-msg-lbl");
@@ -1063,89 +1435,323 @@
         msgBar.classList.add("msg-ovs");
       } else if (pzbKnownOff && activeSys === "PZB") {
         msgBar.classList.add("msg-off");
-      } else if (isPzbReverse || tsw.pzbBefehl40 || pzbRestrictKmh > 0 || lzbEnde || sup === "TSM") {
+      } else if (isPzbReverse || tsw.pzbBefehl40 || pzbRestrictKmh > 0 || (isIndusi && isIndusi1000) || lzbEnde || sup === "TSM") {
         msgBar.classList.add("msg-warn");
       } else if (inCabSignaling) {
         msgBar.classList.add("msg-info");
       }
       if (msgLbl) {
-        msgLbl.textContent = inCabSignaling ? `${activeSys} · ${H.t("tsw.mfd.msgWord")}` : H.t("tsw.mfd.msgLbl");
+        msgLbl.textContent = (inCabSignaling || (isIndusi && activeSys === "PZB"))
+          ? `${sysDisplay} · ${H.t("tsw.mfd.msgWord")}`
+          : H.t("tsw.mfd.msgLbl");
       }
     }
 
-    // Authentic DB PZB / LZB / GNT / ETCS / Sifa Leuchtmelder Strip (only active lamps rendered!)
+    // Authentic DB Indusi I60 / I60R / PZB 90 / LZB / GNT / ETCS / Sifa Leuchtmelder Strip
     const lmStrip = $("ebula-lm-strip");
     if (lmStrip) {
-      const lamps = [];
-      const addLm = (text, colorCls, blinkCls = "") => {
-        lamps.push(`<span class="lm-lamp lm-${colorCls}${blinkCls ? " " + blinkCls : ""}">${text}</span>`);
-      };
+      const autoSifaOn = Boolean(state.config.ebulaAutoSifa || tsw.autoSifaEnabled);
+      if (isRetro) {
+        const retroCells = [];
+        const sifaLabel = autoSifaOn ? "Sifa<span class='lm-retro-asifa'>A</span>" : "Sifa";
+        const sifaCell = {
+          id: "sifa",
+          label: sifaLabel,
+          tone: "amber",
+          lit: Boolean(tsw.sifaActive),
+          subLit: autoSifaOn && !tsw.sifaActive,
+        };
+        const doorsCell = {
+          id: "doors",
+          label: H.t("tsw.dmi.retroDoorsOpen"),
+          tone: "amber",
+          lit: Boolean(tsw.doorsOpen),
+        };
+        const slipCell = {
+          id: "slip",
+          label: H.t("tsw.dmi.retroSlip"),
+          tone: "amber",
+          lit: Boolean(tsw.isSlipping),
+        };
+        const ebrakeCell = {
+          id: "ebrake",
+          label: H.t("tsw.dmi.retroEbrake"),
+          tone: "green",
+          lit: Number(tsw.tractiveEffortPct || 0) < -5,
+        };
+        const emergLit = !pzbKnownOff && (Boolean(tsw.pzbEmergency) || sup === "INT");
 
-      if (activeSys === "LZB") {
-        addLm("B", "blue");
-        addLm("Ü", "blue");
-        if (lzbOs >= 2 || overLimit > 1.5 || sup === "OVS" || sup === "INT") addLm("G", "red", "lm-blink");
-        else if (lzbGActive) addLm("G", "red");
-        if (lzbEnde) addLm("Ende", "yellow", Number(tsw.lzbEndeState || 0) === 1 ? "lm-sm lm-blink" : "lm-sm");
-        if (sup === "INT") addLm("S", "red", "lm-blink");
-      } else if (activeSys === "ETCS") {
-        addLm("ETCS", "blue", "lm-sm");
-        if (sup === "OVS" || sup === "INT") addLm("G", "red", "lm-blink");
-        else if (brakingCurveActive) addLm("G", "yellow");
-        if (sup === "INT") addLm("S", "red", "lm-blink");
+        if (activeSys === "LZB") {
+          retroCells.push(
+            { id: "lzb-b", label: "B", tone: "mint", big: true, lit: true },
+            { id: "lzb-u", label: "Ü", tone: "mint", big: true, lit: true },
+            {
+              id: "lzb-g",
+              label: "G",
+              tone: "red",
+              big: true,
+              lit: lzbOs >= 2 || overLimit > 1.5 || sup === "OVS" || sup === "INT" || lzbGActive,
+              blink: (lzbOs >= 2 || overLimit > 1.5 || sup === "OVS" || sup === "INT") ? "lm-blink" : "",
+            },
+            { id: "lzb-s", label: "S", tone: "red", big: true, lit: emergLit, blink: emergLit ? "lm-blink" : "" },
+            doorsCell,
+            { id: "lzb-1000", label: "1000<br>Hz", tone: "amber", lit: !pzbKnownOff && (isIndusi1000 || isIndusiVig) },
+            {
+              id: "lzb-ende",
+              label: H.t("tsw.dmi.lmEnde"),
+              tone: "amber",
+              lit: lzbEnde,
+              blink: (lzbEnde && Number(tsw.lzbEndeState || 0) === 1) ? "lm-blink" : "",
+            },
+            { id: "lzb-500", label: "500<br>Hz", tone: "red", lit: !pzbKnownOff && Boolean(tsw.pzb500Hz) },
+            slipCell,
+            sifaCell
+          );
+        } else if (activeSys === "ETCS") {
+          const gAlert = sup === "OVS" || sup === "INT";
+          retroCells.push(
+            { id: "etcs-m", label: "ETCS", tone: "mint", lit: true },
+            { id: "etcs-u", label: "Ü", tone: "mint", big: true, lit: true },
+            { id: "etcs-g", label: "G", tone: gAlert ? "red" : "amber", big: true, lit: gAlert || brakingCurveActive, blink: gAlert ? "lm-blink" : "" },
+            { id: "etcs-s", label: "S", tone: "red", big: true, lit: emergLit, blink: emergLit ? "lm-blink" : "" },
+            doorsCell,
+            { id: "etcs-1000", label: "1000<br>Hz", tone: "amber", lit: !pzbKnownOff && (isIndusi1000 || isIndusiVig) },
+            { id: "etcs-ende", label: H.t("tsw.dmi.lmEnde"), tone: "amber", lit: false },
+            { id: "etcs-500", label: "500<br>Hz", tone: "red", lit: !pzbKnownOff && Boolean(tsw.pzb500Hz) },
+            slipCell,
+            sifaCell
+          );
+        } else if (activeSys === "GNT") {
+          const gAlert = sup === "OVS" || sup === "INT";
+          retroCells.push(
+            { id: "gnt-m", label: "GNT", tone: "mint", lit: true },
+            { id: "gnt-u", label: "Ü", tone: "mint", big: true, lit: Boolean(tsw.gntActive) },
+            { id: "gnt-g", label: "G", tone: gAlert ? "red" : "amber", big: true, lit: gAlert || Boolean(tsw.gntOnBrakeCurve) || brakingCurveActive, blink: gAlert ? "lm-blink" : "" },
+            { id: "gnt-s", label: "S", tone: "red", big: true, lit: emergLit, blink: emergLit ? "lm-blink" : "" },
+            doorsCell,
+            { id: "gnt-1000", label: "1000<br>Hz", tone: "amber", lit: !pzbKnownOff && (isIndusi1000 || isIndusiVig) },
+            { id: "gnt-gst", label: "GST", tone: "green", lit: Boolean(tsw.neitecActive) },
+            { id: "gnt-500", label: "500<br>Hz", tone: "red", lit: !pzbKnownOff && Boolean(tsw.pzb500Hz) },
+            slipCell,
+            sifaCell
+          );
+        } else if (isIndusiI60) {
+          const i60BlueLbl = (rawIndusi1000 === 60 || rawIndusi1000 === 75 || rawIndusi1000 === 95)
+            ? String(Math.round(rawIndusi1000))
+            : (pzbProgMode === 1 ? "60" : (pzbProgMode === 2 ? "75" : "95"));
+          const blueActive = !pzbKnownOff && !isPzbReverse && Boolean(tsw.indusiBlueLight);
+          retroCells.push(
+            { id: "i60-bef", label: H.t("tsw.dmi.lmBef"), tone: "white", lit: !pzbKnownOff && Boolean(tsw.pzbBefehl40) },
+            ebrakeCell,
+            slipCell,
+            { id: "i60-s", label: "S", tone: "red", big: true, lit: emergLit, blink: emergLit ? "lm-blink" : "" },
+            doorsCell,
+            {
+              id: "i60-1000",
+              label: H.t("tsw.dmi.retro1000Check"),
+              tone: "amber",
+              lit: !pzbKnownOff && (isIndusi1000 || isIndusiVig || isPzbReverse),
+              blink: (!pzbKnownOff && (isIndusiVig || isPzbReverse)) ? "lm-blink" : "",
+            },
+            { id: "i60-95", label: "95", tone: "mint", big: true, lit: blueActive && i60BlueLbl === "95" },
+            { id: "i60-75", label: "75", tone: "mint", big: true, lit: blueActive && i60BlueLbl === "75" },
+            { id: "i60-60", label: "60", tone: "mint", big: true, lit: blueActive && i60BlueLbl === "60" },
+            sifaCell
+          );
+        } else {
+          // PZB 90 / Indusi I60R
+          const is1000 = isIndusiI60R ? (isIndusi1000 || isIndusiVig) : Boolean(tsw.pzb1000Hz);
+          const is500 = Boolean(tsw.pzb500Hz);
+          const isRestr = Boolean(tsw.pzbRestricted);
+          const hasExplicitBlue = typeof tsw.indusiBlueLight === "boolean";
+          const blueBaseOn = !pzbKnownOff && !isPzbReverse && (isIndusiI60R
+            ? (hasExplicitBlue ? Boolean(tsw.indusiBlueLight) : Boolean(tsw.pzbActive || tsw.indusiActive || pzbRestrictKmh > 0 || activeSys === "PZB"))
+            : Boolean(tsw.pzbActive || pzbRestrictKmh > 0 || activeSys === "PZB"));
+          const activeZugart = pzbProgMode === 1 ? "55" : (pzbProgMode === 2 ? "70" : "85");
+          const steadyBlueBlink = (isIndusiI60R ? (is1000 && !isIndusiVig) : is1000) ? "lm-blink" : "";
+          retroCells.push(
+            { id: "pzb-bef", label: H.t("tsw.dmi.lmBef40"), tone: "white", lit: !pzbKnownOff && Boolean(tsw.pzbBefehl40) },
+            { id: "pzb-500", label: "500<br>Hz", tone: "red", lit: !pzbKnownOff && !isPzbReverse && is500 },
+            slipCell,
+            { id: "pzb-s", label: "S", tone: "red", big: true, lit: emergLit, blink: emergLit ? "lm-blink" : "" },
+            doorsCell,
+            {
+              id: "pzb-1000",
+              label: "1000<br>Hz",
+              tone: "amber",
+              lit: !pzbKnownOff && (is1000 || isPzbReverse),
+              blink: (!pzbKnownOff && (isIndusiVig || isPzbReverse)) ? "lm-blink" : "",
+            },
+            {
+              id: "pzb-85",
+              label: "85",
+              tone: "mint",
+              big: true,
+              lit: !pzbKnownOff && !isPzbReverse && (isRestr || (blueBaseOn && activeZugart === "85")),
+              blink: !pzbKnownOff && !isPzbReverse ? (isRestr ? "lm-blink" : (blueBaseOn && activeZugart === "85" ? steadyBlueBlink : "")) : "",
+            },
+            {
+              id: "pzb-70",
+              label: "70",
+              tone: "mint",
+              big: true,
+              lit: !pzbKnownOff && !isPzbReverse && (isRestr || (blueBaseOn && activeZugart === "70")),
+              blink: !pzbKnownOff && !isPzbReverse ? (isRestr ? "lm-blink-alt" : (blueBaseOn && activeZugart === "70" ? steadyBlueBlink : "")) : "",
+            },
+            {
+              id: "pzb-55",
+              label: "55",
+              tone: "mint",
+              big: true,
+              lit: !pzbKnownOff && !isPzbReverse && !isRestr && blueBaseOn && activeZugart === "55",
+              blink: (!pzbKnownOff && !isPzbReverse && !isRestr && blueBaseOn && activeZugart === "55") ? steadyBlueBlink : "",
+            },
+            sifaCell
+          );
+        }
+
+        const layoutKey = retroCells.map((c) => c.id).join("|");
+        if (lmStrip.dataset.retroLayout !== layoutKey) {
+          lmStrip.dataset.retroLayout = layoutKey;
+          lmStrip._lastHtml = "";
+          lmStrip.innerHTML = retroCells.map((c) => (
+            `<span class="lm-retro-cell${c.big ? " is-big" : ""}" data-id="${c.id}" data-tone="${c.tone}">${c.label}</span>`
+          )).join("");
+        }
+        const children = lmStrip.children;
+        for (let i = 0; i < retroCells.length; i++) {
+          const c = retroCells[i];
+          const cellEl = children[i];
+          if (!cellEl) continue;
+          if (cellEl.dataset.tone !== c.tone) cellEl.dataset.tone = c.tone;
+          cellEl.classList.toggle("is-big", Boolean(c.big));
+          cellEl.classList.toggle("is-lit", Boolean(c.lit));
+          cellEl.classList.toggle("is-sub-lit", Boolean(c.subLit));
+          cellEl.classList.toggle("lm-blink", c.blink === "lm-blink");
+          cellEl.classList.toggle("lm-blink-alt", c.blink === "lm-blink-alt");
+          if (cellEl._lastLabel !== c.label) {
+            cellEl._lastLabel = c.label;
+            cellEl.innerHTML = c.label;
+          }
+        }
       } else {
-        // PZB or GNT (PZB runs underneath GNT!)
-        if (!pzbKnownOff) {
-          if (isPzbReverse) {
-            // Authentic DB / ÖBB PZB 90 Reverse Mode (like Siemens Taurus / BR 101 MFD):
-            // Blue Zugart lamps (85/70/55) OFF; blue B + blinking yellow 1000 Hz + blue PZB!
-            addLm("B", "blue");
-            addLm("1000<br>Hz", "yellow", "lm-sm lm-blink");
-            addLm("PZB", "blue", "lm-sm");
-            if (tsw.pzbEmergency || sup === "INT") addLm("S", "red", "lm-blink");
-          } else {
-            const pMode = Number(tsw.pzbProgramMode || 3);
-            const zugartLbl = pMode === 1 ? "55" : (pMode === 2 ? "70" : "85");
-            const is1000 = Boolean(tsw.pzb1000Hz);
-            const is500 = Boolean(tsw.pzb500Hz);
-            const isRestr = Boolean(tsw.pzbRestricted);
+        lmStrip.removeAttribute("data-retro-layout");
+        const lamps = [];
+        const addLm = (text, colorCls, blinkCls = "") => {
+          lamps.push(`<span class="lm-lamp lm-${colorCls}${blinkCls ? " " + blinkCls : ""}">${text}</span>`);
+        };
 
-            if (isRestr) {
-              // Authentic 1 Hz Wechselblinken (85 <-> 70)
-              addLm("85", "blue", "lm-blink");
-              addLm("70", "blue", "lm-blink-alt");
-            } else if (tsw.pzbActive || pzbRestrictKmh > 0 || activeSys === "PZB") {
-              addLm(zugartLbl, "blue", is1000 ? "lm-blink" : "");
+        if (activeSys === "LZB") {
+          addLm("B", "blue");
+          addLm("Ü", "blue");
+          if (lzbOs >= 2 || overLimit > 1.5 || sup === "OVS" || sup === "INT") addLm("G", "red", "lm-blink");
+          else if (lzbGActive) addLm("G", "red");
+          if (lzbEnde) addLm(H.t("tsw.dmi.lmEnde"), "yellow", Number(tsw.lzbEndeState || 0) === 1 ? "lm-sm lm-blink" : "lm-sm");
+          if (sup === "INT") addLm("S", "red", "lm-blink");
+        } else if (activeSys === "ETCS") {
+          addLm("ETCS", "blue", "lm-sm");
+          if (sup === "OVS" || sup === "INT") addLm("G", "red", "lm-blink");
+          else if (brakingCurveActive) addLm("G", "yellow");
+          if (sup === "INT") addLm("S", "red", "lm-blink");
+        } else {
+          // Indusi I60 / I60R / PZB 90 (or GNT with underlying train protection)
+          if (!pzbKnownOff) {
+            if (isPzbReverse) {
+              if (isIndusiI60) {
+                addLm("B", "blue");
+                addLm("1000<br>Hz", "yellow", "lm-sm lm-blink");
+                addLm("I60", "blue", "lm-sm");
+                if (tsw.pzbEmergency || sup === "INT") addLm("S", "red", "lm-blink");
+              } else {
+                // Authentic DB / ÖBB PZB 90 / I60R Reverse Mode:
+                addLm("B", "blue");
+                addLm("1000<br>Hz", "yellow", "lm-sm lm-blink");
+                addLm(isIndusiI60R ? "I60R" : "PZB", "blue", "lm-sm");
+                if (tsw.pzbEmergency || sup === "INT") addLm("S", "red", "lm-blink");
+              }
+            } else if (isIndusiI60) {
+              // 1:1 faithful Indusi I60 cab lamps:
+              // - Blue 95/75/60 ONLY when indusiBlueLight is lit (never a stale 85 or dark lamp!)
+              // - Yellow 1000 Hz (blinking on indusiYellowFlashing / indusiVigilanceTimer)
+              // - White Bef (Befehl)
+              // - Red blinking S (emergency)
+              // - NO fake 85/70 Wechselblinken and NO fake 500 Hz lamp on pure I60!
+              const i60BlueLbl = (rawIndusi1000 === 60 || rawIndusi1000 === 75 || rawIndusi1000 === 95)
+                ? String(Math.round(rawIndusi1000))
+                : (pzbProgMode === 1 ? "60" : (pzbProgMode === 2 ? "75" : "95"));
+              if (Boolean(tsw.indusiBlueLight)) {
+                addLm(i60BlueLbl, "blue");
+              }
+              if (isIndusi1000 || isIndusiVig) {
+                addLm("1000<br>Hz", "yellow", isIndusiVig ? "lm-sm lm-blink" : "lm-sm");
+              }
+              if (tsw.pzbBefehl40) addLm(H.t("tsw.dmi.lmBef"), "white", "lm-sm");
+              if (tsw.pzbEmergency || sup === "INT") addLm("S", "red", "lm-blink");
+            } else if (isIndusiI60R) {
+              // Indusi I60R: 85/70/55 (or 95/75/60 when indusi1000SpeedKmh reports I60 speeds),
+              // 1000 Hz (flashing on vigilance timer/flash), 500 Hz, Bef 40, S
+              const i60rBlueLbl = (rawIndusi1000 === 95 || rawIndusi1000 === 75 || rawIndusi1000 === 60 || rawIndusi1000 === 85 || rawIndusi1000 === 70 || rawIndusi1000 === 55)
+                ? String(Math.round(rawIndusi1000))
+                : (pzbProgMode === 1 ? "55" : (pzbProgMode === 2 ? "70" : "85"));
+              const hasExplicitBlue = typeof tsw.indusiBlueLight === "boolean";
+              const showI60rBlue = hasExplicitBlue
+                ? Boolean(tsw.indusiBlueLight)
+                : Boolean(tsw.pzbActive || tsw.indusiActive || pzbRestrictKmh > 0 || activeSys === "PZB");
+              if (Boolean(tsw.pzbRestricted)) {
+                addLm("85", "blue", "lm-blink");
+                addLm("70", "blue", "lm-blink-alt");
+              } else if (showI60rBlue) {
+                addLm(i60rBlueLbl, "blue", (isIndusi1000 && !isIndusiVig) ? "lm-blink" : "");
+              }
+              if (isIndusi1000 || isIndusiVig) {
+                addLm("1000<br>Hz", "yellow", isIndusiVig ? "lm-sm lm-blink" : "lm-sm");
+              }
+              if (isIndusi500) addLm("500<br>Hz", "red", "lm-sm");
+              if (tsw.pzbBefehl40) addLm(H.t("tsw.dmi.lmBef40"), "white", "lm-sm");
+              if (tsw.pzbEmergency || sup === "INT") addLm("S", "red", "lm-blink");
+            } else {
+              const pMode = Number(tsw.pzbProgramMode || 3);
+              const zugartLbl = pMode === 1 ? "55" : (pMode === 2 ? "70" : "85");
+              const is1000 = Boolean(tsw.pzb1000Hz);
+              const is500 = Boolean(tsw.pzb500Hz);
+              const isRestr = Boolean(tsw.pzbRestricted);
+
+              if (isRestr) {
+                // Authentic 1 Hz Wechselblinken (85 <-> 70)
+                addLm("85", "blue", "lm-blink");
+                addLm("70", "blue", "lm-blink-alt");
+              } else if (tsw.pzbActive || pzbRestrictKmh > 0 || activeSys === "PZB") {
+                addLm(zugartLbl, "blue", is1000 ? "lm-blink" : "");
+              }
+              if (is1000) addLm("1000<br>Hz", "yellow", "lm-sm");
+              if (is500) addLm("500<br>Hz", "red", "lm-sm");
+              if (tsw.pzbBefehl40) addLm(H.t("tsw.dmi.lmBef40"), "white", "lm-sm");
+              if (tsw.pzbEmergency || sup === "INT") addLm("S", "red", "lm-blink");
             }
-            if (is1000) addLm("1000<br>Hz", "yellow", "lm-sm");
-            if (is500) addLm("500<br>Hz", "red", "lm-sm");
-            if (tsw.pzbBefehl40) addLm("Bef<br>40", "white", "lm-sm");
-            if (tsw.pzbEmergency || sup === "INT") addLm("S", "red", "lm-blink");
+          }
+
+          if (activeSys === "GNT") {
+            addLm("GNT", "blue", "lm-sm");
+            if (tsw.gntActive) addLm("Ü", "blue");
+            if (sup === "OVS" || sup === "INT") addLm("G", "red", "lm-blink");
+            else if (tsw.gntOnBrakeCurve || brakingCurveActive) addLm("G", "yellow");
+            if (tsw.neitecActive) addLm("GST", "green", "lm-sm");
           }
         }
 
-        if (activeSys === "GNT") {
-          addLm("GNT", "blue", "lm-sm");
-          if (tsw.gntActive) addLm("Ü", "blue");
-          if (sup === "OVS" || sup === "INT") addLm("G", "red", "lm-blink");
-          else if (tsw.gntOnBrakeCurve || brakingCurveActive) addLm("G", "yellow");
-          if (tsw.neitecActive) addLm("GST", "green", "lm-sm");
+        // Far-right dedicated Sifa / Auto-Sifa square slot:
+        // Active yellow Sifa always occupies this exact right-edge slot WITHOUT showing A-Sifa alongside it!
+        if (tsw.sifaActive) {
+          addLm("Sifa", "yellow", "lm-sm lm-right");
+        } else if (autoSifaOn) {
+          addLm("A-Sifa", "cyan", "lm-xs lm-right");
         }
-      }
 
-      // Far-right dedicated Sifa / Auto-Sifa square slot:
-      // Active yellow Sifa always occupies this exact right-edge slot WITHOUT showing A-Sifa alongside it!
-      const autoSifaOn = Boolean(state.config.ebulaAutoSifa || tsw.autoSifaEnabled);
-      if (tsw.sifaActive) {
-        addLm("Sifa", "yellow", "lm-sm lm-right");
-      } else if (autoSifaOn) {
-        addLm("A-Sifa", "cyan", "lm-xs lm-right");
-      }
-
-      const lmHtml = lamps.join("");
-      if (lmStrip._lastHtml !== lmHtml) {
-        lmStrip._lastHtml = lmHtml;
-        lmStrip.innerHTML = lmHtml;
+        const lmHtml = lamps.join("");
+        if (lmStrip._lastHtml !== lmHtml) {
+          lmStrip._lastHtml = lmHtml;
+          lmStrip.innerHTML = lmHtml;
+        }
       }
     }
   }
@@ -1156,6 +1762,9 @@
     etcsArcPath,
     etcsCsgHookPolygon,
     ensureEtcsScale,
+    retroPolar,
+    retroSpeedToAngle,
+    ensureRetroScale,
     distToBarY,
     ensureDistBarScale,
     formatTargetDistStr,

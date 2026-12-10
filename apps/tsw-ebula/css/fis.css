@@ -91,10 +91,20 @@
   white-space: nowrap;
 }
 
+.fis-toggle-btn:hover {
+  border-color: var(--eb-accent);
+}
+
 .fis-toggle-btn.active {
-  background: #0284c7;
-  border-color: #38bdf8;
-  color: #ffffff;
+  background: var(--eb-accent);
+  border-color: var(--eb-accent);
+  color: var(--eb-accent-contrast, #031122);
+}
+
+.ebula-shell.ebula-day .fis-toggle-btn.active {
+  background: var(--eb-accent);
+  border-color: var(--eb-accent);
+  color: var(--eb-accent-contrast, #ffffff);
 }
 
 .fis-step-grp {
@@ -117,10 +127,24 @@
   cursor: pointer;
 }
 
-.fis-step-btn:active {
+.fis-step-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.fis-step-btn:hover:not(:disabled) {
+  border-color: var(--eb-accent);
+}
+
+.fis-step-btn:active:not(:disabled) {
   transform: scale(0.95);
-  background: #0284c7;
-  color: #ffffff;
+  background: var(--eb-accent);
+  color: var(--eb-accent-contrast, #031122);
+}
+
+.ebula-shell.ebula-day .fis-step-btn:active:not(:disabled) {
+  background: var(--eb-accent);
+  color: var(--eb-accent-contrast, #ffffff);
 }
 
 .fis-step-val {
@@ -162,13 +186,104 @@
   white-space: nowrap;
 }
 
+.fis-mini-btn:hover {
+  border-color: var(--eb-accent);
+}
+
 .fis-mini-btn.is-accent {
-  border-color: rgba(56, 189, 248, 0.5);
-  color: #7dd3fc;
+  background: var(--eb-accent-soft);
+  border-color: var(--eb-accent);
+  color: var(--eb-accent);
 }
 
 .fis-mini-btn:active {
   transform: scale(0.95);
+}
+
+/* Sprachausgabe (TTS) Card */
+.fis-tts-card {
+  gap: 7px;
+}
+
+.fis-tts-card.is-off .fis-tts-controls-row,
+.fis-tts-card.is-off .fis-tts-hint {
+  opacity: 0.58;
+}
+
+.fis-tts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fis-tts-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--eb-border);
+  white-space: nowrap;
+}
+
+.fis-tts-badge.is-piper {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #34d399;
+}
+
+.fis-tts-badge.is-hint {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fbbf24;
+}
+
+.fis-tts-mode-row {
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.fis-tts-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.fis-lang-btn {
+  min-width: 38px;
+  padding: 0 8px;
+}
+
+.fis-tts-rate-val {
+  min-width: 30px;
+}
+
+.fis-tts-controls-row {
+  align-items: flex-end;
+}
+
+.fis-tts-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.fis-tts-actions .fis-mini-btn {
+  height: 29px;
+  padding: 0 9px;
+}
+
+.fis-tts-hint {
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--eb-dim);
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: var(--eb-row-alt);
+  border: 1px dashed var(--eb-border);
 }
 
 /* Endhalt-Schutz Card */
@@ -224,10 +339,20 @@
   cursor: pointer;
 }
 
+.fis-seg-btn:hover {
+  border-color: var(--eb-accent);
+}
+
 .fis-seg-btn.active {
-  background: #0284c7;
-  border-color: #38bdf8;
-  color: #ffffff;
+  background: var(--eb-accent);
+  border-color: var(--eb-accent);
+  color: var(--eb-accent-contrast, #031122);
+}
+
+.ebula-shell.ebula-day .fis-seg-btn.active {
+  background: var(--eb-accent);
+  border-color: var(--eb-accent);
+  color: var(--eb-accent-contrast, #ffffff);
 }
 
 /* Sonderansagen Buttons */
@@ -261,9 +386,15 @@
 }
 
 .fis-act-btn.is-primary {
-  background: #0891b2;
-  border-color: #67e8f9;
-  color: #ffffff;
+  background: var(--eb-accent);
+  border-color: var(--eb-accent);
+  color: var(--eb-accent-contrast, #031122);
+}
+
+.ebula-shell.ebula-day .fis-act-btn.is-primary {
+  background: var(--eb-accent);
+  border-color: var(--eb-accent);
+  color: var(--eb-accent-contrast, #ffffff);
 }
 
 .fis-act-btn.is-stop {
@@ -312,7 +443,11 @@
 
 .fis-stop-row.is-next {
   border-color: var(--eb-accent);
-  background: rgba(56, 189, 248, 0.12);
+  background: var(--eb-accent-soft);
+}
+
+.ebula-shell.ebula-day .fis-stop-row.is-next {
+  background: var(--eb-accent-soft);
 }
 
 .fis-stop-row.is-passed {
@@ -355,7 +490,7 @@
 .fis-stop-door {
   font-size: 10px;
   font-weight: 800;
-  color: #7dd3fc;
+  color: var(--eb-accent);
   flex-shrink: 0;
 }
 
@@ -375,6 +510,10 @@
 
 .fis-clip-badge.is-ok {
   color: #34d399;
+}
+
+.fis-clip-badge.is-tts {
+  color: var(--eb-accent);
 }
 
 .fis-clip-badge.is-missing {
@@ -418,12 +557,29 @@
 }
 
 .ebula-shell.ebula-day .fis-mini-btn.is-accent {
-  color: #0255b8;
-  border-color: rgba(2, 85, 184, 0.4);
+  background: var(--eb-accent-soft);
+  color: var(--eb-accent);
+  border-color: var(--eb-accent);
 }
 
+.ebula-shell.ebula-day .fis-tts-badge.is-piper {
+  background: rgba(4, 120, 87, 0.12);
+  border-color: rgba(4, 120, 87, 0.4);
+  color: #047857;
+}
+
+.ebula-shell.ebula-day .fis-tts-badge.is-hint,
 .ebula-shell.ebula-day .fis-term-reason.is-guarded {
   color: #b45309;
+}
+
+.ebula-shell.ebula-day .fis-tts-badge.is-hint {
+  background: rgba(180, 83, 9, 0.10);
+  border-color: rgba(180, 83, 9, 0.35);
+}
+
+.ebula-shell.ebula-day .fis-clip-badge.is-tts {
+  color: var(--eb-accent);
 }
 
 .ebula-shell.ebula-day .fis-term-reason.is-true,

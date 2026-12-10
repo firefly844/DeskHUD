@@ -40,6 +40,17 @@ namespace XeneonHud
         public double nearestSignalDistM;
     }
 
+    public class TswFormationVehicleInfo
+    {
+        public string vehicleClass;
+        public double lengthM;
+        public int axleCount;
+        public double cargoMassT;
+        public bool hasCargoApi;
+        public bool isCargoEmpty;
+        public double cargoLoad;
+    }
+
     public class TswSnapshot
     {
         public bool enabled;
@@ -76,6 +87,14 @@ namespace XeneonHud
         public bool pzbRestricted;
         public bool pzbBefehl40;
         public bool pzbEmergency;
+        public string pzbVariant;      // "" | "PZB90" | "I60" | "I60R"
+        public bool indusiActive;
+        public bool indusiBlueLight;
+        public bool indusiYellowLight;
+        public bool indusiYellowFlashing;
+        public bool indusiVigilanceTimer;
+        public int indusi1000SpeedKmh;
+        public int indusi500SpeedKmh;
         public bool lzbActive;
         public bool lzbHasLiveState;
         public bool lzbShowDistBar;
@@ -120,7 +139,10 @@ namespace XeneonHud
         public string objectiveCompleted;
         public double formationLengthM;
         public double formationMassT;
+        public double formationMaxSpeedKmh;
+        public double formationCargoMassT;
         public List<string> formationVehicles;
+        public List<TswFormationVehicleInfo> formationVehicleDetails;
         public List<string> formationEndpoints;
         public string nextSignalAspect;
         public string nextSignalLabel;
@@ -185,6 +207,20 @@ namespace XeneonHud
         private bool _pzbRestricted = false;
         private bool _pzbBefehl40 = false;
         private bool _pzbEmergency = false;
+        private string _pzbVariant = "";
+        private bool _indusiActive = false;
+        private bool _indusiBlueLight = false;
+        private bool _indusiYellowLight = false;
+        private bool _indusiYellowFlashing = false;
+        private bool _indusiVigilanceTimer = false;
+        private bool _indusiOpActive = false;
+        private int _indusi1000SpeedKmh = 0;
+        private int _indusi500SpeedKmh = 0;
+        private bool _indusi500Active = false;
+        private bool _indusiRestricted = false;
+        private bool _indusiEmergency = false;
+        private bool _indusiBefehl = false;
+        private bool _indusiInitDone = false;
         private bool _lzbActive = false;
         private bool _lzbHasLiveState = false;
         private bool _lzbShowDistBar = false;
@@ -260,7 +296,10 @@ namespace XeneonHud
         private DateTime _lastObjectivePollUtc = DateTime.MinValue;
         private double _formationLengthM = 0.0;
         private double _formationMassT = 0.0;
+        private double _discoveredFormationMaxSpeedKmh = 0.0;
+        private double _formationCargoMassT = 0.0;
         private List<string> _formationVehicles = new List<string>();
+        private List<TswFormationVehicleInfo> _formationVehicleDetails = new List<TswFormationVehicleInfo>();
         private List<string> _formationEndpoints = new List<string>();
         private string _nextSignalAspect = "none";
         private string _nextSignalLabel = "";
@@ -301,6 +340,20 @@ namespace XeneonHud
         private string _epPzbRestr = "";
         private string _epPzbBef40 = "";
         private string _epPzbEmerg = "";
+        private string _epIndusiActive = "";
+        private string _epIndusiMode = "";
+        private string _epIndusiBlueLight = "";
+        private string _epIndusiYellowLight = "";
+        private string _epIndusiYellowFlash = "";
+        private string _epIndusiOpActive = "";
+        private string _epIndusiVigilance = "";
+        private string _epIndusiEmerg = "";
+        private string _epIndusiBrakeVented = "";
+        private string _epIndusiBefehl = "";
+        private string _epIndusi1000Speed = "";
+        private string _epIndusi500Speed = "";
+        private string _epIndusi500Active = "";
+        private string _epIndusiRestricted = "";
         private string _epLzb = "";
         private string _epLzbMaxSpd = "";
         private string _epLzbTargetSpd = "";
@@ -387,7 +440,56 @@ namespace XeneonHud
                 _lastValidTsMs = 0;
                 _prevRawTsMs = 0;
                 _freecamStableTicks = 0;
+                ClearIndusiStateLocked(true);
                 _status = "idle";
+            }
+        }
+
+        private void ClearIndusiStateLocked(bool clearEndpoints)
+        {
+            bool wasIndusi = (_pzbVariant == "I60" || _pzbVariant == "I60R");
+            _indusiActive = false;
+            _indusiBlueLight = false;
+            _indusiYellowLight = false;
+            _indusiYellowFlashing = false;
+            _indusiVigilanceTimer = false;
+            _indusiOpActive = false;
+            _indusi1000SpeedKmh = 0;
+            _indusi500SpeedKmh = 0;
+            _indusi500Active = false;
+            _indusiRestricted = false;
+            _indusiEmergency = false;
+            _indusiBefehl = false;
+            _indusiInitDone = false;
+            if (clearEndpoints)
+            {
+                _pzbVariant = "";
+                _epIndusiActive = "";
+                _epIndusiMode = "";
+                _epIndusiBlueLight = "";
+                _epIndusiYellowLight = "";
+                _epIndusiYellowFlash = "";
+                _epIndusiOpActive = "";
+                _epIndusiVigilance = "";
+                _epIndusiEmerg = "";
+                _epIndusiBrakeVented = "";
+                _epIndusiBefehl = "";
+                _epIndusi1000Speed = "";
+                _epIndusi500Speed = "";
+                _epIndusi500Active = "";
+                _epIndusiRestricted = "";
+                if (wasIndusi)
+                {
+                    _pzbActive = false;
+                    _pzbMonitoringSpeedKmh = 0.0;
+                    _pzbTargetSpeedKmh = -1;
+                    _pzbInfluenceLabel = "";
+                    _pzb1000Hz = false;
+                    _pzb500Hz = false;
+                    _pzbRestricted = false;
+                    _pzbBefehl40 = false;
+                    _pzbEmergency = false;
+                }
             }
         }
 
@@ -434,6 +536,14 @@ namespace XeneonHud
                 s.pzbRestricted = _pzbRestricted;
                 s.pzbBefehl40 = _pzbBefehl40;
                 s.pzbEmergency = _pzbEmergency;
+                s.pzbVariant = _pzbVariant ?? "";
+                s.indusiActive = _indusiActive;
+                s.indusiBlueLight = _indusiBlueLight;
+                s.indusiYellowLight = _indusiYellowLight;
+                s.indusiYellowFlashing = _indusiYellowFlashing;
+                s.indusiVigilanceTimer = _indusiVigilanceTimer;
+                s.indusi1000SpeedKmh = _indusi1000SpeedKmh;
+                s.indusi500SpeedKmh = _indusi500SpeedKmh;
                 s.lzbActive = _lzbActive;
                 s.lzbHasLiveState = _lzbHasLiveState;
                 s.lzbShowDistBar = _lzbShowDistBar;
@@ -478,7 +588,10 @@ namespace XeneonHud
                 s.objectiveCompleted = _objectiveCompleted;
                 s.formationLengthM = Math.Round(_formationLengthM, 1);
                 s.formationMassT = Math.Round(_formationMassT, 1);
+                s.formationMaxSpeedKmh = Math.Round(_formationMaxSpeedKmh, 1);
+                s.formationCargoMassT = Math.Round(_formationCargoMassT, 2);
                 s.formationVehicles = new List<string>(_formationVehicles);
+                s.formationVehicleDetails = new List<TswFormationVehicleInfo>(_formationVehicleDetails);
                 s.formationEndpoints = new List<string>(_formationEndpoints);
                 s.nextSignalAspect = _nextSignalAspect;
                 s.nextSignalLabel = _nextSignalLabel;
@@ -823,6 +936,7 @@ namespace XeneonHud
                         _lastValidTsMs = 0;
                         _prevRawTsMs = 0;
                         _freecamStableTicks = 0;
+                        ClearIndusiStateLocked(true);
                         _status = "key_missing";
                         _error = "CommAPIKey.txt nicht gefunden oder abgelaufen (HTTP " + code + ").";
                     }
@@ -839,6 +953,7 @@ namespace XeneonHud
                         _lastValidTsMs = 0;
                         _prevRawTsMs = 0;
                         _freecamStableTicks = 0;
+                        ClearIndusiStateLocked(true);
                         _status = procRunning ? "httpapi_disabled" : "game_not_running";
                         _error = procRunning
                             ? "TSW läuft, aber HTTP API (Port " + _port + ") antwortet nicht. Startparameter -HTTPAPI prüfen!"
@@ -942,50 +1057,65 @@ namespace XeneonHud
                 Dictionary<string, object> slp = GetJsonDict("/get/" + _epSlipping, out tmpCode);
                 if (slp != null) ParseControlNode(slp, "slip");
             }
-            bool pzbHasStateEp = !string.IsNullOrEmpty(_epPzb) || !string.IsNullOrEmpty(_epPzbEnabled);
-            if (!string.IsNullOrEmpty(_epPzb))
+            bool hasIndusiSvc;
+            lock (_lock)
             {
-                Dictionary<string, object> n = GetJsonDict("/get/" + _epPzb, out tmpCode);
-                if (n != null) ParseControlNode(n, "pzb");
+                hasIndusiSvc = (_pzbVariant == "I60" || _pzbVariant == "I60R")
+                    || !string.IsNullOrEmpty(_epIndusiActive)
+                    || !string.IsNullOrEmpty(_epIndusiBlueLight)
+                    || !string.IsNullOrEmpty(_epIndusiYellowLight);
             }
-            else if (isFullTick && !string.IsNullOrEmpty(_epPzbEnabled))
+            if (hasIndusiSvc)
             {
-                bool? pe = ReadFirstBoolEndpoint(_epPzbEnabled);
-                if (pe.HasValue) lock (_lock) { _pzbActive = pe.Value; }
+                PollIndusi(isFullTick);
             }
-            bool curPzbActive;
-            lock (_lock) { curPzbActive = _pzbActive; }
-            if (isFullTick && !string.IsNullOrEmpty(_epPzbMode))
+            else
             {
-                int? parsedMode = ReadPzbModeEndpoint(_epPzbMode);
-                if (parsedMode.HasValue && parsedMode.Value >= 1 && parsedMode.Value <= 3)
+                bool pzbHasStateEp = !string.IsNullOrEmpty(_epPzb) || !string.IsNullOrEmpty(_epPzbEnabled);
+                if (!string.IsNullOrEmpty(_epPzb))
                 {
-                    lock (_lock) { _pzbProgramMode = parsedMode.Value; }
+                    Dictionary<string, object> n = GetJsonDict("/get/" + _epPzb, out tmpCode);
+                    if (n != null) ParseControlNode(n, "pzb");
                 }
-            }
-            if (pzbHasStateEp && !curPzbActive)
-            {
-                // PZB is genuinely switched OFF in the cab: clear any background Startprogramm / ActiveInfluence phantom values!
-                lock (_lock)
+                else if (isFullTick && !string.IsNullOrEmpty(_epPzbEnabled))
                 {
-                    _pzbMonitoringSpeedKmh = 165.0;
-                    _pzbTargetSpeedKmh = -1;
-                    _pzbInfluenceLabel = "";
-                    _pzb1000Hz = false;
-                    _pzb500Hz = false;
-                    _pzbRestricted = false;
-                    _pzbBefehl40 = false;
-                    _pzbEmergency = false;
+                    bool? pe = ReadFirstBoolEndpoint(_epPzbEnabled);
+                    if (pe.HasValue) lock (_lock) { _pzbActive = pe.Value; }
                 }
-            }
-            else if (!string.IsNullOrEmpty(_epPzbMaxSpd))
-            {
-                double kmh = ReadPzbRestrictionKmh(_epPzbMaxSpd);
-                UpdatePzbTargetFromInfluence(kmh);
-            }
-            else if (!string.IsNullOrEmpty(_epPzbInfluence) || !string.IsNullOrEmpty(_epPzb1000) || !string.IsNullOrEmpty(_epPzb500) || !string.IsNullOrEmpty(_epPzbRestr))
-            {
-                UpdatePzbTargetFromInfluence(165.0);
+                bool curPzbActive;
+                lock (_lock) { curPzbActive = _pzbActive; }
+                if (isFullTick && !string.IsNullOrEmpty(_epPzbMode))
+                {
+                    int? parsedMode = ReadPzbModeEndpoint(_epPzbMode);
+                    if (parsedMode.HasValue && parsedMode.Value >= 1 && parsedMode.Value <= 3)
+                    {
+                        lock (_lock) { _pzbProgramMode = parsedMode.Value; }
+                    }
+                }
+                if (pzbHasStateEp && !curPzbActive)
+                {
+                    // PZB is genuinely switched OFF in the cab: clear any background Startprogramm / ActiveInfluence phantom values!
+                    lock (_lock)
+                    {
+                        _pzbMonitoringSpeedKmh = 165.0;
+                        _pzbTargetSpeedKmh = -1;
+                        _pzbInfluenceLabel = "";
+                        _pzb1000Hz = false;
+                        _pzb500Hz = false;
+                        _pzbRestricted = false;
+                        _pzbBefehl40 = false;
+                        _pzbEmergency = false;
+                    }
+                }
+                else if (!string.IsNullOrEmpty(_epPzbMaxSpd))
+                {
+                    double kmh = ReadPzbRestrictionKmh(_epPzbMaxSpd);
+                    UpdatePzbTargetFromInfluence(kmh);
+                }
+                else if (!string.IsNullOrEmpty(_epPzbInfluence) || !string.IsNullOrEmpty(_epPzb1000) || !string.IsNullOrEmpty(_epPzb500) || !string.IsNullOrEmpty(_epPzbRestr))
+                {
+                    UpdatePzbTargetFromInfluence(165.0);
+                }
             }
             if (!string.IsNullOrEmpty(_epLzb))
             {
@@ -1407,6 +1537,7 @@ namespace XeneonHud
                         _lastValidTsMs = 0;
                         _prevRawTsMs = 0;
                         _freecamStableTicks = 0;
+                        ClearIndusiStateLocked(true);
                     }
                 }
                 else if (gotCabData)
@@ -1420,6 +1551,347 @@ namespace XeneonHud
             }
 
             return true;
+        }
+
+        private void PollIndusi(bool isFullTick)
+        {
+            string epAct, epMode, epBlue, epYel, epYelFlash, epOp, epVig, epEm, epBv, epBef, ep1000, ep500, ep500Act, epRestr;
+            bool initDone, curActive, isI60R;
+            int mode, spd1000, spd500;
+            bool blue, yel, yelFlash, vig, op, emerg, bef, act500, restr;
+            lock (_lock)
+            {
+                epAct = _epIndusiActive;
+                epMode = _epIndusiMode;
+                epBlue = _epIndusiBlueLight;
+                epYel = _epIndusiYellowLight;
+                epYelFlash = _epIndusiYellowFlash;
+                epOp = _epIndusiOpActive;
+                epVig = _epIndusiVigilance;
+                epEm = _epIndusiEmerg;
+                epBv = _epIndusiBrakeVented;
+                epBef = _epIndusiBefehl;
+                ep1000 = _epIndusi1000Speed;
+                ep500 = _epIndusi500Speed;
+                ep500Act = _epIndusi500Active;
+                epRestr = _epIndusiRestricted;
+                initDone = _indusiInitDone;
+                curActive = _indusiActive;
+                isI60R = (_pzbVariant == "I60R");
+                mode = _pzbProgramMode;
+                spd1000 = _indusi1000SpeedKmh;
+                spd500 = _indusi500SpeedKmh;
+                blue = _indusiBlueLight;
+                yel = _indusiYellowLight;
+                yelFlash = _indusiYellowFlashing;
+                vig = _indusiVigilanceTimer;
+                op = _indusiOpActive;
+                emerg = _indusiEmergency;
+                bef = _indusiBefehl;
+                act500 = _indusi500Active;
+                restr = _indusiRestricted;
+            }
+
+            bool doSlow = isFullTick || !initDone;
+
+            if (doSlow && !string.IsNullOrEmpty(epAct))
+            {
+                bool? act = ReadFirstBoolEndpoint(epAct);
+                if (act.HasValue) curActive = act.Value;
+            }
+            if (doSlow && !string.IsNullOrEmpty(epMode))
+            {
+                int? parsedMode = ReadPzbModeEndpoint(epMode);
+                if (parsedMode.HasValue && parsedMode.Value >= 1 && parsedMode.Value <= 3)
+                {
+                    mode = parsedMode.Value;
+                }
+            }
+            if (doSlow && !string.IsNullOrEmpty(ep1000))
+            {
+                int? s1000 = ReadIndusiSpeedEndpointKmh(ep1000);
+                if (s1000.HasValue && s1000.Value > 0) spd1000 = s1000.Value;
+            }
+            if (doSlow && !string.IsNullOrEmpty(ep500))
+            {
+                int? s500 = ReadIndusiSpeedEndpointKmh(ep500);
+                if (s500.HasValue && s500.Value > 0) spd500 = s500.Value;
+            }
+
+            bool pollLights = curActive || string.IsNullOrEmpty(epAct);
+            if (pollLights)
+            {
+                if (!string.IsNullOrEmpty(epBlue))
+                {
+                    bool bIllum, bFlash, bHasFlash;
+                    if (ReadIndusiLightState(epBlue, out bIllum, out bFlash, out bHasFlash))
+                    {
+                        blue = bIllum;
+                    }
+                }
+                else
+                {
+                    blue = false;
+                }
+
+                if (!string.IsNullOrEmpty(epYel))
+                {
+                    bool yIllum, yFlash, yHasFlash;
+                    if (ReadIndusiLightState(epYel, out yIllum, out yFlash, out yHasFlash))
+                    {
+                        yel = yIllum;
+                        if (yHasFlash)
+                        {
+                            yelFlash = yFlash;
+                        }
+                        else if (!string.IsNullOrEmpty(epYelFlash))
+                        {
+                            bool? yf = ReadFirstBoolEndpoint(epYelFlash);
+                            if (yf.HasValue) yelFlash = yf.Value;
+                        }
+                        else
+                        {
+                            yelFlash = false;
+                        }
+                    }
+                }
+                else if (!string.IsNullOrEmpty(epYelFlash))
+                {
+                    yel = false;
+                    bool? yf = ReadFirstBoolEndpoint(epYelFlash);
+                    if (yf.HasValue) yelFlash = yf.Value;
+                }
+                else
+                {
+                    yel = false;
+                    yelFlash = false;
+                }
+
+                if (string.IsNullOrEmpty(epAct) && (blue || yel || yelFlash))
+                {
+                    curActive = true;
+                }
+            }
+
+            if (curActive)
+            {
+                if (!string.IsNullOrEmpty(epVig))
+                {
+                    bool? vt = ReadFirstBoolEndpoint(epVig);
+                    if (vt.HasValue) vig = vt.Value;
+                }
+                else vig = false;
+
+                if (!string.IsNullOrEmpty(epOp))
+                {
+                    bool? oa = ReadFirstBoolEndpoint(epOp);
+                    if (oa.HasValue) op = oa.Value;
+                }
+                else op = false;
+
+                bool? emVal = !string.IsNullOrEmpty(epEm) ? ReadFirstBoolEndpoint(epEm) : null;
+                bool? bvVal = ((doSlow || string.IsNullOrEmpty(epEm)) && !string.IsNullOrEmpty(epBv)) ? ReadFirstBoolEndpoint(epBv) : null;
+                if (doSlow)
+                {
+                    if (emVal.HasValue || bvVal.HasValue)
+                    {
+                        emerg = (emVal.HasValue && emVal.Value) || (bvVal.HasValue && bvVal.Value);
+                    }
+                }
+                else
+                {
+                    if (emVal.HasValue) emerg = emVal.Value;
+                    else if (bvVal.HasValue) emerg = bvVal.Value;
+                }
+
+                if (!string.IsNullOrEmpty(epBef))
+                {
+                    bool? bf = ReadFirstBoolEndpoint(epBef);
+                    if (bf.HasValue) bef = bf.Value;
+                }
+                else bef = false;
+
+                if (isI60R && !string.IsNullOrEmpty(ep500Act))
+                {
+                    bool? b5 = ReadFirstBoolEndpoint(ep500Act);
+                    if (b5.HasValue) act500 = b5.Value;
+                }
+                else act500 = false;
+
+                if (isI60R && !string.IsNullOrEmpty(epRestr))
+                {
+                    bool? br = ReadFirstBoolEndpoint(epRestr);
+                    if (br.HasValue) restr = br.Value;
+                }
+                else restr = false;
+            }
+            else
+            {
+                blue = false;
+                yel = false;
+                yelFlash = false;
+                vig = false;
+                op = false;
+                emerg = false;
+                bef = false;
+                act500 = false;
+                restr = false;
+            }
+
+            int mode1000Default = (mode == 1) ? 60 : ((mode == 2) ? 75 : 95);
+            int mode500Default = (mode == 1) ? 40 : ((mode == 2) ? 50 : 65);
+            int eff1000 = (spd1000 > 0) ? spd1000 : mode1000Default;
+            int eff500 = (spd500 > 0) ? spd500 : mode500Default;
+            double pzbCeiling = (mode == 1) ? 100.0 : ((mode == 2) ? 120.0 : 160.0);
+
+            bool pzb1000 = curActive && (yel || op);
+            bool pzb500 = curActive && isI60R && act500;
+            bool pzbRestr = curActive && isI60R && restr;
+            double monKmh = pzbCeiling;
+            int tgt = -1;
+            string lbl = "";
+
+            if (!curActive)
+            {
+                monKmh = 165.0;
+                tgt = -1;
+                lbl = "";
+            }
+            else
+            {
+                if (pzb500)
+                {
+                    monKmh = eff500;
+                    tgt = eff500;
+                }
+                else if (vig)
+                {
+                    tgt = eff1000;
+                }
+                else if (pzb1000)
+                {
+                    monKmh = eff1000;
+                    tgt = eff1000;
+                }
+
+                if (emerg)
+                {
+                    lbl = "Zwangsbremsung";
+                }
+                else if (vig)
+                {
+                    lbl = "1000 Hz Wachsam!";
+                }
+                else if (pzb500)
+                {
+                    lbl = pzbRestr ? "500 Hz restr." : "500 Hz";
+                }
+                else if (pzb1000)
+                {
+                    lbl = "1000 Hz";
+                }
+            }
+
+            lock (_lock)
+            {
+                _indusiInitDone = true;
+                _indusiActive = curActive;
+                _indusiBlueLight = blue;
+                _indusiYellowLight = yel;
+                _indusiYellowFlashing = yelFlash;
+                _indusiVigilanceTimer = vig;
+                _indusiOpActive = op;
+                _indusi1000SpeedKmh = (spd1000 > 0) ? spd1000 : (curActive ? eff1000 : 0);
+                _indusi500SpeedKmh = (spd500 > 0) ? spd500 : (curActive ? eff500 : 0);
+                _indusi500Active = act500;
+                _indusiRestricted = restr;
+                _indusiEmergency = emerg;
+                _indusiBefehl = bef;
+
+                _pzbActive = curActive;
+                _pzbProgramMode = mode;
+                _pzbMonitoringSpeedKmh = monKmh;
+                _pzbTargetSpeedKmh = tgt;
+                _pzbInfluenceLabel = lbl;
+                _pzb1000Hz = pzb1000;
+                _pzb500Hz = pzb500;
+                _pzbRestricted = pzbRestr;
+                _pzbBefehl40 = curActive && bef;
+                _pzbEmergency = curActive && emerg;
+            }
+        }
+
+        private bool ReadIndusiLightState(string ep, out bool illuminated, out bool flashing, out bool hasFlashKey)
+        {
+            illuminated = false;
+            flashing = false;
+            hasFlashKey = false;
+            int code;
+            Dictionary<string, object> root = GetJsonDict("/get/" + ep, out code);
+            if (root == null) return false;
+            Dictionary<string, object> vals = GetDict(root, "Values") ?? root;
+            if (vals == null) return false;
+            bool gotAny = false;
+            foreach (KeyValuePair<string, object> kv in vals)
+            {
+                if (kv.Key != null && kv.Key.Equals("Result", StringComparison.OrdinalIgnoreCase) && vals == root) continue;
+                string kl = (kv.Key ?? "").ToLowerInvariant();
+                bool? b = TryToBool(kv.Value);
+                if (!b.HasValue) continue;
+                if (kl.Contains("flash") || kl.Contains("blink"))
+                {
+                    flashing = b.Value;
+                    hasFlashKey = true;
+                    gotAny = true;
+                }
+                else if (kl.Contains("illuminat") || kl.Contains("light") || kl.Contains("value") || kl.Contains("state") || kl.Contains("on") || kl.Contains("active"))
+                {
+                    illuminated = b.Value;
+                    gotAny = true;
+                }
+                else if (!gotAny)
+                {
+                    illuminated = b.Value;
+                    gotAny = true;
+                }
+            }
+            return gotAny;
+        }
+
+        private int? ReadIndusiSpeedEndpointKmh(string ep)
+        {
+            int code;
+            Dictionary<string, object> root = GetJsonDict("/get/" + ep, out code);
+            if (root == null) return null;
+            Dictionary<string, object> vals = GetDict(root, "Values") ?? root;
+            if (vals == null) return null;
+            string epLow = (ep ?? "").ToLowerInvariant();
+            foreach (KeyValuePair<string, object> kv in vals)
+            {
+                double? num = ToDouble(kv.Value);
+                if (!num.HasValue) continue;
+                double v = num.Value;
+                if (v <= 0.0 || v > 250.0) continue;
+                string kl = (kv.Key ?? "").ToLowerInvariant();
+                if (kl.Contains("kmh") || kl.Contains("kph") || epLow.Contains("kmh") || epLow.Contains("kph"))
+                {
+                    return (int)Math.Round(v);
+                }
+                if (kl.Contains("_ms") || kl.EndsWith("ms") || kl.Contains("m/s") || epLow.Contains("_ms") || epLow.EndsWith("ms"))
+                {
+                    return (int)Math.Round(v * 3.6);
+                }
+                if (v >= 24.0 && Math.Abs(v - Math.Round(v)) < 0.05)
+                {
+                    return (int)Math.Round(v);
+                }
+                if (v < 28.0)
+                {
+                    return (int)Math.Round(v * 3.6);
+                }
+                return (int)Math.Round(v);
+            }
+            return null;
         }
 
         private void UpdatePzbTargetFromInfluence(double monKmh)
@@ -1672,9 +2144,9 @@ namespace XeneonHud
                 if (!string.IsNullOrEmpty(sv))
                 {
                     string sl = sv.Trim().ToLowerInvariant();
-                    if (sl == "o" || sl.Contains("upper") || sl.Contains("ober") || sl.Contains("85")) return 3;
-                    if (sl == "m" || sl.Contains("middle") || sl.Contains("mittel") || sl.Contains("70")) return 2;
-                    if (sl == "u" || sl.Contains("lower") || sl.Contains("unter") || sl.Contains("55")) return 1;
+                    if (sl == "o" || sl.Contains("upper") || sl.Contains("ober") || sl.Contains("85") || sl.Contains("95")) return 3;
+                    if (sl == "m" || sl.Contains("middle") || sl.Contains("mittel") || sl.Contains("70") || sl.Contains("75")) return 2;
+                    if (sl == "u" || sl.Contains("lower") || sl.Contains("unter") || sl.Contains("55") || sl.Contains("60")) return 1;
                 }
             }
             return null;
@@ -1821,7 +2293,8 @@ namespace XeneonHud
                     string low = pNorm.ToLowerInvariant();
                     if (low.Contains("pis") || low.Contains("serviceprovider") || low.Contains("gameplaytasks") ||
                         low.Contains("pzb") || low.Contains("lzb") || low.Contains("etcs") || low.Contains("afb") ||
-                        low.Contains("gnt") || low.Contains("neitec") || low.Contains("gst") || low.Contains("tilt"))
+                        low.Contains("gnt") || low.Contains("neitec") || low.Contains("gst") || low.Contains("tilt") ||
+                        low.Contains("indusi") || low.Contains("i60") || low.Contains("pz80"))
                     {
                         if (!subNodes.Contains(pNorm)) subNodes.Add(pNorm);
                         if (subNodes.Count >= 24) break;
@@ -1876,6 +2349,23 @@ namespace XeneonHud
             string epPzbRestr = "";
             string epPzbBef40 = "";
             string epPzbEmerg = "";
+            string epIndusiActive = "";
+            string epIndusiMode = "";
+            string epIndusiBlueLight = "";
+            string epIndusiYellowLight = "";
+            string epIndusiYellowFlash = "";
+            string epIndusiOpActive = "";
+            string epIndusiVigilance = "";
+            string epIndusiEmerg = "";
+            string epIndusiBrakeVented = "";
+            string epIndusiBefehl = "";
+            string epIndusi1000Speed = "";
+            string epIndusi500Speed = "";
+            string epIndusi500Active = "";
+            string epIndusiRestricted = "";
+            bool foundIndusi = false;
+            bool foundI60R = false;
+            bool foundPzb90 = false;
             string epLzb = "";
             string epLzbMaxSpd = "";
             string epLzbTargetSpd = "";
@@ -1941,9 +2431,11 @@ namespace XeneonHud
                             string cname = GetStr(child, "Name");
                             if (string.IsNullOrEmpty(cname)) continue;
                             string clow = cname.ToLowerInvariant();
-                            bool isSwitchOrBtn = clow.Contains("isolation") || clow.Contains("cutout") || clow.Contains("valve") || clow.Contains("mcb") || clow.Contains("override") || clow.Contains("release") || clow.Contains("acknowledge") || clow.Contains("emergencystop") || clow.Contains("switch") || clow.Contains("button") || clow.Contains("dimmer") || clow.Contains("bright") || clow.Contains("light") || clow.Contains("lamp") || clow.Contains("fuse") || clow.Contains("stoer") || clow.Contains("screen") || clow.Contains("display") || clow.Contains("indicator") || clow.Contains("sound") || clow.Contains("audio") || clow.Contains("buzzer") || clow.Contains("horn") || clow.Contains("test") || clow.Contains("bridging");
+                            bool isSwitchOrBtn = clow.Contains("isolation") || clow.Contains("cutout") || clow.Contains("valve") || clow.Contains("mcb") || clow.Contains("override") || clow.Contains("release") || clow.Contains("acknowledge") || clow.Contains("emergencystop") || clow.Contains("switch") || clow.Contains("schalter") || clow.Contains("selector") || clow.Contains("button") || clow.Contains("dimmer") || clow.Contains("bright") || clow.Contains("light") || clow.Contains("lamp") || clow.Contains("fuse") || clow.Contains("stoer") || clow.Contains("screen") || clow.Contains("display") || clow.Contains("indicator") || clow.Contains("sound") || clow.Contains("audio") || clow.Contains("buzzer") || clow.Contains("horn") || clow.Contains("test") || clow.Contains("bridging");
+                            bool isIndusiSvc = !isSwitchOrBtn && !clow.Contains("schalter") && !clow.Contains("selector") && !clow.Contains("acknowledge") && !clow.Contains("release") && !clow.Contains("override") && !clow.Contains("valve") &&
+                                (clow.Contains("indusi") || clow.Contains("i60") || clow.Contains("pz80") || clow.Contains("pzb60"));
                             bool isLzbSvc = !isSwitchOrBtn && (clow == "lzb" || clow.StartsWith("lzb_") || clow.Contains("lzb_service") || clow.Contains("bp_lzb"));
-                            bool isPzbSvc = !isSwitchOrBtn && (clow == "pzb" || clow.StartsWith("pzb_v") || clow.StartsWith("pzb_service") || clow.Contains("pzb_service") || clow.Contains("bp_pzb"));
+                            bool isPzbSvc = !isSwitchOrBtn && !isIndusiSvc && (clow == "pzb" || clow.StartsWith("pzb_v") || clow.StartsWith("pzb_service") || clow.Contains("pzb_service") || clow.Contains("bp_pzb"));
                             bool isGntSvc = !isSwitchOrBtn && (clow == "gnt" || clow.StartsWith("gnt_v") || clow.StartsWith("gnt_service") || clow.Contains("gnt_service") || clow.Contains("bp_gnt"));
                             bool isNeitecSvc = clow.Contains("neitec") || clow == "gst_switch" || (clow.Contains("tilt") && !isSwitchOrBtn);
                             bool isEtcsSvc = !isSwitchOrBtn && (clow == "etcs" || clow.StartsWith("etcs_v") || clow.StartsWith("etcs_service") || clow.Contains("etcs_service") || clow.Contains("bp_etcs"));
@@ -1959,7 +2451,7 @@ namespace XeneonHud
                                  (clow.Contains("afb") && (clow.Contains("bp_") || clow.Contains("service") || clow.Contains("system"))));
                             bool isAfbLever = !clow.Contains("isolation") && !clow.Contains("switch") && !clow.Contains("button") &&
                                 (clow == "afb_controller" || clow.StartsWith("afb_speed") || clow.Contains("afb_lever") || clow.Contains("afb_set") || clow.Contains("afb_handle") || clow.Contains("afb_preselect") || clow.Contains("afb_vorwahl"));
-                            if (!isLzbSvc && !isPzbSvc && !isGntSvc && !isNeitecSvc && !isEtcsSvc && !isSifaSvc && !isSifaPedal && !isAfbSvc && !isAfbLever) continue;
+                            if (!isLzbSvc && !isPzbSvc && !isIndusiSvc && !isGntSvc && !isNeitecSvc && !isEtcsSvc && !isSifaSvc && !isSifaPedal && !isAfbSvc && !isAfbLever) continue;
 
                             string basePath = "CurrentDrivableActor/" + cname;
                             Dictionary<string, object> sub = GetJsonDict("/list/" + basePath, out tmpCode);
@@ -2028,8 +2520,66 @@ namespace XeneonHud
                                     "Property.EndeState", "Function.LZB_GetEndeState", "Function.LZB_GetIsEnde",
                                     "Property.bIsEnde", "Property.bLZBEnde");
                             }
+                            if (isIndusiSvc)
+                            {
+                                foundIndusi = true;
+                                bool nodeIsI60R = clow.Contains("i60r");
+                                if (!nodeIsI60R)
+                                {
+                                    foreach (string epName in epSet)
+                                    {
+                                        string enl = epName.ToLowerInvariant();
+                                        if (enl.Contains("i60r") || enl.Contains("500hz_active") || enl.Contains("isrestricted"))
+                                        {
+                                            nodeIsI60R = true;
+                                            break;
+                                        }
+                                    }
+                                }
+                                if (nodeIsI60R) foundI60R = true;
+
+                                // NEVER use Function.IsEnabled ahead of Function.IsIndusiActive / Property.bIsIndusiEnabled / Function.IsActive on Indusi!
+                                if (string.IsNullOrEmpty(epIndusiActive)) epIndusiActive = PickEndpoint(basePath, epSet,
+                                    "Function.IsIndusiActive", "Property.bIsIndusiEnabled", "Function.IsActive",
+                                    "Function.GetIsActive", "Function.GetActiveState", "Function.IsIndusiEnabled",
+                                    "Property.bIsActivated", "Property.bIndusiActive", "Property.bIsActive", "Property.bIsEnabled");
+                                if (string.IsNullOrEmpty(epIndusiMode)) epIndusiMode = PickEndpoint(basePath, epSet,
+                                    "Function.GetIndusiModeCurrent", "Property.ProgramMode", "Function.GetProgramMode",
+                                    "Function.GetMode", "Property.IndusiMode", "Property.ActiveMode", "Property.TrainType", "Property.Zugart");
+                                if (string.IsNullOrEmpty(epIndusiBlueLight)) epIndusiBlueLight = PickEndpoint(basePath, epSet,
+                                    "Function.GetBlueLightState", "Property.bBlueLightIlluminated", "Property.bIsBlueLightIlluminated",
+                                    "Property.LM_Blue", "Function.Get_BlueLight");
+                                if (string.IsNullOrEmpty(epIndusiYellowLight)) epIndusiYellowLight = PickEndpoint(basePath, epSet,
+                                    "Function.GetYellowLightState", "Property.bYellowLightIlluminated", "Property.bIsYellowLightIlluminated",
+                                    "Property.LM_Yellow", "Function.Get_YellowLight");
+                                if (string.IsNullOrEmpty(epIndusiYellowFlash)) epIndusiYellowFlash = PickEndpoint(basePath, epSet,
+                                    "Property.bYellowFlashing", "Property.bIsYellowFlashing", "Function.GetYellowFlashing");
+                                if (string.IsNullOrEmpty(epIndusiOpActive)) epIndusiOpActive = PickEndpoint(basePath, epSet,
+                                    "Function.Get_OperatingProgramActive", "Property.1000Hz_OperatingProgramActive",
+                                    "Property.b1000HzOperatingProgramActive", "Property.OperatingProgramActive", "Property.1000Hz_Active");
+                                if (string.IsNullOrEmpty(epIndusiVigilance)) epIndusiVigilance = PickEndpoint(basePath, epSet,
+                                    "Function.Get_VigillanceActive", "Function.Get_VigilanceActive", "Property.1000Hz_VigilanceTimerActive",
+                                    "Property.bVigilanceTimerActive", "Property.VigilanceTimerActive");
+                                if (string.IsNullOrEmpty(epIndusiEmerg)) epIndusiEmerg = PickEndpoint(basePath, epSet,
+                                    "Function.IsEmergencyDemanded", "Property.bIsEmergencyBrakeDemanded", "Function.IsEmergencyBrakeDemanded",
+                                    "Property.bEmergencyBrakeDemanded", "Property.bIsEmergencyBrake", "Function.GetIsEmergency");
+                                if (string.IsNullOrEmpty(epIndusiBrakeVented)) epIndusiBrakeVented = PickEndpoint(basePath, epSet,
+                                    "Function.IsBrakePipeVented", "Property.bIsBrakePipeVented", "Property.bBrakePipeVented");
+                                if (string.IsNullOrEmpty(epIndusiBefehl)) epIndusiBefehl = PickEndpoint(basePath, epSet,
+                                    "Function.IsBefelPressed", "Property.bIsBefelPressed", "Function.IsBefehlPressed",
+                                    "Property.bIsBefehlPressed", "Property.bBefehl40", "Property.isOverrideValid");
+                                if (string.IsNullOrEmpty(epIndusi1000Speed)) epIndusi1000Speed = PickEndpoint(basePath, epSet,
+                                    "Function.Get_1000Hz_Restricting_Speed", "Property.1000Hz_Restricting_Speed", "Property.1000Hz_RestrictingSpeed");
+                                if (string.IsNullOrEmpty(epIndusi500Speed)) epIndusi500Speed = PickEndpoint(basePath, epSet,
+                                    "Function.Get_500Hz_Restricting_Speed", "Property.500Hz_Restricting_Speed", "Property.500Hz_RestrictingSpeed");
+                                if (string.IsNullOrEmpty(epIndusi500Active)) epIndusi500Active = PickEndpoint(basePath, epSet,
+                                    "Property.500Hz_Active", "Property.bIs500HzActive", "Property.b500HzActive", "Function.Get_500HzActive", "Function.Get500Hz");
+                                if (string.IsNullOrEmpty(epIndusiRestricted)) epIndusiRestricted = PickEndpoint(basePath, epSet,
+                                    "Property.isRestricted", "Property.bIsRestricted", "Function.GetIsRestricted");
+                            }
                             if (isPzbSvc)
                             {
+                                foundPzb90 = true;
                                 // Prioritize Function.PZB_GetActiveState / Function.IsEnabled BEFORE Property.bIsPZB_Active
                                 // (on Vectron BR 193 / PZB_Service_V3, bIsPZB_Active can stay false while PZB_GetActiveState & IsEnabled are true!)
                                 if (string.IsNullOrEmpty(epPzb)) epPzb = PickEndpoint(basePath, epSet,
@@ -2318,7 +2868,10 @@ namespace XeneonHud
             // Query CurrentFormation for full consist (every coupled locomotive + wagon ObjectClass, FormationLength, and any Mass/Length properties!)
             double formLenM = 0.0;
             double formMassT = 0.0;
+            double formMaxSpdKmh = 0.0;
+            double formCargoMassT = 0.0;
             List<string> formVehicles = new List<string>();
+            List<TswFormationVehicleInfo> formVehicleDetails = new List<TswFormationVehicleInfo>();
             List<string> formEps = new List<string>();
             if (hasCda)
             {
@@ -2391,9 +2944,29 @@ namespace XeneonHud
                         string vehMassEp = "";
                         string vehLenEp = "";
                         string vehClsEp = "ObjectClass";
+                        bool hasPhysComp = false;
                         if (fmChildNodes.Count > 0)
                         {
-                            Dictionary<string, object> v0List = GetJsonDict("/list/CurrentFormation/" + fmChildNodes[0], out tmpCode);
+                            string v0Node = "CurrentFormation/" + fmChildNodes[0];
+                            double? exactFormLen = ReadFirstNumEndpoint(v0Node + "/RailVehiclePhysicsComponent0.Function.GetFormationLength");
+                            if (exactFormLen.HasValue && exactFormLen.Value > 0)
+                            {
+                                double fl = exactFormLen.Value;
+                                if (fl > 4000.0) fl = fl / 100.0;
+                                if (fl >= 5.0 && fl < 5000.0) formLenM = fl;
+                            }
+                            double? exactMaxSpd = ReadFirstNumEndpoint(v0Node + "/RailVehiclePhysicsComponent0.Function.GetFormationMaxSpeed");
+                            if (exactMaxSpd.HasValue && exactMaxSpd.Value > 2.0)
+                            {
+                                if (exactMaxSpd.Value < 150.0) formMaxSpdKmh = exactMaxSpd.Value * 3.6;
+                                else if (exactMaxSpd.Value <= 450.0) formMaxSpdKmh = exactMaxSpd.Value;
+                            }
+                            hasPhysComp = exactFormLen.HasValue
+                                || exactMaxSpd.HasValue
+                                || ReadFirstNumEndpoint(v0Node + "/RailVehiclePhysicsComponent0.Function.GetLengthBetweenCouplers").HasValue
+                                || ReadFirstNumEndpoint(v0Node + "/RailVehiclePhysicsComponent0.Function.GetLength").HasValue;
+
+                            Dictionary<string, object> v0List = GetJsonDict("/list/" + v0Node, out tmpCode);
                             if (v0List != null)
                             {
                                 object v0EpsObj;
@@ -2424,6 +2997,8 @@ namespace XeneonHud
                         int maxVeh = Math.Min(fmChildNodes.Count, 64);
                         double sumMassT = 0.0;
                         double sumLenM = 0.0;
+                        double sumPhysLenM = 0.0;
+                        double sumCargoMassT = 0.0;
                         for (int vi = 0; vi < maxVeh; vi++)
                         {
                             string vNode = "CurrentFormation/" + fmChildNodes[vi];
@@ -2447,6 +3022,58 @@ namespace XeneonHud
                             }
                             if (!string.IsNullOrEmpty(vCls)) formVehicles.Add(vCls);
 
+                            TswFormationVehicleInfo vInfo = new TswFormationVehicleInfo();
+                            vInfo.vehicleClass = vCls;
+                            vInfo.cargoLoad = -1.0;
+
+                            if (hasPhysComp)
+                            {
+                                double? vCoupler = ReadFirstNumEndpoint(vNode + "/RailVehiclePhysicsComponent0.Function.GetLengthBetweenCouplers");
+                                if (!vCoupler.HasValue || vCoupler.Value <= 0)
+                                    vCoupler = ReadFirstNumEndpoint(vNode + "/RailVehiclePhysicsComponent0.Function.GetLength");
+                                if (vCoupler.HasValue && vCoupler.Value > 0 && vCoupler.Value < 100000.0)
+                                {
+                                    double lm = vCoupler.Value > 200.0 ? (vCoupler.Value / 100.0) : vCoupler.Value;
+                                    vInfo.lengthM = Math.Round(lm, 2);
+                                    sumPhysLenM += lm;
+                                }
+
+                                double? vAx = ReadFirstNumEndpoint(vNode + "/RailVehiclePhysicsComponent0.Function.GetAxleCount");
+                                if (vAx.HasValue && vAx.Value >= 1.0 && vAx.Value <= 24.0)
+                                    vInfo.axleCount = (int)Math.Round(vAx.Value);
+
+                                double? vCargoKg = ReadFirstNumEndpoint(vNode + "/RailVehiclePhysicsComponent0.Function.GetMassOfCargo");
+                                if (vCargoKg.HasValue && vCargoKg.Value >= 0.0 && vCargoKg.Value < 500000.0)
+                                {
+                                    double cTons = vCargoKg.Value / 1000.0;
+                                    vInfo.cargoMassT = Math.Round(cTons, 3);
+                                    sumCargoMassT += cTons;
+                                }
+                            }
+
+                            bool? emptyFlag = ReadFirstBoolEndpoint(vNode + ".Function.IsCargoEmpty");
+                            if (emptyFlag.HasValue)
+                            {
+                                vInfo.hasCargoApi = true;
+                                vInfo.isCargoEmpty = emptyFlag.Value;
+                                if (vInfo.isCargoEmpty)
+                                {
+                                    vInfo.cargoLoad = 0.0;
+                                }
+                                else
+                                {
+                                    double? loadVal = ReadFirstNumEndpoint(vNode + ".Function.GetCargoLoad");
+                                    if (loadVal.HasValue && loadVal.Value >= 0.0)
+                                        vInfo.cargoLoad = Math.Round(Math.Max(0.0, Math.Min(1.0, loadVal.Value)), 3);
+                                }
+                            }
+                            if (!vInfo.hasCargoApi && vInfo.cargoMassT > 0.05)
+                            {
+                                vInfo.hasCargoApi = true;
+                                vInfo.isCargoEmpty = false;
+                            }
+                            formVehicleDetails.Add(vInfo);
+
                             if (!string.IsNullOrEmpty(vehMassEp))
                             {
                                 double? vm = ReadFirstNumEndpoint(vNode + "." + vehMassEp);
@@ -2461,7 +3088,9 @@ namespace XeneonHud
                             }
                         }
                         if (formMassT <= 0 && sumMassT > 5.0) formMassT = sumMassT;
+                        if (formLenM <= 0 && sumPhysLenM > 5.0) formLenM = sumPhysLenM;
                         if (formLenM <= 0 && sumLenM > 5.0) formLenM = sumLenM;
+                        formCargoMassT = sumCargoMassT;
 
                         // If CurrentDrivableActor didn't yield a clean loco name, fall back to Formation[0]
                         if ((string.IsNullOrEmpty(loco) || loco.StartsWith("ModelChildActorComponent", StringComparison.OrdinalIgnoreCase)) && formVehicles.Count > 0)
@@ -2549,12 +3178,27 @@ namespace XeneonHud
             if (!string.IsNullOrEmpty(epRev)) bound["reverser"] = epRev;
             if (!string.IsNullOrEmpty(epPipe)) bound["brakePipe"] = epPipe;
             if (!string.IsNullOrEmpty(epPzb)) bound["pzb"] = epPzb;
+            else if (!string.IsNullOrEmpty(epIndusiActive)) bound["pzb"] = epIndusiActive;
             if (!string.IsNullOrEmpty(epPzbEnabled)) bound["pzbEnabled"] = epPzbEnabled;
             if (!string.IsNullOrEmpty(epPzbMaxSpd)) bound["pzbMaxSpd"] = epPzbMaxSpd;
             if (!string.IsNullOrEmpty(epPzbMode)) bound["pzbMode"] = epPzbMode;
             if (!string.IsNullOrEmpty(epPzbInfluence)) bound["pzbInfluence"] = epPzbInfluence;
             if (!string.IsNullOrEmpty(epPzb1000)) bound["pzb1000"] = epPzb1000;
             if (!string.IsNullOrEmpty(epPzb500)) bound["pzb500"] = epPzb500;
+            if (!string.IsNullOrEmpty(epIndusiActive)) bound["indusiActive"] = epIndusiActive;
+            if (!string.IsNullOrEmpty(epIndusiMode)) bound["indusiMode"] = epIndusiMode;
+            if (!string.IsNullOrEmpty(epIndusiBlueLight)) bound["indusiBlueLight"] = epIndusiBlueLight;
+            if (!string.IsNullOrEmpty(epIndusiYellowLight)) bound["indusiYellowLight"] = epIndusiYellowLight;
+            if (!string.IsNullOrEmpty(epIndusiYellowFlash)) bound["indusiYellowFlash"] = epIndusiYellowFlash;
+            if (!string.IsNullOrEmpty(epIndusiOpActive)) bound["indusiOpActive"] = epIndusiOpActive;
+            if (!string.IsNullOrEmpty(epIndusiVigilance)) bound["indusiVigilance"] = epIndusiVigilance;
+            if (!string.IsNullOrEmpty(epIndusiEmerg)) bound["indusiEmerg"] = epIndusiEmerg;
+            if (!string.IsNullOrEmpty(epIndusiBrakeVented)) bound["indusiBrakeVented"] = epIndusiBrakeVented;
+            if (!string.IsNullOrEmpty(epIndusiBefehl)) bound["indusiBefehl"] = epIndusiBefehl;
+            if (!string.IsNullOrEmpty(epIndusi1000Speed)) bound["indusi1000Speed"] = epIndusi1000Speed;
+            if (!string.IsNullOrEmpty(epIndusi500Speed)) bound["indusi500Speed"] = epIndusi500Speed;
+            if (!string.IsNullOrEmpty(epIndusi500Active)) bound["indusi500Active"] = epIndusi500Active;
+            if (!string.IsNullOrEmpty(epIndusiRestricted)) bound["indusiRestricted"] = epIndusiRestricted;
             if (!string.IsNullOrEmpty(epLzb)) bound["lzb"] = epLzb;
             if (!string.IsNullOrEmpty(epLzbMaxSpd)) bound["lzbMaxSpd"] = epLzbMaxSpd;
             if (!string.IsNullOrEmpty(epLzbTargetSpd)) bound["lzbTargetSpd"] = epLzbTargetSpd;
@@ -2575,7 +3219,11 @@ namespace XeneonHud
             if (!string.IsNullOrEmpty(epGnt)) bound["gnt"] = epGnt;
             if (!string.IsNullOrEmpty(epNeitec)) bound["neitec"] = epNeitec;
 
-            string newCabSig = loco + "|" + epPzb + "|" + epLzb + "|" + epSifaPedal + "|" + epAfbLever + "|" + paths.Count;
+            string pzbVariant = "";
+            if (foundIndusi) pzbVariant = foundI60R ? "I60R" : "I60";
+            else if (foundPzb90 || !string.IsNullOrEmpty(epPzb)) pzbVariant = "PZB90";
+
+            string newCabSig = loco + "|" + pzbVariant + "|" + epPzb + "|" + epIndusiActive + "|" + epLzb + "|" + epSifaPedal + "|" + epAfbLever + "|" + paths.Count;
 
             HashSet<string> objIdxSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             for (int pi = 0; pi < paths.Count; pi++)
@@ -2605,7 +3253,27 @@ namespace XeneonHud
                     _sifaGenericConfirmed = false;
                     _pzbMaxSpdIsKmh = false;
                     afbLeverChanged = true;
+                    ClearIndusiStateLocked(false);
                 }
+                if (!foundIndusi)
+                {
+                    ClearIndusiStateLocked(true);
+                }
+                _pzbVariant = pzbVariant;
+                _epIndusiActive = epIndusiActive;
+                _epIndusiMode = epIndusiMode;
+                _epIndusiBlueLight = epIndusiBlueLight;
+                _epIndusiYellowLight = epIndusiYellowLight;
+                _epIndusiYellowFlash = epIndusiYellowFlash;
+                _epIndusiOpActive = epIndusiOpActive;
+                _epIndusiVigilance = epIndusiVigilance;
+                _epIndusiEmerg = epIndusiEmerg;
+                _epIndusiBrakeVented = epIndusiBrakeVented;
+                _epIndusiBefehl = epIndusiBefehl;
+                _epIndusi1000Speed = epIndusi1000Speed;
+                _epIndusi500Speed = epIndusi500Speed;
+                _epIndusi500Active = epIndusi500Active;
+                _epIndusiRestricted = epIndusiRestricted;
                 _epTrackData = epTrack;
                 _epDriverAidData = epDa;
                 _epPlayerInfo = epPlayer;
@@ -2667,11 +3335,15 @@ namespace XeneonHud
                 _boundEndpoints = bound;
                 if (!string.IsNullOrEmpty(loco)) _locoName = loco;
                 _locoClassVmaxKmh = detectedClassVmax;
-                if (formVehicles.Count > 0 || formLenM > 0 || formEps.Count > 0)
+                if (formVehicles.Count > 0 || formLenM > 0 || formEps.Count > 0 || formVehicleDetails.Count > 0 || formMaxSpdKmh > 0)
                 {
                     _formationLengthM = formLenM;
                     _formationMassT = formMassT;
+                    _discoveredFormationMaxSpeedKmh = formMaxSpdKmh;
+                    if (formMaxSpdKmh > 0) _formationMaxSpeedKmh = formMaxSpdKmh;
+                    _formationCargoMassT = formCargoMassT;
                     _formationVehicles = formVehicles;
+                    _formationVehicleDetails = formVehicleDetails;
                     _formationEndpoints = formEps;
                 }
 
@@ -3703,7 +4375,7 @@ namespace XeneonHud
                 }
                 if (!string.IsNullOrEmpty(sampleJson)) _driverAidSample = sampleJson;
                 if (curKmh > 0) _speedLimitKmh = curKmh;
-                _formationMaxSpeedKmh = (formKmh >= 30.0 && formKmh <= 350.0) ? formKmh : 0.0;
+                _formationMaxSpeedKmh = (formKmh >= 30.0 && formKmh <= 350.0) ? formKmh : _discoveredFormationMaxSpeedKmh;
 
                 double effCurKmh = _speedLimitKmh;
                 double minUpwardSpanM = (_formationLengthM >= 40.0 && _formationLengthM <= 1500.0)

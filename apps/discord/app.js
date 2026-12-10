@@ -40,6 +40,8 @@
         member: {
           muted: "Stummgeschaltet",
           deafened: "Taubgeschaltet",
+          cameraOn: "Kamera aktiv",
+          streaming: "Überträgt Stream",
           unknownUser: "Nutzer",
         },
         streamkit: {
@@ -57,6 +59,7 @@
         },
         badge: {
           live: "LIVE",
+          cam: "CAM",
           waiting: "WARTET",
           muted: "STUMM",
           speaking: "SPRICHT",
@@ -146,6 +149,8 @@
         member: {
           muted: "Muted",
           deafened: "Deafened",
+          cameraOn: "Camera on",
+          streaming: "Streaming",
           unknownUser: "User",
         },
         streamkit: {
@@ -163,6 +168,7 @@
         },
         badge: {
           live: "LIVE",
+          cam: "CAM",
           waiting: "WAITING",
           muted: "MUTED",
           speaking: "SPEAKING",
@@ -299,6 +305,11 @@
     const sub = $("discord-sub");
 
     const inVoice = Boolean(rpc.authenticated && rpc.channelId);
+    const selfVideo = Boolean(rpc.authenticated && rpc.selfVideo);
+    const selfStream = Boolean(rpc.authenticated && rpc.selfStream);
+
+    if ($("badge-self-cam")) $("badge-self-cam").classList.toggle("hidden", !selfVideo);
+    if ($("badge-self-live")) $("badge-self-live").classList.toggle("hidden", !selfStream);
 
     if (viewMode === "rpc") {
       if (inVoice) {
@@ -327,16 +338,28 @@
         grid.innerHTML = members.map((m) => {
           const isMuted = m.mute || m.selfMute;
           const isDeaf = m.deaf || m.selfDeaf;
+          const hasCam = Boolean(m.selfVideo);
+          const hasStream = Boolean(m.selfStream);
           const flags = [];
           if (isMuted) flags.push(`<span class="member-flag" title="${escapeAttr(t("discord.member.muted"))}">M</span>`);
           if (isDeaf) flags.push(`<span class="member-flag" title="${escapeAttr(t("discord.member.deafened"))}">D</span>`);
+          const mediaBadges = [];
+          if (hasCam) mediaBadges.push(`<span class="media-badge badge-cam" title="${escapeAttr(t("discord.member.cameraOn"))}">${escapeHtml(t("discord.badge.cam"))}</span>`);
+          if (hasStream) mediaBadges.push(`<span class="media-badge badge-live" title="${escapeAttr(t("discord.member.streaming"))}">${escapeHtml(t("discord.badge.live"))}</span>`);
+          const cardCls = [
+            "member-card",
+            m.speaking ? "speaking" : "",
+            hasCam ? "has-cam" : "",
+            hasStream ? "is-streaming" : "",
+          ].filter(Boolean).join(" ");
           return `
-            <div class="member-card ${m.speaking ? "speaking" : ""}">
+            <div class="${cardCls}">
               <div class="member-avatar-wrap">
                 <img class="member-avatar" src="${escapeAttr(m.avatarUrl)}" alt="${escapeAttr(m.nick || m.username)}" />
                 ${flags.length ? `<div class="member-flags">${flags.join("")}</div>` : ""}
               </div>
               <div class="member-name">${escapeHtml(m.nick || m.username || t("discord.member.unknownUser"))}</div>
+              ${mediaBadges.length ? `<div class="member-media-badges">${mediaBadges.join("")}</div>` : ""}
             </div>
           `;
         }).join("");
@@ -490,7 +513,9 @@
       });
     }
     if ($("btn-open-discord-setup")) {
-      $("btn-open-discord-setup").addEventListener("click", openSettings);
+      $("btn-open-discord-setup").addEventListener("click", () => {
+        if (typeof openSettings === "function") openSettings("apps");
+      });
     }
     document.querySelectorAll("#seg-discord-mode .seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -569,13 +594,15 @@
           error: "",
           mute: state.demoMuted,
           deaf: state.demoDeaf,
+          selfVideo: false,
+          selfStream: false,
           channelId: "demo-vc",
           channelName: "Squad Lobby",
           participants: [
-            { id: "1", nick: "Nils", avatarUrl: makeAvatarSvg("#00d2ff", "N"), selfMute: state.demoMuted, selfDeaf: state.demoDeaf, speaking: !state.demoMuted && speakerIdx === 0 },
-            { id: "2", nick: "Alex", avatarUrl: makeAvatarSvg("#5865f2", "A"), selfMute: false, selfDeaf: false, speaking: speakerIdx === 1 },
-            { id: "3", nick: "Maya", avatarUrl: makeAvatarSvg("#10b981", "M"), selfMute: false, selfDeaf: false, speaking: speakerIdx === 2 },
-            { id: "4", nick: "Kai", avatarUrl: makeAvatarSvg("#f43f5e", "K"), selfMute: true, selfDeaf: false, speaking: false },
+            { id: "1", nick: "Nils", avatarUrl: makeAvatarSvg("#00d2ff", "N"), selfMute: state.demoMuted, selfDeaf: state.demoDeaf, selfVideo: false, selfStream: false, speaking: !state.demoMuted && speakerIdx === 0 },
+            { id: "2", nick: "Alex", avatarUrl: makeAvatarSvg("#5865f2", "A"), selfMute: false, selfDeaf: false, selfVideo: true, selfStream: false, speaking: speakerIdx === 1 },
+            { id: "3", nick: "Maya", avatarUrl: makeAvatarSvg("#10b981", "M"), selfMute: false, selfDeaf: false, selfVideo: false, selfStream: true, speaking: speakerIdx === 2 },
+            { id: "4", nick: "Kai", avatarUrl: makeAvatarSvg("#f43f5e", "K"), selfMute: true, selfDeaf: false, selfVideo: false, selfStream: false, speaking: false },
           ],
         },
       };
